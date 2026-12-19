@@ -1,7 +1,9 @@
 exec(open('deep.py').read().split('for fn in [security')[0])
 def filters():
  start();typebox('待補');find('河濱')
- for sel in ['.choices:not(.fine)','.choices.fine']:
+ for k in ['私聊','Room','Group','Space','Channel','全部']:
+  t.locator('.scope').click();t.locator('.popup').get_by_text(k,exact=True).click();wait(300);assert t.locator('.scope').inner_text().strip()==k
+ for sel in ['.choices.fine']:
   items=t.locator(sel+' button')
   print('set',items.all_inner_texts())
   for i,key in enumerate(items.all_inner_texts()):
@@ -15,7 +17,7 @@ def filters():
 def results():
  for query in ['河濱','週末走讀','Harbor Collective','design','專案']:
   start();find(query);
-  if query=='專案':t.locator('.choices').get_by_text('Space',exact=True).click();wait(360)
+  if query=='專案':t.locator('.scope').click();t.locator('.popup').get_by_text('Space',exact=True).click();wait(360)
   first=t.locator('.results .row').first;first.wait_for(state='visible');print('result',query,first.inner_text());first.click();snap('result-'+query)
 def incoming():
  start('incoming');print('call',t.locator('body').inner_text()[-160:]);snap('incoming-call')

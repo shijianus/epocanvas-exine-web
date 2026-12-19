@@ -1,3 +1,4 @@
+import { tags } from './navigation';
 import React, { useState, useRef, useEffect } from 'react';
 import {
   u,
@@ -75,7 +76,10 @@ function openProfile(a) {
   set({ stage: 'home', profile: a.id, mobile: 'body' });
 }
 function shared(a) {
-  const list = a?.messages.filter((m) => m.url || m.type === 'link') || [];
+  const list =
+    a?.messages.filter(
+      (m) => !m.deleted?.[s.me] && !m.recalled && (m.url || m.type === 'link'),
+    ) || [];
   return list.length ? (
     list.map((m) => (
       <Row
@@ -201,7 +205,7 @@ export function Profile() {
     (v) => !v.group && v.kind !== 'chat' && v.members.includes(a.id),
   );
   return (
-    <main className="body">
+    <main className="body personalView">
       <header>
         <B n="arrow-left" l="返回|Back" on={back} />
         <h3>{L(self ? '我的主頁|My profile' : '個人資料|Profile')}</h3>
@@ -214,7 +218,7 @@ export function Profile() {
                 ? { name: a.name, kind: 'chat' }
                 : a
             }
-            size={86}
+            size={104}
           />
           <div>
             <h2>
@@ -242,8 +246,14 @@ export function Profile() {
               </button>
               {!p['block:' + a.id] && (
                 <>
-                  <B n="phone" l="語音通話|Call" on={() => call(a)} />
-                  <B n="video" l="視訊|Video" on={() => call(a, true)} />
+                  <button onClick={() => call(a)}>
+                    <I n="phone" />
+                    {L('語音通話|Call')}
+                  </button>
+                  <button onClick={() => call(a, true)}>
+                    <I n="video" />
+                    {L('視訊|Video')}
+                  </button>
                 </>
               )}
             </div>
@@ -399,6 +409,7 @@ function Preview({ name }) {
       </div>
       <span>{L('河邊見！|By the river!')}</span>
       <span>
+        {(p.avatars || 'both') === 'both' && <Avatar a={me} size={16} />}{' '}
         {L('晚點見|See you')} <small>10:39</small>
       </span>
     </div>
@@ -684,6 +695,28 @@ function Personal({ k, a }) {
             </button>
           ))}
         </div>
+        <Select
+          l="對話頭像|Chat avatars"
+          opts={{
+            both: '雙方頭像|Both sides',
+            reserve: '隱藏並留白|Hide, reserve space',
+            none: '隱藏並靠邊|Hide, align to edge',
+          }}
+          v={p.avatars || 'both'}
+          on={(avatars) => pref({ avatars })}
+        />
+        <Select
+          l="捲軸顯示|Scrollbar"
+          opts={{
+            1000: '1 秒|1 second',
+            3000: '3 秒|3 seconds',
+            5000: '5 秒|5 seconds',
+            10000: '10 秒|10 seconds',
+            always: '常駐|Always',
+          }}
+          v={p.fade || '5000'}
+          on={(fade) => pref({ fade })}
+        />
         {size}
         <Preview name={p.theme} />
         {toggle('reduce', '減少動態效果|Reduce motion')}
@@ -696,6 +729,8 @@ function Personal({ k, a }) {
               () =>
                 pref({
                   theme: 'Sound',
+                  avatars: 'both',
+                  fade: '5000',
                   size: 100,
                   tight: false,
                   reduce: false,
@@ -714,7 +749,9 @@ function Personal({ k, a }) {
           v={p.lang || 'zh-Hant'}
           on={(lang) => pref({ lang })}
         />
+        <h4>{L('閱讀與動態|Reading and motion')}</h4>
         {size}
+        <Preview name={p.theme} />
         {toggle('reduce', '減少動態效果|Reduce motion')}
       </>
     );
@@ -733,6 +770,12 @@ function Personal({ k, a }) {
           {p.record === 'icon' && <I n="undo-2" />}14:20 {me.name}{' '}
           {L('撤回了一條訊息|recalled a message')}
         </div>
+        <h4>{L('移除本機副本|Remove local copies')}</h4>
+        <p>
+          {L(
+            '只刪除這台裝置的副本。分享操作記錄也不會刪除對方的副本。|Removing your copy leaves the other person’s copy intact, even if you share the event.',
+          )}
+        </p>
         {toggle(
           'notifyRemoval',
           '刪除時預選同步記錄|Preselect sharing a deletion record',
@@ -742,6 +785,13 @@ function Personal({ k, a }) {
   if (k === 'chat')
     return (
       <>
+        <Row
+          n="tag"
+          l="管理標籤|Manage tags"
+          end={String(p.tags?.length || 0)}
+          on={tags}
+        />
+        <h4>{L('輸入與快捷鍵|Input & shortcuts')}</h4>
         {toggle(
           'newline',
           'Enter 換行|Enter adds a line',
@@ -749,6 +799,11 @@ function Personal({ k, a }) {
         )}
         {toggle('hidePictures', '收合圖片|Collapse pictures')}
         <Row l="搜尋|Search" end="Ctrl / ⌘ + K" />
+        <Row
+          l="選取多則訊息|Select messages"
+          end="長按或右鍵|Hold or right click"
+        />
+        <Row l="離開選取|Exit selection" end="Esc" />
         <Row l="訊息選單|Message menu" end="Shift + F10" />
       </>
     );
@@ -765,6 +820,7 @@ function Personal({ k, a }) {
             none: '靜音|Muted',
           }}
         />
+        <h4>{L('清單隱私|List privacy')}</h4>
         {toggle('hide:' + a.id, '隱藏預覽|Hide previews')}
       </>
     );
@@ -772,6 +828,16 @@ function Personal({ k, a }) {
     return (
       <>
         {toggle('hidePictures', '只顯示圖片名稱|Only show image names')}
+        <Row
+          l="本機文字草稿|Local drafts"
+          end={String(s.list.filter((v) => p['draft:' + v.id]).length)}
+        />
+        {s.list
+          .filter((v) => p['draft:' + v.id])
+          .map((v) => (
+            <Row key={v.id} n="pencil" l={v.name} on={() => go(v.id)} />
+          ))}
+        <h4>{L('下載與清理|Downloads & cleanup')}</h4>
         <Row l="檔案下載|Downloads" end="手動確認|Manual" />
         <Row
           l="清除本機草稿|Clear local drafts"
@@ -796,6 +862,13 @@ function Personal({ k, a }) {
   if (k === 'connection')
     return (
       <>
+        <Row n="clock" l="待處理訊息|Pending" end={String(u.out.length)} />
+        <Row
+          n="circle-alert"
+          l="需要重試|Needs retry"
+          end={String(u.out.filter((o) => o.state === 'failed').length)}
+        />
+        <h4>{L('工作階段|Session')}</h4>
         <Row
           n="wifi"
           l="目前連線|Connection"
@@ -817,6 +890,12 @@ function Personal({ k, a }) {
   return (
     <>
       <h3>EpoCanvas Web</h3>
+      <Row n="info" l="介面版本|Interface release" end="R2 · 12.19" />
+      <Row
+        n="globe"
+        l="顯示語言|Language"
+        end={p.lang === 'en' ? 'English' : '繁體中文'}
+      />
       <p>
         {L(
           '本機隔離環境 · 無正式發行資格|Isolated local session · Not qualified for release',
@@ -1051,6 +1130,36 @@ export function Settings() {
                 ? L('基本資料|Details')
                 : L(sections[k][1])}
             </h2>
+            {k !== 'appearance' && (
+              <h4 className="sectionName">
+                {L(
+                  {
+                    info: self ? '帳號識別|Identity' : '名稱與身分|Identity',
+                    contacts: '聯絡關係|Your connections',
+                    privacy: '可見範圍與個別規則|Audience & exceptions',
+                    security: '目前工作階段|Current session',
+                    chat: '對話整理|Organization',
+                    record: '時間線顯示|Timeline',
+                    notice: '接收範圍|Delivery',
+                    audio: '輸入與輸出|Input & output',
+                    language: '顯示語言|Display language',
+                    storage: '媒體與本機資料|Media and storage',
+                    connection: '傳送佇列|Outbox',
+                    about: '版本與授權|Release and licenses',
+                    rights: '授權對象與範圍|Scope & subject',
+                    roles: '角色與優先順序|Role hierarchy',
+                    members: '成員與身分|Membership',
+                    apps: '可用整合|Integrations',
+                    invite: '加入方式|Joining',
+                    audit: '管理變更|Changes',
+                    spaces: '排序與引用|Order and references',
+                    policy: '發言與內容規則|Posting rules',
+                    shared: '檔案與連結|Files and links',
+                    exit: '離開前確認|Before leaving',
+                  }[k],
+                )}
+              </h4>
+            )}
             {details()}
           </div>
         </section>

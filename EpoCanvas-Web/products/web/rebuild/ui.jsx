@@ -1,3 +1,11 @@
+import {
+  computePosition,
+  autoUpdate,
+  offset,
+  flip,
+  shift,
+  size,
+} from '@floating-ui/dom';
 import React, { useState, useRef, useLayoutEffect, useEffect } from 'react';
 import theme from './Themes.json';
 import { id } from './port';
@@ -269,47 +277,71 @@ export function Pop({ m }) {
   const ref = useRef();
   useLayoutEffect(() => {
     const el = ref.current,
-      r = m.a,
-      w = innerWidth,
-      h = innerHeight,
-      b = el.offsetHeight,
-      d = el.offsetWidth;
-    const right = r.right + 8 + d < w,
-      left = r.left - 8 - d > 0;
-    el.style.left =
-      Math.min(
-        w - d - 8,
-        Math.max(8, right ? r.right + 8 : left ? r.left - 8 - d : r.left),
-      ) + 'px';
-    if (!right && !left)
-      el.style.maxHeight = Math.max(r.top - 16, h - r.bottom - 16) + 'px';
-    el.style.top =
-      (right || left
-        ? Math.max(8, Math.min(h - b - 8, r.top - 6))
-        : r.top > h - r.bottom
-          ? Math.max(8, r.top - b - 8)
-          : r.bottom + 8) + 'px';
-    const prev = document.activeElement;
-    el.querySelector('button')?.focus();
-    return () => prev?.focus?.({ preventScroll: true });
+      prev = document.activeElement;
+    const anchor = { getBoundingClientRect: () => m.a };
+    const clean = autoUpdate(anchor, el, () => {
+      computePosition(anchor, el, {
+        strategy: 'fixed',
+        placement: m.panel
+          ? 'top-end'
+          : m.a.width > 170
+            ? 'right-start'
+            : 'bottom-start',
+        middleware: [
+          offset(6),
+          flip({ fallbackAxisSideDirection: 'start' }),
+          shift({ padding: 8, crossAxis: true }),
+          size({
+            padding: 8,
+            apply({ availableHeight }) {
+              el.style.maxHeight =
+                Math.max(100, Math.min(innerHeight - 16, availableHeight)) +
+                'px';
+            },
+          }),
+        ],
+      }).then(({ x, y }) =>
+        Object.assign(el.style, {
+          left: x + 'px',
+          top: y + 'px',
+          visibility: 'visible',
+        }),
+      );
+    });
+    requestAnimationFrame(() =>
+      el
+        .querySelector(m.panel ? 'input' : '[role=menuitem]')
+        ?.focus({ preventScroll: true }),
+    );
+    return () => {
+      clean();
+      prev?.focus?.({ preventScroll: true });
+    };
   }, [m]);
   return (
     <div
       className="veil clear"
       onPointerDown={(e) => {
-        if (e.target === e.currentTarget) close();
+        if (e.target === e.currentTarget) set({ menu: null });
       }}
       onContextMenu={(e) => {
         e.preventDefault();
-        close();
+        set({ menu: null });
       }}
     >
       <div
-        className="popup"
+        className={'popup' + (m.panel ? ' palettePanel' : '')}
+        style={{ visibility: 'hidden' }}
         ref={ref}
         role="menu"
         onKeyDown={(e) => {
-          if (e.key === 'Escape' || e.key === 'Tab') close();
+          if (e.key === 'Escape' || e.key === 'Tab') {
+            e.preventDefault();
+            e.stopPropagation();
+            set({ menu: null });
+            return;
+          }
+          if (m.panel) return;
           if (e.key.startsWith('Arrow')) {
             e.preventDefault();
             (e.key === 'ArrowDown'
@@ -319,6 +351,8 @@ export function Pop({ m }) {
           }
         }}
       >
+        {m.head}
+        {m.panel}
         {m.items.map(([n, l, on, d], i) => (
           <button
             type="button"
@@ -326,8 +360,9 @@ export function Pop({ m }) {
             className={d ? 'danger' : ''}
             key={i}
             onClick={(e) => {
-              close();
-              on(e);
+              const rect = e.currentTarget.getBoundingClientRect();
+              set({ menu: null });
+              on(e, rect);
             }}
           >
             <I n={n} z={18} />
@@ -351,12 +386,15 @@ export function Modal({ m }) {
   return (
     <dialog
       ref={ref}
+      onKeyDownCapture={(e)=>{if(u.menu&&e.key==="Escape"){e.preventDefault();e.stopPropagation();set({menu:null})}}}
       onCancel={(e) => {
         e.preventDefault();
-        if (!busy) m.back();
+        if (u.menu) set({ menu: null });
+        else if (!busy) m.back();
       }}
       aria-label={L(m.title)}
     >
+      {u.menu && <Pop m={u.menu} />}
       <form
         onSubmit={async (e) => {
           e.preventDefault();
@@ -413,6 +451,7 @@ export function go(k, anchor, via = false) {
   if (a.group) u.last[a.group] = k;
   set({
     current: k,
+    selected: null,
     anchor,
     profile: null,
     search: false,
@@ -435,7 +474,8 @@ export function jump(k) {
 }
 export function back() {
   if (u.modal) return u.modal.back();
-  if (u.menu) return close();
+  if (u.menu) return set({ menu: null });
+  if (u.selected) return set({ selected: null });
   if (u.guard) return u.guard();
   if (u.stage === 'settings') return set({ stage: 'home', mobile: u.prior });
   if (u.profile) return set({ profile: null, mobile: u.profileFrom || 'body' });
@@ -468,6 +508,7 @@ export function clearQuery() {
   });
 }
 export function search(local = false) {
+  requestAnimationFrame(() => document.querySelector('.find input')?.focus());
   set({
     search: true,
     query: '',

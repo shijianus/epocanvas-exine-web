@@ -636,7 +636,11 @@ export function isolated(me: string, scenario: string): ExineClient {
             x.policy.filter &&
             x.policy.words
               ?.split(',')
-              .some((w: string) => w.trim() && m.text?.includes(w.trim()))
+              .some(
+                (w: string) =>
+                  w.trim() &&
+                  (m.text + ' ' + (m.caption || '')).includes(w.trim()),
+              )
           )
             fail('blocked');
           thread.messages.push({
@@ -666,6 +670,7 @@ export function isolated(me: string, scenario: string): ExineClient {
               m.recalled = now;
               m.text = '';
               delete m.url;
+              delete m.caption;
               delete m.options;
               delete m.votes;
               break;

@@ -34,40 +34,8 @@ import {
   localDayKey,
   localClockTime,
 } from '../../../shared/presentation/local-time';
-const emojis = [
-  '👍',
-  '❤️',
-  '😊',
-  '😂',
-  '🙌',
-  '👀',
-  '🎉',
-  '👏',
-  '💡',
-  '🤝',
-  '🌿',
-  '🔥',
-];
-function emoji(on) {
-  dialog(
-    '表情符號|Emoji',
-    <div className="choices">
-      {emojis.map((v) => (
-        <button
-          type="button"
-          key={v}
-          style={{ fontSize: 24 }}
-          onClick={() => {
-            close();
-            on(v);
-          }}
-        >
-          {v}
-        </button>
-      ))}
-    </div>,
-  );
-}
+import { emoji, Reactions } from './controls';
+import { Selection, PendingFiles, toggleMessage } from './selection';
 function send(data, r = x.id) {
   const job = { data, r, op: id(), state: 'pending' };
   u.out.push(job);
@@ -111,6 +79,7 @@ export function media(m) {
     <>
       {show}
       <h4>{m.text}</h4>
+      {m.caption && <p>{m.caption}</p>}
       <p>
         {m.bytes ? Math.ceil(m.bytes / 1024) + ' KB · ' : ''}
         {stamp(m.time)}
@@ -232,7 +201,8 @@ function Message({ m, prev }) {
     multi = x.kind !== 'chat';
   const act = (type, data = {}) =>
     submit(type, { id: m.id, ...data }).catch(error);
-  const react = () => emoji((emoji) => act('react', { emoji })),
+  const respond = (emoji) => act('react', { emoji }),
+    react = (e) => emoji(e, respond),
     reply = () => {
       set({ reply: m.id, edit: null });
       document.querySelector('.compose textarea')?.focus();
@@ -247,7 +217,7 @@ function Message({ m, prev }) {
     menu(
       e,
       [
-        x.canWrite && ['smile', '回應|React', react],
+        ['check-square', '多選|Select messages', () => toggleMessage(m.id)],
         x.canWrite && ['reply', '回覆|Reply', reply],
         own &&
           text &&
@@ -287,6 +257,7 @@ function Message({ m, prev }) {
                             url: m.url,
                             type: m.type,
                             bytes: m.bytes,
+                            caption: m.caption,
                           },
                           a.id,
                         );
@@ -362,6 +333,7 @@ function Message({ m, prev }) {
       ],
       box,
     );
+    if (x.canWrite) u.menu.head = <Reactions on={respond} a={box} />;
   };
   const timer = useRef(),
     end = () => clearTimeout(timer.current);
@@ -397,26 +369,61 @@ function Message({ m, prev }) {
           id={m.id}
           className={'msg ' + mine + (chain ? ' chain' : '')}
           tabIndex={0}
-          onContextMenu={more}
+          data-picked={!!u.selected?.includes(m.id)}
+          onClickCapture={(e) => {
+            if (u.skipTap > Date.now()) {
+              e.stopPropagation();
+              return;
+            }
+            if (u.selected) {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleMessage(m.id);
+            }
+          }}
+          onContextMenu={(e) => {
+            if (u.selected || e.nativeEvent.pointerType === 'touch') {
+              e.preventDefault();
+              return;
+            }
+            more(e);
+          }}
           onKeyDown={(e) => {
-            if (e.key === 'F10' && e.shiftKey) more(e);
+            if (u.selected && e.key === ' ') {
+              e.preventDefault();
+              toggleMessage(m.id);
+            } else if (e.key === 'F10' && e.shiftKey) more(e);
           }}
           onPointerDown={(e) => {
             if (e.pointerType === 'touch') {
               end();
-              timer.current = setTimeout(() => more(e), 530);
+              timer.current = setTimeout(() => {
+                toggleMessage(m.id);
+                u.skipTap = Date.now() + 350;
+              }, 510);
             }
           }}
           onPointerUp={end}
-          onPointerMove={end}
+          onPointerMove={(e) => {
+            if (Math.abs(e.movementX) + Math.abs(e.movementY) > 3) end();
+          }}
           onPointerCancel={end}
         >
-          {!own &&
-            multi &&
-            (chain ? (
+          {u.selected && (
+            <I
+              n={u.selected.includes(m.id) ? 'check-square' : 'square'}
+              z={18}
+            />
+          )}
+          {p.avatars !== 'none' &&
+            (chain || p.avatars === 'reserve' ? (
               <span className="spacer" />
             ) : (
-              <button onClick={() => profile(m.sender)}>
+              <button
+                className="sender"
+                aria-label={author.name}
+                onClick={() => profile(m.sender)}
+              >
                 <Avatar a={author} size={32} />
               </button>
             ))}
@@ -466,9 +473,12 @@ function Message({ m, prev }) {
                 </span>
                 <I n="download" />
               </button>
+            ) : /^\p{Extended_Pictographic}\uFE0F?$/u.test(m.text) ? (
+              <span className="soloEmoji">{m.text}</span>
             ) : (
               m.text
             )}
+            {m.caption && <p className="caption">{m.caption}</p>}
             {Object.entries(m.reactions || {}).map(
               ([k, v]) =>
                 v && (
@@ -530,56 +540,62 @@ export function Flow() {
   }, [list.length, list.at(-1)?.id]);
   return (
     <>
-      {pin && (
-        <button
-          className="bar"
-          onClick={() => {
-            expand(Infinity);
-            requestAnimationFrame(() => jump(pin.id));
-          }}
-        >
-          <I n="pin" />
-          <span className="cut">{pin.text}</span>
-        </button>
-      )}
-      <div
-        ref={ref}
-        className="flow scroll flex"
-        onScroll={(e) => {
-          const a = e.currentTarget;
-          if (!a.clientHeight) return;
-          u.scroll[x.id] = a.scrollTop;
-          (u.bottom ??= {})[x.id] =
-            a.scrollHeight - a.scrollTop - a.clientHeight < 12;
-          show(a.scrollHeight - a.scrollTop - a.clientHeight > 100);
-        }}
-      >
-        {list.length < x.messages.length && (
+      {u.selected ? (
+        <Selection send={send} />
+      ) : (
+        pin && (
           <button
-            className="date action"
+            className="bar"
             onClick={() => {
-              const el = ref.current,
-                h = el.scrollHeight;
-              expand((u['limit' + x.id] = limit + 30));
-              requestAnimationFrame(
-                () => (el.scrollTop += el.scrollHeight - h),
-              );
+              expand(Infinity);
+              requestAnimationFrame(() => jump(pin.id));
             }}
           >
-            {L('較早的訊息|Earlier messages')}
+            <I n="pin" />
+            <span className="cut">{pin.text}</span>
           </button>
-        )}
-        {!list.length && (
-          <p className="date">{L('還沒有訊息|No messages yet')}</p>
-        )}
-        {list.map((m, i) => (
-          <React.Fragment key={m.id}>
-            {x.unread && list.length - i === x.unread ? (
-              <small className="accent date">{L('未讀訊息|Unread')}</small>
-            ) : null}
-            <Message m={m} prev={list[i - 1]} />
-          </React.Fragment>
-        ))}
+        )
+      )}
+      <div className="flex" data-scroller="">
+        <div
+          ref={ref}
+          className="flow scroll flex"
+          onScroll={(e) => {
+            const a = e.currentTarget;
+            if (!a.clientHeight) return;
+            u.scroll[x.id] = a.scrollTop;
+            (u.bottom ??= {})[x.id] =
+              a.scrollHeight - a.scrollTop - a.clientHeight < 12;
+            show(a.scrollHeight - a.scrollTop - a.clientHeight > 100);
+          }}
+        >
+          {list.length < x.messages.length && (
+            <button
+              className="date action"
+              onClick={() => {
+                const el = ref.current,
+                  h = el.scrollHeight;
+                expand((u['limit' + x.id] = limit + 30));
+                requestAnimationFrame(
+                  () => (el.scrollTop += el.scrollHeight - h),
+                );
+              }}
+            >
+              {L('較早的訊息|Earlier messages')}
+            </button>
+          )}
+          {!list.length && (
+            <p className="date">{L('還沒有訊息|No messages yet')}</p>
+          )}
+          {list.map((m, i) => (
+            <React.Fragment key={m.id}>
+              {x.unread && list.length - i === x.unread ? (
+                <small className="accent date">{L('未讀訊息|Unread')}</small>
+              ) : null}
+              <Message m={m} prev={list[i - 1]} />
+            </React.Fragment>
+          ))}
+        </div>
       </div>
       {down && (
         <button className="bar" onClick={bottom}>
@@ -625,16 +641,17 @@ export function disclosure() {
     client.owner.dispatch({ type: 'consent-request', channel: r }).then(show);
 }
 
-export function upload(files, r) {
+export function upload(files, r, caption = '', reply) {
   for (const f of files) {
     const o = {
       r,
       op: id(),
-      data: { text: f.name },
+      data: { text: f.name, reply, ...(caption ? { caption } : {}) },
       state: 'loading',
       ctrl: new AbortController(),
       file: f,
     };
+    caption = '';
     u.out.push(o);
     set({});
     client
@@ -758,6 +775,12 @@ export function Composer() {
     else pref({ [key]: v });
   }
   async function deliver() {
+    if (!u.edit && u.drop?.r === r) {
+      upload(u.drop.files, r, text.trim(), u.reply);
+      set({ drop: null, reply: null });
+      change('');
+      return;
+    }
     if (!text.trim()) return;
     if (u.edit) {
       try {
@@ -798,47 +821,6 @@ export function Composer() {
   };
   return (
     <div className="composer">
-      {u.drop?.r === r && (
-        <div
-          className="scroll"
-          style={{
-            maxHeight: '26dvh',
-            background: 'var(--field)',
-            padding: 10,
-          }}
-        >
-          <b>
-            {L('檢視拖入項目|Review dropped files')} · {x.name}
-          </b>
-          {u.drop.files.map((f, i) => (
-            <Row key={i} l={f.name} sub={Math.ceil(f.size / 1024) + ' KB'}>
-              <B
-                n="x"
-                l="移除|Remove"
-                on={() => {
-                  u.drop.files.splice(i, 1);
-                  set({});
-                }}
-              />
-            </Row>
-          ))}
-          <footer>
-            <button onClick={() => set({ drop: null })}>
-              {L('取消|Cancel')}
-            </button>
-            <button
-              className="primary"
-              disabled={!u.drop.files.length}
-              onClick={() => {
-                upload(u.drop.files, r);
-                set({ drop: null });
-              }}
-            >
-              {L('傳送|Send')}
-            </button>
-          </footer>
-        </div>
-      )}
       <div className="scroll" style={{ maxHeight: '18dvh' }}>
         {u.out
           .filter((o) => o.r === r)
@@ -862,7 +844,7 @@ export function Composer() {
                   onClick={() => {
                     if (o.file) {
                       u.out = u.out.filter((a) => a !== o);
-                      upload([o.file], r);
+                      upload([o.file], r, o.data.caption, o.data.reply);
                     } else run(o);
                   }}
                 >
@@ -894,19 +876,8 @@ export function Composer() {
           下列已揭露伺服器可讀取訊息 / Your messages can be read by the
           disclosed servers · {location.hostname}
         </div>
-      ) : (
-        <div className="context">
-          <I n="lock-keyhole" z={14} />
-          {L(
-            x.group
-              ? '限頻道成員|Channel members'
-              : x.kind === 'room'
-                ? '限房間成員|Room members'
-                : '私人對話|Private',
-          )}{' '}
-          {text && !u.edit && L(' · 草稿已儲存| · Draft saved')}
-        </div>
-      )}
+      ) : null}
+      {u.drop?.r === r && !u.edit && <PendingFiles />}
       {(u.reply || u.edit) && (
         <div className="bar">
           <div className="cut">
@@ -1006,9 +977,22 @@ export function Composer() {
           <B
             n="smile"
             l="表情|Emoji"
-            on={() => emoji((v) => change(text + v))}
+            on={(e) => {
+              const t = ref.current,
+                i = t.selectionStart,
+                j = t.selectionEnd;
+              emoji(e, (v) => {
+                change(text.slice(0, i) + v + text.slice(j));
+                requestAnimationFrame(() => {
+                  if (t.isConnected) {
+                    t.focus();
+                    t.setSelectionRange(i + v.length, i + v.length);
+                  }
+                });
+              });
+            }}
           />
-          {text ? (
+          {text || u.drop?.r === r ? (
             <B n="ec-send" c="primary" l="傳送|Send" on={deliver} />
           ) : (
             <B n="mic" l="錄音|Record" on={start} />

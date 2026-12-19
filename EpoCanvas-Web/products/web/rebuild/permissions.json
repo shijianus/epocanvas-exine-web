@@ -13,7 +13,7 @@
  },
  {
   "key": "MANAGE_ROLES",
-  "label": "管理許可權|Manage Roles",
+  "label": "管理角色權限|Manage Roles",
   "scope": "all",
   "cat": "高風險操作|Sensitive actions"
  },
@@ -43,7 +43,7 @@
  },
  {
   "key": "MANAGE_GUILD",
-  "label": "管理伺服器|Manage Server",
+  "label": "管理組織資料|Manage group profile",
   "scope": "group",
   "cat": "高風險操作|Sensitive actions"
  },
@@ -121,7 +121,7 @@
  },
  {
   "key": "ADD_REACTIONS",
-  "label": "新增新反應|Add Reactions",
+  "label": "新增表情回應|Add Reactions",
   "scope": "all",
   "cat": "訊息與討論|Messaging"
  },
@@ -163,7 +163,7 @@
  },
  {
   "key": "MANAGE_THREADS",
-  "label": "管理討論串與帖子|Manage Threads",
+  "label": "管理討論串與貼文|Manage Threads",
   "scope": "all",
   "cat": "訊息與討論|Messaging"
  },
@@ -241,7 +241,7 @@
  },
  {
   "key": "USE_VAD",
-  "label": "使用語音活動檢測|Use Voice Activity",
+  "label": "使用語音偵測|Use Voice Activity",
   "scope": "all",
   "cat": "語音與視訊|Voice & video"
  },
@@ -253,13 +253,13 @@
  },
  {
   "key": "MUTE_MEMBERS",
-  "label": "伺服器靜音成員|Mute Members",
+  "label": "關閉成員麥克風|Mute Members",
   "scope": "all",
   "cat": "語音與視訊|Voice & video"
  },
  {
   "key": "DEAFEN_MEMBERS",
-  "label": "伺服器拒聽成員|Deafen Members",
+  "label": "暫停成員收聽|Deafen Members",
   "scope": "all",
   "cat": "語音與視訊|Voice & video"
  },
@@ -277,7 +277,7 @@
  },
  {
   "key": "SET_VOICE_CHANNEL_STATUS",
-  "label": "設定語音訊道狀態|Voice Channel Status",
+  "label": "設定語音頻道狀態|Voice Channel Status",
   "scope": "all",
   "cat": "語音與視訊|Voice & video"
  },
@@ -319,7 +319,7 @@
  },
  {
   "key": "admin.can_promote_members",
-  "label": "新增新管理員|Promote members",
+  "label": "指派管理員|Promote members",
   "scope": "chat",
   "cat": "管理員權限|Administrators"
  },
@@ -337,7 +337,7 @@
  },
  {
   "key": "admin.can_post_messages",
-  "label": "釋出訊息|Post messages",
+  "label": "發布訊息|Post messages",
   "scope": "chat",
   "cat": "管理員權限|Administrators"
  },

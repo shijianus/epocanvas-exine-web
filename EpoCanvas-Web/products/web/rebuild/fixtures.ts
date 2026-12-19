@@ -217,6 +217,7 @@ export function fresh() {
       alex: {
         'draft:oliver': '我們先在捷運站碰面',
         pins: ['maya', 'harbor'],
+        archived:['yuna'],
         muted: ['studio', 'weekend'],
         tags: [
           { name: '工作', items: ['harbor', 'studio', 'noah'] },

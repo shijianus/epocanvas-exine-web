@@ -91,7 +91,7 @@ export function Permissions({ a, initial }) {
     [filter, query] = useState(''),
     [busy, spin] = useState(false);
   const group = a.kind === 'group',
-    topics = group
+    scoped = group
       ? catalog.filter((i) => i.scope !== 'chat')
       : catalog.filter(
           (i) =>
@@ -107,6 +107,31 @@ export function Permissions({ a, initial }) {
                 'EMBED_LINKS',
               ].includes(i.key)),
         );
+  const topics = scoped.map((i) => {
+    const label =
+      {
+        VIEW_CHANNEL: group
+          ? '檢視頻道目錄（僅已授權）|Browse accessible channels'
+          : a.kind === 'room'
+            ? '檢視房間|View room'
+            : '檢視頻道|View channel',
+        MANAGE_CHANNELS: group
+          ? '管理頻道引用|Organize channel references'
+          : a.kind === 'room'
+            ? '編輯房間資料|Edit room'
+            : '編輯頻道資料|Edit channel',
+        MANAGE_ROLES: '管理此處角色|Manage local roles',
+        KICK_MEMBERS: '移除成員|Remove members',
+        MUTE_MEMBERS: '將參與者靜音|Mute participants',
+        MOVE_MEMBERS: '移動會議參與者|Move participants',
+        CONNECT: '加入語音會議|Join audio',
+        STREAM: '開啟視訊與分享畫面|Video and sharing',
+        PRIORITY_SPEAKER: '優先發言|Priority speaker',
+        SEND_MESSAGES: '發布組織訊息|Post organization messages',
+        SEND_POLLS: '建立組織投票|Create organization polls',
+      }[i.key] || i.label;
+    return { ...i, label };
+  });
   const roles = Object.fromEntries(a.roles.map((m) => [m.id, m.name])),
     persons = Object.fromEntries(
       a.members.filter((k) => k !== s.me).map((k) => [k, memberName(k)]),

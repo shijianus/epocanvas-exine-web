@@ -27,6 +27,7 @@ export interface Item {
   closed?: boolean;
   edited?: boolean;
   reactions?: Record<string, string>;
+  caption?: string;
   bytes?: number;
   pin?: boolean;
 }
@@ -172,22 +173,33 @@ export function find(
   for (const x of s.list) {
     if (source && source !== x.id) continue;
     const match = (v: string) => norm(v).includes(norm(q));
-    if (scope === 'space') {
+    if ((scope === 'space' || (!scope && q)) && !type && !day) {
       if (x.space && match(x.space) && !spaces.has(x.group + x.space)) {
         out.push({ resource: x.id, space: x.space });
         spaces.add(x.group + x.space);
       }
-      continue;
+      if (scope === 'space') continue;
     }
     if (scope && scope !== x.kind) continue;
     if (!type && !day && match(x.name)) out.push({ resource: x.id });
     if (!type && !q && !day) continue;
     for (const m of [...x.messages].reverse()) {
-      if (!canSee(m, s.me) || (type && type !== m.type) || !match(m.text))
+      if (
+        !canSee(m, s.me) ||
+        (type && type !== m.type) ||
+        !match(m.text + ' ' + (m.caption || ''))
+      )
         continue;
       if (day && new Date(m.time).toLocaleDateString('sv-SE') !== day) continue;
       out.push({ resource: x.id, anchor: m.id });
     }
   }
-  return out.slice(0, page * 30);
+  const times = new Map(
+    s.list.flatMap((v) => v.messages.map((m) => [m.id, m.time] as const)),
+  );
+  const rank = (id?: string) =>
+    id ? (times.get(id) ?? 0) : Number.MAX_SAFE_INTEGER;
+  return out
+    .sort((a, b) => rank(b.anchor) - rank(a.anchor))
+    .slice(0, page * 30);
 }

@@ -10,7 +10,12 @@ t.on('console',lambda m:print(m.text[:180]) if m.type=='error' else None)
 def txt(x):return t.get_by_text(x,exact=True).first
 def click(a):txt(a).click()
 def btn(a):t.get_by_title(a,exact=True).first.click()
-def shot(a):t.wait_for_timeout(400);t.screenshot(path='shots/'+a+'.png')
+def shot(a):
+ import json
+ t.wait_for_timeout(400);t.screenshot(path='shots/'+a+'.png')
+ if os.path.isfile('getdom.js'):
+  os.makedirs('layout',exist_ok=True)
+  with open('layout/'+a+'.json','w') as f:json.dump(t.evaluate(open('getdom.js').read()),f,ensure_ascii=False)
 def start(scene='normal',actor='alex'):
  t.goto(os.environ.get('EPO_TEST_URL','http://127.0.0.1:4186/'));t.select_option('[name=actor]',actor);t.select_option('[name=scenario]',scene);click('進入工作區');t.wait_for_timeout(300)
 start()

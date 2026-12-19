@@ -39,7 +39,10 @@ import { Composer, Flow, media, disclosure } from './messages';
 import { call, Stage, Dock, PrivateBar, resume, stop } from './calls';
 import { Security } from './security';
 import { Settings, Profile } from './settings';
+import { SurfaceEffects, contextual } from './controls';
 import './style.css';
+import './refine.css';
+document.addEventListener('contextmenu', (e) => e.preventDefault());
 const root = createRoot(document.getElementById('root'));
 function Home() {
   const a = x,
@@ -54,8 +57,16 @@ function Home() {
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
         e.preventDefault();
-        if (!group && a.canWrite && e.dataTransfer.files.length)
-          set({ drop: { r: a.id, files: [...e.dataTransfer.files] } });
+        if (!group && !u.edit && a.canWrite && e.dataTransfer.files.length)
+          set({
+            drop: {
+              r: a.id,
+              files: [
+                ...(u.drop?.r === a.id ? u.drop.files : []),
+                ...e.dataTransfer.files,
+              ],
+            },
+          });
       }}
     >
       <header>
@@ -253,7 +264,11 @@ function App({ c }) {
       );
       if (
         u.viewing &&
-        !s.list.some((a) => a.messages.some((m) => m.id === u.viewing && m.url))
+        !s.list.some((a) =>
+          a.messages.some(
+            (m) => m.id === u.viewing && !m.deleted?.[s.me] && m.url,
+          ),
+        )
       ) {
         u.modal = null;
         u.viewing = null;
@@ -268,7 +283,14 @@ function App({ c }) {
         before.me !== s.me ||
         before.device !== s.device ||
         (c.owner.getSnapshot().session.status !== 'unlocked' &&
-          (u.stage === 'settings' || u.modal || u.out.length)) ||
+          (u.stage === 'settings' ||
+            u.modal ||
+            u.out.length ||
+            u.selected ||
+            u.drop ||
+            u.menu ||
+            u.profile ||
+            u.search)) ||
         lost ||
         (prior &&
           (!x ||
@@ -294,6 +316,7 @@ function App({ c }) {
           edit: null,
           reply: null,
           drop: null,
+          selected: null,
           current: x?.id || s.list[0]?.id,
           mobile: x ? 'body' : 'list',
         });
@@ -304,6 +327,7 @@ function App({ c }) {
     const key = (e) => {
       if (e.key === 'Escape' && !u.modal) {
         if (
+          u.selected ||
           u.menu ||
           u.profile ||
           u.stage === 'settings' ||
@@ -319,7 +343,8 @@ function App({ c }) {
         !u.modal
       ) {
         e.preventDefault();
-        search();
+        if (u.search) document.querySelector('.find input')?.focus();
+        else search();
       }
     };
     const mq = matchMedia('(prefers-color-scheme:dark)');
@@ -378,10 +403,13 @@ function App({ c }) {
   return (
     <div
       className="app"
+      onContextMenu={contextual}
+      data-fade={p.fade || '5000'}
       data-mobile={u.mobile}
       data-reduce={!!p.reduce}
       data-tight={!!p.tight}
     >
+      <SurfaceEffects />
       {u.stage === 'settings' ? (
         <Settings key={u.scopeKey} />
       ) : (
@@ -397,7 +425,7 @@ function App({ c }) {
       <small className="boundary">
         DEMO / TEST ONLY · {L('合成資料|Synthetic')}
       </small>
-      {u.menu && <Pop m={u.menu} />}
+      {u.menu && !u.modal && <Pop m={u.menu} />}
       {u.modal && <Modal m={u.modal} />}
       {u.toast && !u.modal && (
         <div className="toast" role="status">

@@ -1,0 +1,4 @@
+#!/bin/sh
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if test -d EpoCanvas-Web; then cd EpoCanvas-Web || exit 1; fi
+node scripts/constitution.mjs

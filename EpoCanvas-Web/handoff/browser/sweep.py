@@ -10,8 +10,7 @@ def tabs(scope):
   assert not t.locator('aside.side').count()
   assert t.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
   print(scope,title,t.locator('main.preferences h2').first.inner_text(),flush=True)
-  if title in ['邀請與審核','空間與頻道','隱私與例外','安全與審核','成員','應用與指令','音訊與視訊','角色','通知','聯絡人與申請']:
-   shot('S-'+scope+'-'+str(i))
+  shot('S-'+scope+'-'+str(i))
  leave()
 start();settings();tabs('Account');btn('更多');click('設定');tabs('Chat')
 btn('週末走讀');btn('更多');click('設定');tabs('Room')

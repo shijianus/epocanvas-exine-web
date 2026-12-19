@@ -35,15 +35,15 @@ def msgs():
  send('刪除測試');t.locator('.flow .bubble').filter(has_text='刪除測試').click(button='right');click('刪除本機副本');t.check('input[name=notify]');click('刪除');wait();check('刪除了一條訊息')
  start(actor='maya');btn('Alex Lin');check('刪除測試');check('刪除了一條訊息')
 def tags():
- start();btn('管理標籤');click('新增標籤');t.fill('[name=name]','週五');t.check('[value=maya]');click('儲存');wait();check('週五');dialog().get_by_title('上移').last.click();wait(200);btn('關閉');t.locator('.tags button').filter(has_text='週五').click();assert t.locator('.thread').count()==1;btn('管理標籤');t.locator('.row').filter(has_text='週五').get_by_title('刪除').click();click('刪除');wait();btn('Maya Chen')
+ start();settings();click('聊天與輸入');click('管理標籤');click('新增標籤');t.fill('[name=name]','週五');t.check('[value=maya]');click('儲存');wait();check('週五');dialog().get_by_title('上移').last.click();wait(200);btn('關閉');leave();t.locator('.tags button').filter(has_text='週五').click();assert t.locator('.thread').count()==1;settings();click('聊天與輸入');click('管理標籤');t.locator('.row').filter(has_text='週五').get_by_title('刪除').click();click('刪除');wait();leave();btn('Maya Chen')
 def files():
  start();data=dict(name='notes.txt',mimeType='text/plain',buffer=b'notes')
  t.locator('.composer input[type=file]').set_input_files(data);wait();check('notes.txt');assert '檢視拖入' not in t.locator('body').inner_text()
  t.locator('main').evaluate("""el=>{let d=new DataTransfer;d.items.add(new File(["test"],"note2.txt"));el.dispatchEvent(new DragEvent("drop",{dataTransfer:d,bubbles:true}))}""")
- check('檢視拖入');click('傳送');wait();check('note2.txt')
+ check('待傳送');btn('傳送');wait();check('note2.txt')
  btn('附件');click('活動');click('投票');t.fill('[name=text]','出發時間');t.fill('[name=a]','10:00');t.fill('[name=b]','11:00');click('發佈');wait();check('出發時間');click('11:00');wait();click('截止');click('確認');wait();check('已截止')
 def edit():
- start();settings();click('編輯資料與狀態');t.fill('[name=bio]','新簡介');click('儲存');wait();check('新簡介');click('我的主頁與訪客視角');t.locator('[role=switch]').click();btn('返回');btn('Yuna Wu');t.locator('header .line').click();click('送出聯絡人申請');click('確認');wait();check('取消申請');click('私人備註');t.fill('[name=note]','私人');click('儲存');wait();check('私人');click('封鎖');click('確認');wait();check('解除封鎖')
+ start();settings();click('編輯資料與狀態');t.fill('[name=bio]','新簡介');click('儲存');wait();check('新簡介');click('我的主頁與訪客視角');t.locator('[role=switch]').click();btn('返回');btn('封存的對話');btn('Yuna Wu');t.locator('header .line').click();click('送出聯絡人申請');click('確認');wait();check('取消申請');click('私人備註');t.fill('[name=note]','私人');click('儲存');wait();check('私人');click('封鎖');click('確認');wait();check('解除封鎖')
 def role():
  start();go();btn('更多');click('設定');click('角色');click('新增角色');t.fill('[name=name]','影像小組');t.check('input[value=maya]');click('儲存');wait();check('影像小組');click('權限與例外');t.locator('.subject select').select_option('maya');full();t.locator('input[placeholder=尋找權限]').fill('照片');t.get_by_role('switch',name='照片',exact=True).click();t.locator('.save .primary').click();click('確認儲存');wait();start(actor='grace');go('一般討論');assert not t.locator('.channel').filter(has_text='design').count();find('光線很適合');check('找不到相符項目')
 def icon():
