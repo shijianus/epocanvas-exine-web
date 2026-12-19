@@ -1,5 +1,5 @@
 exec(open('deep.py').read().split('for fn in [security')[0])
-t.set_default_timeout(6800)
+t.set_default_timeout(20000)
 start()
 t.locator('.scope').click();t.get_by_role('menuitem',name='Room',exact=True).click();wait(300)
 assert t.locator('.normal .thread').count()==1 and 'Maya Chen' in t.locator('main header').inner_text()

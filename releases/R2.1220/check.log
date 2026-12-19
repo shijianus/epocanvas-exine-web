@@ -1,0 +1,113 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> epocanvas-v8-full@2.2.0 check
+> npm run typecheck && npm run check:security && npm test
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> epocanvas-v8-full@2.2.0 typecheck
+> tsc -b
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> epocanvas-v8-full@2.2.0 check:security
+> node scripts/security-check.mjs
+
+Security/config/source check: 106 PASS, 0 FAIL. Windows native status: NOT_EXECUTED.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> epocanvas-v8-full@2.2.0 test
+> vitest run --maxWorkers=3 --testTimeout=20000
+
+
+ RUN  v5.1.2 /workspace/scratch/0e4fd166369e/folio/clean
+
+ ✓ tests/owner-flows.test.ts (37 tests) 348ms
+ ✓ tests/workbench.test.ts (23 tests) 1544ms
+ ✓ tests/protocol.test.ts (37 tests) 2990ms
+   ✓ stream sequence, bytes and credit (6)
+     ✓ does not send late final-block credit across an asynchronous byte transport 472ms
+     ✓ streams multiple bounded blocks and writes real acknowledgements 1041ms
+     ✓ does not permit a fifth live stream 633ms
+ ✓ tests/chat-ui.test.ts (37 tests) 222ms
+ ✓ tests/organization-ui.test.ts (15 tests) 2901ms
+   ✓ Organization product UI: real authority projections (15)
+     ✓ renders multiple independent Groups and a genuine overview without a message composer 384ms
+     ✓ rebuilds rendered navigation from the new account instead of retaining prior private names 319ms
+     ✓ restores the original account’s admitted private history without exposing it to another account or resending 303ms
+ ✓ tests/consent-intent.test.ts (31 tests) 2505ms
+   ✓ Fresh consent review after a context-producing request (5)
+     ✓ accepts the newly returned disclosure without accepting the risk on behalf of the user 440ms
+   ✓ Accepted disclosure review is read-only (11)
+     ✓ does not reuse an accepted review after account 317ms
+     ✓ does not reuse an accepted review after lock 321ms
+ ✓ tests/navigation-v2.test.ts (10 tests) 132ms
+ ✓ tests/organization-authority.test.ts (28 tests) 10497ms
+   ✓ r29 independent Group / Space / Channel authority (17)
+     ✓ admits rich history through a test authority and derives unread from actual fixture event watermarks 1203ms
+     ✓ opens a Group Master DAG as an overview with no timeline/composer or send 811ms
+     ✓ keeps Spaces display-local and rejects a Space from another Group without changing selection 793ms
+     ✓ does not disclose hidden Groups, Channel names, refs, member lists or IDs anywhere in the projection or trace 830ms
+     ✓ projects a discoverable non-member directory card without content, unread, members, Core handle or send rights 1350ms
+     ✓ does not turn Group administration into Channel send, policy, member-list or management authority 605ms
+     ✓ switches independent accounts only through external controls and resets all old identity disclosures 313ms
+     ✓ honors an independent Channel grant without disclosing or requiring its parent Group metadata 335ms
+     ✓ restores an uncertain original operation after account return and reconciles it once without a new send 326ms
+   ✓ authority retirement, disclosure and original operation invariants (7)
+     ✓ fences a held send result and does not replay or re-encrypt the original operation after revocation 508ms
+   ✓ isolated application service and external Site controls (4)
+     ✓ executes community selection/send through actual HTTP business paths and retains independent session isolation 646ms
+ ✓ tests/product-runtime-races.test.ts (9 tests) 2498ms
+   ✓ Asynchronous TEST service authority and conversation fences (9)
+     ✓ wipes cached disclosure and refuses replay after the service retires its token 893ms
+     ✓ does not publish an in-flight poll after disposal, even if the fetch implementation returns it late 824ms
+ ✓ tests/product-runtime.test.ts (10 tests) 1191ms
+ ✓ tests/product-r30.test.ts (11 tests) 1630ms
+   ✓ 2.2 product behavior and authority preservation (11)
+     ✓ opens the initially shown private room through Owner selection and does not fabricate message delivery states 311ms
+     ✓ removes undiscoverable and revoked Channel references from every disclosed Space 322ms
+ ✓ tests/location-memory.test.ts (7 tests) 1423ms
+   ✓ Account navigation retirement (2)
+     ✓ leaves the previous Group shell when the next account opens a private conversation 376ms
+ ✓ tests/primitives-v2.test.ts (20 tests) 76ms
+ ✓ tests/local-time.test.ts (15 tests) 517ms
+   ✓ Local GUI time from canonical timestamps (15)
+     ✓ retains the same local date, message time and list time after isolated Owner send and reselection 420ms
+ ✓ tests/folio.test.ts (6 tests) 1236ms
+ ✓ tests/source-identity.test.ts (8 tests) 8133ms
+   ✓ source identity anchors only exact committed authored bytes (8)
+     ✓ retains the source ancestor across a delivery-only commit and exposes real HEAD 567ms
+     ✓ rejects dirty source and does not inherit a stale anchor after an authored commit 755ms
+     ✓ checks authored ancestor differences even when a forged record copies the current fingerprint 713ms
+     ✓ rejects invalid, stale, malformed or option-like revision records 2252ms
+     ✓ rejects a valid full commit SHA that is not an ancestor 695ms
+     ✓ does not accept ignored untracked source or assume-unchanged modified bytes as clean 1542ms
+     ✓ labels no-Git export provenance separately and hashes changed or stale exported bytes 862ms
+     ✓ does not load a symbolic-link revision record 743ms
+ ✓ tests/catalog.test.ts (95 tests) 10648ms
+   ✓ local rules / no external policy inheritance (93)
+     ✓ DC P09 S10 organisation manager cannot search design or modify it 344ms
+     ✓ DC P10 C06 C07 no preview after independent view revocation 334ms
+     ✓ TG 1 2 3 P11 media exceptions and sending gate 1716ms
+     ✓ P14 H01 H07 H09 moderation, authority floor, expired mute 1006ms
+     ✓ DC S04 TG 8 10 S02 invitation review, pause and ban 3072ms
+     ✓ TG 9 slow mode and content filter 1700ms
+     ✓ rebase with member and threshold checks 768ms
+     ✓ unknown response replay is stable 874ms
+     ✓ fail closed on identity change, disclosure rotation, revocation and lock 693ms
+ ✓ tests/preview-product.test.ts (4 tests) 69ms
+ ✓ tests/owner-ui.test.ts (23 tests) 92ms
+ ✓ tests/theme-preference.test.ts (4 tests) 5ms
+ ✓ tests/site-product-boundary.test.ts (6 tests) 1088ms
+   ✓ Site diagnostic boundary and product disclosure (6)
+     ✓ keeps the actual ordinary App dependency graph free of testing adapters and Site diagnostic views 380ms
+
+ Test Files  21 passed (21)
+      Tests  436 passed (436)
+   Start at  02:40:54
+   Duration  30.37s (tests 67%, transform 25%, import 7%, worker 1%)
+
+    Isolate  21 workers spawned · ~611ms startup each (spawn + environment, per file)
+             at least ~3.67s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /workspace/scratch/0e4fd166369e/folio/clean/evidence/vitest-results.json

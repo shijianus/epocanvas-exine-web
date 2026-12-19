@@ -2,7 +2,7 @@ exec(open('check.py').read().split('for fn in [search')[0])
 from pathlib import Path
 import json
 Path('deep').mkdir(exist_ok=True)
-t.set_default_timeout(2100)
+t.set_default_timeout(20000)
 errors=[]
 t.on('pageerror',lambda e:errors.append(str(e)))
 def snap(name):

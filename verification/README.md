@@ -1,7 +1,7 @@
-# R2.1219b · 2026-12-19
-以 5f0c492 的 EpoCanvas-Web 工作樹製作 ZIP，空目錄解壓、清單校驗、npm ci、npm run build、npm run check、npm run check:design、npm start。Chromium 連接這份隔離建置。所有資料、角色、帳號均為測試樣本。請勿使用正式或私人資料。
+# R2.1220 · 2026-12-20
+以 9a3fe4a 的 EpoCanvas-Web 工作樹製作 ZIP，空目錄解壓、清單校驗、npm ci、npm run build、npm run check、npm run check:design、npm start。Chromium 連接這份隔離建置。所有資料、角色、帳號均為測試樣本。請勿使用正式或私人資料。
 
-執行需要 Python 3 與 Playwright。先在 EpoCanvas-Web 執行 npm start，再於此目錄逐一執行 python review.py、check.py、more.py、sweep.py、deep.py、filters.py、journeys.py、controls.py、extra.py、granular.py、revision.py、delivery.py、flow.py。可用 EPO_TEST_URL、EPO_CHROMIUM 指定本機網址及 Chromium 路徑。各腳本獨立建立瀏覽器與測試帳戶。相同名稱的 .log 是對應結果。
+執行需要 Python 3 與 Playwright。先在 EpoCanvas-Web 執行 npm start，再於此目錄逐一執行 python review.py、check.py、more.py、sweep.py、deep.py、filters.py、journeys.py、controls.py、extra.py、granular.py、revision.py、delivery.py、flow.py、profiles.py、profile_paths.py。可用 EPO_TEST_URL、EPO_CHROMIUM 指定本機網址及 Chromium 路徑。各腳本獨立建立瀏覽器與測試帳戶。相同名稱的 .log 是對應結果。
 
 - sweep 逐一點擊五個範圍共 48 頁，檢查內容、寬度與離開，並保存每頁截圖。granular 額外逐個切換週末走讀、Harbor Collective、design 在此身分下可見的完整模式開關並切回，檢查 12 種隱私設定及個別例外、偏好、Esc 與對話框。僅驗證草稿切換，非 183 筆遠端授權。
 - controls 驗證六類選單的兩種入口、搜尋結果日期快跳、返回位置、拖入與預覽、清空、留言、表情、右鍵和觸控指標事件、多選、卷軸、頭像對齊及設定。filters 另查六種範圍、十二種內容及多視窗。extra 覆蓋封存、標籤、在地化權限搜尋、私人通話和窄屏。
@@ -9,3 +9,5 @@
 - 本版離線 .fig 從同源版面幾何、文字、向量與圖片素材建立，含元件、實例及部份示例連線。長頁只同步當時視窗內可見部分。排版、圖示與裁切仍需在官方編輯器核驗。請勿視為完整雲端設計或可執行後端。下載頁與站點測試分開。
 
 - revision 逐一檢查普通清單與搜尋範圍、訪問記錄、日期刻度、待送圖片、表情位置、減少動態及通知。delivery 使用實際 PNG 位元組模擬貼上及拖入，直接選檔空留言確認送出，按訊息 ID 驗證未重送。另驗證日期刻度、拖曳與三種窄屏中的輸入框。
+
+- profiles 及 profile_paths 覆蓋身分區、共享內容、返回與草稿、訪客可見性、撤權關閉預覽、撤回或刪除後的摘要、通話、陌生人、成員跳轉、縮放及主題。首次並行載入曾超時，限制並發並延長測試驅動程式的等待時限後重跑。圖片預覽要等解碼後才斷言實際尺寸。重跑不更改產品碼。Before-1219b 為上一版個人頁實測。

@@ -1,6 +1,6 @@
 exec(open('deep.py').read().split('for fn in [security')[0])
 import base64
-t.set_default_timeout(6200)
+t.set_default_timeout(20000)
 def pictures():
  start()
  payload=base64.b64encode(Path('shots/01-Chat.png').read_bytes()).decode()

@@ -1,5 +1,5 @@
 exec(open('deep.py').read().split('for fn in [security')[0])
-t.set_default_timeout(3600)
+t.set_default_timeout(20000)
 def scope(label):
  t.locator('.scope').click();t.locator('[role=menuitem]').filter(has_text=label).first.click();wait(210)
 def scopes():
@@ -25,7 +25,7 @@ def images():
  count=t.locator('.flow .bubble').count()
  file.set_input_files('shots/01-Chat.png');wait(800)
  assert t.locator('.fileTray img').count()==1 and t.locator('.flow .bubble').count()==count
- t.locator('.fileTray button.line').first.click();assert dialog().locator('img').is_visible();btn('關閉')
+ t.locator('.fileTray button.line').first.click();dialog().locator('img').wait_for(state='visible');dialog().locator('img').evaluate('e=>e.decode()');assert dialog().locator('img').evaluate('e=>e.complete && e.naturalWidth===1440');btn('關閉')
  typebox('先確認');t.keyboard.press('Enter');wait(460);assert t.locator('.fileTray').count() and t.locator('.flow .bubble').count()==count
  t.locator('textarea').evaluate("""el=>{let d=new DataTransfer;d.items.add(new File(['image'],'clipboard.png',{type:'image/png'}));el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:d,bubbles:true,cancelable:true}))}""")
  wait(240);assert t.locator('.fileTray button.line').count()==2;btn('移除');wait(180);assert t.locator('.fileTray button.line').count()==1;btn('移除');t.locator('.fileTray').wait_for(state='detached');assert not t.locator('.fileTray').count()

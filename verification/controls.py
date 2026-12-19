@@ -1,5 +1,5 @@
 exec(open('deep.py').read().split('for fn in [security')[0])
-t.set_default_timeout(4000)
+t.set_default_timeout(20000)
 def drop(*names):
  t.locator('main').evaluate("""(el,names)=>{let d=new DataTransfer;names.forEach(n=>d.items.add(new File(['可預覽文字'],n,{type:'text/plain'})));el.dispatchEvent(new DragEvent('drop',{dataTransfer:d,bubbles:true}))}""",list(names));wait(240)
 def tray():

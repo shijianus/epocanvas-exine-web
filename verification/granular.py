@@ -1,5 +1,5 @@
 exec(open('deep.py').read().split('for fn in [security')[0])
-t.set_default_timeout(4200)
+t.set_default_timeout(20000)
 def cycle():
  start();settings()
  panel=t.locator('main.preferences')
