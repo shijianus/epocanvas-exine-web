@@ -8,6 +8,7 @@ function walk(el,clip=[0,0,innerWidth,innerHeight],area='Body'){
  let inside=(b)=>b.right>clip[0]&&b.bottom>clip[1]&&b.left<clip[2]&&b.top<clip[3]&&b.width&&b.height
  function rec(kind,...data){nodes.push([area,kind,...data])}
  if(inside(b)){
+ if(tag==='canvas'||(tag==='img'&&el.closest('.folioPrint')&&el.src.startsWith('data:'))){rec('p',...r(b),rd,'custom');return}
  if(tag==='select'){rec('t',x+5,y+h/2,parseFloat(st.fontSize),400,fg,el.selectedOptions[0]?.textContent||'',w);return}
  if(tag==='svg'){let name=el.parentElement.getAttribute('title')||el.querySelector('title')?.textContent?.slice(0,25)||'';let s=el.outerHTML.replace(/<title[^>]*>.*?<\/title>/gi,'').replaceAll('currentColor','#'+fg);let id=0;for(let a of s)id=(id*31+a.charCodeAt(0))|0;svg[id]=[name,s];rec('i',...r(b),id);return}
  let border=parseFloat(st.borderTopWidth)||0

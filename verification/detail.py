@@ -1,0 +1,21 @@
+exec(open('cover.py').read().split('for fn in [categories')[0])
+from base64 import b64decode
+start();selfPage();edit();dialog().locator('[type=file]').set_input_files(next(p for p in ['../clean/products/web/rebuild/art/blue.png','../EpoCanvas-Web/products/web/rebuild/art/blue.png'] if Path(p).exists()))
+t.wait_for_selector('canvas')
+dialog().locator('[type=range]').first.press('End');dialog().locator('[type=range]').nth(1).press('Home');wait(400);visible('Crop');save()
+img=t.locator('.folioPrint img').get_attribute('src')
+assert img.startswith('data:image/jpeg')
+if Path('../art-local').exists():Path('../art-local/custom.jpg').write_bytes(b64decode(img.split(',')[1]))
+visible('Custom')
+start();send('https://example.org/first https://example.net/last');title();tab(3);click('example.org')
+t.context.route('https://example.org/**',lambda route:route.fulfill(status=200,body='intercepted link destination'))
+with t.context.expect_page() as dest:click('開啟連結')
+other=dest.value;other.wait_for_load_state()
+assert other.url=='https://example.org/first' and other.evaluate('window.opener===null') and other.evaluate('document.referrer')==''
+other.close();btn('關閉');btn('返回')
+t.locator('.bubble').filter(has_text='example.org/first').click(button='right');click('撤回');dialog().get_by_text('撤回',exact=True).click();wait();title();tab(3)
+assert 'example.org' not in main() and 'example.net' not in main()
+print('Explicit new tab, intercepted HTTP target, no referrer/opener, recalled links hidden. OK')
+box(390,844);btn('返回');start();selfPage();edit();wait();click('移除封面，還原預設');save();assert not t.locator('.folioPrint img').count()
+print('Mobile remove OK',errors)
+assert not errors
