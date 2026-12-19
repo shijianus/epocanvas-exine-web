@@ -73,7 +73,14 @@ const types = {
   channel: '頻道設定|Channel settings',
 };
 function openProfile(a) {
-  set({ stage: 'home', profile: a.id, mobile: 'body' });
+  set({
+    stage: 'home',
+    profile: a.id,
+    mobile: 'body',
+    profileFrom: u.prior,
+    profileStack: [],
+    profileOffsets: {},
+  });
 }
 function shared(a) {
   const list =
@@ -126,7 +133,8 @@ function relation(a) {
     <>
       <Row
         l="私人備註|Private note"
-        end={p['note:' + a.id]}
+        n="sticky-note"
+        sub={p['note:' + a.id] && <>{p['note:' + a.id]}</>}
         on={() =>
           dialog(
             '私人備註|Private note',
@@ -191,92 +199,9 @@ function relation(a) {
     </>
   );
 }
+import { ProfilePage } from './profiles';
 export function Profile() {
-  const [guest, preview] = useState(false),
-    self = u.profile === s.me,
-    a = self ? me : get(u.profile);
-  if (!a)
-    return (
-      <main className="body">
-        <button onClick={back}>{L('返回|Back')}</button>
-      </main>
-    );
-  const common = s.list.filter(
-    (v) => !v.group && v.kind !== 'chat' && v.members.includes(a.id),
-  );
-  return (
-    <main className="body personalView">
-      <header>
-        <B n="arrow-left" l="返回|Back" on={back} />
-        <h3>{L(self ? '我的主頁|My profile' : '個人資料|Profile')}</h3>
-      </header>
-      <div className="page scroll">
-        <div className="identity">
-          <Avatar
-            a={
-              guest && p.ProfilePhoto !== 'everyone'
-                ? { name: a.name, kind: 'chat' }
-                : a
-            }
-            size={104}
-          />
-          <div>
-            <h2>
-              {a.name} {a.emoji}
-            </h2>
-            {(!guest || p.StatusTimestamp === 'everyone') && (
-              <small className="online">{status(a)}</small>
-            )}
-            {(!guest || p.About === 'everyone') && <p>{a.bio}</p>}
-          </div>
-        </div>
-        {self ? (
-          <>
-            <Toggle l="訪客視角|Visitor view" v={guest} on={preview} />
-            {!guest && (
-              <Row n="pencil" l="編輯個人資料|Edit profile" on={editSelf} />
-            )}
-          </>
-        ) : (
-          <>
-            <div className="line">
-              <button className="primary" onClick={() => go(a.id)}>
-                <I n="message-square" />
-                {L('訊息|Message')}
-              </button>
-              {!p['block:' + a.id] && (
-                <>
-                  <button onClick={() => call(a)}>
-                    <I n="phone" />
-                    {L('語音通話|Call')}
-                  </button>
-                  <button onClick={() => call(a, true)}>
-                    <I n="video" />
-                    {L('視訊|Video')}
-                  </button>
-                </>
-              )}
-            </div>
-            <h4>{L('共同空間|Shared spaces')}</h4>
-            {common.length
-              ? common.map((v) => (
-                  <Row
-                    key={v.id}
-                    l={v.name}
-                    n={v.kind === 'room' ? 'room' : 'blocks'}
-                    on={() => go(v.id)}
-                  />
-                ))
-              : L('沒有共同空間|No shared spaces')}
-            <h4>{L('共享檔案與連結|Shared files and links')}</h4>
-            {shared(a)}
-            <h4>{L('聯絡人|Contact')}</h4>
-            {relation(a)}
-          </>
-        )}
-      </div>
-    </main>
-  );
+  return <ProfilePage edit={editSelf} relation={relation} />;
 }
 function Crop({ a, save }) {
   const [url, src] = useState(''),

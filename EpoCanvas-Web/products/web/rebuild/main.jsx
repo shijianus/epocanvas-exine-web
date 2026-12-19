@@ -70,9 +70,7 @@ function Home() {
         />
         <button
           className="line flex"
-          onClick={() =>
-            a.kind === 'chat' ? profile(a.id) : settings(a.id, 'info')
-          }
+          onClick={() => (group ? settings(a.id, 'info') : profile(a.id))}
         >
           {group ? (
             <I n="blocks" />
@@ -297,6 +295,7 @@ function App({ c }) {
           stage: 'home',
           search: false,
           profile: null,
+          profileStack: [],
           guard: null,
           modal: null,
           menu: null,
@@ -410,7 +409,7 @@ function App({ c }) {
         <>
           <Sidebar />
           {u.profile ? (
-            <Profile />
+            <Profile key={u.profile} />
           ) : x ? (
             <Home key={x.id + String(u.anchor)} />
           ) : null}

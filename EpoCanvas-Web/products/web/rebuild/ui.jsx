@@ -532,8 +532,10 @@ export function go(k, anchor, via = false) {
       restoreScope: u.restoreScope,
       mobile: u.mobile,
       profile: u.profile,
+      profileStack: u.profileStack,
+      profileFrom: u.profileFrom,
       anchor: u.anchor,
-      offset: document.querySelector('.flow')?.scrollTop,
+      offset: document.querySelector('.flow')?.scrollTop ?? u.scroll[u.current],
     });
   else u.history = [];
   if (a.group) u.last[a.group] = k;
@@ -547,6 +549,7 @@ export function go(k, anchor, via = false) {
     selected: null,
     anchor,
     profile: null,
+    profileStack: [],
     search: false,
     modal: null,
     menu: null,
@@ -571,7 +574,15 @@ export function back() {
   if (u.selected) return set({ selected: null });
   if (u.guard) return u.guard();
   if (u.stage === 'settings') return set({ stage: 'home', mobile: u.prior });
-  if (u.profile) return set({ profile: null, mobile: u.profileFrom || 'body' });
+  if (u.profile) {
+    const stack = (u.profileStack || []).filter((k) => k === s.me || get(k));
+    const prev = stack.pop();
+    return set({
+      profile: prev || null,
+      profileStack: stack,
+      mobile: prev ? 'body' : u.profileFrom || 'body',
+    });
+  }
   if (u.search) return clearQuery();
   const v = u.history.pop();
   if (v && get(v.current)) {
@@ -636,8 +647,14 @@ export function profile(k) {
       '個人資料|Profile',
       <p>{L('此成員沒有公開資料。|This member has no visible profile.')}</p>,
     );
+  if (!u.profile) u.profileOffsets = {};
+  else if (u.profile !== k && u.profileOffsets) delete u.profileOffsets[k];
   set({
-    profileFrom: u.mobile,
+    profileFrom: u.profile ? u.profileFrom : u.mobile,
+    profileStack:
+      u.profile && u.profile !== k
+        ? [...(u.profileStack || []), u.profile]
+        : u.profileStack || [],
     profile: k,
     modal: null,
     menu: null,

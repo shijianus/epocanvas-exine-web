@@ -63,7 +63,7 @@ function bottom() {
   const el = document.querySelector('.flow');
   if (el) el.scrollTop = el.scrollHeight;
 }
-export function media(m) {
+export function media(m, origin) {
   u.viewing = m.id;
   const show =
     m.type === 'photo' || m.type === 'gif' ? (
@@ -100,7 +100,8 @@ export function media(m) {
         l="返回原訊息|Go to message"
         on={() => {
           close();
-          jump(m.id);
+          if (typeof origin === 'string') go(origin, m.id, true);
+          else jump(m.id);
         }}
       />
     </>,

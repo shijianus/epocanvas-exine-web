@@ -314,7 +314,8 @@ export function contextual(e) {
     field.setRangeText(val, field.selectionStart, field.selectionEnd, 'end');
     field.dispatchEvent(new Event('input', { bubbles: true }));
   };
-  const protectedContent = x?.policy.protect && t.closest('.flow,.page');
+  const protectedContent =
+    x?.policy.protect && t.closest('.flow,.page,.folioProfile');
   const options = [
     selection && !protectedContent && ['copy', '複製|Copy', copy],
     editable &&

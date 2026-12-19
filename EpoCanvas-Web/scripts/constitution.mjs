@@ -40,3 +40,8 @@ assert(src('ui.jsx').includes('m.reserved') && controls.includes('reserved'));
 console.log(
   'Static guard passed. Browser and publication checks are separate.',
 );
+const profiles = src('profiles.jsx');
+for (const marker of ['portrait(a, guest)', 'canSee(m, s.me)', 'v.members.includes(s.me)', 'folioColumns', 'a.semi', 'a.policy.protect', 'Members a={a}', 'Spaces a={a}'])
+  assert(profiles.includes(marker), marker);
+assert(src('profiles.css').includes('prefers-reduced-motion'));
+assert(src('main.jsx').includes("group ? settings(a.id, 'info') : profile(a.id)"));

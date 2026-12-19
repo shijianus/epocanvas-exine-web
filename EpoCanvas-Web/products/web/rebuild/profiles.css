@@ -1,0 +1,346 @@
+.folioProfile {
+  container-type: inline-size;
+}
+.folioProfile header .row {
+  width: auto;
+  gap: 10px;
+  padding: 0 8px;
+}
+.folioProfile header h3 {
+  font-size: 1.1em;
+}
+.folioSheet {
+  margin: 0 auto;
+  width: min(100%, 1200px);
+  padding: clamp(16px, 3.5cqw, 52px) clamp(18px, 4cqw, 56px) 64px;
+  overflow-wrap: anywhere;
+}
+.folioIdentity {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: 15px 24px;
+  padding: 26px 39% 26px 30px;
+  min-height: 196px;
+  background: color-mix(in srgb, var(--out) 52%, var(--field));
+  border-radius: 13px;
+  overflow: hidden;
+}
+.folioIdentity::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 51%;
+  background: url(./art/estuary.svg) right bottom/cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 43%);
+  z-index: -1;
+}
+.folioIdentity[data-kind='room']::before {
+  filter: hue-rotate(-31deg) saturate(0.85);
+}
+.folioIdentity[data-kind='channel']::before {
+  filter: hue-rotate(14deg);
+}
+[data-dark='true'] .folioIdentity::before {
+  opacity: 0.68;
+}
+.folioIdentity > .avatar {
+  grid-row: 1/3;
+  box-shadow: 0 0 0 3px var(--paper);
+  margin: 5px 0;
+}
+.folioIdentity > .avatar em {
+  right: 3px;
+  bottom: 3px;
+  width: 18px;
+  height: 18px;
+  border-width: 3px;
+}
+.folioName h2 {
+  font-size: 1.78em;
+  letter-spacing: -0.026em;
+  line-height: 1.25;
+}
+.folioName h2 span {
+  font-size: 0.73em;
+}
+.folioName small {
+  display: block;
+  margin: 3px 0 0;
+  font-weight: 550;
+}
+.folioName p {
+  margin: 7px 0 0;
+  line-height: 1.45;
+  font-size: 0.97em;
+}
+.folioActions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.folioActions button {
+  border-radius: 7px;
+  padding: 7px 11px;
+  min-height: 38px;
+  font-size: 0.92em;
+}
+.folioActions button:not(.primary):hover {
+  background: var(--paper);
+}
+.folioColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  column-gap: clamp(22px, 5cqw, 70px);
+}
+.folioColumns section {
+  margin-top: 26px;
+}
+.folioColumns section p,
+.folioGuest {
+  font-size: 0.94em;
+  color: var(--sub);
+  line-height: 1.6;
+}
+.folioGuest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 0;
+}
+.folioHeading,
+.folioHeading h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.folioHeading {
+  min-height: 34px;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.folioHeading h3 {
+  font-size: 1.11em;
+}
+.folioHeading small {
+  font-size: 0.81em;
+  color: var(--accent);
+  font-weight: 550;
+}
+.folioHeading button {
+  font-size: 0.88em;
+  gap: 3px;
+}
+.folioItem,
+.folioColumns .row {
+  width: 100%;
+  display: flex;
+  min-height: 44px;
+  gap: 12px;
+  padding: 8px;
+  justify-content: start;
+  text-align: left;
+  font-size: 0.97em;
+}
+.folioItem small {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.folioItem .cut small {
+  margin-top: 2px;
+}
+.folioItem > i {
+  color: var(--faint);
+}
+.folioItem b {
+  font-weight: 570;
+}
+.folioFile {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--out);
+  color: var(--accent);
+  border-radius: 8px;
+}
+.folioPhotos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.folioPhoto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px;
+  text-align: left;
+  font-size: 0.92em;
+  padding: 0 0 5px;
+  overflow: hidden;
+  min-width: 0;
+}
+.folioPhoto img {
+  grid-column: 1/-1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--rail);
+  transition: filter 0.16s;
+}
+.folioPhoto:only-child {
+  grid-column: 1/-1;
+}
+.folioPhoto:only-child img {
+  aspect-ratio: 2.6;
+  max-height: 235px;
+}
+.folioPhoto:not(:only-child) small {
+  display: none;
+}
+.folioPhoto:hover img {
+  filter: brightness(0.92);
+}
+.folioQuote .cut {
+  border-inline-start: 2px solid var(--sel);
+  padding-inline-start: 12px;
+}
+.folioQuote .cut small {
+  margin: 0 0 4px;
+}
+.folioQuote:hover .cut {
+  border-color: var(--accent);
+}
+@container (max-width:900px) {
+  .folioIdentity {
+    padding: 21px 27% 21px 21px;
+    gap: 12px 17px;
+  }
+  .folioIdentity::before {
+    width: 38%;
+  }
+  .folioIdentity > .avatar {
+    width: 76px !important;
+    height: 76px !important;
+  }
+}
+@container (max-width:620px) {
+  .folioColumns {
+    display: block;
+  }
+  .folioIdentity {
+    padding: 18px 20px;
+  }
+  .folioIdentity::before {
+    width: 25%;
+    opacity: 0.43;
+  }
+  .folioName {
+    padding-right: 13%;
+  }
+  .folioActions {
+    grid-column: 1/-1;
+  }
+  .folioIdentity > .avatar {
+    grid-row: auto;
+    width: 64px !important;
+    height: 64px !important;
+  }
+  .folioName h2 {
+    font-size: 1.45em;
+  }
+  .folioIdentity > .avatar em {
+    right: 0;
+    bottom: 0;
+    width: 14px;
+    height: 14px;
+  }
+  .folioColumns section {
+    margin-top: 18px;
+  }
+}
+@container (max-width:500px) {
+  .folioSheet {
+    padding: 14px 16px 50px;
+  }
+  .folioIdentity {
+    padding: 16px 12px;
+    gap: 12px;
+  }
+  .folioIdentity::before {
+    display: none;
+  }
+  .folioName {
+    padding: 0;
+  }
+  .folioActions {
+    gap: 2px;
+  }
+  .folioActions button {
+    padding: 7px;
+    min-height: 42px;
+  }
+  .folioIdentity > .avatar {
+    width: 56px !important;
+    height: 56px !important;
+  }
+  .folioIdentity > .avatar i {
+    max-width: 38px;
+    max-height: 38px;
+  }
+  .folioProfile header .row {
+    gap: 6px;
+    font-size: 0.85em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reduce='false'] .folioSheet {
+    animation: openFolio 0.16s ease-out;
+  }
+}
+@keyframes openFolio {
+  from {
+    opacity: 0.25;
+    transform: translateY(4px);
+  }
+}
+.folioSkip {
+  display: none;
+}
+.folioRelations {
+  scroll-margin-top: 14px;
+}
+@container (max-width:620px) {
+  .folioIdentity {
+    min-height: 0;
+  }
+  .folioSkip {
+    display: inline-flex;
+    margin-top: 10px;
+    min-height: 38px;
+    color: var(--accent);
+    font-size: 0.9em;
+  }
+  .folioProfile header {
+    flex-wrap: wrap;
+  }
+  .folioProfile header h3 {
+    overflow-wrap: anywhere;
+  }
+}
+@container (min-width:621px) and (max-width:785px) {
+  .folioColumns {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    gap: 22px;
+  }
+  .folioItem {
+    gap: 7px;
+  }
+  .folioIdentity::before {
+    background-size: auto 79%;
+  }
+}
