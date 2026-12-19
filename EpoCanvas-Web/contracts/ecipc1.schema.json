@@ -1,0 +1,1368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eccp:contracts:ecipc1",
+  "title": "ECIPC/1 private socketpair closed JSON message union",
+  "description": "Four-byte big-endian byte-length prefix then exact RFC8785/JCS UTF-8. 65536-byte client frames, 262144-byte core frames, max JSON depth 16; only private trusted-launcher socketpair. Schema validates parsed shape, not JCS/duplicate-key detection, direction, authentication, live epoch, allocation, byte caps, canonical base64, credits or intent authority. Those checks are mandatory before protected use. Any parsed, syntactically valid current-channel request envelope with the next exact request_id consumes that ID before capacity, text-size or owner admission, including V25_IPC_LIMIT refusal. Ordinary bounded resource/text-limit refusal preserves the channel and retries use a new ID. Syntactically malformed/oversize transport frames, invalid channel bindings and replay/sequence violations retain their existing fail-closed policy. draft.save.text has both 8192 Unicode-scalar and 8192 UTF-8-byte ceilings; maxLength alone does not enforce bytes. Accepted complete request encodings including the four-byte prefix must fit 65536 bytes.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/hello"
+    },
+    {
+      "$ref": "#/$defs/hello_result"
+    },
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/result"
+    },
+    {
+      "$ref": "#/$defs/error"
+    },
+    {
+      "$ref": "#/$defs/stream_data"
+    },
+    {
+      "$ref": "#/$defs/stream_end"
+    },
+    {
+      "$ref": "#/$defs/stream_ack"
+    },
+    {
+      "$ref": "#/$defs/runtime_changed"
+    }
+  ],
+  "$defs": {
+    "u64": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]{1}|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])",
+      "description": "Canonical exact U64 decimal string; no binary64 conversion."
+    },
+    "hex32": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "uuid4": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "time": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "origin": {
+      "type": "string",
+      "minLength": 9,
+      "maxLength": 2048,
+      "pattern": "^https://[^/?#@\\s]+(?![\\s\\S])",
+      "description": "Runtime also enforces canonical qualified HTTPS origin, port and trust policy."
+    },
+    "hello": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "ECIPC/1"
+        },
+        "type": {
+          "const": "hello"
+        },
+        "nonce": {
+          "$ref": "#/$defs/hex32"
+        },
+        "mode": {
+          "enum": [
+            "local-interactive",
+            "metadata-only"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "nonce",
+        "mode"
+      ],
+      "additionalProperties": false,
+      "x-direction": "client-to-core"
+    },
+    "hello_result": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "ECIPC/1"
+        },
+        "ipc_session_id": {
+          "$ref": "#/$defs/hex32"
+        },
+        "runtime_id": {
+          "$ref": "#/$defs/uuid4"
+        },
+        "account_epoch": {
+          "$ref": "#/$defs/u64"
+        },
+        "type": {
+          "const": "hello-result"
+        },
+        "nonce": {
+          "$ref": "#/$defs/hex32"
+        },
+        "mode": {
+          "enum": [
+            "local-interactive",
+            "metadata-only"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "ipc_session_id",
+        "runtime_id",
+        "account_epoch",
+        "type",
+        "nonce",
+        "mode"
+      ],
+      "additionalProperties": false,
+      "x-direction": "core-to-client"
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "ECIPC/1"
+        },
+        "ipc_session_id": {
+          "$ref": "#/$defs/hex32"
+        },
+        "runtime_id": {
+          "$ref": "#/$defs/uuid4"
+        },
+        "account_epoch": {
+          "$ref": "#/$defs/u64"
+        },
+        "type": {
+          "const": "request"
+        },
+        "request_id": {
+          "$ref": "#/$defs/request_id"
+        },
+        "method": {
+          "enum": [
+            "session.status",
+            "account.login",
+            "account.enroll",
+            "account.recover",
+            "account.unlock",
+            "account.lock",
+            "account.logout",
+            "conversation.list",
+            "message.read",
+            "draft.save",
+            "message.send",
+            "operation.query",
+            "operation.cancel",
+            "attachment.import",
+            "attachment.open",
+            "attachment.export"
+          ]
+        },
+        "params": {}
+      },
+      "required": [
+        "v",
+        "ipc_session_id",
+        "runtime_id",
+        "account_epoch",
+        "type",
+        "request_id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "method": {
+              "const": "session.status"
+            },
+            "params": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "account.login"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "source_origin": {
+                  "$ref": "#/$defs/origin"
+                },
+                "intent": {
+                  "enum": [
+                    "existing-device",
+                    "new-device"
+                  ]
+                }
+              },
+              "required": [
+                "source_origin",
+                "intent"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "account.enroll"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "login_handle": {
+                  "$ref": "#/$defs/hex32"
+                }
+              },
+              "required": [
+                "login_handle"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "account.recover"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "source_origin": {
+                  "$ref": "#/$defs/origin"
+                },
+                "recovery_mode": {
+                  "enum": [
+                    "full-material-import",
+                    "registered-recovery"
+                  ]
+                }
+              },
+              "required": [
+                "source_origin",
+                "recovery_mode"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "account.unlock"
+            },
+            "params": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "account.lock"
+            },
+            "params": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "account.logout"
+            },
+            "params": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "conversation.list"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "cursor": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "cursor",
+                "limit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "message.read"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "conversation_handle": {
+                  "$ref": "#/$defs/hex32"
+                },
+                "message_handle": {
+                  "$ref": "#/$defs/hex32"
+                }
+              },
+              "required": [
+                "conversation_handle",
+                "message_handle"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "draft.save"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "conversation_handle": {
+                  "$ref": "#/$defs/hex32"
+                },
+                "draft_handle": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/hex32"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "expected_revision": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/u64"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 8192,
+                  "x-maxUtf8Bytes": 8192,
+                  "description": "At most 8192 Unicode scalar values AND at most 8192 bytes in strict UTF-8 before JCS escaping; reject invalid Unicode. The UTF-8 byte bound is a mandatory runtime constraint, not a JSON Schema maxLength guarantee. Preflight before IPC writing; for an already parsed bounded current-channel request, only this size excess returns V25_IPC_LIMIT and consumes request_id without closing the channel. Never truncate, silently split or auto-send the draft. 8192 one-byte control characters expand to at most 49152 JCS payload bytes, leaving the fixed envelope and four-byte prefix below the unchanged 65536-byte request limit."
+                }
+              },
+              "required": [
+                "conversation_handle",
+                "draft_handle",
+                "expected_revision",
+                "text"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "draft_handle": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "expected_revision": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "expected_revision": {
+                        "$ref": "#/$defs/u64"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "message.send"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "draft_handle": {
+                  "$ref": "#/$defs/hex32"
+                },
+                "draft_revision": {
+                  "$ref": "#/$defs/u64"
+                },
+                "client_operation_id": {
+                  "$ref": "#/$defs/uuid4"
+                }
+              },
+              "required": [
+                "draft_handle",
+                "draft_revision",
+                "client_operation_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "operation.query"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "operation_handle": {
+                  "$ref": "#/$defs/hex32"
+                }
+              },
+              "required": [
+                "operation_handle"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "operation.cancel"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "operation_handle": {
+                  "$ref": "#/$defs/hex32"
+                }
+              },
+              "required": [
+                "operation_handle"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "attachment.import"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "conversation_handle": {
+                  "$ref": "#/$defs/hex32"
+                },
+                "client_operation_id": {
+                  "$ref": "#/$defs/uuid4"
+                }
+              },
+              "required": [
+                "conversation_handle",
+                "client_operation_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "attachment.open"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "attachment_handle": {
+                  "$ref": "#/$defs/hex32"
+                }
+              },
+              "required": [
+                "attachment_handle"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "attachment.export"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "attachment_handle": {
+                  "$ref": "#/$defs/hex32"
+                },
+                "client_operation_id": {
+                  "$ref": "#/$defs/uuid4"
+                }
+              },
+              "required": [
+                "attachment_handle",
+                "client_operation_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "x-direction": "client-to-core",
+      "description": "Consume the next current-channel request_id after bounded framing/JCS/JSON syntax and envelope/channel validation, before outstanding-count, aggregate-queue, field-size or owner admission. At 32 outstanding requests, a valid next request refused with V25_IPC_LIMIT is still consumed; a later request uses the subsequent ID. No request is executed merely because its ID was consumed. A valid bounded envelope whose only parameter failure is a known field/UTF-8 size cap receives V25_IPC_LIMIT without channel termination; wrong types/unknown fields are not reclassified as resource limits."
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "ECIPC/1"
+        },
+        "ipc_session_id": {
+          "$ref": "#/$defs/hex32"
+        },
+        "runtime_id": {
+          "$ref": "#/$defs/uuid4"
+        },
+        "account_epoch": {
+          "$ref": "#/$defs/u64"
+        },
+        "type": {
+          "const": "result"
+        },
+        "request_id": {
+          "$ref": "#/$defs/request_id"
+        },
+        "method": {
+          "enum": [
+            "session.status",
+            "account.login",
+            "account.enroll",
+            "account.recover",
+            "account.unlock",
+            "account.lock",
+            "account.logout",
+            "conversation.list",
+            "message.read",
+            "draft.save",
+            "message.send",
+            "operation.query",
+            "operation.cancel",
+            "attachment.import",
+            "attachment.open",
+            "attachment.export"
+          ]
+        },
+        "result": {}
+      },
+      "required": [
+        "v",
+        "ipc_session_id",
+        "runtime_id",
+        "account_epoch",
+        "type",
+        "request_id",
+        "method",
+        "result"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "method": {
+              "const": "session.status"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "enum": [
+                    "locked",
+                    "unlocked-online",
+                    "unlocked-offline",
+                    "recovery-required"
+                  ]
+                },
+                "account_handle": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/hex32"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "capabilities": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "login",
+                      "local-read",
+                      "draft-save",
+                      "send",
+                      "preview-text",
+                      "export"
+                    ]
+                  },
+                  "maxItems": 6,
+                  "uniqueItems": true
+                },
+                "final_authorization": {
+                  "const": false
+                }
+              },
+              "required": [
+                "state",
+                "account_handle",
+                "capabilities",
+                "final_authorization"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "account.login"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "login_handle": {
+                  "$ref": "#/$defs/hex32"
+                },
+                "state": {
+                  "enum": [
+                    "layer1-complete",
+                    "session-ready",
+                    "enrollment-required"
+                  ]
+                },
+                "expires_at_ms": {
+                  "$ref": "#/$defs/time"
+                }
+              },
+              "required": [
+                "login_handle",
+                "state",
+                "expires_at_ms"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "account.enroll"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "device-registered"
+                },
+                "device_handle": {
+                  "$ref": "#/$defs/hex32"
+                }
+              },
+              "required": [
+                "state",
+                "device_handle"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "account.recover"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "recovery-completed"
+                },
+                "account_handle": {
+                  "$ref": "#/$defs/hex32"
+                }
+              },
+              "required": [
+                "state",
+                "account_handle"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "account.unlock"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "unlocked"
+                },
+                "account_handle": {
+                  "$ref": "#/$defs/hex32"
+                }
+              },
+              "required": [
+                "state",
+                "account_handle"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "account.lock"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "locked"
+                }
+              },
+              "required": [
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "account.logout"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "logged-out"
+                }
+              },
+              "required": [
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "conversation.list"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "maxItems": 100,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "conversation_handle": {
+                        "$ref": "#/$defs/hex32"
+                      },
+                      "label": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "last_message_at_ms": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/time"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "conversation_handle",
+                      "label",
+                      "last_message_at_ms"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "next_cursor": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "items",
+                "next_cursor"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "message.read"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "stream_id": {
+                  "$ref": "#/$defs/uuid4"
+                },
+                "total_bytes": {
+                  "$ref": "#/$defs/u64"
+                },
+                "content_kind": {
+                  "const": "inert-text"
+                }
+              },
+              "required": [
+                "stream_id",
+                "total_bytes",
+                "content_kind"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "draft.save"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "draft_handle": {
+                  "$ref": "#/$defs/hex32"
+                },
+                "revision": {
+                  "$ref": "#/$defs/u64"
+                }
+              },
+              "required": [
+                "draft_handle",
+                "revision"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "message.send"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "operation_handle": {
+                  "$ref": "#/$defs/hex32"
+                },
+                "state": {
+                  "enum": [
+                    "pending",
+                    "committed",
+                    "abandoned",
+                    "failed-closed",
+                    "unknown"
+                  ]
+                },
+                "delivery_state": {
+                  "const": "not-asserted"
+                }
+              },
+              "required": [
+                "operation_handle",
+                "state",
+                "delivery_state"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "operation.query"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "operation_handle": {
+                  "$ref": "#/$defs/hex32"
+                },
+                "state": {
+                  "enum": [
+                    "pending",
+                    "committed",
+                    "abandoned",
+                    "failed-closed",
+                    "unknown"
+                  ]
+                },
+                "delivery_state": {
+                  "const": "not-asserted"
+                }
+              },
+              "required": [
+                "operation_handle",
+                "state",
+                "delivery_state"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "operation.cancel"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "operation_handle": {
+                  "$ref": "#/$defs/hex32"
+                },
+                "state": {
+                  "enum": [
+                    "pending",
+                    "committed",
+                    "abandoned",
+                    "failed-closed",
+                    "unknown"
+                  ]
+                },
+                "delivery_state": {
+                  "const": "not-asserted"
+                }
+              },
+              "required": [
+                "operation_handle",
+                "state",
+                "delivery_state"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "attachment.import"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "operation_handle": {
+                  "$ref": "#/$defs/hex32"
+                },
+                "attachment_handle": {
+                  "$ref": "#/$defs/hex32"
+                },
+                "bytes": {
+                  "$ref": "#/$defs/u64"
+                }
+              },
+              "required": [
+                "operation_handle",
+                "attachment_handle",
+                "bytes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "attachment.open"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "stream_id": {
+                  "$ref": "#/$defs/uuid4"
+                },
+                "total_bytes": {
+                  "$ref": "#/$defs/u64"
+                },
+                "content_kind": {
+                  "const": "inert-text"
+                }
+              },
+              "required": [
+                "stream_id",
+                "total_bytes",
+                "content_kind"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "attachment.export"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "operation_handle": {
+                  "$ref": "#/$defs/hex32"
+                },
+                "state": {
+                  "const": "exported"
+                },
+                "receipt_handle": {
+                  "$ref": "#/$defs/hex32"
+                }
+              },
+              "required": [
+                "operation_handle",
+                "state",
+                "receipt_handle"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "x-direction": "core-to-client"
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "ECIPC/1"
+        },
+        "ipc_session_id": {
+          "$ref": "#/$defs/hex32"
+        },
+        "runtime_id": {
+          "$ref": "#/$defs/uuid4"
+        },
+        "account_epoch": {
+          "$ref": "#/$defs/u64"
+        },
+        "type": {
+          "const": "error"
+        },
+        "request_id": {
+          "$ref": "#/$defs/request_id"
+        },
+        "errcode": {
+          "type": "string",
+          "pattern": "^(EC_|V24_|V25_)[A-Z0-9_]{1,96}(?![\\s\\S])",
+          "description": "Must additionally be an exact member of the current central error registry; pattern validation does not register a name."
+        },
+        "retry_class": {
+          "enum": [
+            "none",
+            "same-owner-query",
+            "new-authorized-attempt",
+            "recovery-required"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "ipc_session_id",
+        "runtime_id",
+        "account_epoch",
+        "type",
+        "request_id",
+        "errcode",
+        "retry_class"
+      ],
+      "additionalProperties": false,
+      "x-direction": "core-to-client"
+    },
+    "stream_data": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "ECIPC/1"
+        },
+        "ipc_session_id": {
+          "$ref": "#/$defs/hex32"
+        },
+        "runtime_id": {
+          "$ref": "#/$defs/uuid4"
+        },
+        "account_epoch": {
+          "$ref": "#/$defs/u64"
+        },
+        "request_id": {
+          "$ref": "#/$defs/request_id"
+        },
+        "stream_id": {
+          "$ref": "#/$defs/uuid4"
+        },
+        "type": {
+          "const": "stream-data"
+        },
+        "sequence": {
+          "$ref": "#/$defs/u64"
+        },
+        "decoded_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "data_b64": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 87382,
+          "pattern": "^[A-Za-z0-9_-]+(?![\\s\\S])",
+          "description": "Runtime must decode, re-encode and compare for canonical unpadded Base64URL and exact decoded_bytes."
+        }
+      },
+      "required": [
+        "v",
+        "ipc_session_id",
+        "runtime_id",
+        "account_epoch",
+        "request_id",
+        "stream_id",
+        "type",
+        "sequence",
+        "decoded_bytes",
+        "data_b64"
+      ],
+      "additionalProperties": false,
+      "x-direction": "core-to-client"
+    },
+    "stream_end": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "ECIPC/1"
+        },
+        "ipc_session_id": {
+          "$ref": "#/$defs/hex32"
+        },
+        "runtime_id": {
+          "$ref": "#/$defs/uuid4"
+        },
+        "account_epoch": {
+          "$ref": "#/$defs/u64"
+        },
+        "request_id": {
+          "$ref": "#/$defs/request_id"
+        },
+        "stream_id": {
+          "$ref": "#/$defs/uuid4"
+        },
+        "type": {
+          "const": "stream-end"
+        },
+        "next_sequence": {
+          "$ref": "#/$defs/u64"
+        },
+        "total_bytes": {
+          "$ref": "#/$defs/u64"
+        }
+      },
+      "required": [
+        "v",
+        "ipc_session_id",
+        "runtime_id",
+        "account_epoch",
+        "request_id",
+        "stream_id",
+        "type",
+        "next_sequence",
+        "total_bytes"
+      ],
+      "additionalProperties": false,
+      "x-direction": "core-to-client"
+    },
+    "stream_ack": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "ECIPC/1"
+        },
+        "ipc_session_id": {
+          "$ref": "#/$defs/hex32"
+        },
+        "runtime_id": {
+          "$ref": "#/$defs/uuid4"
+        },
+        "account_epoch": {
+          "$ref": "#/$defs/u64"
+        },
+        "request_id": {
+          "$ref": "#/$defs/request_id"
+        },
+        "stream_id": {
+          "$ref": "#/$defs/uuid4"
+        },
+        "type": {
+          "const": "stream-ack"
+        },
+        "acknowledged_sequence": {
+          "$ref": "#/$defs/u64"
+        },
+        "window_blocks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        }
+      },
+      "required": [
+        "v",
+        "ipc_session_id",
+        "runtime_id",
+        "account_epoch",
+        "request_id",
+        "stream_id",
+        "type",
+        "acknowledged_sequence",
+        "window_blocks"
+      ],
+      "additionalProperties": false,
+      "x-direction": "client-to-core"
+    },
+    "runtime_changed": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "ECIPC/1"
+        },
+        "ipc_session_id": {
+          "$ref": "#/$defs/hex32"
+        },
+        "runtime_id": {
+          "$ref": "#/$defs/uuid4"
+        },
+        "account_epoch": {
+          "$ref": "#/$defs/u64"
+        },
+        "type": {
+          "const": "runtime-changed"
+        },
+        "next_runtime_id": {
+          "$ref": "#/$defs/uuid4"
+        },
+        "next_account_epoch": {
+          "$ref": "#/$defs/u64"
+        },
+        "state": {
+          "enum": [
+            "locked",
+            "logged-out",
+            "account-changed",
+            "recovery-required"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "ipc_session_id",
+        "runtime_id",
+        "account_epoch",
+        "type",
+        "next_runtime_id",
+        "next_account_epoch",
+        "state"
+      ],
+      "additionalProperties": false,
+      "x-direction": "core-to-client"
+    },
+    "request_id": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/u64"
+        },
+        {
+          "not": {
+            "const": "0"
+          }
+        }
+      ],
+      "description": "Strictly increasing positive per-channel request ID, first 1 and then exactly the last consumed ID plus one. Every fully parsed syntactically valid current-channel request envelope consumes its next ID before admission, including pre-admission V25_IPC_LIMIT and a known text-size refusal. Runtime enforces no replay or gaps, even across 32-request capacity backpressure. Replies and stream events echo the initiating ID; they do not consume another request ID."
+    }
+  }
+}

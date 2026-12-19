@@ -1,0 +1,57 @@
+{
+  "note": "D04 首次构建。Q06 恢复密钥页超时，后续导航也超时。以下只保留出错项和构建指纹，未作为验收通过证据。",
+  "hashes": {
+    "build/web/index.html": "a5c8911fa69a76bbe58f6552b28d403a7104badcf438cb8829848ff80f1024bc",
+    "build/web/build-identity.json": "16010c366c0a4fe6150c266f77f9e58cf5eb561f3094e1831e0604c0bd57b2af",
+    "build/runtime/test-server.mjs": "89bbb225b1fc974e84553dd513d99d79090878e63177f2847b4868bfc691c6cd",
+    "build/web/assets/index-BNz_CG8b.css": "6417af63c45ac5c3c1962f4ff58eb229e0a765b0b19aab1176e494a4f7ab8bf1",
+    "build/web/assets/index-DQUhrH64.js": "75ab29d0340e71244a39f31cf534713f008b2daed03f11580d8435324e09cdf0"
+  },
+  "runtime": {
+    "event": "test-runtime-ready",
+    "version": "2.2.0",
+    "commit": "e0d03b91ebf563055dd43b7df594e7f1c5023304",
+    "checkoutCommit": "e0d03b91ebf563055dd43b7df594e7f1c5023304",
+    "sourceDirty": true,
+    "sourceFingerprint": "f2146fc1a9d5f23a606473d621f40e285f937e98c1313f6b33d24d25d1074461",
+    "fingerprintScope": "authored-all-products-site-runtime-v1",
+    "provenanceMode": "checkout",
+    "recordedFingerprintMatches": false,
+    "buildId": "eccp-v8-product-2.2.0+e0d03b91ebf5.working-tree",
+    "profile": "test-only",
+    "qualification": "SYNTHETIC-BACKEND-ONLY",
+    "productionWeb": "BLOCKED_BY_R29_NC003",
+    "os": "linux/x64",
+    "memoryOnly": true
+  },
+  "interruption": [
+    [
+      "Q06",
+      "TimeoutError"
+    ],
+    [
+      "Q07",
+      "TimeoutError"
+    ],
+    [
+      "Q08",
+      "TimeoutError"
+    ],
+    [
+      "Q09",
+      "TimeoutError"
+    ],
+    [
+      "Q10",
+      "TimeoutError"
+    ],
+    [
+      "Q11",
+      "TimeoutError"
+    ],
+    [
+      "Q12",
+      "TimeoutError"
+    ]
+  ]
+}

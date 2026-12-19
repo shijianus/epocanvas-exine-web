@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1020" viewBox="0 0 1520 1020" role="img" aria-labelledby="title desc"><title id="title">One meaning, a smaller canvas / 同一語義，漸進呈現於較小畫面</title><desc id="desc">Synthetic parked UI planning. English controls; zh-Hant assists. Native U01–U11 NOT_EXECUTED.</desc>
+<rect x="0" y="0" width="1520" height="1020" rx="0" fill="#F7F6F2"/>
+<rect x="0" y="0" width="1520" height="100" rx="0" fill="#FFFFFF"/>
+<rect x="36" y="27" width="44" height="44" rx="12" fill="#166A5B"/>
+<text x="45" y="58" font-family="Noto Sans CJK TC, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF">E</text>
+<text x="98" y="45" font-family="Noto Sans CJK TC, sans-serif" font-size="25" font-weight="700" fill="#172522">One meaning, a smaller canvas</text>
+<text x="98" y="76" font-family="Noto Sans CJK TC, sans-serif" font-size="17" font-weight="400" fill="#53625D">同一語義，漸進呈現於較小畫面</text>
+<rect x="1218" y="30" width="264" height="32" rx="8" fill="#EDF1ED"/>
+<text x="1230" y="52" font-family="Noto Sans CJK TC, sans-serif" font-size="13" font-weight="600" fill="#45564E">PARKED · SYNTHETIC REVIEW</text>
+<text x="36" y="992" font-family="Noto Sans CJK TC, sans-serif" font-size="13" font-weight="400" fill="#53625D">r29 · 2026-12-01 PST (UTC−08:00) · Design evidence only · Native U01–U11 NOT_EXECUTED</text>
+<text x="36" y="135" font-family="Noto Sans CJK TC, sans-serif" font-size="19" font-weight="700" fill="#172522">01 / Consent before composing</text>
+<rect x="36" y="159" width="444" height="774" rx="28" fill="#172522"/>
+<rect x="43" y="166" width="430" height="760" rx="23" fill="#FFFFFF"/>
+<text x="63" y="195" font-family="Noto Sans CJK TC, sans-serif" font-size="12" font-weight="400" fill="#53625D">12:00 PST · synthetic</text>
+<text x="62" y="240" font-family="Noto Sans CJK TC, sans-serif" font-size="20" font-weight="700" fill="#172522">加入前先了解誰可讀取</text>
+<path d="M58 263H458" stroke="#D8DFD9" stroke-width="1"/>
+<rect x="61" y="283" width="388" height="32" rx="8" fill="#FFF0D0"/>
+<text x="73" y="305" font-family="Noto Sans CJK TC, sans-serif" font-size="13" font-weight="600" fill="#7A4A00">Server-readable channel</text>
+<text x="61" y="339" font-family="Noto Sans CJK TC, sans-serif" font-size="17" font-weight="600" fill="#7A4A00">伺服器可讀頻道</text>
+<rect x="61" y="365" width="392" height="398" rx="12" fill="#FFF6E5"/>
+<text x="81" y="399" font-family="Noto Sans CJK TC, sans-serif" font-size="22" font-weight="700" fill="#172522">Who can read this channel?</text>
+<text x="81" y="447.1" font-family="Noto Sans CJK TC, sans-serif" font-size="17" font-weight="400" fill="#172522">The disclosed server operators can read the</text>
+<text x="81" y="475.1" font-family="Noto Sans CJK TC, sans-serif" font-size="17" font-weight="400" fill="#172522">messages you post here.</text>
+<text x="81" y="515.1" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#7A4A00">已揭露的伺服器營運者可讀取你在此發布的訊息</text>
+<text x="81" y="542.1" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#7A4A00">。</text>
+<text x="81" y="566" font-family="Noto Sans CJK TC, sans-serif" font-size="13" font-weight="400" fill="#53625D"># public-lounge · epoch 12 · sample</text>
+<text x="81" y="602" font-family="Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#172522">origin.example.invalid</text>
+<text x="81" y="629" font-family="Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#172522">relay.example.invalid</text>
+<text x="81" y="663" font-family="Noto Sans CJK TC, sans-serif" font-size="13" font-weight="400" fill="#53625D">Full owner disclosure and exact scope stay visible.</text>
+<rect x="63" y="788" width="20" height="20" rx="3" fill="#FFFFFF" stroke="#70837A" stroke-width="1"/>
+<text x="95" y="804" font-family="Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#172522">我瞭解此頻道不是端對端加密。</text>
+<rect x="61" y="847" width="186" height="42" rx="8" fill="#FFFFFF" stroke="#70837A" stroke-width="1"/>
+<text x="75" y="875" font-family="Noto Sans CJK TC, sans-serif" font-size="15" font-weight="600" fill="#172522">Decline / 拒絕</text>
+<rect x="261" y="847" width="192" height="42" rx="8" fill="#166A5B"/>
+<text x="275" y="875" font-family="Noto Sans CJK TC, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Accept / 同意</text>
+<text x="61" y="921" font-family="Noto Sans CJK TC, sans-serif" font-size="13" font-weight="400" fill="#53625D">No preselection. Scrolling is not consent.</text>
+<text x="538" y="135" font-family="Noto Sans CJK TC, sans-serif" font-size="19" font-weight="700" fill="#172522">02 / Quote stays outside the IME</text>
+<rect x="538" y="159" width="444" height="774" rx="28" fill="#172522"/>
+<rect x="545" y="166" width="430" height="760" rx="23" fill="#FFFFFF"/>
+<text x="565" y="195" font-family="Noto Sans CJK TC, sans-serif" font-size="12" font-weight="400" fill="#53625D">12:00 PST · synthetic</text>
+<text x="564" y="240" font-family="Noto Sans CJK TC, sans-serif" font-size="20" font-weight="700" fill="#172522">唯讀引用，新增文字分開</text>
+<path d="M560 263H960" stroke="#D8DFD9" stroke-width="1"/>
+<rect x="563" y="283" width="388" height="32" rx="8" fill="#E6F3EB"/>
+<text x="575" y="305" font-family="Noto Sans CJK TC, sans-serif" font-size="13" font-weight="600" fill="#12624D">Private 1:1 · E2EE</text>
+<text x="563" y="343" font-family="Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#53625D">Mina · fictional conversation</text>
+<rect x="563" y="369" width="339" height="119" rx="12" fill="#EEF2ED"/>
+<text x="581" y="400" font-family="Noto Sans CJK TC, sans-serif" font-size="17" font-weight="400" fill="#172522">Can we keep this excerpt separate</text>
+<text x="581" y="428" font-family="Noto Sans CJK TC, sans-serif" font-size="17" font-weight="400" fill="#172522">from the editable input?</text>
+<rect x="603" y="519" width="351" height="102" rx="12" fill="#E6F3EB"/>
+<text x="623" y="550" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#172522">Yes. Only my newly typed text enters the</text>
+<text x="623" y="577" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#172522">input method.</text>
+<rect x="563" y="678" width="392" height="99" rx="10" fill="#EEF3FC"/>
+<text x="579" y="709" font-family="Noto Sans CJK TC, sans-serif" font-size="12" font-weight="700" fill="#244F9A">REFERENCE · READ ONLY</text>
+<text x="579" y="739" font-family="Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#172522">「Can we keep this excerpt…」</text>
+<rect x="563" y="796" width="392" height="90" rx="12" fill="#FFFFFF" stroke="#70837A" stroke-width="1"/>
+<text x="579" y="829" font-family="Noto Sans CJK TC, sans-serif" font-size="17" font-weight="400" fill="#53625D">僅輸入新增文字</text>
+<g transform="translate(581 848) scale(0.9583333333333334)" color="#53625D"><g xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 13 7-7a3 3 0 0 1 4.2 4.2l-9 9a5 5 0 0 1-7.1-7.1l9-9M7 16l9-9" /></g>
+</g>
+<g transform="translate(910 848) scale(0.9583333333333334)" color="#166A5B"><g xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 19 9-19 9 4-9-4-9Zm4 9h15" /></g>
+</g>
+<text x="563" y="909" font-family="Noto Sans CJK TC, sans-serif" font-size="13" font-weight="400" fill="#53625D">Quote text is excluded from InputConnection.</text>
+<text x="1040" y="135" font-family="Noto Sans CJK TC, sans-serif" font-size="19" font-weight="700" fill="#172522">03 / Navigation and scoped details</text>
+<rect x="1040" y="159" width="444" height="774" rx="28" fill="#172522"/>
+<rect x="1047" y="166" width="430" height="760" rx="23" fill="#FFFFFF"/>
+<text x="1067" y="195" font-family="Noto Sans CJK TC, sans-serif" font-size="12" font-weight="400" fill="#53625D">12:00 PST · synthetic</text>
+<text x="1066" y="240" font-family="Noto Sans CJK TC, sans-serif" font-size="20" font-weight="700" fill="#172522">折疊導覽與設備詳情</text>
+<path d="M1062 263H1462" stroke="#D8DFD9" stroke-width="1"/>
+<text x="1065" y="302" font-family="Noto Sans CJK TC, sans-serif" font-size="19" font-weight="700" fill="#172522">Studio / 工作區</text>
+<text x="1077" y="351" font-family="Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#172522">▾  Product / 產品</text>
+<text x="1077" y="392" font-family="Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#172522">#  release-room · E2EE</text>
+<text x="1077" y="433" font-family="Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#172522">#  public-lounge · server-readable</text>
+<text x="1077" y="474" font-family="Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#172522">▸  Research / 研究</text>
+<rect x="1061" y="526" width="400" height="365" rx="18" fill="#EEF2ED"/>
+<rect x="1223" y="536" width="76" height="5" rx="3" fill="#A6B4AA"/>
+<text x="1083" y="576" font-family="Noto Sans CJK TC, sans-serif" font-size="20" font-weight="700" fill="#172522">Device details / 設備詳情</text>
+<text x="1083" y="615" font-family="Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#172522">New V8 device · observation period</text>
+<text x="1083" y="652" font-family="Noto Sans CJK TC, sans-serif" font-size="18" font-weight="600" fill="#6F5005">新設備仍在觀察期</text>
+<rect x="1083" y="681" width="350" height="8" rx="4" fill="#D6DFD8"/>
+<rect x="1083" y="681" width="140" height="8" rx="4" fill="#166A5B"/>
+<text x="1083" y="718" font-family="Noto Sans CJK TC, sans-serif" font-size="13" font-weight="400" fill="#53625D">12 / 30 days · owner-derived estimate</text>
+<text x="1083" y="753" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#172522">預估剩餘 18 天；倒數歸零不會自動取得高危操作</text>
+<text x="1083" y="780" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#172522">權限。</text>
+<text x="1083" y="830" font-family="Noto Sans CJK TC, sans-serif" font-size="13" font-weight="400" fill="#53625D">Fresh factors and current owner authority still apply.</text>
+<text x="1073" y="921" font-family="Noto Sans CJK TC, sans-serif" font-size="12" font-weight="400" fill="#53625D">Chats / 聊天     Spaces / 空間     Security / 安全</text>
+</svg>

@@ -1,0 +1,1020 @@
+import React, { useRef, useState, useLayoutEffect, useEffect } from 'react';
+import {
+  u,
+  x,
+  client,
+  me,
+  s,
+  p,
+  set,
+  submit,
+  pref,
+  who,
+  get,
+  go,
+  profile,
+  menu,
+  close,
+  dialog,
+  input,
+  ask,
+  toast,
+  error,
+  jump,
+  time,
+  stamp,
+  L,
+  I,
+  B,
+  Avatar,
+  Row,
+} from './ui';
+import { id, canSee } from './port';
+import {
+  localDayKey,
+  localClockTime,
+} from '../../../shared/presentation/local-time';
+const emojis = [
+  '👍',
+  '❤️',
+  '😊',
+  '😂',
+  '🙌',
+  '👀',
+  '🎉',
+  '👏',
+  '💡',
+  '🤝',
+  '🌿',
+  '🔥',
+];
+function emoji(on) {
+  dialog(
+    '表情符號|Emoji',
+    <div className="choices">
+      {emojis.map((v) => (
+        <button
+          type="button"
+          key={v}
+          style={{ fontSize: 24 }}
+          onClick={() => {
+            close();
+            on(v);
+          }}
+        >
+          {v}
+        </button>
+      ))}
+    </div>,
+  );
+}
+function send(data, r = x.id) {
+  const job = { data, r, op: id(), state: 'pending' };
+  u.out.push(job);
+  run(job);
+}
+async function run(o) {
+  const c = (o.ctrl = new AbortController());
+  o.state = 'pending';
+  set({});
+  try {
+    await submit('send', o.data, o.r, undefined, o.op, c.signal);
+    u.out = u.out.filter((a) => a !== o);
+    set({});
+    if (x?.id === o.r) requestAnimationFrame(bottom);
+  } catch (e) {
+    if (c.signal.aborted) return;
+    o.state = e.message === 'uncertain' ? 'uncertain' : 'failed';
+    o.reason = e.message;
+    if (o.state === 'failed') error(e);
+    set({});
+  }
+}
+function bottom() {
+  const el = document.querySelector('.flow');
+  if (el) el.scrollTop = el.scrollHeight;
+}
+export function media(m) {
+  u.viewing = m.id;
+  const show =
+    m.type === 'photo' || m.type === 'gif' ? (
+      <img src={m.url} style={{ width: '100%', borderRadius: 9 }} />
+    ) : m.type === 'movie' ? (
+      <video controls src={m.url} width="100%" />
+    ) : ['audio', 'music'].includes(m.type) ? (
+      <audio controls src={m.url} />
+    ) : (
+      <I n="file-archive" z={44} />
+    );
+  dialog(
+    '檔案詳細資料|File details',
+    <>
+      {show}
+      <h4>{m.text}</h4>
+      <p>
+        {m.bytes ? Math.ceil(m.bytes / 1024) + ' KB · ' : ''}
+        {stamp(m.time)}
+      </p>
+      <p>
+        {L(
+          '下載的副本不會隨訊息撤回。請先確認來源。|Downloaded copies cannot be recalled. Check the source first.',
+        )}
+      </p>
+      {m.url && (
+        <a className="action" href={m.url} download={m.text}>
+          {L('下載|Download')}
+        </a>
+      )}
+      <Row
+        n="message-square"
+        l="返回原訊息|Go to message"
+        on={() => {
+          close();
+          jump(m.id);
+        }}
+      />
+    </>,
+  );
+}
+function activity(type) {
+  const poll = type === 'poll';
+  dialog(
+    poll ? '新增投票|Create poll' : '發起接龍|Start a list',
+    <>
+      {input('主題|Topic', 'text')}
+      {poll && (
+        <>
+          {input('選項 1|Choice 1', 'a')}
+          {input('選項 2|Choice 2', 'b')}
+          {input('選項 3|Choice 3', 'c', '', { required: false })}
+        </>
+      )}
+    </>,
+    '發佈|Post',
+    (d) => {
+      const options = [d.a, d.b, d.c].filter(Boolean);
+      if (new Set(options).size !== options.length) {
+        toast('選項不能重複|Duplicate choice');
+        return false;
+      }
+      send({ type, text: d.text, options, votes: {} });
+    },
+  );
+}
+function Vote({ m }) {
+  const vote = (option) =>
+    submit('vote', { id: m.id, option }).then(close).catch(error);
+  return (
+    <div style={{ width: 'min(280px,55vw)' }}>
+      <small>{L(m.type === 'poll' ? '投票|Poll' : '接龍|List')}</small>
+      <b>{m.text}</b>
+      {m.options?.map((a) => (
+        <Row
+          key={a}
+          l={a}
+          active={m.votes?.[s.me] === a}
+          on={m.closed ? null : () => vote(a)}
+          end={String(
+            Object.values(m.votes || {}).filter((v) => v === a).length,
+          )}
+        />
+      ))}
+      {m.type === 'relay' && (
+        <>
+          {Object.entries(m.votes || {}).map(([k, v]) => (
+            <p key={k}>
+              {who(k).name} · {v}
+            </p>
+          ))}
+          {!m.closed && (
+            <button
+              className="action"
+              onClick={() =>
+                dialog(
+                  '參與接龍|Join',
+                  input('內容|Entry', 'item'),
+                  '加入|Join',
+                  (d) => vote(d.item),
+                )
+              }
+            >
+              {L('參與|Join')}
+            </button>
+          )}
+        </>
+      )}
+      {m.closed
+        ? L('已截止|Closed')
+        : m.sender === s.me && (
+            <button
+              className="action"
+              onClick={() =>
+                ask(
+                  '截止|Close',
+                  '結束後不再接受新回應。|No more responses will be accepted.',
+                  () => submit('end', { id: m.id }),
+                )
+              }
+            >
+              {L('截止|Close')}
+            </button>
+          )}
+    </div>
+  );
+}
+function Message({ m, prev }) {
+  const own = m.sender === s.me,
+    author = who(m.sender),
+    mine = own ? 'mine' : '',
+    sameDay = prev && localDayKey(m.time) === localDayKey(prev.time),
+    chain = sameDay && prev.sender === m.sender && m.time - prev.time < 300000;
+  const q = x.messages.find((a) => a.id === m.reply),
+    multi = x.kind !== 'chat';
+  const act = (type, data = {}) =>
+    submit(type, { id: m.id, ...data }).catch(error);
+  const react = () => emoji((emoji) => act('react', { emoji })),
+    reply = () => {
+      set({ reply: m.id, edit: null });
+      document.querySelector('.compose textarea')?.focus();
+    };
+  const more = (e) => {
+    const box = document
+      .getElementById(m.id)
+      ?.querySelector('.bubble')
+      ?.getBoundingClientRect();
+    if (!box) return;
+    const text = m.type === 'text' || m.type === 'link';
+    menu(
+      e,
+      [
+        x.canWrite && ['smile', '回應|React', react],
+        x.canWrite && ['reply', '回覆|Reply', reply],
+        own &&
+          text &&
+          x.canWrite && [
+            'pencil',
+            '編輯|Edit',
+            () => set({ edit: m.id, edited: m.text, reply: null }),
+          ],
+        m.url && ['file', '檔案詳細資料|File details', () => media(m)],
+        !x.policy.protect && [
+          'copy',
+          '複製|Copy',
+          () =>
+            navigator.clipboard
+              .writeText(m.text)
+              .then(() => toast('已複製|Copied'))
+              .catch(error),
+        ],
+        !x.policy.protect &&
+          !m.votes && [
+            'forward',
+            '轉寄|Forward',
+            () =>
+              dialog(
+                '轉寄到|Forward to',
+                s.list
+                  .filter((a) => a.canWrite && a.kind !== 'group' && !a.semi)
+                  .map((a) => (
+                    <Row
+                      l={a.name}
+                      key={a.id}
+                      on={() => {
+                        close();
+                        send(
+                          {
+                            text: m.text,
+                            url: m.url,
+                            type: m.type,
+                            bytes: m.bytes,
+                          },
+                          a.id,
+                        );
+                      }}
+                    />
+                  )),
+              ),
+          ],
+        x.canWrite && [
+          'pin',
+          m.pin ? '取消置頂|Unpin' : '置頂|Pin',
+          () => act('pin'),
+        ],
+        [
+          'info',
+          '訊息詳細資料|Message details',
+          () =>
+            dialog(
+              '訊息詳細資料|Message details',
+              <>
+                <h4>{author.name}</h4>
+                <p>{stamp(m.time)}</p>
+                <p>
+                  {L(
+                    '未取得對方送達或閱讀記錄。|No delivery or read receipt available.',
+                  )}
+                </p>
+              </>,
+            ),
+        ],
+        own &&
+          x.canWrite && [
+            'undo-2',
+            '撤回|Recall',
+            () =>
+              ask(
+                '撤回這則訊息？|Recall message?',
+                (multi && Date.now() - m.time > 900000
+                  ? '超過 15 分鐘，需另核對撤回資格。'
+                  : '') +
+                  '對方可能已看過，無法移除已下載的副本。|Other people may have seen this. Downloads cannot be erased.',
+                () => submit('recall', { id: m.id }),
+                '撤回|Recall',
+                true,
+              ),
+            true,
+          ],
+        [
+          'trash-2',
+          '刪除本機副本|Delete local copy',
+          () =>
+            dialog(
+              '刪除本機副本？|Delete local copy?',
+              <>
+                <p>
+                  {L('其他成員仍會保有原訊息。|Others will keep the original.')}
+                </p>
+                <label className="row">
+                  <input
+                    name="notify"
+                    defaultChecked={p.notifyRemoval}
+                    type="checkbox"
+                  />
+                  {L('同步刪除記錄給對方|Share removal record')}
+                </label>
+              </>,
+              '刪除|Delete',
+              (d) => submit('delete', { id: m.id, notify: !!d.notify }),
+              true,
+            ),
+          true,
+        ],
+      ],
+      box,
+    );
+  };
+  const timer = useRef(),
+    end = () => clearTimeout(timer.current);
+  const gone = m.recalled || m.deleted?.[s.me],
+    notice = Object.entries(m.deleted || {}).find(
+      ([k, t]) => k !== s.me && t > 0,
+    );
+  const record = (t, k, recalled) => (
+    <div className="date" title={stamp(t)}>
+      {p.record === 'icon' && <I n={recalled ? 'undo-2' : 'trash-2'} z={14} />}{' '}
+      {time(t)} {who(k).name}{' '}
+      {L(
+        recalled
+          ? '撤回了一條訊息|recalled a message'
+          : '刪除了一條訊息|removed a local copy',
+      )}
+    </div>
+  );
+  const isPic = !p.hidePictures && ['photo', 'gif'].includes(m.type);
+  return (
+    <>
+      {!sameDay && (
+        <div className="date">
+          {localDayKey(m.time) === localDayKey(Date.now())
+            ? L('今天|Today')
+            : localDayKey(m.time)}
+        </div>
+      )}
+      {gone ? (
+        record(Math.abs(gone), m.recalled ? m.sender : s.me, !!m.recalled)
+      ) : (
+        <div
+          id={m.id}
+          className={'msg ' + mine + (chain ? ' chain' : '')}
+          tabIndex={0}
+          onContextMenu={more}
+          onKeyDown={(e) => {
+            if (e.key === 'F10' && e.shiftKey) more(e);
+          }}
+          onPointerDown={(e) => {
+            if (e.pointerType === 'touch') {
+              end();
+              timer.current = setTimeout(() => more(e), 530);
+            }
+          }}
+          onPointerUp={end}
+          onPointerMove={end}
+          onPointerCancel={end}
+        >
+          {!own &&
+            multi &&
+            (chain ? (
+              <span className="spacer" />
+            ) : (
+              <button onClick={() => profile(m.sender)}>
+                <Avatar a={author} size={32} />
+              </button>
+            ))}
+          <div
+            className={
+              'bubble ' + (isPic ? 'picture ' : '') + (notice ? 'deleted' : '')
+            }
+          >
+            {multi && !own && !chain && (
+              <small className="accent">{author.name}</small>
+            )}
+            {m.reply && (
+              <button
+                className="reply"
+                onClick={() =>
+                  q && canSee(q, s.me)
+                    ? jump(q.id)
+                    : toast('無法檢視原文|Original unavailable')
+                }
+              >
+                {q && canSee(q, s.me)
+                  ? who(q.sender).name + ' · ' + q.text
+                  : L('原訊息無法查看|Original unavailable')}
+              </button>
+            )}
+            {m.votes ? (
+              <Vote m={m} />
+            ) : isPic ? (
+              <button onClick={() => media(m)}>
+                <picture>
+                  <img
+                    style={{ aspectRatio: '350 / 182' }}
+                    alt={m.text}
+                    src={m.url}
+                  />
+                </picture>
+              </button>
+            ) : m.url ? (
+              <button className="file line" onClick={() => media(m)}>
+                <I
+                  n={m.type === 'audio' ? 'audio-lines' : 'file-archive'}
+                  z={26}
+                />
+                <span className="flex">
+                  <b>{m.text}</b>
+                  <small>{Math.ceil(m.bytes / 1024)} KB</small>
+                </span>
+                <I n="download" />
+              </button>
+            ) : (
+              m.text
+            )}
+            {Object.entries(m.reactions || {}).map(
+              ([k, v]) =>
+                v && (
+                  <button
+                    key={k}
+                    title={who(k).name}
+                    onClick={() => act('react', { emoji: v })}
+                  >
+                    {v}
+                  </button>
+                ),
+            )}
+            {!isPic && (
+              <time title={stamp(m.time)}>
+                {m.edited ? L('已編輯 · |Edited · ') : ''}
+                {localClockTime(m.time)}
+              </time>
+            )}
+          </div>
+          {x.canWrite && (
+            <div className="quick">
+              <B n="smile" l="回應|React" on={react} z={17} />
+              <B n="reply" l="回覆|Reply" on={reply} z={17} />
+            </div>
+          )}
+        </div>
+      )}
+      {!gone && notice && record(notice[1], notice[0], false)}
+    </>
+  );
+}
+export function Flow() {
+  const ref = useRef(),
+    [limit, expand] = useState(u.anchor ? Infinity : u['limit' + x.id] || 8),
+    [down, show] = useState(false);
+  const list = x.messages.slice(-limit),
+    pin = x.messages.find((m) => m.pin);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const align = () => {
+      if (!el.clientHeight) return;
+      if (u.anchor) jump(u.anchor);
+      else if (u.scroll[x.id] == null || u.bottom?.[x.id])
+        el.scrollTop = el.scrollHeight;
+      else el.scrollTop = u.scroll[x.id];
+    };
+    align();
+    const ro = new ResizeObserver(() => {
+      if (el.clientHeight && (u.bottom?.[x.id] ?? true) && !u.anchor)
+        el.scrollTop = el.scrollHeight;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const last = useRef(list.at(-1)?.id);
+  useLayoutEffect(() => {
+    if (last.current !== list.at(-1)?.id && !down) bottom();
+    last.current = list.at(-1)?.id;
+  }, [list.length, list.at(-1)?.id]);
+  return (
+    <>
+      {pin && (
+        <button
+          className="bar"
+          onClick={() => {
+            expand(Infinity);
+            requestAnimationFrame(() => jump(pin.id));
+          }}
+        >
+          <I n="pin" />
+          <span className="cut">{pin.text}</span>
+        </button>
+      )}
+      <div
+        ref={ref}
+        className="flow scroll flex"
+        onScroll={(e) => {
+          const a = e.currentTarget;
+          if (!a.clientHeight) return;
+          u.scroll[x.id] = a.scrollTop;
+          (u.bottom ??= {})[x.id] =
+            a.scrollHeight - a.scrollTop - a.clientHeight < 12;
+          show(a.scrollHeight - a.scrollTop - a.clientHeight > 100);
+        }}
+      >
+        {list.length < x.messages.length && (
+          <button
+            className="date action"
+            onClick={() => {
+              const el = ref.current,
+                h = el.scrollHeight;
+              expand((u['limit' + x.id] = limit + 30));
+              requestAnimationFrame(
+                () => (el.scrollTop += el.scrollHeight - h),
+              );
+            }}
+          >
+            {L('較早的訊息|Earlier messages')}
+          </button>
+        )}
+        {!list.length && (
+          <p className="date">{L('還沒有訊息|No messages yet')}</p>
+        )}
+        {list.map((m, i) => (
+          <React.Fragment key={m.id}>
+            {x.unread && list.length - i === x.unread ? (
+              <small className="accent date">{L('未讀訊息|Unread')}</small>
+            ) : null}
+            <Message m={m} prev={list[i - 1]} />
+          </React.Fragment>
+        ))}
+      </div>
+      {down && (
+        <button className="bar" onClick={bottom}>
+          <I n="arrow-down" z={16} />
+          {L('回到最新|Latest')}
+        </button>
+      )}
+    </>
+  );
+}
+export function disclosure() {
+  const r = x.id,
+    ack = x.canWrite;
+  const show = () =>
+    r === x?.id &&
+    dialog(
+      '半公開大群|Semi-public group',
+      <>
+        <p>
+          因群成員規模或已公佈的管理員政策，本群已轉為【不可被公開搜尋的半公開模式】。外部使用者仍無法透過公開搜尋找到本群；未獲邀請或批准者不得加入。但伺服器將接管新訊息的加密與路由管理，可存取轉換後的訊息內容。畫面同時顯示已簽轉換事件的確切原因（member_cap_exceeded
+          或 admin_policy）。你是否知情並接受在此模式下繼續參與？
+        </p>
+        <p lang="en">
+          This group has changed from multi-party end-to-end encryption to
+          unlisted semi-public operation because of group size or published
+          administrator policy. It is not publicly searchable and remains
+          invitation/approval-only. The server manages encryption and routing
+          and can read new message content. The signed transition reason is
+          displayed as member_cap_exceeded or admin_policy. Do you knowingly
+          accept continued participation?
+        </p>
+        <div className="notice">
+          admin_policy · {x.name} · {me.name} · {s.device} ·{' '}
+          {client.owner.getSnapshot().consent.disclosure?.effectivePrivacyEpoch}
+        </div>
+        {!ack && <Row l="維持唯讀|Stay read-only" on={close} />}
+      </>,
+      ack ? null : '我已知情並接受，繼續參與',
+      ack ? null : () => submit('accept', {}, r),
+    );
+  if (ack) show();
+  else
+    client.owner.dispatch({ type: 'consent-request', channel: r }).then(show);
+}
+
+export function upload(files, r) {
+  for (const f of files) {
+    const o = {
+      r,
+      op: id(),
+      data: { text: f.name },
+      state: 'loading',
+      ctrl: new AbortController(),
+      file: f,
+    };
+    u.out.push(o);
+    set({});
+    client
+      .upload(f, r, o.ctrl.signal)
+      .then((a) => {
+        Object.assign(o.data, a);
+        o.file = null;
+        run(o);
+      })
+      .catch((e) => {
+        if (!o.ctrl.signal.aborted) {
+          o.state = 'failed';
+          error(e);
+        }
+      });
+  }
+}
+function locate() {
+  const r = x.id;
+  dialog(
+    '分享目前位置|Share current location',
+    <p>
+      {L(
+        '只使用瀏覽器回報的位置，不會持續追蹤。|Use a single browser fix. No continuous tracking.',
+      )}
+    </p>,
+    '允許定位|Request position',
+    () => {
+      const wait = <p>{L('正在定位…|Locating…')}</p>;
+      dialog('位置|Location', wait);
+      const live = () => u.modal?.body === wait && x?.id === r;
+      const failed = (e) =>
+        live() &&
+        ask(
+          '無法定位|Position unavailable',
+          e?.code === 1
+            ? '請開啟瀏覽器位置權限。|Enable location permission.'
+            : e?.code === 3
+              ? '定位逾時。|Location timed out.'
+              : '請確認瀏覽器權限和裝置定位設定。|Check browser and device permissions.',
+          locate,
+          '重試|Retry',
+        );
+      if (!navigator.geolocation) return failed();
+      navigator.geolocation.getCurrentPosition(
+        (a) => {
+          if (!live()) return;
+          if (Date.now() - a.timestamp > 60000) return failed({ code: 3 });
+          const c = a.coords,
+            text =
+              c.latitude.toFixed(5) +
+              ', ' +
+              c.longitude.toFixed(5) +
+              ' · ±' +
+              Math.ceil(c.accuracy) +
+              ' m · ' +
+              stamp(a.timestamp);
+          dialog(
+            '瀏覽器定位 · 來源未知|Browser fix · Source unknown',
+            <>
+              <p>{text}</p>
+              <p>
+                {L(
+                  '僅供本機預覽。隔離環境不會傳送或保存實際座標。|Local preview only. Coordinates cannot be saved or shared here.',
+                )}
+              </p>
+            </>,
+            '重新定位|Refresh',
+            locate,
+          );
+        },
+        failed,
+        { timeout: 10000, maximumAge: 0, enableHighAccuracy: true },
+      );
+    },
+  );
+}
+export function Composer() {
+  const r = x.id,
+    key = 'draft:' + r,
+    text = u.edit ? u.edited : p[key] || '',
+    ref = useRef(),
+    file = useRef(),
+    rec = useRef(),
+    [audio, record] = useState(null);
+  useEffect(
+    () => () => {
+      rec.current?.stream.getTracks().forEach((t) => t.stop());
+    },
+    [],
+  );
+  async function start() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!ref.current) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      const media = (rec.current = new MediaRecorder(stream)),
+        chunks = [];
+      media.ondataavailable = (e) => chunks.push(e.data);
+      media.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const f = new File(chunks, ['voice.webm'], { type: media.mimeType });
+        record({ f, url: URL.createObjectURL(f) });
+      };
+      media.start();
+      record({});
+    } catch {
+      toast('無法使用麥克風|Microphone unavailable');
+    }
+  }
+  useLayoutEffect(() => {
+    if (ref.current) {
+      ref.current.style.height = 'auto';
+      ref.current.style.height = ref.current.scrollHeight + 'px';
+    }
+  }, [text]);
+  function change(v) {
+    if (u.edit) set({ edited: v });
+    else pref({ [key]: v });
+  }
+  async function deliver() {
+    if (!text.trim()) return;
+    if (u.edit) {
+      try {
+        await submit('edit', { text, id: u.edit });
+        set({ edit: null });
+      } catch (e) {
+        error(e);
+      }
+      return;
+    }
+    send({
+      text,
+      reply: u.reply,
+      type: /^https?:\/\//.test(text) ? 'link' : 'text',
+    });
+    set({ reply: null });
+    change('');
+  }
+  if (!x.canWrite)
+    return (
+      <div className="bar">
+        <I n="lock-keyhole" z={17} />
+        {L(
+          x.semi
+            ? '確認風險後才能發言|Review required'
+            : '目前僅能閱讀|Read only',
+        )}
+        {x.semi && (
+          <button className="action" onClick={disclosure}>
+            {L('查看風險|Review')}
+          </button>
+        )}
+      </div>
+    );
+  const choose = (accept) => {
+    file.current.accept = accept;
+    file.current.click();
+  };
+  return (
+    <div className="composer">
+      {u.drop?.r === r && (
+        <div
+          className="scroll"
+          style={{
+            maxHeight: '26dvh',
+            background: 'var(--field)',
+            padding: 10,
+          }}
+        >
+          <b>
+            {L('檢視拖入項目|Review dropped files')} · {x.name}
+          </b>
+          {u.drop.files.map((f, i) => (
+            <Row key={i} l={f.name} sub={Math.ceil(f.size / 1024) + ' KB'}>
+              <B
+                n="x"
+                l="移除|Remove"
+                on={() => {
+                  u.drop.files.splice(i, 1);
+                  set({});
+                }}
+              />
+            </Row>
+          ))}
+          <footer>
+            <button onClick={() => set({ drop: null })}>
+              {L('取消|Cancel')}
+            </button>
+            <button
+              className="primary"
+              disabled={!u.drop.files.length}
+              onClick={() => {
+                upload(u.drop.files, r);
+                set({ drop: null });
+              }}
+            >
+              {L('傳送|Send')}
+            </button>
+          </footer>
+        </div>
+      )}
+      <div className="scroll" style={{ maxHeight: '18dvh' }}>
+        {u.out
+          .filter((o) => o.r === r)
+          .map((o) => (
+            <div className="bar" key={o.op}>
+              <span className="cut">{o.data.text}</span>
+              {o.state === 'uncertain' ? (
+                <button
+                  onClick={async () => {
+                    const v = await client.reconcile(o.op);
+                    if (v === 'accepted')
+                      set({ out: u.out.filter((a) => a !== o) });
+                    else toast('仍待確認|Still unknown');
+                  }}
+                >
+                  {L('結果不明 · 核對原操作|Unknown · Check original')}
+                </button>
+              ) : o.state === 'failed' ? (
+                <button
+                  className="danger"
+                  onClick={() => {
+                    if (o.file) {
+                      u.out = u.out.filter((a) => a !== o);
+                      upload([o.file], r);
+                    } else run(o);
+                  }}
+                >
+                  {L('未傳送 · 重試|Failed · Retry')}
+                </button>
+              ) : (
+                <>
+                  <span className="spin">
+                    <I n="loader-circle" z={15} />
+                  </span>
+                  {L('正在傳送…|Sending…')}
+                </>
+              )}
+              {o.state !== 'uncertain' && (
+                <B
+                  n="x"
+                  l="取消|Cancel"
+                  on={() => {
+                    o.ctrl.abort();
+                    set({ out: u.out.filter((a) => a !== o) });
+                  }}
+                />
+              )}
+            </div>
+          ))}
+      </div>
+      {x.semi ? (
+        <div className="notice">
+          下列已揭露伺服器可讀取訊息 / Your messages can be read by the
+          disclosed servers · {location.hostname}
+        </div>
+      ) : (
+        <div className="context">
+          <I n="lock-keyhole" z={14} />
+          {L(
+            x.group
+              ? '限頻道成員|Channel members'
+              : x.kind === 'room'
+                ? '限房間成員|Room members'
+                : '私人對話|Private',
+          )}{' '}
+          {text && !u.edit && L(' · 草稿已儲存| · Draft saved')}
+        </div>
+      )}
+      {(u.reply || u.edit) && (
+        <div className="bar">
+          <div className="cut">
+            {L(u.edit ? '編輯|Editing' : '回覆|Replying')} ·{' '}
+            {x.messages.find((m) => m.id === (u.edit || u.reply))?.text}
+          </div>
+          <B
+            n="x"
+            l="取消|Cancel"
+            on={() => set({ reply: null, edit: null })}
+          />
+        </div>
+      )}
+      <input
+        hidden
+        ref={file}
+        type="file"
+        multiple
+        onChange={(e) => {
+          upload(e.target.files, r);
+          e.target.value = '';
+        }}
+      />
+      {audio ? (
+        <div className="bar">
+          {audio.url ? (
+            <>
+              <B n="trash-2" l="刪除|Delete" on={() => record(null)} />
+              <audio controls src={audio.url} />
+              <B
+                n="ec-send"
+                l="傳送|Send"
+                on={() => {
+                  upload([audio.f], r);
+                  record(null);
+                }}
+              />
+            </>
+          ) : (
+            <button className="danger" onClick={() => rec.current.stop()}>
+              <I n="circle-stop" />
+              {L('停止錄音|Stop recording')}
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="line compose">
+          <B
+            n="plus"
+            l="附件|Attach"
+            on={(e) =>
+              menu(e, [
+                [
+                  'images',
+                  '相片與影片|Photos & video',
+                  () => choose('image/*,video/*'),
+                ],
+                ['file', '檔案|Files', () => choose('')],
+                [
+                  'chart-bar',
+                  '活動|Activities',
+                  () =>
+                    dialog(
+                      '活動|Activities',
+                      <>
+                        <Row l="投票|Poll" on={() => activity('poll')} />
+                        <Row
+                          l="接龍|Sign-up list"
+                          on={() => activity('relay')}
+                        />
+                      </>,
+                    ),
+                ],
+                ['map-pin', '位置|Location', locate],
+              ])
+            }
+          />
+          <textarea
+            rows="1"
+            ref={ref}
+            placeholder={L('輸入訊息|Message')}
+            value={text}
+            onChange={(e) => change(e.target.value)}
+            onKeyDown={(e) => {
+              if (
+                e.key === 'Enter' &&
+                !e.nativeEvent.isComposing &&
+                e.keyCode !== 229 &&
+                !e.shiftKey &&
+                (e.ctrlKey || e.metaKey || !p.newline)
+              ) {
+                e.preventDefault();
+                deliver();
+              }
+            }}
+          />
+          <B
+            n="smile"
+            l="表情|Emoji"
+            on={() => emoji((v) => change(text + v))}
+          />
+          {text ? (
+            <B n="ec-send" c="primary" l="傳送|Send" on={deliver} />
+          ) : (
+            <B n="mic" l="錄音|Record" on={start} />
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

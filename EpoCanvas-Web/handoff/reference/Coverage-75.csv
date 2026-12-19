@@ -1,0 +1,76 @@
+﻿交接索引,交接标题,原始性质,本轮离线状态,画框检索词,预览,明确限制,云端
+A01,私人聊天 · 双栏,reconstructed-candidate,已绘制 · 导航样本,A01 Room New RoomInvite RoomRead RoomPrefs RoomMode RoomLeave ToneSound ToneJuniper ToneDusk ToneContrast,Preview/A01.png,列表、选中与滚动是固定样本，不保存任意退出路径。,未写入或试播
+A02,置顶、文件与独立引用,reconstructed-candidate,已绘制 · 导航样本,A02,Preview/A02.png,列表、选中与滚动是固定样本，不保存任意退出路径。,未写入或试播
+A03,Group 完整组织概览（无输入框）,reconstructed-candidate,已绘制 · 导航样本,A03,Preview/A03.png,列表、选中与滚动是固定样本，不保存任意退出路径。,未写入或试播
+A04,Group 内文字 Channel,reconstructed-candidate,已绘制 · 导航样本,A04 ChannelDark ChannelContrast,Preview/A04.png,列表、选中与滚动是固定样本，不保存任意退出路径。,未写入或试播
+A05,Channel 只读状态,reconstructed-candidate,已绘制 · 导航样本,A05,Preview/A05.png,列表、选中与滚动是固定样本，不保存任意退出路径。,未写入或试播
+A06,Channel 有效权限与成员,reconstructed-candidate,已绘制 · 导航样本,A06 FourPane,Preview/A06.png,列表、选中与滚动是固定样本，不保存任意退出路径。,未写入或试播
+A07,影视类 Channel · 媒体列表,gap-wireframe,已绘制 · 导航样本,A07,Preview/A07.png,列表、选中与滚动是固定样本，不保存任意退出路径。,未写入或试播
+A08,展示类 Channel · 内容阅读,gap-wireframe,已绘制 · 导航样本,A08,Preview/A08.png,列表、选中与滚动是固定样本，不保存任意退出路径。,未写入或试播
+A09,Chat → Group · 收缩关键帧,reconstructed-candidate,已绘制 · 导航样本,A09 GroupDraft,Preview/A09.png,仅指定前后两帧，未审查过渡插值。,未写入或试播
+A10,会话行 · 组合状态,reconstructed-candidate,已绘制 · 导航样本,A10 LongName,Preview/A10.png,列表、选中与滚动是固定样本，不保存任意退出路径。,未写入或试播
+B01,联系人快捷资料,gap-wireframe,部分 · 身份与状态,B01,Preview/B01.png,状态期限、可见范围和清除为候选，选项不全程持久化。,未写入或试播
+B02,完整联系人资料（工作区内）,gap-wireframe,部分 · 身份与状态,B02,Preview/B02.png,状态期限、可见范围和清除为候选，选项不全程持久化。,未写入或试播
+B03,固定账户框及按需菜单,gap-wireframe,部分 · 身份与状态,B03,Preview/B03.png,状态期限、可见范围和清除为候选，选项不全程持久化。,未写入或试播
+B04,个人 Emoji 状态设置,reconstructed-candidate,部分 · 身份与状态,B04 Expiry Audience ClearStatus StatusOff,Preview/B04.png,状态期限、可见范围和清除为候选，选项不全程持久化。,未写入或试播
+B05,联系人标题 · 状态对照,reconstructed-candidate,部分 · 身份与状态,B05,Preview/B05.png,在线、输入中与最近上线分列于不同人物。未知状态留空。,未写入或试播
+C01,Emoji 与回复 · 独立热区,retained-direction,部分 · 消息样本,C01 Touch FocusMenu,Preview/C01.png,菜单随场景变化。编辑、撤回、跨端事件及表情不代表已有操作接口。,未写入或试播
+C02,本人文字消息 · 单列更多菜单,retained-direction,部分 · 消息样本,C02,Preview/C02.png,菜单随场景变化。编辑、撤回、跨端事件及表情不代表已有操作接口。,未写入或试播
+C03,对方文字消息 · 单列更多菜单,retained-direction,部分 · 消息样本,C03,Preview/C03.png,菜单随场景变化。编辑、撤回、跨端事件及表情不代表已有操作接口。,未写入或试播
+C04,文件消息 · 单列更多菜单,retained-direction,部分 · 消息样本,C04,Preview/C04.png,菜单随场景变化。编辑、撤回、跨端事件及表情不代表已有操作接口。,未写入或试播
+C05,图片及媒体消息 · 单列更多菜单,retained-direction,部分 · 消息样本,C05,Preview/C05.png,菜单随场景变化。编辑、撤回、跨端事件及表情不代表已有操作接口。,未写入或试播
+C06,发送生命周期 · 加载/失败/待确认/完成,retained-direction,部分 · 消息样本,C06 Delivery Detail Failed Reconcile Witness Backlog,Preview/C06.png,菜单随场景变化。编辑、撤回、跨端事件及表情不代表已有操作接口。,未写入或试播
+C07,操作记录 · 时间上下文,reconstructed-candidate,部分 · 消息样本,C07 Detail,Preview/C07.png,菜单随场景变化。编辑、撤回、跨端事件及表情不代表已有操作接口。,未写入或试播
+C08,双端对照 · 操作前,reconstructed-candidate,部分 · 消息样本,C08,Preview/C08.png,菜单随场景变化。编辑、撤回、跨端事件及表情不代表已有操作接口。,未写入或试播
+C09,本设备删除 · 双端不同视角,retained-direction,部分 · 消息样本,C09 Delete,Preview/C09.png,菜单随场景变化。编辑、撤回、跨端事件及表情不代表已有操作接口。,未写入或试播
+C10,本设备删除 · 文件消息,retained-direction,部分 · 消息样本,C10 DeleteFile ClearFile,Preview/C10.png,双方文件对照为候选，未连接跨端删除事件。,未写入或试播
+C11,撤回记录 · 双端位置,reconstructed-candidate,部分 · 消息样本,C11,Preview/C11.png,菜单随场景变化。编辑、撤回、跨端事件及表情不代表已有操作接口。,未写入或试播
+C12,硬／软／频道／强制撤回 · 五类待定语义,gap-wireframe,部分 · 消息样本,C12 Recall1 Recall1Result Recall2 Recall2Result Recall3 Recall3Result Recall4 Recall4Result Recall5 Recall5Result,Preview/C12.png,硬撤回判定、部分端和超时处理只供比较。未决起算点、资格及最终文案。,未写入或试播
+C13,编辑消息 · 独立编辑状态,gap-wireframe,部分 · 消息样本,C13 Edited,Preview/C13.png,菜单随场景变化。编辑、撤回、跨端事件及表情不代表已有操作接口。,未写入或试播
+C14,多选及批量操作,gap-wireframe,部分 · 消息样本,C14,Preview/C14.png,菜单随场景变化。编辑、撤回、跨端事件及表情不代表已有操作接口。,未写入或试播
+C15,引用状态 · 可用与不可用,reconstructed-candidate,部分 · 消息样本,C15 PinnedGone,Preview/C15.png,菜单随场景变化。编辑、撤回、跨端事件及表情不代表已有操作接口。,未写入或试播
+D01,当前对话搜索,reconstructed-candidate,部分 · 查询与阅读,D01 ChannelSearch HitLoading HitChannel HitFile HitPhoto,Preview/D01.png,指定查询与历史锚点。未验证动态过滤、跨会话焦点及滚动恢复。,未写入或试播
+D02,全局会话搜索,reconstructed-candidate,部分 · 查询与阅读,D02 Filter Rooms ChannelsFilter HitRoom RiverSpace RiverGroup RiverCh Query2 FilesOnly MediaOnly,Preview/D02.png,指定查询与历史锚点。未验证动态过滤、跨会话焦点及滚动恢复。,未写入或试播
+D03,旧消息阅读 · 新消息定位,reconstructed-candidate,部分 · 查询与阅读,D03 HistorySearch MeetSearch LiveHitFile,Preview/D03.png,指定查询与历史锚点。未验证动态过滤、跨会话焦点及滚动恢复。,未写入或试播
+D04,搜索空状态,gap-wireframe,部分 · 查询与阅读,D04 SearchLost HitLost HitGone HitRecall,Preview/D04.png,指定查询与历史锚点。未验证动态过滤、跨会话焦点及滚动恢复。,未写入或试播
+E01,＋竖向附件菜单,retained-direction,候选 · 合成内容,E01,Preview/E01.png,不读取真实位置、文件或录音。活动只到编辑或预览。,未写入或试播
+E02,活动二级入口,gap-wireframe,候选 · 合成内容,E02,Preview/E02.png,不读取真实位置、文件或录音。活动只到编辑或预览。,未写入或试播
+E03,普通文件 · 直接发送路径,retained-direction,候选 · 合成内容,E03 AttachSending CancelSend,Preview/E03.png,不读取真实位置、文件或录音。活动只到编辑或预览。,未写入或试播
+E04,外部拖入 · 限高、可滚动检视区,retained-direction,候选 · 合成内容,E04 DragLess DropReady,Preview/E04.png,不读取真实位置、文件或录音。活动只到编辑或预览。,未写入或试播
+E05,文件接收 · 下载与验证独立,reconstructed-candidate,候选 · 合成内容,E05 Transfer Paused Unsupported PreviewText,Preview/E05.png,不读取真实位置、文件或录音。活动只到编辑或预览。,未写入或试播
+E06,输入、录音、试听及发送状态,reconstructed-candidate,候选 · 合成内容,E06 Listen Playing DiscardAudio VoiceNote,Preview/E06.png,不读取真实位置、文件或录音。活动只到编辑或预览。,未写入或试播
+E07,未授权 · 请求位置权限,reconstructed-candidate,候选 · 合成内容,E07 LocWait LocDenied,Preview/E07.png,不读取真实位置、文件或录音。活动只到编辑或预览。,未写入或试播
+E08,真实装置定位 · 发送,reconstructed-candidate,候选 · 合成内容,E08,Preview/E08.png,不读取真实位置、文件或录音。活动只到编辑或预览。,未写入或试播
+E09,网络推估 · 不冒充精确定位,reconstructed-candidate,候选 · 合成内容,E09,Preview/E09.png,仅网络推估，未允许伪装装置定位。,未写入或试播
+E10,实时位置 · 距离及停止共享,reconstructed-candidate,候选 · 合成内容,E10 LocEnd,Preview/E10.png,不读取真实位置、文件或录音。活动只到编辑或预览。,未写入或试播
+E11,位置消息 · 单次与实时,reconstructed-candidate,候选 · 合成内容,E11,Preview/E11.png,不读取真实位置、文件或录音。活动只到编辑或预览。,未写入或试播
+F01,私人语音 · 顶部仅时间与操作,retained-direction,候选 · 媒体,F01 Ring CallMute Away Ended,Preview/F01.png,离散画面，未连接设备。未穷举多次跨群、切换状态和回调顺序。,未写入或试播
+F02,私人视频 · 主内容区内,reconstructed-candidate,候选 · 媒体,F02,Preview/F02.png,离散画面，未连接设备。未穷举多次跨群、切换状态和回调顺序。,未写入或试播
+F03,私人通话条 · 生命周期,reconstructed-candidate,候选 · 媒体,F03,Preview/F03.png,离散画面，未连接设备。未穷举多次跨群、切换状态和回调顺序。,未写入或试播
+F04,Group 纯语音会议,reconstructed-candidate,候选 · 媒体,F04 Muted Reconnect F05 MeetSettings,Preview/F04.png,离散画面，未连接设备。未穷举多次跨群、切换状态和回调顺序。,未写入或试播
+F05,Group 语音 + 文字交流,reconstructed-candidate,候选 · 媒体,F05,Preview/F05.png,离散画面，未连接设备。未穷举多次跨群、切换状态和回调顺序。,未写入或试播
+F06,Group 视频 · 摄像头开/关组合,reconstructed-candidate,候选 · 媒体,F06,Preview/F06.png,离散画面，未连接设备。未穷举多次跨群、切换状态和回调顺序。,未写入或试播
+F07,屏幕共享 · 参与者可见,retained-direction,候选 · 媒体,F07 ShareAsk Sharing,Preview/F07.png,离散画面，未连接设备。未穷举多次跨群、切换状态和回调顺序。,未写入或试播
+F08,屏幕共享 · 隐藏参与者,retained-direction,候选 · 媒体,F08,Preview/F08.png,离散画面，未连接设备。未穷举多次跨群、切换状态和回调顺序。,未写入或试播
+F09,会议中浏览其他 Channel,retained-direction,候选 · 媒体,F09 MeetHome MeetStudio,Preview/F09.png,离散画面，未连接设备。未穷举多次跨群、切换状态和回调顺序。,未写入或试播
+F10,会议中切回私人聊天,retained-direction,候选 · 媒体,F10,Preview/F10.png,离散画面，未连接设备。未穷举多次跨群、切换状态和回调顺序。,未写入或试播
+F11,折叠会议所属 Space 后仍可返回,reconstructed-candidate,候选 · 媒体,F11,Preview/F11.png,离散画面，未连接设备。未穷举多次跨群、切换状态和回调顺序。,未写入或试播
+F12,单一活动通话 · 切换确认,gap-wireframe,候选 · 媒体,F12,Preview/F12.png,已画切换确认。当前通话在任意嵌套导航中的持续性未实现。,未写入或试播
+G01,头像状态 · 最新修正汇总,retained-direction,组件与关键帧,G01,Preview/G01.png,非实时音量或网络。减弱动效只在指定样本呈现。,未写入或试播
+G02,正圆声波 · 四个关键帧,retained-direction,组件与关键帧,G02 Wave0 Wave1 Wave2 Wave3,Preview/G02.png,非实时音量或网络。减弱动效只在指定样本呈现。,未写入或试播
+G03,麦克风内部按比例填充,retained-direction,组件与关键帧,G03,Preview/G03.png,非实时音量或网络。减弱动效只在指定样本呈现。,未写入或试播
+G04,网络状态覆盖麦克风,retained-direction,组件与关键帧,G04 G03 G01,Preview/G04.png,非实时音量或网络。减弱动效只在指定样本呈现。,未写入或试播
+G05,设置齿轮 · 六个交互状态,reconstructed-candidate,组件与关键帧,G05,Preview/G05.png,常用图示有九态。并非所有控件均已绑定所有状态。,未写入或试播
+G06,＋展开与关闭 · 关键帧,reconstructed-candidate,组件与关键帧,G06 ButtonMotion,Preview/G06.png,非实时音量或网络。减弱动效只在指定样本呈现。,未写入或试播
+G07,媒体控件 · 状态变化,reconstructed-candidate,组件与关键帧,G07 MediaToggle,Preview/G07.png,非实时音量或网络。减弱动效只在指定样本呈现。,未写入或试播
+H01,设置 · 消息操作与记录,reconstructed-candidate,部分 · 设置与安全,H01 RecordTime RecordPeers RecordEdit Unsaved Reset,Preview/H01.png,详见状态映射。无真实授权、持久化或后端执行。,未写入或试播
+H02,设置 · 外观与主题预览,gap-wireframe,部分 · 设置与安全,H02 AppearanceDark AppearanceContrast MeetSettings MobilePrefs,Preview/H02.png,详见状态映射。无真实授权、持久化或后端执行。,未写入或试播
+H03,设置 · 音频与视频设备,gap-wireframe,部分 · 设置与安全,H03,Preview/H03.png,详见状态映射。无真实授权、持久化或后端执行。,未写入或试播
+H04,Group 设置 · 独立治理,gap-wireframe,部分 · 设置与安全,H04 Roles Spaces GroupMembers OrgManage,Preview/H04.png,详见状态映射。无真实授权、持久化或后端执行。,未写入或试播
+H05,Channel 设置 · 独立有效权限,gap-wireframe,部分 · 设置与安全,H05 ChannelInfo ChannelNotify NotifyEdit NotifyCancel NotifySaved NotifyFailure ChWriteLost DesignRead,Preview/H05.png,详见状态映射。无真实授权、持久化或后端执行。,未写入或试播
+H06,半公开 Channel · 同意前,gap-wireframe,部分 · 设置与安全,H06 Consent ConsentWait ConsentExpired ConsentError SafeLeave PurgeError,Preview/H06.png,详见状态映射。无真实授权、持久化或后端执行。,未写入或试播
+H07,半公开 Channel · 同意后,gap-wireframe,部分 · 设置与安全,H07 ReviewACK DraftACK PublicDraft,Preview/H07.png,关详情返回已确认页面。另有保留草稿样本，未运行真实失效时序。,未写入或试播
+H08,Security · 四项独立信任事实,gap-wireframe,部分 · 设置与安全,H08 Release TLS L0 Rollback SecurityDark,Preview/H08.png,详见状态映射。无真实授权、持久化或后端执行。,未写入或试播
+H09,Security · 设备与撤销/擦除,gap-wireframe,部分 · 设置与安全,H09 Revoke RevokeWait RevokeUnknown Wipe WipeUnknown,Preview/H09.png,详见状态映射。无真实授权、持久化或后端执行。,未写入或试播
+I01,窄屏 Web · 单栏通信,gap-wireframe,部分 · 自适应样本,I01 MobileList MobilePrefs MobileSearch MobileRoom MobileFile MobileAccess MobileRisk Phone430 Narrow Zoom,Preview/I01.png,按尺寸绘制，不具备浏览器响应式测试结论。,未写入或试播
+I02,R21 最新候选 · 消息间距与频道密度,reconstructed-candidate,部分 · 自适应样本,I02 Multi Long,Preview/I02.png,间距按消息类型设置，未实现响应式排版引擎。,未写入或试播

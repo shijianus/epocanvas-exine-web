@@ -1,0 +1,1060 @@
+import React, { useState, useRef, useEffect } from 'react';
+import {
+  u,
+  p,
+  s,
+  x,
+  client,
+  get,
+  who,
+  me,
+  L,
+  time,
+  stamp,
+  status,
+  colors,
+  set,
+  settings,
+  go,
+  jump,
+  profile,
+  submit,
+  pref,
+  dialog,
+  input,
+  ask,
+  back,
+  close,
+  toast,
+  menu,
+  error,
+  Avatar,
+  I,
+  B,
+  Row,
+  Select,
+  Toggle,
+} from './ui';
+import { Dock, call, Video } from './calls';
+import { Governance } from './governance';
+import { Security } from './security';
+import { media } from './messages';
+const sections = {
+  info: ['user-round', '帳號與個人資料|Account & profile'],
+  contacts: ['contact', '聯絡人與申請|Contacts'],
+  privacy: ['eye', '隱私與例外|Privacy'],
+  security: ['lock-keyhole', '安全與裝置|Security & devices'],
+  chat: ['message-square', '聊天與輸入|Chats & typing'],
+  record: ['history', '訊息操作與記錄|Message actions'],
+  notice: ['bell', '通知|Notifications'],
+  audio: ['mic', '音訊與視訊|Audio & video'],
+  appearance: ['palette', '外觀|Appearance'],
+  language: ['languages', '語言與無障礙|Language & access'],
+  storage: ['download', '儲存與下載|Storage'],
+  connection: ['plug-zap', '連線|Connection'],
+  about: ['info', '關於|About'],
+  members: ['users-round', '成員|Members'],
+  spaces: ['space', '空間與頻道|Spaces & channels'],
+  roles: ['contact-round', '角色|Roles'],
+  rights: ['sliders-horizontal', '權限與例外|Permissions'],
+  invite: ['link', '邀請與審核|Invitations'],
+  audit: ['scroll-text', '操作記錄|Activity log'],
+  shared: ['images', '共享內容|Shared content'],
+  policy: ['server-cog', '安全與審核|Moderation'],
+  apps: ['blocks', '應用與指令|Apps & commands'],
+  exit: ['log-out', '退出|Leave'],
+};
+const types = {
+  self: '個人設定|Personal settings',
+  chat: '私聊設定|Chat settings',
+  group: '組織設定|Group settings',
+  room: '房間設定|Room settings',
+  channel: '頻道設定|Channel settings',
+};
+function openProfile(a) {
+  set({ stage: 'home', profile: a.id, mobile: 'body' });
+}
+function shared(a) {
+  const list = a?.messages.filter((m) => m.url || m.type === 'link') || [];
+  return list.length ? (
+    list.map((m) => (
+      <Row
+        l={m.text}
+        n={m.type === 'photo' ? 'image' : m.url ? 'file' : 'link'}
+        key={m.id}
+        end={time(m.time)}
+        on={() => {
+          go(a.id, m.id, true);
+          if (m.url) media(m);
+        }}
+      />
+    ))
+  ) : (
+    <p>{L('尚無共享檔案或連結|No shared files or links')}</p>
+  );
+}
+function editSelf() {
+  dialog(
+    '編輯個人資料|Edit profile',
+    <>
+      {input('姓名|Name', 'name', me.name)}
+      {input('簡介|Bio', 'bio', me.bio, { required: false })}
+      {input('狀態 Emoji|Status emoji', 'emoji', me.emoji, {
+        required: false,
+        maxLength: 8,
+      })}
+    </>,
+    '儲存|Save',
+    (d) => {
+      if (!d.name.trim()) {
+        toast('請填寫姓名|Name required');
+        return false;
+      }
+      return submit('profile', d);
+    },
+  );
+}
+function relation(a) {
+  const k = 'friend:' + a.id,
+    blocked = p['block:' + a.id],
+    friend = p[k] ?? (a.id === 'yuna' ? 'stranger' : 'yes');
+  return (
+    <>
+      <Row
+        l="私人備註|Private note"
+        end={p['note:' + a.id]}
+        on={() =>
+          dialog(
+            '私人備註|Private note',
+            input(
+              '只有你看得見|Only visible to you',
+              'note',
+              p['note:' + a.id],
+              { required: false },
+            ),
+            '儲存|Save',
+            (d) => pref({ ['note:' + a.id]: d.note }),
+          )
+        }
+      />
+      {!blocked && (
+        <Row
+          n="contact"
+          l={
+            friend === 'yes'
+              ? '移除聯絡人|Remove contact'
+              : friend === 'pending'
+                ? '取消申請|Cancel request'
+                : '送出聯絡人申請|Send contact request'
+          }
+          on={() =>
+            ask('聯絡人|Contact', a.name, () =>
+              pref({ [k]: friend === 'stranger' ? 'pending' : 'stranger' }),
+            )
+          }
+        />
+      )}
+      <Row
+        n="bell"
+        l="私聊設定|Chat settings"
+        on={() => settings(a.id, 'notice')}
+      />
+      <Row
+        n="user-round-minus"
+        danger
+        l={blocked ? '解除封鎖|Unblock' : '封鎖|Block'}
+        on={() =>
+          ask('聯絡人|Contact', a.name, () =>
+            pref({ ['block:' + a.id]: !blocked }),
+          )
+        }
+      />
+      <Row
+        n="circle-alert"
+        l="檢舉|Report"
+        on={() =>
+          dialog(
+            '檢舉|Report',
+            input('原因|Reason', 'reason'),
+            '送出|Submit',
+            (d) =>
+              submit('report', d, a.id).then(() =>
+                toast('已記錄於本機|Recorded locally'),
+              ),
+          )
+        }
+      />
+    </>
+  );
+}
+export function Profile() {
+  const [guest, preview] = useState(false),
+    self = u.profile === s.me,
+    a = self ? me : get(u.profile);
+  if (!a)
+    return (
+      <main className="body">
+        <button onClick={back}>{L('返回|Back')}</button>
+      </main>
+    );
+  const common = s.list.filter(
+    (v) => !v.group && v.kind !== 'chat' && v.members.includes(a.id),
+  );
+  return (
+    <main className="body">
+      <header>
+        <B n="arrow-left" l="返回|Back" on={back} />
+        <h3>{L(self ? '我的主頁|My profile' : '個人資料|Profile')}</h3>
+      </header>
+      <div className="page scroll">
+        <div className="identity">
+          <Avatar
+            a={
+              guest && p.ProfilePhoto !== 'everyone'
+                ? { name: a.name, kind: 'chat' }
+                : a
+            }
+            size={86}
+          />
+          <div>
+            <h2>
+              {a.name} {a.emoji}
+            </h2>
+            {(!guest || p.StatusTimestamp === 'everyone') && (
+              <small className="online">{status(a)}</small>
+            )}
+            {(!guest || p.About === 'everyone') && <p>{a.bio}</p>}
+          </div>
+        </div>
+        {self ? (
+          <>
+            <Toggle l="訪客視角|Visitor view" v={guest} on={preview} />
+            {!guest && (
+              <Row n="pencil" l="編輯個人資料|Edit profile" on={editSelf} />
+            )}
+          </>
+        ) : (
+          <>
+            <div className="line">
+              <button className="primary" onClick={() => go(a.id)}>
+                <I n="message-square" />
+                {L('訊息|Message')}
+              </button>
+              {!p['block:' + a.id] && (
+                <>
+                  <B n="phone" l="語音通話|Call" on={() => call(a)} />
+                  <B n="video" l="視訊|Video" on={() => call(a, true)} />
+                </>
+              )}
+            </div>
+            <h4>{L('共同空間|Shared spaces')}</h4>
+            {common.length
+              ? common.map((v) => (
+                  <Row
+                    key={v.id}
+                    l={v.name}
+                    n={v.kind === 'room' ? 'room' : 'blocks'}
+                    on={() => go(v.id)}
+                  />
+                ))
+              : L('沒有共同空間|No shared spaces')}
+            <h4>{L('共享檔案與連結|Shared files and links')}</h4>
+            {shared(a)}
+            <h4>{L('聯絡人|Contact')}</h4>
+            {relation(a)}
+          </>
+        )}
+      </div>
+    </main>
+  );
+}
+function Crop({ a, save }) {
+  const [url, src] = useState(''),
+    [zoom, Z] = useState(1),
+    [offset, O] = useState(0),
+    canvas = useRef(),
+    small = useRef();
+  useEffect(
+    () => () => {
+      if (url) URL.revokeObjectURL(url);
+    },
+    [url],
+  );
+  useEffect(() => {
+    if (!url) return;
+    const img = new Image();
+    img.onload = () => {
+      const n = Math.min(img.width, img.height) / zoom;
+      canvas.current
+        ?.getContext('2d')
+        .drawImage(
+          img,
+          ((img.width - n) * (offset + 1)) / 2,
+          (img.height - n) / 2,
+          n,
+          n,
+          0,
+          0,
+          128,
+          128,
+        );
+      if (canvas.current)
+        small.current?.getContext('2d').drawImage(canvas.current, 0, 0, 42, 42);
+    };
+    img.src = url;
+    return () => {
+      img.onload = null;
+    };
+  }, [url, zoom, offset]);
+  return (
+    <>
+      <div className="line">
+        {['room', 'images', 'leaf', 'sun', 'headphones', 'moon', 'star']
+          .filter((k) => k !== 'leaf')
+          .map((k) => (
+            <B key={k} n={k} l={k} on={() => save(k)} />
+          ))}
+      </div>
+      <input
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        onChange={(e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > 1500000)
+            return toast('請選擇小於 1.5 MB 的圖片|Use an image under 1.5 MB');
+          const img = new Image(),
+            v = URL.createObjectURL(f);
+          img.onload = () => src(v);
+          img.onerror = () => toast('圖片無法讀取|Invalid image');
+          img.src = v;
+        }}
+      />
+      {url && (
+        <>
+          <div className="identity">
+            <canvas
+              ref={canvas}
+              width="128"
+              height="128"
+              style={{ borderRadius: '50%' }}
+            />
+            <canvas
+              ref={small}
+              width="42"
+              height="42"
+              style={{
+                width: 42,
+                height: 42,
+                objectFit: 'cover',
+                borderRadius: '50%',
+              }}
+            />
+          </div>
+          <label className="field">
+            {L('縮放|Zoom')}
+            <input
+              type="range"
+              min="1"
+              max="3"
+              step=".1"
+              value={zoom}
+              onChange={(e) => Z(+e.target.value)}
+            />
+          </label>
+          <label className="field">
+            {L('水平位置|Position')}
+            <input
+              type="range"
+              min="-1"
+              max="1"
+              step=".02"
+              value={offset}
+              onChange={(e) => O(+e.target.value)}
+            />
+          </label>
+          <button
+            type="button"
+            className="primary"
+            onClick={() => save(canvas.current.toDataURL())}
+          >
+            {L('套用|Apply')}
+          </button>
+        </>
+      )}
+      <Row
+        l="重設|Reset"
+        n="rotate-ccw"
+        on={() => save(a.kind === 'room' ? 'room' : '')}
+      />
+    </>
+  );
+}
+function Preview({ name }) {
+  return (
+    <div className="preview" style={colors(name)}>
+      <div>
+        <Avatar a={me} size={24} />
+        <b>{me.name}</b>
+      </div>
+      <span>{L('河邊見！|By the river!')}</span>
+      <span>
+        {L('晚點見|See you')} <small>10:39</small>
+      </span>
+    </div>
+  );
+}
+function Devices() {
+  const [stream, S] = useState(null),
+    [list, D] = useState([]);
+  useEffect(() => {
+    navigator.mediaDevices?.enumerateDevices().then(D).catch(error);
+    return () => stream?.getTracks().forEach((t) => t.stop());
+  }, [stream]);
+  async function test(audio) {
+    try {
+      const k = audio ? 'audioinput' : 'videoinput';
+      S(
+        await navigator.mediaDevices.getUserMedia({
+          [audio ? 'audio' : 'video']: p[k]
+            ? { deviceId: { exact: p[k] } }
+            : true,
+        }),
+      );
+    } catch {
+      toast('未能取得裝置權限|Device access unavailable');
+    }
+  }
+  return (
+    <>
+      {['audioinput', 'videoinput', 'audiooutput'].map((k, i) => (
+        <Select
+          key={k}
+          l={['麥克風|Microphone', '攝影機|Camera', '喇叭|Speaker'][i]}
+          v={p[k] || ''}
+          opts={{
+            '': '系統預設|System default',
+            ...Object.fromEntries(
+              list
+                .filter((a) => a.kind === k && a.deviceId)
+                .map((a) => [a.deviceId, a.label]),
+            ),
+          }}
+          on={(v) => pref({ [k]: v })}
+        />
+      ))}
+      {stream ? (
+        <>
+          {stream.getVideoTracks().length ? (
+            <Video stream={stream} />
+          ) : (
+            <p>{stream.getAudioTracks()[0]?.label}</p>
+          )}
+          <button className="action" onClick={() => S(null)}>
+            {L('停止預覽|Stop preview')}
+          </button>
+        </>
+      ) : (
+        <>
+          <Row l="測試麥克風|Check microphone" n="mic" on={() => test(true)} />
+          <Row l="預覽攝影機|Preview camera" n="video" on={() => test(false)} />
+        </>
+      )}
+    </>
+  );
+}
+const privacy = [
+  'StatusTimestamp',
+  'ChatInvite',
+  'PhoneCall',
+  'PhoneP2P',
+  'Forwards',
+  'ProfilePhoto',
+  'PhoneNumber',
+  'AddedByPhone',
+  'VoiceMessages',
+  'About',
+  'Birthday',
+  'SavedMusic',
+];
+function Personal({ k, a }) {
+  const toggle = (key, l, sub) => (
+    <Toggle {...{ l, sub }} v={p[key]} on={(v) => pref({ [key]: v })} />
+  );
+  const size = (
+    <Row l="文字大小|Text size">
+      <input
+        aria-label="文字大小"
+        style={{ maxWidth: '46%' }}
+        type="range"
+        min="90"
+        max="200"
+        step="10"
+        value={p.size || 100}
+        onChange={(e) => pref({ size: +e.target.value })}
+      />
+      {p.size || 100}%
+    </Row>
+  );
+  if (k === 'contacts')
+    return (
+      <>
+        {s.list
+          .filter((a) => a.kind === 'chat')
+          .map((a) => (
+            <Row
+              key={a.id}
+              l={a.name}
+              sub={
+                p['block:' + a.id]
+                  ? '已封鎖|Blocked'
+                  : p['friend:' + a.id] === 'pending'
+                    ? '待回覆|Pending'
+                    : (p['friend:' + a.id] ||
+                          (a.id === 'yuna' ? 'stranger' : 'yes')) === 'yes'
+                      ? '聯絡人|Contact'
+                      : '非聯絡人|Not a contact'
+              }
+              on={() => openProfile(a)}
+            />
+          ))}
+      </>
+    );
+  if (k === 'privacy')
+    return (
+      <>
+        {privacy.map((key, i) => {
+          const l = [
+            '最後上線|Last seen',
+            '群組邀請|Invitations',
+            '來電|Calls',
+            '通話直連|Direct connections',
+            '轉寄來源|Forward attribution',
+            '個人相片|Profile picture',
+            '電話號碼|Phone number',
+            '透過號碼找到我|Find by phone',
+            '語音訊息|Voice messages',
+            '個人簡介|Bio',
+            '生日|Birthday',
+            '個人音樂|Music',
+          ][i];
+          return (
+            <section className="audience" key={key}>
+              <Select
+                l={l}
+                v={p[key] || 'contacts'}
+                opts={{
+                  everyone: '所有人|Everyone',
+                  contacts: '聯絡人|Contacts',
+                  nobody: '沒有人|Nobody',
+                }}
+                on={(v) => pref({ [key]: v })}
+              />
+              <button
+                className="accent"
+                onClick={() =>
+                  dialog(
+                    l,
+                    s.list
+                      .filter((x) => x.kind === 'chat')
+                      .map((x) => (
+                        <label key={x.id} className="row">
+                          {x.name}
+                          <select
+                            name={x.id}
+                            defaultValue={p['exceptions:' + key]?.[x.id] || ''}
+                          >
+                            <option value="">{L('預設|Default')}</option>
+                            <option value="yes">{L('一律允許|Allow')}</option>
+                            <option value="no">{L('一律禁止|Deny')}</option>
+                          </select>
+                        </label>
+                      )),
+                    '儲存|Save',
+                    (d) => pref({ ['exceptions:' + key]: d }),
+                  )
+                }
+              >
+                {L('例外名單|Exceptions')} ·{' '}
+                {
+                  Object.values(p['exceptions:' + key] || {}).filter(Boolean)
+                    .length
+                }
+              </button>
+            </section>
+          );
+        })}
+      </>
+    );
+  if (k === 'info')
+    return (
+      <>
+        <div className="identity">
+          <Avatar a={me} size={72} />
+          <div>
+            <h3>
+              {me.name} {me.emoji}
+            </h3>
+            <p>{me.bio}</p>
+          </div>
+        </div>
+        <Row
+          n="pencil"
+          l="編輯資料與狀態|Edit profile and status"
+          on={editSelf}
+        />
+        <Row
+          n="image"
+          l="變更個人頭像|Profile photo"
+          on={() =>
+            dialog(
+              '變更個人頭像|Profile photo',
+              <Crop
+                a={me}
+                save={(icon) =>
+                  submit('profile', {
+                    name: me.name,
+                    bio: me.bio,
+                    emoji: me.emoji,
+                    icon: icon || '',
+                  })
+                    .then(close)
+                    .catch(error)
+                }
+              />,
+            )
+          }
+        />
+        <Row
+          n="eye"
+          l="我的主頁與訪客視角|My profile and visitor view"
+          on={() => openProfile(me)}
+        />
+        <Row
+          n="lock-keyhole"
+          l="鎖定工作階段|Lock session"
+          on={() => client.owner.dispatch({ type: 'session-lock' })}
+        />
+        <Row
+          danger
+          n="log-out"
+          l="離開工作區|Exit workspace"
+          on={() =>
+            ask(
+              '離開工作區|Exit',
+              '通話將結束，保留已儲存的本機資料。|Calls end. Local data stays.',
+              () => location.reload(),
+            )
+          }
+        />
+      </>
+    );
+  if (k === 'appearance')
+    return (
+      <>
+        <h4>{L('色彩主題|Theme')}</h4>
+        <div className="themes">
+          {['Sound', 'Dusk', 'Contrast', 'System'].map((name, i) => (
+            <button
+              key={name}
+              aria-pressed={(p.theme || 'Sound') === name}
+              onClick={() => pref({ theme: name })}
+            >
+              <Preview name={name} />
+              {L(
+                [
+                  '淺色|Light',
+                  '深色|Dark',
+                  '高對比|Contrast',
+                  '跟隨系統|System',
+                ][i],
+              )}
+            </button>
+          ))}
+        </div>
+        <h4>{L('會話密度|Density')}</h4>
+        <div className="segment">
+          {['舒適|Comfortable', '緊湊|Compact'].map((l, i) => (
+            <button
+              className={!!p.tight === !!i ? 'selected' : ''}
+              key={l}
+              onClick={() => pref({ tight: !!i })}
+            >
+              {L(l)}
+            </button>
+          ))}
+        </div>
+        {size}
+        <Preview name={p.theme} />
+        {toggle('reduce', '減少動態效果|Reduce motion')}
+        <Row
+          l="還原外觀|Reset appearance"
+          on={() =>
+            ask(
+              '還原外觀|Reset appearance',
+              '其他設定不變。|Other preferences are preserved.',
+              () =>
+                pref({
+                  theme: 'Sound',
+                  size: 100,
+                  tight: false,
+                  reduce: false,
+                }),
+            )
+          }
+        />
+      </>
+    );
+  if (k === 'language')
+    return (
+      <>
+        <Select
+          l="語言|Language"
+          opts={{ 'zh-Hant': '繁體中文', en: 'English' }}
+          v={p.lang || 'zh-Hant'}
+          on={(lang) => pref({ lang })}
+        />
+        {size}
+        {toggle('reduce', '減少動態效果|Reduce motion')}
+      </>
+    );
+  if (k === 'security') return <Security />;
+  if (k === 'audio') return <Devices />;
+  if (k === 'record')
+    return (
+      <>
+        <Select
+          l="操作記錄|Message events"
+          v={p.record || 'plain'}
+          on={(record) => pref({ record })}
+          opts={{ plain: '精簡|Compact', icon: '圖示與文字|Icon & text' }}
+        />
+        <div className="bar">
+          {p.record === 'icon' && <I n="undo-2" />}14:20 {me.name}{' '}
+          {L('撤回了一條訊息|recalled a message')}
+        </div>
+        {toggle(
+          'notifyRemoval',
+          '刪除時預選同步記錄|Preselect sharing a deletion record',
+        )}
+      </>
+    );
+  if (k === 'chat')
+    return (
+      <>
+        {toggle(
+          'newline',
+          'Enter 換行|Enter adds a line',
+          'Ctrl / ⌘ + Enter 送出|Ctrl / ⌘ + Enter to send',
+        )}
+        {toggle('hidePictures', '收合圖片|Collapse pictures')}
+        <Row l="搜尋|Search" end="Ctrl / ⌘ + K" />
+        <Row l="訊息選單|Message menu" end="Shift + F10" />
+      </>
+    );
+  if (k === 'notice')
+    return (
+      <>
+        <Select
+          l="接收通知|Notifications"
+          v={p['notice:' + a.id] || 'all'}
+          on={(v) => pref({ ['notice:' + a.id]: v })}
+          opts={{
+            all: '所有訊息|All messages',
+            mentions: '只在提及我時|Mentions only',
+            none: '靜音|Muted',
+          }}
+        />
+        {toggle('hide:' + a.id, '隱藏預覽|Hide previews')}
+      </>
+    );
+  if (k === 'storage')
+    return (
+      <>
+        {toggle('hidePictures', '只顯示圖片名稱|Only show image names')}
+        <Row l="檔案下載|Downloads" end="手動確認|Manual" />
+        <Row
+          l="清除本機草稿|Clear local drafts"
+          danger
+          on={() =>
+            ask(
+              '清除草稿|Clear drafts',
+              '清除這個帳號所有對話的文字草稿。|Remove drafts from all your conversations.',
+              () =>
+                pref(
+                  Object.fromEntries(
+                    Object.keys(p)
+                      .filter((k) => k.startsWith('draft:'))
+                      .map((k) => [k, '']),
+                  ),
+                ),
+            )
+          }
+        />
+      </>
+    );
+  if (k === 'connection')
+    return (
+      <>
+        <Row
+          n="wifi"
+          l="目前連線|Connection"
+          end={s.online ? '本機工作階段|Local session' : '離線|Offline'}
+        />
+        <Row
+          n="refresh-cw"
+          l="重新檢查|Check again"
+          on={() =>
+            toast(
+              client.snapshot().online
+                ? '本機可用|Available locally'
+                : '目前離線|Offline',
+            )
+          }
+        />
+      </>
+    );
+  return (
+    <>
+      <h3>EpoCanvas Web</h3>
+      <p>
+        {L(
+          '本機隔離環境 · 無正式發行資格|Isolated local session · Not qualified for release',
+        )}
+      </p>
+      <Row
+        n="info"
+        l="圖示授權|Icon licenses"
+        on={() => dialog('Lucide', <p>{license}</p>)}
+      />
+    </>
+  );
+}
+import license from './icons/LICENSE-Lucide.txt?raw';
+
+export function Settings() {
+  const self = u.scopeKey === 'self',
+    a = self ? me : get(u.scopeKey),
+    kind = self ? 'self' : a?.kind,
+    k = u.section,
+    sc = L(types[kind]);
+  const nav = (section) => {
+    const fn = () => set({ section, mobile: 'body' });
+    if (u.guard) u.guard(fn);
+    else fn();
+  };
+  const exit = () => {
+    if (u.guard) return u.guard();
+    set({ stage: 'home', mobile: u.prior });
+  };
+  if (!a) return <button onClick={exit}>{L('返回|Back')}</button>;
+  const cats = self
+    ? Object.keys(sections).slice(0, 13)
+    : kind === 'chat'
+      ? ['info', 'notice', 'shared']
+      : [
+          'info',
+          'members',
+          ...(a.admin
+            ? [
+                'roles',
+                'rights',
+                'invite',
+                ...(kind === 'group' ? ['spaces'] : ['policy']),
+                'apps',
+                'audit',
+              ]
+            : ['rights']),
+          ...(kind === 'group' ? [] : ['shared']),
+          'notice',
+          'exit',
+        ];
+  function details() {
+    if (k === 'notice' || self) return <Personal k={k} a={a} />;
+    if (k === 'shared') return shared(a);
+    if (k === 'exit')
+      return (
+        <>
+          <p>
+            {L(
+              '離開後將無法存取此處的內容。唯一管理員需先移交管理權。|Access will end. Sole owners must transfer authority first.',
+            )}
+          </p>
+          <button
+            className="red"
+            onClick={() =>
+              ask(
+                '確認退出|Leave',
+                a.name,
+                async () => {
+                  await submit('leave', {}, a.id);
+                  go(s.list[0]?.id);
+                },
+                '退出|Leave',
+                true,
+              )
+            }
+          >
+            {L('退出|Leave')}
+          </button>
+        </>
+      );
+    if (k === 'info')
+      return (
+        <>
+          <div className="identity">
+            <Avatar a={a} size={70} />
+            <div>
+              <h3>{a.name}</h3>
+              <p>{a.bio}</p>
+            </div>
+          </div>
+          {a.kind === 'chat' ? (
+            relation(a)
+          ) : (
+            <>
+              {a.admin && (
+                <Row
+                  n="pencil"
+                  l="修改資料|Edit details"
+                  on={() =>
+                    dialog(
+                      sc,
+                      <>
+                        {input('名稱|Name', 'name', a.name)}
+                        {input('簡介|Description', 'bio', a.bio, {
+                          required: false,
+                        })}
+                      </>,
+                      '儲存|Save',
+                      (d) => submit('rename', d, a.id, a.version),
+                    )
+                  }
+                />
+              )}
+              {a.canIcon && (
+                <Row
+                  n="image"
+                  l="自訂圖示|Customize icon"
+                  on={() =>
+                    dialog(
+                      '自訂圖示|Customize icon',
+                      <Crop
+                        a={a}
+                        save={(icon) =>
+                          submit('icon', { icon }, a.id, a.version)
+                            .then(close)
+                            .catch(error)
+                        }
+                      />,
+                    )
+                  }
+                />
+              )}
+              <Row
+                n="users-round"
+                l="成員|Members"
+                end={String(a.members.length)}
+                on={() => nav('members')}
+              />
+              <Row
+                n="sliders-horizontal"
+                l="目前權限|My permissions"
+                end={a.admin ? '管理員|Administrator' : '成員|Member'}
+                on={() => nav('rights')}
+              />
+              {a.kind === 'group' ? (
+                <p>
+                  {L(
+                    '組織角色不授予頻道閱讀權。|Group roles do not grant channel access.',
+                  )}
+                </p>
+              ) : (
+                <Row
+                  n="lock-keyhole"
+                  l="內容模式|Content mode"
+                  end={a.semi ? '伺服器可讀|Server readable' : '限成員|Members'}
+                />
+              )}
+            </>
+          )}
+        </>
+      );
+    return <Governance k={k} nav={nav} a={a} />;
+  }
+  return (
+    <>
+      <aside className="settings">
+        <header>
+          <B n="arrow-left" l="返回|Back" on={exit} />
+          <h3>{sc}</h3>
+        </header>
+        <div className="line idbox">
+          <Avatar a={a} />
+          <div className="cut">
+            <b>{a.name}</b>
+            <small>{a.group ? get(a.group)?.name : self ? 'Web' : sc}</small>
+          </div>
+        </div>
+        <div className="scroll flex">
+          {cats.map((v) => (
+            <button
+              key={v}
+              className={
+                'row ' +
+                (v === k ? 'selected' : '') +
+                (v === 'exit' ? ' danger' : '')
+              }
+              onClick={() => nav(v)}
+            >
+              <I n={sections[v][0]} z={18} />
+              {v === 'info' && !self
+                ? L('基本資料|Details')
+                : L(sections[v][1])}
+            </button>
+          ))}
+        </div>
+        <Dock settings />
+      </aside>
+      <main className="preferences">
+        <header>
+          <B
+            c="mobile"
+            n="arrow-left"
+            l="返回|Back"
+            on={() =>
+              u.guard
+                ? u.guard(() => set({ mobile: 'nav' }))
+                : set({ mobile: 'nav' })
+            }
+          />
+          <span className="flex">
+            {a.group ? get(a.group)?.name + ' / ' : ''}
+            {a.name} · {sc}
+          </span>
+          {u.call && (
+            <button
+              className="mobile"
+              onClick={() => {
+                exit();
+              }}
+            >
+              {L('通話|Call')}
+            </button>
+          )}
+          <B n="x" l="關閉設定|Close settings" on={exit} />
+        </header>
+        <section className="scroll flex" key={k}>
+          <div className="page">
+            <h2>
+              {!self && k === 'info'
+                ? L('基本資料|Details')
+                : L(sections[k][1])}
+            </h2>
+            {details()}
+          </div>
+        </section>
+      </main>
+    </>
+  );
+}

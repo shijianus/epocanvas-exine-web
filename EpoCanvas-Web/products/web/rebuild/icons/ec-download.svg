@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="ec-icon-download-title ec-icon-download-desc" focusable="false">
+<title id="ec-icon-download-title">下載附件 / Download attachment</title>
+<desc id="ec-icon-download-desc">圖標含義由相鄰狀態文字與當前授權結果共同決定；顏色或圖形不能單獨證明操作完成。</desc>
+<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></g>
+</svg>

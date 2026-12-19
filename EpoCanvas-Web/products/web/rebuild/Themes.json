@@ -1,0 +1,1017 @@
+{
+  "words": [
+    "paper",
+    "sidebar",
+    "rail",
+    "ink",
+    "sub",
+    "faint",
+    "line",
+    "accent",
+    "sel",
+    "hover",
+    "in",
+    "out",
+    "inverse",
+    "field",
+    "live",
+    "stage"
+  ],
+  "palette": {
+    "Sound": [
+      "FFFFFF",
+      "F3F5F8",
+      "E6ECF2",
+      "172736",
+      "546579",
+      "607083",
+      "D6DFE7",
+      "155B7E",
+      "D5E7F3",
+      "E6ECF2",
+      "F0F3F6",
+      "DCEFFD",
+      "FFFFFF",
+      "F4F6F8",
+      "087663",
+      "142839"
+    ],
+    "Dusk": [
+      "141A22",
+      "1B232D",
+      "121820",
+      "F3F6FB",
+      "B3C2D0",
+      "A2B4C6",
+      "354452",
+      "8ECDF8",
+      "254464",
+      "263545",
+      "24303F",
+      "193E58",
+      "0E2030",
+      "232E3B",
+      "7AD6BA",
+      "0D1219"
+    ],
+    "Contrast": [
+      "000000",
+      "090909",
+      "000000",
+      "FFFFFF",
+      "F3F3F3",
+      "D7D7D7",
+      "FFFFFF",
+      "FFE572",
+      "13396A",
+      "363636",
+      "272727",
+      "063672",
+      "000000",
+      "191919",
+      "8AF4D2",
+      "080808"
+    ],
+    "Juniper": [
+      "FFFEFB",
+      "F4F3EE",
+      "EAE8DF",
+      "262C29",
+      "5D645F",
+      "626960",
+      "DEDED4",
+      "236557",
+      "DDECE5",
+      "E9EBE4",
+      "F0F1EE",
+      "DAEDE7",
+      "FFFFFF",
+      "F5F5F0",
+      "17694C",
+      "182D28"
+    ],
+    "r29": [
+      "FFFFFF",
+      "F7F6F2",
+      "EEF2ED",
+      "172522",
+      "53625D",
+      "53625D",
+      "D8DFD9",
+      "166A5B",
+      "D8DFD9",
+      "EEF2ED",
+      "EEF2ED",
+      "E6F3EB",
+      "FFFFFF",
+      "F7F6F2",
+      "12624D",
+      "172522"
+    ]
+  },
+  "stable": {
+    "danger": "9B2D2D",
+    "bad": "FDECEC",
+    "warn": "7A4A00",
+    "warning": "FFF0D0",
+    "wait": "6F5005",
+    "waiting": "FFF4D6",
+    "private": "12624D",
+    "secure": "E6F3EB",
+    "channel": "244F9A",
+    "encrypted": "EAF0FF",
+    "focus": "245D9E",
+    "white": "FFFFFF",
+    "coal": "142331"
+  },
+  "modes": {
+    "Sound": "1663086148:8",
+    "Dusk": "1663086148:11",
+    "Contrast": "1663086148:12",
+    "Juniper": "1663086148:13",
+    "r29": "1663086148:14"
+  },
+  "vars": {
+    "paper": {
+      "id": "1663086148:15",
+      "name": "UI/paper",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:16"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:17"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:18"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:19"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:16"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "sidebar": {
+      "id": "1663086148:20",
+      "name": "UI/sidebar",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:21"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:22"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:23"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:24"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:25"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "rail": {
+      "id": "1663086148:26",
+      "name": "UI/rail",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:27"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:28"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:18"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:29"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:30"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "ink": {
+      "id": "1663086148:31",
+      "name": "UI/ink",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:32"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:33"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:16"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:34"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:35"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "sub": {
+      "id": "1663086148:36",
+      "name": "UI/sub",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:37"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:38"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:39"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:40"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:41"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "faint": {
+      "id": "1663086148:42",
+      "name": "UI/faint",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:43"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:44"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:45"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:46"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:41"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "line": {
+      "id": "1663086148:47",
+      "name": "UI/line",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:48"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:49"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:16"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:50"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:51"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "accent": {
+      "id": "1663086148:52",
+      "name": "UI/accent",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:53"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:54"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:55"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:56"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:57"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "sel": {
+      "id": "1663086148:58",
+      "name": "UI/sel",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:59"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:60"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:61"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:62"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:51"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "hover": {
+      "id": "1663086148:63",
+      "name": "UI/hover",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:27"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:64"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:65"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:66"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:30"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "in": {
+      "id": "1663086148:67",
+      "name": "UI/in",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:68"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:69"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:70"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:71"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:30"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "out": {
+      "id": "1663086148:72",
+      "name": "UI/out",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:73"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:74"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:75"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:76"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:77"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "inverse": {
+      "id": "1663086148:78",
+      "name": "UI/inverse",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:16"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:79"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:18"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:16"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:16"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "field": {
+      "id": "1663086148:80",
+      "name": "UI/field",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:81"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:82"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:83"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:84"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:25"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "live": {
+      "id": "1663086148:85",
+      "name": "UI/live",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:86"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:87"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:88"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:89"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:90"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "stage": {
+      "id": "1663086148:91",
+      "name": "UI/stage",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:92"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:93"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:94"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:95"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:35"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "danger": {
+      "id": "1663086148:96",
+      "name": "Fixed/danger",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:97"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:97"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:97"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:97"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:97"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "bad": {
+      "id": "1663086148:98",
+      "name": "Fixed/bad",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:99"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:99"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:99"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:99"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:99"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "warn": {
+      "id": "1663086148:100",
+      "name": "Fixed/warn",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:101"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:101"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:101"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:101"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:101"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "warning": {
+      "id": "1663086148:102",
+      "name": "Fixed/warning",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:103"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:103"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:103"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:103"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:103"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "wait": {
+      "id": "1663086148:104",
+      "name": "Fixed/wait",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:105"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:105"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:105"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:105"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:105"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "waiting": {
+      "id": "1663086148:106",
+      "name": "Fixed/waiting",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:107"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:107"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:107"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:107"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:107"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "private": {
+      "id": "1663086148:108",
+      "name": "Fixed/private",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:90"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:90"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:90"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:90"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:90"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "secure": {
+      "id": "1663086148:109",
+      "name": "Fixed/secure",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:77"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:77"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:77"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:77"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:77"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "channel": {
+      "id": "1663086148:110",
+      "name": "Fixed/channel",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:111"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:111"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:111"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:111"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:111"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "encrypted": {
+      "id": "1663086148:112",
+      "name": "Fixed/encrypted",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:113"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:113"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:113"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:113"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:113"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "focus": {
+      "id": "1663086148:114",
+      "name": "Fixed/focus",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:115"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:115"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:115"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:115"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:115"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "white": {
+      "id": "1663086148:116",
+      "name": "Fixed/white",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:16"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:16"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:16"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:16"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:16"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "coal": {
+      "id": "1663086148:117",
+      "name": "Fixed/coal",
+      "type": "COLOR",
+      "collectionId": "1663086148:7",
+      "valuesByMode": {
+        "1663086148:8": {
+          "aliasId": "1663086148:118"
+        },
+        "1663086148:11": {
+          "aliasId": "1663086148:118"
+        },
+        "1663086148:12": {
+          "aliasId": "1663086148:118"
+        },
+        "1663086148:13": {
+          "aliasId": "1663086148:118"
+        },
+        "1663086148:14": {
+          "aliasId": "1663086148:118"
+        }
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    }
+  },
+  "units": {
+    "Spacing/unit": {
+      "id": "1663086148:119",
+      "name": "Spacing/unit",
+      "type": "FLOAT",
+      "collectionId": "1663086148:9",
+      "valuesByMode": {
+        "1663086148:10": 4
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "Spacing/group": {
+      "id": "1663086148:120",
+      "name": "Spacing/group",
+      "type": "FLOAT",
+      "collectionId": "1663086148:9",
+      "valuesByMode": {
+        "1663086148:10": 16
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "Spacing/period": {
+      "id": "1663086148:121",
+      "name": "Spacing/period",
+      "type": "FLOAT",
+      "collectionId": "1663086148:9",
+      "valuesByMode": {
+        "1663086148:10": 24
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "Control/target": {
+      "id": "1663086148:122",
+      "name": "Control/target",
+      "type": "FLOAT",
+      "collectionId": "1663086148:9",
+      "valuesByMode": {
+        "1663086148:10": 44
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "Control/glyph": {
+      "id": "1663086148:123",
+      "name": "Control/glyph",
+      "type": "FLOAT",
+      "collectionId": "1663086148:9",
+      "valuesByMode": {
+        "1663086148:10": 20
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "Control/focus": {
+      "id": "1663086148:124",
+      "name": "Control/focus",
+      "type": "FLOAT",
+      "collectionId": "1663086148:9",
+      "valuesByMode": {
+        "1663086148:10": 2
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "Surface/bubble": {
+      "id": "1663086148:125",
+      "name": "Surface/bubble",
+      "type": "FLOAT",
+      "collectionId": "1663086148:9",
+      "valuesByMode": {
+        "1663086148:10": 13
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "Surface/row": {
+      "id": "1663086148:126",
+      "name": "Surface/row",
+      "type": "FLOAT",
+      "collectionId": "1663086148:9",
+      "valuesByMode": {
+        "1663086148:10": 9
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "Account/height": {
+      "id": "1663086148:127",
+      "name": "Account/height",
+      "type": "FLOAT",
+      "collectionId": "1663086148:9",
+      "valuesByMode": {
+        "1663086148:10": 64
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "Text/body": {
+      "id": "1663086148:128",
+      "name": "Text/body",
+      "type": "FLOAT",
+      "collectionId": "1663086148:9",
+      "valuesByMode": {
+        "1663086148:10": 16
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "Text/meta": {
+      "id": "1663086148:129",
+      "name": "Text/meta",
+      "type": "FLOAT",
+      "collectionId": "1663086148:9",
+      "valuesByMode": {
+        "1663086148:10": 12
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "Motion/hover": {
+      "id": "1663086148:130",
+      "name": "Motion/hover",
+      "type": "FLOAT",
+      "collectionId": "1663086148:9",
+      "valuesByMode": {
+        "1663086148:10": 100
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "Motion/surface": {
+      "id": "1663086148:131",
+      "name": "Motion/surface",
+      "type": "FLOAT",
+      "collectionId": "1663086148:9",
+      "valuesByMode": {
+        "1663086148:10": 160
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    },
+    "Motion/shift": {
+      "id": "1663086148:132",
+      "name": "Motion/shift",
+      "type": "FLOAT",
+      "collectionId": "1663086148:9",
+      "valuesByMode": {
+        "1663086148:10": 220
+      },
+      "description": "",
+      "hiddenFromPublishing": false
+    }
+  }
+}

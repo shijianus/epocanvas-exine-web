@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "EpoCanvas V8 Experience Lab — TEST ONLY",
+  "version": "1.1.0",
+  "identifier": "com.epocanvas.v8-experience-lab",
+  "build": {
+    "beforeDevCommand": "npm run build",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'",
+      "dangerousDisableAssetCspModification": false,
+      "capabilities": ["main-readonly-status"],
+      "assetProtocol": { "enable": false, "scope": [] }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "shortDescription": "ECCP V8 interactive UI demonstration, TEST ONLY",
+    "longDescription": "Synthetic data and MockCore only. No actual ECCP keys, production login, encryption or protected storage. Windows native security hooks require real-machine qualification.",
+    "windows": {
+      "webviewInstallMode": { "type": "offlineInstaller" },
+      "nsis": { "installMode": "currentUser", "displayLanguageSelector": true, "languages": ["English", "TradChinese"] }
+    }
+  }
+}

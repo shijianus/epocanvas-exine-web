@@ -1,0 +1,50 @@
+{
+  "name": "epocanvas-v8-full",
+  "private": true,
+  "version": "2.2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "npm run build && npm start",
+    "build": "node scripts/rebuild.mjs build",
+    "preview": "npm start",
+    "typecheck": "tsc -b",
+    "test": "vitest run --maxWorkers=3 --testTimeout=20000",
+    "test:watch": "vitest",
+    "test:contracts": "vitest run tests/protocol.test.ts",
+    "generate": "node scripts/generate-contracts.mjs",
+    "check:security": "node scripts/security-check.mjs",
+    "check": "npm run typecheck && npm run check:security && npm test",
+    "test:e2e": "playwright test consent-review-r2 --workers=1 && npm run verify:web",
+    "check:design": "node scripts/check-design-tokens.mjs evidence/d04/frozen.json && node scripts/audit-folio.mjs",
+    "build:runtime": "vite build --config demo-runtime/vite.runtime.config.ts",
+    "runtime:test": "node build/runtime/test-server.mjs",
+    "build:web": "vite build --config products/web/vite.config.ts",
+    "start": "node scripts/rebuild.mjs serve",
+    "verify:web": "node scripts/verify-web.mjs",
+    "verify:d04": "node scripts/review-d04.mjs",
+    "verify:tasks": "node docs/web-review/review.cjs",
+    "verify:sizes": "node docs/interaction-review/review.mjs evidence/sizes",
+    "baseline:build": "npm run build:web && npm run build:runtime",
+    "baseline:start": "node scripts/start-web.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "vite": "8.3.8",
+    "@vitejs/plugin-react": "6.3.1",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
+    "vitest": "5.1.2",
+    "ajv": "8.18.0",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.10.1"
+  }
+}

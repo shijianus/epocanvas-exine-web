@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="ec-mihr-recovery-title ec-mihr-recovery-desc" focusable="false">
+<title id="ec-mihr-recovery-title">Managed identity recovery</title>
+<desc id="ec-mihr-recovery-desc">獨立的鑰匙與組織圖形；每次使用必須並列展示當前四種封閉狀態之一及該狀態完整無障礙標籤，不得與 SHBF、TCR 或信任盾牌混用。</desc>
+<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21h9V5l-9-3v8M16 7h1m-1 4h1m-1 4h1M16 21v-3"/><circle cx="6.5" cy="13.5" r="3.5"/><path d="M6.5 17v5m0-2H10"/></g>
+</svg>

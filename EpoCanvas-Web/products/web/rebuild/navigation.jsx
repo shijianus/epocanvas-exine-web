@@ -1,0 +1,688 @@
+import React, { useEffect, useState, useRef, useLayoutEffect } from 'react';
+import {
+  client,
+  s,
+  u,
+  p,
+  x,
+  me,
+  who,
+  get,
+  set,
+  L,
+  Avatar,
+  I,
+  B,
+  Row,
+  menu,
+  dialog,
+  input,
+  ask,
+  pref,
+  go,
+  back,
+  search,
+  clearQuery,
+  profile,
+  settings,
+  submit,
+  status,
+  time,
+  up,
+  close,
+  toast,
+  error,
+} from './ui';
+import { canSee } from './port';
+import { Dock } from './calls';
+const scopes = {
+  '': '全部|All',
+  chat: '私聊|Chats',
+  room: 'Room',
+  group: 'Group',
+  space: 'Space',
+  channel: 'Channel',
+};
+const kinds = {
+  '': '所有內容|All content',
+  text: '文字|Text',
+  photo: '圖片|Images',
+  movie: '影片|Video',
+  file: '檔案|Files',
+  link: '連結|Links',
+  music: '音樂|Music',
+  audio: '語音|Voice',
+  gif: '動圖|GIF',
+  location: '位置|Place',
+  poll: '投票|Poll',
+  relay: '接龍|List',
+};
+export function path(a) {
+  return [get(a.group)?.name, a.space, a.name].filter(Boolean).join(' / ');
+}
+export function openObject(a) {
+  if (a.kind === 'group') {
+    if (!x?.group && x?.kind !== 'group') u.beforeGroup = u.current;
+    go(get(u.last[a.id])?.id || a.id);
+    u.mobile = 'nav';
+  } else go(a.id);
+}
+function newItem() {
+  const create = (kind, l) =>
+    dialog(l, input('名稱|Name', 'name'), '建立|Create', async (d) =>
+      go(await submit('create', { kind, name: d.name.trim() || 'New' })),
+    );
+  dialog(
+    '新增對話|New conversation',
+    <>
+      <Row
+        n="user-round"
+        l="私聊|Private chat"
+        on={() =>
+          dialog(
+            '選擇聯絡人|Choose a contact',
+            s.list
+              .filter((a) => a.kind === 'chat')
+              .map((a) => <Row key={a.id} l={a.name} on={() => go(a.id)} />),
+          )
+        }
+      />
+      <Row
+        n="room"
+        l="建立 Room|Create Room"
+        on={() => create('room', '建立 Room|Create Room')}
+      />
+      <Row
+        n="link"
+        l="使用邀請碼加入|Join by invitation"
+        on={() =>
+          dialog(
+            '加入|Join',
+            input('邀請碼|Invite code', 'code'),
+            '加入|Join',
+            async (d) => {
+              let k = await submit('join', d);
+              if (k === 'pending') toast('等待審核|Awaiting review');
+              else go(k);
+            },
+          )
+        }
+      />
+      <Row
+        n="blocks"
+        l="建立 Group|Create Group"
+        on={() => create('group', '建立 Group|Create Group')}
+      />
+      <Row
+        n="contact"
+        l="聯絡人與申請|Contact requests"
+        on={() => settings('self', 'contacts')}
+      />
+    </>,
+  );
+}
+function tagged(t, a) {
+  return (
+    !a.group && (t.auto ? !t.excluded?.includes(a.id) : t.items.includes(a.id))
+  );
+}
+function tags() {
+  const all = p.tags || [];
+  const edit = (t, i) =>
+    dialog(
+      '編輯標籤|Edit tag',
+      <>
+        {input('標籤名稱|Name', 'name', t.name)}
+        <label className="row">
+          <input name="auto" type="checkbox" defaultChecked={t.auto} />
+          {L('自動加入新對話|Include new conversations')}
+        </label>
+        {s.list
+          .filter((x) => !x.group)
+          .map((x) => (
+            <label className="row" key={x.id}>
+              <input
+                type="checkbox"
+                name="member"
+                value={x.id}
+                defaultChecked={tagged(t, x)}
+              />
+              {x.name}
+            </label>
+          ))}
+      </>,
+      '儲存|Save',
+      async (d, f) => {
+        if (
+          !d.name.trim() ||
+          all.some((a, j) => a.name === d.name.trim() && i !== j)
+        ) {
+          toast('請輸入不同的名稱|Choose a unique name');
+          return false;
+        }
+        const a = [...all];
+        const items = new FormData(f).getAll('member');
+        a[i] = {
+          name: d.name.trim(),
+          items,
+          auto: !!d.auto,
+          excluded: s.list
+            .filter((a) => !a.group && !items.includes(a.id))
+            .map((a) => a.id),
+        };
+        u.tag = '';
+        await pref({ tags: a });
+        tags();
+      },
+    );
+  dialog(
+    '管理標籤|Manage tags',
+    <>
+      {all.map((t, i) => (
+        <Row l={t.name} key={t.name}>
+          <B n="pencil" l="編輯|Edit" on={() => edit(t, i)} />
+          {i > 0 && (
+            <B
+              n="arrow-up"
+              l="上移|Move up"
+              on={async () => {
+                await pref({ tags: up(all, i) });
+                tags();
+              }}
+            />
+          )}
+          <B
+            n="trash-2"
+            l="刪除|Delete"
+            on={() =>
+              ask(
+                '刪除標籤|Delete tag',
+                '對話會保留。|Conversations are kept.',
+                () => {
+                  u.tag = '';
+                  return pref({ tags: all.filter((a) => a !== t) });
+                },
+                '刪除|Delete',
+                true,
+              )
+            }
+          />
+        </Row>
+      ))}
+      <Row
+        n="plus"
+        l="新增標籤|New tag"
+        on={() => edit({ items: [] }, all.length)}
+      />
+    </>,
+  );
+}
+function Results() {
+  const [hits, show] = useState(null),
+    ref = useRef();
+  useEffect(() => {
+    const c = new AbortController();
+    show(null);
+    client
+      .search(u.query, u.scope, u.kind, u.source, u.day, u.page, c.signal)
+      .then((h) => {
+        if (!c.signal.aborted) show(h);
+      })
+      .catch((e) => {
+        if (!c.signal.aborted) {
+          error(e);
+          show([]);
+        }
+      });
+    return () => c.abort();
+  }, [
+    u.query,
+    u.scope,
+    u.kind,
+    u.source,
+    u.day,
+    u.page,
+    s.list
+      .map((a) => a.id + a.name + a.messages.map((m) => m.id + m.text).join())
+      .join(),
+  ]);
+  useLayoutEffect(() => {
+    if (hits) ref.current.scrollTop = u.resultsAt || 0;
+  }, [hits]);
+  const filter = (patch) => set({ resultsAt: 0, page: 1, ...patch });
+  return (
+    <>
+      <div className="choices">
+        {Object.entries(scopes).map(([k, l]) => (
+          <button
+            key={k}
+            className={u.scope === k ? 'selected' : ''}
+            onClick={() => filter({ scope: k })}
+          >
+            {L(l)}
+          </button>
+        ))}
+      </div>
+      <div className="choices fine">
+        {Object.entries(kinds).map(([k, l]) => (
+          <button
+            key={k}
+            className={u.kind === k ? 'selected' : ''}
+            onClick={() => filter({ kind: k })}
+          >
+            {L(l)}
+          </button>
+        ))}
+        <label title={L('日期|Date')}>
+          <input
+            aria-label={L('日期|Date')}
+            type="date"
+            value={u.day}
+            onChange={(e) => filter({ day: e.target.value })}
+          />
+        </label>
+      </div>
+      {u.source && (
+        <button className="row" onClick={() => filter({ source: '' })}>
+          {get(u.source)?.name}
+          <I n="x" />
+        </button>
+      )}
+      <div
+        ref={ref}
+        className="scroll flex results"
+        onScroll={(e) => {
+          if (hits) u.resultsAt = e.currentTarget.scrollTop;
+        }}
+      >
+        {!hits ? (
+          '…'
+        ) : !hits.length ? (
+          <p>{L('找不到相符項目|No matches')}</p>
+        ) : (
+          hits.map(({ resource, anchor, space }) => {
+            const a = get(resource),
+              m = a?.messages.find((m) => m.id === anchor);
+            if (!a || (anchor && (!m || !canSee(m, s.me)))) return null;
+            return (
+              <button
+                key={resource + anchor + space}
+                className="row"
+                onClick={() => {
+                  if (space) u.fold[a.group + space] = false;
+                  go(space ? a.group : resource, anchor, true);
+                  if (space) set({ mobile: 'nav', focusSpace: space });
+                }}
+              >
+                <I
+                  n={
+                    space
+                      ? 'space'
+                      : m
+                        ? m.type === 'file'
+                          ? 'file'
+                          : 'message-square'
+                        : a.kind === 'chat'
+                          ? 'user-round'
+                          : a.kind === 'room'
+                            ? 'room'
+                            : 'blocks'
+                  }
+                />
+                <span className="flex">
+                  <small>
+                    {m
+                      ? who(m.sender).name + ' · ' + time(m.time)
+                      : space
+                        ? 'Space'
+                        : L(scopes[a.kind])}
+                  </small>
+                  {m ? m.text : space || a.name}
+                  <small>{m || a.group ? path(a) : ''}</small>
+                </span>
+              </button>
+            );
+          })
+        )}
+        {hits?.length === u.page * 30 && (
+          <button onClick={() => filter({ page: u.page + 1 })}>
+            {L('更多結果|More')}
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
+export function listMenu(e, a) {
+  const actions = [
+    ['pins', 'pin', '置頂|Pin', '取消置頂|Unpin'],
+    ['muted', 'bell-off', '靜音|Mute', '開啟通知|Unmute'],
+    ['archived', 'archive', '封存|Archive', '移回清單|Unarchive'],
+  ];
+  menu(e, [
+    ...actions.map(([k, n, l, f]) => {
+      const ar = p[k] || [],
+        inList = ar.includes(a.id);
+      return [
+        n,
+        inList ? f : l,
+        () =>
+          pref({ [k]: inList ? ar.filter((v) => v !== a.id) : [...ar, a.id] }),
+      ];
+    }),
+    ['settings', '設定|Settings', () => settings(a.id)],
+  ]);
+}
+function Conversations({ group }) {
+  const compact = !!group,
+    tag = p.tags?.find((a) => a.name === u.tag);
+  const list = s.list.filter(
+    (a) =>
+      !a.group &&
+      (p.archived || []).includes(a.id) === !!u.archived &&
+      (!tag || tagged(tag, a)) &&
+      (!u.unread || a.unread),
+  );
+  const ref = useRef();
+  useLayoutEffect(() => {
+    ref.current.scrollTop = u.listAt || 0;
+  }, [compact, u.tag]);
+  const rows = list
+    .sort(
+      (a, b) => Number(p.pins?.includes(b.id)) - Number(p.pins?.includes(a.id)),
+    )
+    .map((a) => {
+      const active = (compact ? group.id : u.current) === a.id,
+        pinned = p.pins?.includes(a.id),
+        muted = p['notice:' + a.id] === 'none' || p.muted?.includes(a.id);
+      const recent =
+        a.kind === 'group'
+          ? s.list
+              .filter((c) => c.group === a.id && c.messages.length)
+              .sort(
+                (a, b) => b.messages.at(-1).time - a.messages.at(-1).time,
+              )[0]
+          : a;
+      const m = recent?.messages.at(-1),
+        draft = p['draft:' + a.id],
+        failed = u.out.some((o) => o.r === a.id && o.state === 'failed');
+      return (
+        <button
+          className={'thread ' + (active ? 'selected' : '')}
+          key={a.id}
+          onClick={() => openObject(a)}
+          onContextMenu={(e) => listMenu(e, a)}
+          title={a.name}
+          aria-current={active}
+        >
+          <Avatar a={a} />
+          {!compact && (
+            <span className="flex">
+              <span className="line">
+                {a.kind === 'chat' ? (
+                  <I n="user-round" z={14} />
+                ) : a.kind === 'room' ? (
+                  <I n="room" z={15} />
+                ) : null}
+                <b
+                  className="cut"
+                  style={{ fontWeight: a.unread || active ? 700 : 500 }}
+                >
+                  {a.name} {a.emoji}
+                </b>
+                <small>{m && time(m.time)}</small>
+              </span>
+              <span className="line">
+                {failed && (
+                  <span className="danger">
+                    <I n="circle-alert" z={15} />
+                  </span>
+                )}
+                <small className={'cut ' + (draft ? 'accent' : '')}>
+                  {p['hide:' + a.id]
+                    ? L('已隱藏預覽|Preview hidden')
+                    : draft
+                      ? L('草稿 · |Draft · ') + draft
+                      : (recent !== a && recent ? recent.name + ' · ' : '') +
+                        (m?.text || a.bio || '')}
+                </small>
+                {muted && <I n="bell-off" z={14} />}
+                {pinned && <I n="pin" z={14} />}
+                {a.unread > 0 && (
+                  <strong className={muted ? 'muted' : ''}>{a.unread}</strong>
+                )}
+              </span>
+            </span>
+          )}
+          {compact && a.unread > 0 && <strong>{a.unread}</strong>}
+        </button>
+      );
+    });
+  return (
+    <div
+      className={'scroll flex ' + (compact ? 'rail' : 'normal')}
+      ref={ref}
+      onScroll={(e) => {
+        if (!compact && !u.search) u.listAt = e.currentTarget.scrollTop;
+      }}
+    >
+      {!compact && (
+        <button className="arch" onClick={() => set({ archived: !u.archived })}>
+          <I n={u.archived ? 'arrow-left' : 'archive'} z={18} />
+          {L(
+            u.archived ? '回到對話|Back to chats' : '封存的對話|Archived chats',
+          )}
+          <span className="flex" />
+          {p.archived?.length || ''}
+        </button>
+      )}
+      {rows}
+      {!rows.length && !compact && <p>{L('沒有對話|No conversations')}</p>}
+    </div>
+  );
+}
+export function Channels({ group }) {
+  const order = group.policy.order || [],
+    list = s.list
+      .filter((a) => a.group === group.id)
+      .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  return (
+    <div className="flex scroll channels">
+      <div className="line">
+        <B
+          n="arrow-left"
+          l="回到列表|All chats"
+          on={() => {
+            u.mobile = 'nav';
+            back();
+          }}
+        />
+        <button className="cut" onClick={() => go(group.id)}>
+          {group.name}
+        </button>
+        <B
+          n="ellipsis"
+          l="組織選單|Group menu"
+          on={(e) =>
+            menu(e, [
+              ['blocks', '組織首頁|Overview', () => go(group.id)],
+              ['settings', '組織設定|Group settings', () => settings(group.id)],
+            ])
+          }
+        />
+      </div>
+      {[...new Set(list.map((a) => a.space))].map((name) => {
+        const key = group.id + name;
+        return (
+          <section key={name}>
+            <button
+              className={'space ' + (name === u.focusSpace ? 'accent' : '')}
+              onClick={() => set({ fold: { ...u.fold, [key]: !u.fold[key] } })}
+            >
+              <I n={u.fold[key] ? 'chevron-right' : 'chevron-down'} z={14} />
+              {name}
+            </button>
+            {!u.fold[key] &&
+              list
+                .filter((a) => a.space === name)
+                .map((a) => (
+                  <button
+                    className={'channel ' + (x.id === a.id ? 'selected' : '')}
+                    key={a.id}
+                    onClick={() => go(a.id)}
+                    onContextMenu={(e) =>
+                      menu(e, [
+                        [
+                          'settings',
+                          '頻道設定|Channel settings',
+                          () => settings(a.id),
+                        ],
+                        [
+                          'users-round',
+                          '成員|Members',
+                          () => settings(a.id, 'members'),
+                        ],
+                      ])
+                    }
+                  >
+                    {a.icon?.startsWith('data:') ? (
+                      <Avatar a={a} size={22} />
+                    ) : (
+                      <I
+                        n={
+                          a.icon ||
+                          {
+                            media: 'images',
+                            show: 'gallery-horizontal',
+                            voice: 'headset',
+                            notice: 'megaphone',
+                          }[a.layout] ||
+                          'channel'
+                        }
+                        z={18}
+                      />
+                    )}
+                    <span className="cut">{a.name}</span>
+                    {a.readOnly ? (
+                      <I n="lock-keyhole" z={14} />
+                    ) : u.call?.id === a.id ? (
+                      <I n="audio-lines" />
+                    ) : a.unread > 0 ? (
+                      <strong>{a.unread}</strong>
+                    ) : null}
+                  </button>
+                ))}
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+export function Sidebar() {
+  const group = x?.group ? get(x.group) : x?.kind === 'group' ? x : null;
+  return (
+    <aside className={'side ' + (u.search ? 'finding' : '')}>
+      {u.search ? (
+        <>
+          <div className="find">
+            <div>
+              <B n="arrow-left" l="返回|Back" on={clearQuery} />
+              <input
+                autoFocus
+                aria-label={L('搜尋|Search')}
+                placeholder={L('搜尋|Search')}
+                value={u.query}
+                onChange={(e) =>
+                  set({ query: e.target.value, page: 1, resultsAt: 0 })
+                }
+              />
+              <B
+                n="x"
+                l="清除|Clear"
+                on={() => (u.query ? set({ query: '' }) : clearQuery())}
+              />
+            </div>
+          </div>
+          <Results />
+        </>
+      ) : (
+        <>
+          <div className="find">
+            <div>
+              <button onClick={() => search()}>{L('全部|All')}</button>
+              <I n="search" z={17} />
+              <input
+                placeholder={L('搜尋|Search')}
+                aria-label={L('搜尋|Search')}
+                onFocus={() => search()}
+              />
+            </div>
+            <B n="square-pen" l="新增對話|New chat" on={newItem} />
+          </div>
+          <div className="tags">
+            <button
+              className={!u.tag && !u.unread ? 'tab' : ''}
+              onClick={() => set({ tag: '', unread: false, archived: false })}
+            >
+              {L('對話|Chats')}
+            </button>
+            {(p.tags || []).map((t) => (
+              <button
+                key={t.name}
+                className={u.tag === t.name ? 'tab' : ''}
+                onClick={() =>
+                  set({ tag: t.name, archived: false, unread: false })
+                }
+              >
+                {t.name}{' '}
+                {s.list
+                  .filter((a) => tagged(t, a))
+                  .reduce((n, a) => n + a.unread, 0) || ''}
+              </button>
+            ))}
+            <button
+              className={u.unread ? 'tab' : ''}
+              onClick={() => set({ unread: !u.unread, tag: '' })}
+            >
+              {L('未讀|Unread')}
+            </button>
+            <B n="tag" l="管理標籤|Manage tags" on={tags} z={17} />
+          </div>
+          <div className="flex line columns">
+            <Conversations group={group} />
+            {group && <Channels group={group} />}
+          </div>
+        </>
+      )}
+      <Dock />
+      <div className="account">
+        <button
+          className="line flex"
+          onClick={(e) =>
+            menu(e, [
+              ['user-round', '我的主頁|My profile', () => profile(s.me)],
+              ['smile', '個人狀態|Status', () => settings('self', 'info')],
+              [
+                'contact',
+                '聯絡人|Contacts',
+                () => settings('self', 'contacts'),
+              ],
+              [
+                'lock-keyhole',
+                '鎖定|Lock',
+                () => client.owner.dispatch({ type: 'session-lock' }),
+              ],
+            ])
+          }
+        >
+          <Avatar a={me} size={38} />
+          <span className="cut">
+            {me.name} {me.emoji}
+            <small>{L(s.online ? '線上|Online' : '離線|Offline')}</small>
+          </span>
+        </button>
+        <B n="settings" l="個人設定|Personal settings" on={() => settings()} />
+      </div>
+    </aside>
+  );
+}

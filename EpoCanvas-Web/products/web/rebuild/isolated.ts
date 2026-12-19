@@ -1,0 +1,721 @@
+import portraits from './art/people.webp';
+import { SyntheticOwnerAdapter } from '../../../adapters/testing/synthetic-owner';
+import { fresh, resource } from './fixtures';
+import {
+  id,
+  find,
+  canSee,
+  type Resource,
+  type ExineClient,
+  type Snapshot,
+  type Request,
+  type Media,
+} from './port';
+export const defaults: Record<string, boolean> = Object.fromEntries(
+  [
+    'VIEW_CHANNEL',
+    'SEND_MESSAGES',
+    'ADD_REACTIONS',
+    'send_messages',
+    'send_media',
+    'send_photos',
+    'send_plain',
+    'send_docs',
+    'send_reactions',
+    'send_voices',
+    'send_videos',
+    'CONNECT',
+    'SPEAK',
+    'ATTACH_FILES',
+    'send_stickers',
+    'send_gifs',
+    'send_audios',
+    'send_polls',
+    'pin_messages',
+    'STREAM',
+  ].map((k) => [k, true]),
+);
+const key = 'epo:rebuild1:isolated:5';
+const wait = (n: number) => new Promise((r) => setTimeout(r, n));
+const fail = (s: string): never => {
+  throw Error(s);
+};
+export function allowed(x: Resource, me: string, k: string, now = Date.now()) {
+  const p = x.policy,
+    until = p['until:' + me],
+    limited = !until || until > now;
+  if (!x.members.includes(me) || p['ban:' + me]) return false;
+  if (k !== 'VIEW_CHANNEL' && (x.readOnly || p['mute:' + me] > now))
+    return false;
+  if (
+    k === 'send_messages' &&
+    (p['power:' + me] ?? p.level ?? 0) < (p.postLevel ?? 0)
+  )
+    return false;
+  const individual = limited ? p[me + ':' + k] : undefined;
+  const role = x.roles.find(
+    (r) => r.members.includes(me) && p[r.id + ':' + k] != null,
+  );
+  return (
+    individual ??
+    (role ? p[role.id + ':' + k] : undefined) ??
+    p['default:' + k] ??
+    defaults[k] ??
+    false
+  );
+}
+export function audience(p: Record<string, any>, key: string, viewer: string) {
+  if (p['block:' + viewer]) return false;
+  const direct = p['exceptions:' + key]?.[viewer];
+  if (direct) return direct === 'yes';
+  const audience = p[key] || 'contacts';
+  return (
+    audience === 'everyone' ||
+    (audience === 'contacts' &&
+      (p['friend:' + viewer] ?? (viewer === 'yuna' ? 'stranger' : 'yes')) ===
+        'yes')
+  );
+}
+export const sendKeys: Partial<Record<Media, string>> = {
+  file: 'send_docs',
+  photo: 'send_photos',
+  movie: 'send_videos',
+  text: 'send_plain',
+  audio: 'send_voices',
+  music: 'send_audios',
+  gif: 'send_gifs',
+  poll: 'send_polls',
+  relay: 'send_polls',
+};
+export function isolated(me: string, scenario: string): ExineClient {
+  const owner = new SyntheticOwnerAdapter();
+  const device = me === 'alex' ? 'demo-win' : 'browser-' + me;
+  owner.setTestPrincipal({
+    accountId: me,
+    displayName: me,
+    deviceId: device,
+    deviceName: 'Web',
+  });
+  function load(): ReturnType<typeof fresh> {
+    return JSON.parse(localStorage.getItem(key) || 'null') || fresh();
+  }
+  let db = load(),
+    revoked = '',
+    lost = '',
+    offline = scenario === 'offline',
+    once = scenario,
+    epoch = 1;
+  const listeners = new Set<() => void>(),
+    notify = () => listeners.forEach((f) => f());
+  const save = () => {
+    try {
+      localStorage.setItem(key, JSON.stringify(db));
+    } catch {
+      db = load();
+      fail('quota');
+    }
+    notify();
+  };
+  const visible = (x: Resource) =>
+    (x.kind !== 'channel' || allowed(x, me, 'VIEW_CHANNEL')) &&
+    x.id !== revoked &&
+    (!x.group ||
+      (x.group !== revoked &&
+        db.all.some((a) => a.id === x.group && a.members.includes(me)))) &&
+    x.members.includes(me) &&
+    !x.policy['ban:' + me] &&
+    (x.kind !== 'chat' ||
+      (x.id !== me && (me === 'alex' || x.id === 'alex'))) &&
+    !(me === 'grace' && x.id === 'design');
+  const admin = (x: Resource) =>
+    x.id !== lost && (x.admin === me || (x.id === 'harbor' && me === 'grace'));
+  const ack = (x: Resource) => {
+    const c = owner.getSnapshot().consent;
+    return (
+      !x.semi ||
+      (c.channel === x.id &&
+        c.acknowledged &&
+        c.disclosure?.effectivePrivacyEpoch === String(epoch))
+    );
+  };
+  function snapshot(): Snapshot {
+    const { name, photo, bio, emoji, status, icon } = db.all.find(
+      (y) => y.id === me,
+    )!;
+    const prefs = {
+      profile: { name, photo, bio, emoji, status, icon },
+      ...db.prefs[me],
+    } as Record<string, any>;
+    const list = db.all.filter(visible).map((x) => {
+      const source = x.id === 'alex' ? db.all.find((a) => a.id === me)! : x;
+      const permitted = admin(x);
+      const policy: Record<string, any> = permitted
+        ? { ...x.policy }
+        : { level: x.policy.level, protect: x.policy.protect };
+      if (x.kind === 'group' && x.policy.order)
+        policy.order = x.policy.order.filter((k: string) =>
+          db.all.some((a) => a.group === x.id && a.id === k && visible(a)),
+        );
+      const messages = source.messages.map((m) =>
+        canSee(m, me)
+          ? {
+              ...m,
+              deleted: Object.fromEntries(
+                Object.entries(m.deleted || {}).filter(
+                  ([k, v]) => k === me || v > 0,
+                ),
+              ),
+            }
+          : {
+              id: m.id,
+              time: m.time,
+              sender: m.sender,
+              deleted: m.deleted,
+              recalled: m.recalled,
+              type: 'text' as const,
+              text: '',
+            },
+      );
+      const audienceOf = (field: string) =>
+        x.kind !== 'chat' || audience(db.prefs[x.id] || {}, field, me);
+      return {
+        ...x,
+        ...(!audienceOf('About') && { bio: '' }),
+        ...(!audienceOf('StatusTimestamp') && { status: '', emoji: '' }),
+        ...(!audienceOf('ProfilePhoto') && {
+          photo: undefined,
+          icon: undefined,
+        }),
+        power: x.policy['power:' + me] ?? x.policy.level,
+        defaults,
+        policy,
+        roles: permitted ? x.roles : [],
+        audit: permitted ? x.audit : [],
+        messages,
+        admin: permitted ? me : '',
+        canIcon:
+          permitted && me === x.admin && ['room', 'channel'].includes(x.kind),
+        canWrite:
+          allowed(x, me, 'send_messages') &&
+          ack(x) &&
+          !prefs['block:' + x.id] &&
+          !db.prefs[x.id]?.['block:' + me],
+      };
+    });
+    const roster = Object.fromEntries(
+      list
+        .filter((a) => a.canWrite)
+        .map((a) => [
+          a.id,
+          a.members.slice(0, 6).map((id, i) => ({
+            id,
+            activity: (
+              [undefined, 'mid', 'high', 'muted', undefined, 'silent'] as const
+            )[i],
+            network: i === 4 ? ('weak' as const) : undefined,
+          })),
+        ]),
+    );
+    return {
+      list,
+      portraits,
+      prefs,
+      device,
+      me,
+      roster,
+      online: !offline,
+      network: offline
+        ? 'offline'
+        : scenario === 'weak'
+          ? 'weak'
+          : scenario === 'poor'
+            ? 'poor'
+            : 'normal',
+      incoming: once === 'incoming' ? list[0]?.id : undefined,
+    };
+  }
+  function fault(s: string, r = 'design') {
+    if (s === 'revoke') {
+      revoked = r;
+      delete db.prefs[me]?.['draft:' + r];
+      owner.retireTestAuthority();
+    }
+    if (s === 'lose') lost = r;
+    if (s === 'epoch') {
+      epoch++;
+      owner.setTestConsentContext('intro', {
+        effectivePrivacyEpoch: String(epoch),
+        postureEventId: 'event-' + epoch,
+        revision: 'group-semipublic-risk-v2',
+      });
+      delete db.prefs[me]?.['draft:intro'];
+    }
+    if (s === 'online' || s === 'offline') offline = s === 'offline';
+    if (s === 'revoke' || s === 'epoch') {
+      save();
+    }
+    once = s;
+    notify();
+  }
+  fault(scenario === 'revoke' ? 'normal' : scenario);
+  owner.setTestConsentContext('intro', {
+    effectivePrivacyEpoch: '1',
+    postureEventId: 'event-1',
+    revision: 'group-semipublic-risk-v2',
+  });
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === key) {
+      db = load();
+      notify();
+    }
+  };
+  const events = (e: Event) => {
+    const a = (e as CustomEvent).detail;
+    fault(a.scenario, a.resource);
+  };
+  window.addEventListener('epo-scenario', events);
+  window.addEventListener('storage', onStorage);
+  const tick = setInterval(() => owner.tick(), 500);
+  const sub = owner.subscribe(notify);
+  const client: ExineClient = {
+    owner,
+    snapshot,
+    subscribe(f) {
+      listeners.add(f);
+      return () => listeners.delete(f);
+    },
+    async search(q, k, t, src, d, page, signal) {
+      await wait(scenario === 'slow' ? 1500 : 110);
+      signal.throwIfAborted();
+      return find(snapshot(), q, k, t, src, d, page);
+    },
+    async upload(file, r, signal) {
+      if (file.size > 1500000) fail('quota');
+      if (!snapshot().list.find((x) => x.id === r)?.canWrite) fail('denied');
+      const type: Media =
+        file.name === 'voice.webm'
+          ? 'audio'
+          : file.type === 'image/gif'
+            ? 'gif'
+            : /^image\/(jpeg|png|webp)$/.test(file.type)
+              ? 'photo'
+              : file.type.startsWith('audio/')
+                ? 'music'
+                : file.type.startsWith('video/')
+                  ? 'movie'
+                  : 'file';
+      const url = await new Promise<string>((ok, no) => {
+        const fr = new FileReader();
+        fr.onload = () => ok(String(fr.result));
+        fr.onerror = no;
+        fr.readAsDataURL(file);
+      });
+      signal.throwIfAborted();
+      return { url, bytes: file.size, type };
+    },
+    async reconcile(op) {
+      await wait(200);
+      return offline ? 'unknown' : db.done[me + op] ? 'accepted' : 'absent';
+    },
+    async submit(a: Request, signal?: AbortSignal) {
+      const r = a.resource,
+        fence = epoch;
+      if (a.actor !== me || a.device !== device) fail('denied');
+      if (a.type !== 'prefer') await wait(scenario === 'slow' ? 2200 : 330);
+      signal?.throwIfAborted();
+      if (fence !== epoch || owner.getSnapshot().session.status !== 'unlocked')
+        fail('expired');
+      db = load();
+      const p = (db.prefs[me] ??= {});
+      if (a.type === 'prefer') {
+        for (const k in a.data.diff)
+          if (
+            k.startsWith('draft:') &&
+            a.data.diff[k] &&
+            !snapshot().list.some((x) => x.id === k.slice(6) && x.canWrite)
+          )
+            fail('denied');
+        Object.assign(p, a.data.diff);
+        save();
+        return r;
+      }
+      if (offline) fail('offline');
+      if (db.done[me + a.op]) return db.done[me + a.op];
+      if (once === 'reject' || once === 'failure') {
+        const e = once;
+        once = '';
+        fail(e === 'reject' ? 'denied' : 'failed');
+      }
+      if (once === 'lose' && !lost) {
+        fault('lose', r);
+        once = '';
+        fail('lost');
+      }
+      let x = db.all.find((y) => y.id === r);
+      if (a.type === 'join') {
+        const room = db.all.find((y) =>
+          y.policy.links?.some((l: any) => l.code === a.data.code),
+        );
+        const link = room?.policy.links.find(
+          (l: any) => l.code === a.data.code,
+        );
+        if (
+          !room ||
+          !link ||
+          link.expiry < Date.now() ||
+          link.used >= link.limit ||
+          room.policy.pause ||
+          room.policy['ban:' + me] ||
+          (room.group && !db.all.some((y) => y.id === room.group && visible(y)))
+        )
+          throw Error('denied');
+        if (!room.members.includes(me)) {
+          if (link.approval || room.policy.approval) {
+            room.policy['requestLink:' + me] = link.code;
+            room.policy.requests = [
+              ...new Set([...(room.policy.requests || []), me]),
+            ];
+            room.version++;
+            save();
+            return 'pending';
+          }
+          room.members.push(me);
+          link.used++;
+          room.version++;
+        }
+        db.done[me + a.op] = room.id;
+        save();
+        return room.id;
+      }
+      if (a.type === 'create') {
+        if (
+          a.data.kind === 'channel' &&
+          (!x || !visible(x) || !admin(x) || x.kind !== 'group')
+        )
+          throw Error('denied');
+        const n = resource(id(), a.data.name, a.data.kind, me);
+        n.members = [me];
+        if (n.kind === 'channel') {
+          n.group = r;
+          n.layout = a.data.layout;
+          n.space = a.data.space;
+        }
+        db.all.push(n);
+        db.done[me + a.op] = n.id;
+        save();
+        return n.id;
+      }
+      if (a.type === 'profile') {
+        const profile = db.all.find((y) => y.id === me)!;
+        const { name, bio, emoji, icon } = a.data;
+        Object.assign(profile, {
+          name,
+          bio,
+          emoji,
+          ...(icon !== undefined && { icon }),
+        });
+        save();
+        return me;
+      }
+      if (!x || !visible(x)) throw Error('lost');
+      const now = Date.now();
+      if (a.type === 'accept') {
+        if (!x.semi || !owner.getSnapshot().consent.requested) fail('expired');
+        await owner.dispatch({ type: 'consent-confirm' });
+        if (!ack(x)) fail('denied');
+        return r;
+      }
+      if (a.type === 'call') {
+        if (
+          x.kind === 'chat' &&
+          a.data.action !== 'reject' &&
+          !audience(db.prefs[x.id] || {}, 'PhoneCall', me)
+        )
+          fail('denied');
+        if (a.data.action === 'reject') once = '';
+        else if (
+          !snapshot().list.find((y) => y.id === r)?.canWrite ||
+          !allowed(x, me, 'CONNECT')
+        )
+          fail('denied');
+        once = '';
+        return r;
+      }
+      if (a.type === 'leave') {
+        if (x.admin === me && x.members.length > 1) fail('hierarchy');
+        x.members = x.members.filter((y) => y !== me);
+        delete p['draft:' + r];
+        save();
+        return r;
+      }
+      if (a.type === 'report') {
+        p.reports = [
+          ...(p.reports || []),
+          { r, reason: a.data.reason, time: now },
+        ];
+        save();
+        return r;
+      }
+      if (
+        ['move', 'policy', 'rename', 'icon', 'role', 'member'].includes(a.type)
+      ) {
+        if (!admin(x) || x.kind === 'chat') fail('denied');
+        if (once === 'conflict') {
+          once = '';
+          x.policy.level = 40;
+          x.version++;
+          save();
+          fail('conflict');
+        }
+        if (a.version !== x.version) fail('conflict');
+        let changes: string[] = [];
+        switch (a.type) {
+          case 'move': {
+            const target = db.all.find(
+              (y) => y.id === a.data.channel && y.group === r && visible(y),
+            );
+            if (x.kind !== 'group' || !target || !a.data.space.trim())
+              throw Error('denied');
+            target.space = a.data.space;
+            target.version++;
+            changes = ['space'];
+            break;
+          }
+          case 'policy':
+            for (const [k, v] of Object.entries(a.data.diff)) {
+              if (
+                ['__proto__', 'constructor', 'prototype'].includes(k) ||
+                k.startsWith(me + ':') ||
+                k.startsWith('ban:') ||
+                k.startsWith('mute:') ||
+                k.startsWith(x.admin + ':')
+              )
+                fail('hierarchy');
+              if (
+                (k === 'level' ||
+                  k === 'postLevel' ||
+                  k.startsWith('power:')) &&
+                ((!(v === null && k.startsWith('power:')) &&
+                  !Number.isInteger(v)) ||
+                  Number(v) < 0 ||
+                  Number(v) > 100 ||
+                  me !== x.admin)
+              )
+                fail('hierarchy');
+              if (
+                k === 'order' &&
+                (!Array.isArray(v) ||
+                  v.some(
+                    (id) =>
+                      !db.all.some(
+                        (ch) =>
+                          ch.group === x!.id && ch.id === id && visible(ch),
+                      ),
+                  ))
+              )
+                fail('denied');
+              if (k === 'power:' + me || k === 'power:' + x.admin)
+                fail('hierarchy');
+              if (k === 'order') changes.push('order');
+              else
+                changes.push(
+                  k +
+                    ' · ' +
+                    JSON.stringify(x.policy[k] ?? null) +
+                    ' → ' +
+                    JSON.stringify(v),
+                );
+              if (v === null) delete x.policy[k];
+              else x.policy[k] = v;
+            }
+            break;
+          case 'icon':
+            if (x.kind === 'group' || me !== x.admin) fail('denied');
+            x.icon = a.data.icon;
+            break;
+          case 'rename':
+            x.name = a.data.name;
+            x.bio = a.data.bio;
+            break;
+          case 'role':
+            if (
+              me !== x.admin ||
+              a.data.roles.some(
+                (y) =>
+                  y.members.includes(me) ||
+                  y.members.some((k) => !x!.members.includes(k)) ||
+                  !y.name.trim(),
+              )
+            )
+              fail('hierarchy');
+            x.roles = a.data.roles;
+            changes = a.data.roles.map(
+              (y) => y.name + ' · ' + y.members.length,
+            );
+            break;
+          case 'member': {
+            const { id: u, action } = a.data;
+            if (
+              u === x.admin ||
+              u === me ||
+              (u === 'grace' && x.kind === 'group') ||
+              me !== x.admin
+            )
+              fail('hierarchy');
+            if (action === 'approve') {
+              const link = x.policy.links?.find(
+                (l: any) => l.code === x!.policy['requestLink:' + u],
+              );
+              if (
+                !link ||
+                x.policy.pause ||
+                link.used >= link.limit ||
+                link.expiry < now ||
+                !x.policy.requests?.includes(u) ||
+                x.policy['ban:' + u] ||
+                x.members.includes(u)
+              )
+                fail('expired');
+              x.members.push(u);
+              link.used++;
+            }
+            if (['approve', 'reject'].includes(action))
+              x.policy.requests = x.policy.requests.filter(
+                (n: string) => n !== u,
+              );
+            if (['kick', 'ban'].includes(action)) {
+              x.members = x.members.filter((n) => n !== u);
+              for (const role of x.roles)
+                role.members = role.members.filter((n) => n !== u);
+              delete db.prefs[u]?.['draft:' + r];
+            }
+            if (['ban', 'unban'].includes(action))
+              x.policy['ban:' + u] = action === 'ban';
+            if (['mute', 'unmute'].includes(action))
+              x.policy['mute:' + u] = action === 'mute' ? now + 3600000 : 0;
+            changes = [u + ' · ' + action];
+            break;
+          }
+        }
+        x.audit.unshift({ actor: me, time: now, type: a.type, changes });
+        x.version++;
+      } else {
+        const thread = x.id === 'alex' ? db.all.find((a) => a.id === me)! : x;
+        if (
+          a.type !== 'delete' &&
+          !snapshot().list.find((y) => y.id === r)?.canWrite
+        )
+          fail('denied');
+        if (a.type === 'send') {
+          if (x.kind === 'group') fail('denied');
+          const m = a.data,
+            k = sendKeys[m.type || 'text'];
+          if (
+            m.type === 'audio' &&
+            x.kind === 'chat' &&
+            !audience(db.prefs[x.id] || {}, 'VoiceMessages', me)
+          )
+            fail('denied');
+          if (
+            (k && !allowed(x, me, k)) ||
+            ((['file', 'audio', 'photo', 'movie', 'music', 'gif'].includes(
+              m.type || '',
+            ) ||
+              m.url) &&
+              !allowed(x, me, 'send_media'))
+          )
+            fail('denied');
+          if (
+            x.policy.slow &&
+            thread.messages.some(
+              (y) => y.sender === me && now - y.time < 1000 * x!.policy.slow,
+            )
+          )
+            fail('cooldown');
+          if (
+            x.policy.filter &&
+            x.policy.words
+              ?.split(',')
+              .some((w: string) => w.trim() && m.text?.includes(w.trim()))
+          )
+            fail('blocked');
+          thread.messages.push({
+            ...m,
+            id: a.op,
+            time: now,
+            text: m.text || '',
+            type: m.type || 'text',
+            sender: me,
+          });
+        } else {
+          if (!('id' in a.data)) throw Error('unsupported');
+          const mid = a.data.id;
+          const m = thread.messages.find((y) => y.id === mid);
+          if (!m || !canSee(m, me)) throw Error('expired');
+          if (['edit', 'recall', 'end'].includes(a.type) && m.sender !== me)
+            fail('denied');
+          switch (a.type) {
+            case 'delete':
+              (m.deleted ??= {})[me] = now;
+              if (!a.data.notify) {
+                (p.hidden ??= []).push(m.id);
+                m.deleted[me] = -now;
+              }
+              break;
+            case 'recall':
+              m.recalled = now;
+              m.text = '';
+              delete m.url;
+              delete m.options;
+              delete m.votes;
+              break;
+            case 'edit':
+              if (!['text', 'link'].includes(m.type) || !a.data.text.trim())
+                fail('denied');
+              m.text = a.data.text;
+              m.edited = true;
+              break;
+            case 'react':
+              if (!allowed(x, me, 'send_reactions')) fail('denied');
+              (m.reactions ??= {})[me] =
+                m.reactions?.[me] === a.data.emoji ? '' : a.data.emoji;
+              break;
+            case 'pin':
+              if (!allowed(x, me, 'pin_messages')) fail('denied');
+              m.pin = !m.pin;
+              break;
+            case 'vote':
+              if (
+                !m.votes ||
+                (m.type === 'poll' && !m.options?.includes(a.data.option)) ||
+                m.closed
+              )
+                fail('expired');
+              (m.votes ??= {})[me] = a.data.option;
+              break;
+            case 'end':
+              m.closed = true;
+          }
+        }
+      }
+      db.done[me + a.op] = r;
+      save();
+      if (once === 'uncertain' && a.type === 'send') {
+        once = '';
+        fail('uncertain');
+      }
+      return r;
+    },
+    dispose() {
+      sub();
+      clearInterval(tick);
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('epo-scenario', events);
+      owner.dispose();
+    },
+  };
+  return client;
+}
+export function reset() {
+  localStorage.removeItem(key);
+}

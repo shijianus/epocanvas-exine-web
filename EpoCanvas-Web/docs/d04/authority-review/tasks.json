@@ -1,0 +1,1453 @@
+{
+  "basis": "D03 docs/web-review/coverage.json × version27/r29 UI_UX",
+  "method": "关联某任务的运行记录仅证明记录内断言。每次执行单列，禁止将不同构建或局部断言相加。",
+  "runner_sha256": "f6074d4a4810f726e493746703649c190fc2753c66e7f4c24a5c8335fa90fb9e",
+  "build": {
+    "d03": "84296cb8d8637d0483c75e8a1b53e81aa4d0f5422c80ddb35908e9e9a4c8deed",
+    "d04": "7414f29c7d873ebb6c8c421b34d1306c64d9f253737254ac65c3c24207b59ea7"
+  },
+  "coverage": [
+    {
+      "id": "E01",
+      "task": "启动与环境分流",
+      "r29": "§30.17.1",
+      "route": "startup",
+      "in_registry": true,
+      "component": "bootstrapWeb",
+      "source": [
+        "products/web/src/main.tsx",
+        "products/web/runtime/bootstrap.ts",
+        "products/web/src/app/App.tsx"
+      ],
+      "owner": "§31.3 NC-003 · ProductServices.initialize",
+      "scope": "合成",
+      "catalog_states": [
+        "client.test-only"
+      ],
+      "D03_general": [
+        "B01"
+      ],
+      "D03_focused": [
+        "Q07"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q07"
+      ],
+      "boundary": "抽查初次进入的测试标识与本地默认主体。启动错误无法代表全部准入拒绝。"
+    },
+    {
+      "id": "E02",
+      "task": "准入、失效和本地读取",
+      "r29": "§30.17.1",
+      "route": "startup",
+      "in_registry": true,
+      "component": "App / TrustInspector",
+      "source": [
+        "products/web/src/app/App.tsx",
+        "products/web/src/features/chat/ChatView.tsx",
+        "products/web/src/features/inspector/TrustInspector.tsx"
+      ],
+      "owner": "OwnerSnapshot.faults.release / policy",
+      "scope": "受限",
+      "catalog_states": [
+        "client.unqualified",
+        "client.update-required",
+        "client.update-rejected",
+        "client.runtime-integrity-blocked",
+        "client.policy-stale-restricted"
+      ],
+      "D03_general": [],
+      "D03_focused": [
+        "Q07"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q07"
+      ],
+      "boundary": "生产参数被拒，未独立遍历全部发布、策略过期与回滚阻断。"
+    },
+    {
+      "id": "E03",
+      "task": "原生安装合格声明",
+      "r29": "§31.3",
+      "route": "startup",
+      "in_registry": true,
+      "component": "trustFacts",
+      "source": [
+        "products/web/src/features/inspector/TrustInspector.tsx"
+      ],
+      "owner": "§31 · release",
+      "scope": "禁止",
+      "catalog_states": [
+        "client.installation-verified"
+      ],
+      "D03_general": [],
+      "D03_focused": [
+        "Q07"
+      ],
+      "D03_unit_sources": [
+        "tests/owner-flows.test.ts"
+      ],
+      "D04_focused": [
+        "Q07"
+      ],
+      "boundary": "禁止 Web 取得原生安装资格。拒绝生产连接只证明一类入口受限。"
+    },
+    {
+      "id": "A01",
+      "task": "账号、当前设备与退出",
+      "r29": "§30.3.2",
+      "route": "settings/account",
+      "in_registry": false,
+      "component": "AccountSettings / CurrentIdentity",
+      "source": [
+        "products/web/src/features/workspace/SettingsWorkspace.tsx",
+        "products/web/src/app/App.tsx",
+        "products/web/src/features/navigation/OrganizationNavigation.tsx"
+      ],
+      "owner": "UiOwnerPort · session-logout",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [],
+      "D03_focused": [
+        "Q01",
+        "Q12"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q01",
+        "Q12"
+      ],
+      "boundary": "登出后核对旧会话、旧主体资格和备份操作退出。仍需服务端凭证撤销证据。"
+    },
+    {
+      "id": "A02",
+      "task": "切换身份与撤回旧数据",
+      "r29": "§30.2.3",
+      "route": "settings/account",
+      "in_registry": false,
+      "component": "App",
+      "source": [
+        "products/web/src/app/App.tsx",
+        "products/web/src/features/navigation/OrganizationNavigation.tsx"
+      ],
+      "owner": "独立测试控制面 · accountEpoch / disclosureGeneration",
+      "scope": "测试专用",
+      "catalog_states": [],
+      "D03_general": [],
+      "D03_focused": [],
+      "D03_unit_sources": [
+        "tests/organization-authority.test.ts"
+      ],
+      "D04_focused": [],
+      "boundary": "只有隔离控制面切换主体，普通入口不提供任意切换账号能力。"
+    },
+    {
+      "id": "A03",
+      "task": "返回登录及原结果核对",
+      "r29": "§30.19.1",
+      "route": "account/login",
+      "in_registry": true,
+      "component": "PairDevice",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx",
+        "products/web/src/app/App.tsx"
+      ],
+      "owner": "UiOwnerPort · session-existing / session-reconcile",
+      "scope": "受限",
+      "catalog_states": [
+        "login.existing-proof",
+        "login.result-retrieval"
+      ],
+      "D03_general": [],
+      "D03_focused": [
+        "Q01",
+        "Q12"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q01",
+        "Q12"
+      ],
+      "boundary": "退出后只检查登录分流。独立设备凭证、密码、TOTP、登录结果丢失未做生产验证。"
+    },
+    {
+      "id": "A04",
+      "task": "配对与初始化",
+      "r29": "§30.3.4",
+      "route": "account/login",
+      "in_registry": true,
+      "component": "PairDevice",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx",
+        "products/web/src/app/App.tsx"
+      ],
+      "owner": "UiOwnerPort · pair-begin / pair-compare / pair-import / pair-finish / pair-reconcile",
+      "scope": "合成",
+      "catalog_states": [
+        "login.bootstrap",
+        "login.expired"
+      ],
+      "D03_general": [
+        "B15"
+      ],
+      "D03_focused": [
+        "Q03",
+        "Q04"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q03",
+        "Q04"
+      ],
+      "boundary": "单独检查撤销后重新配对、引导期阻断。真实双端 SAS、OOB、超时与新终端登记未验证。"
+    },
+    {
+      "id": "A05",
+      "task": "创建身份的边界",
+      "r29": "§30.3.1",
+      "route": "account/create",
+      "in_registry": true,
+      "component": "FlowPanel / Mnemonic",
+      "source": [
+        "products/web/src/features/flows/FlowPanel.tsx",
+        "products/web/src/app/App.tsx",
+        "products/web/src/features/flows/Genesis.tsx"
+      ],
+      "owner": "UiOwnerPort · mnemonic-begin (genesis) / mnemonic-quiz / mnemonic-answer / mnemonic-close",
+      "scope": "受限",
+      "catalog_states": [],
+      "D03_general": [],
+      "D03_focused": [
+        "Q04",
+        "Q12"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q04",
+        "Q12"
+      ],
+      "boundary": "只打开全新空白练习，确认不继承历史。未核对实际账号预留、身份发布或真实材料。"
+    },
+    {
+      "id": "A06",
+      "task": "恢复来源",
+      "r29": "§30.3.3",
+      "route": "account/recover",
+      "in_registry": true,
+      "component": "AccountRecovery",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx",
+        "products/web/src/app/App.tsx"
+      ],
+      "owner": "SecurityFlow · AccountRecovery / OwnerSnapshot",
+      "scope": "受限",
+      "catalog_states": [],
+      "D03_general": [
+        "B10"
+      ],
+      "D03_focused": [
+        "Q01",
+        "Q04",
+        "Q05"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q01",
+        "Q04",
+        "Q05"
+      ],
+      "boundary": "检查普通恢复来源和原生输入门槛。没有真实文件、TOTP 找回或受托联系人恢复。"
+    },
+    {
+      "id": "A07",
+      "task": "锁定与本地解锁",
+      "r29": "§30.3.4",
+      "route": "security/unlock",
+      "in_registry": true,
+      "component": "App / SecurityHome",
+      "source": [
+        "products/web/src/app/App.tsx",
+        "products/web/src/features/workspace/SecurityWorkspace.tsx"
+      ],
+      "owner": "UiOwnerPort · session-lock / session-unlock",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [
+        "B12",
+        "B16",
+        "B21"
+      ],
+      "D03_focused": [
+        "Q13",
+        "Q02",
+        "Q03"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q13",
+        "Q02",
+        "Q03"
+      ],
+      "boundary": "本地锁定、同源请求仍在等待时的内容屏障、撤销后有限读取需分别验。不涵盖操作系统解锁。"
+    },
+    {
+      "id": "M01",
+      "task": "列表、搜索、分类与空结果",
+      "r29": "§30.4.1",
+      "route": "chats",
+      "in_registry": true,
+      "component": "ConversationList",
+      "source": [
+        "products/web/src/features/navigation/ProductNavigation.tsx",
+        "products/web/src/app/App.tsx"
+      ],
+      "owner": "WorkbenchPort · selectConversation",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [
+        "B01"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "检查空搜索和重置。所有筛选组合、未读跨端同步未独立遍历。"
+    },
+    {
+      "id": "M02",
+      "task": "新建私聊",
+      "r29": "§30.4.1",
+      "route": "chats",
+      "in_registry": true,
+      "component": "App / ConversationList",
+      "source": [
+        "products/web/src/app/App.tsx",
+        "products/web/src/features/navigation/ProductNavigation.tsx"
+      ],
+      "owner": "OrganizationPort · open-contact",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [],
+      "D03_focused": [
+        "Q09"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q09"
+      ],
+      "boundary": "打开已披露的 Iris。未接入任意联系人查找或首次密钥协商。"
+    },
+    {
+      "id": "M03",
+      "task": "Sovereign 1:1 历史与定位",
+      "r29": "§30.4.1",
+      "route": "conversation",
+      "in_registry": true,
+      "component": "ChatView",
+      "source": [
+        "products/web/src/features/chat/ChatView.tsx",
+        "products/web/src/features/chat/timeline.ts"
+      ],
+      "owner": "WorkbenchPort · selectConversation / rememberViewport",
+      "scope": "合成",
+      "catalog_states": [
+        "content.sovereign"
+      ],
+      "D03_general": [
+        "B01"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "核对私聊语境。长历史分页、索引和跨设备定位未实测。"
+    },
+    {
+      "id": "M04",
+      "task": "引用、菜单与输入法",
+      "r29": "§30.19.4",
+      "route": "conversation",
+      "in_registry": true,
+      "component": "ReadOnlyQuoteCard / ChatView",
+      "source": [
+        "products/web/src/features/chat/ChatView.tsx",
+        "products/web/src/ui/ActionMenu.tsx",
+        "products/web/src/ui/ContextMenu.tsx"
+      ],
+      "owner": "WorkbenchPort · setComposer",
+      "scope": "前端",
+      "catalog_states": [
+        "quote.readonly"
+      ],
+      "D03_general": [],
+      "D03_focused": [
+        "Q09"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q09"
+      ],
+      "boundary": "通过键盘引用，核对原草稿。实体输入法、撤销引用与原文失效需独立检查。"
+    },
+    {
+      "id": "M05",
+      "task": "草稿与本地编辑",
+      "r29": "§30.4.2",
+      "route": "conversation",
+      "in_registry": true,
+      "component": "ChatView / ConversationList",
+      "source": [
+        "products/web/src/features/chat/ChatView.tsx",
+        "products/web/src/features/navigation/ProductNavigation.tsx"
+      ],
+      "owner": "WorkbenchPort · setComposer / saveDraft",
+      "scope": "合成",
+      "catalog_states": [
+        "send.draft-saved"
+      ],
+      "D03_general": [
+        "B04"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "复查披露后草稿仍在。本地编辑缓冲与持久化、恢复不等价。"
+    },
+    {
+      "id": "M06",
+      "task": "发送与来源接纳",
+      "r29": "§30.4.3",
+      "route": "conversation",
+      "in_registry": true,
+      "component": "ChatView",
+      "source": [
+        "products/web/src/features/chat/ChatView.tsx"
+      ],
+      "owner": "WorkbenchPort · sendMessage",
+      "scope": "合成",
+      "catalog_states": [
+        "send.source-admitted"
+      ],
+      "D03_general": [
+        "B01",
+        "B23"
+      ],
+      "D03_focused": [
+        "Q08"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q08"
+      ],
+      "boundary": "核对内存与同源合成服务的来源接纳，不证明传递、对方阅读或网络真实可用。"
+    },
+    {
+      "id": "M07",
+      "task": "等待、压力与未确认",
+      "r29": "§30.19.3",
+      "route": "conversation",
+      "in_registry": true,
+      "component": "ChatView",
+      "source": [
+        "products/web/src/features/chat/ChatView.tsx"
+      ],
+      "owner": "WorkbenchPort · advance / reconcile",
+      "scope": "测试专用",
+      "catalog_states": [
+        "send.witness-pending",
+        "send.backlog",
+        "send.uncertain"
+      ],
+      "D03_general": [],
+      "D03_focused": [],
+      "D03_unit_sources": [
+        "tests/product-runtime.test.ts",
+        "tests/folio.test.ts"
+      ],
+      "D04_focused": [],
+      "boundary": "原结果查询与重复操作需同一操作凭据。仅测试适配器可构造阻塞，未在常规浏览器注入。"
+    },
+    {
+      "id": "M08",
+      "task": "服务状态与本地访问",
+      "r29": "§30.4.5",
+      "route": "conversation",
+      "in_registry": true,
+      "component": "ChatView / TrustInspector",
+      "source": [
+        "products/web/src/features/chat/ChatView.tsx",
+        "products/web/src/features/inspector/TrustInspector.tsx"
+      ],
+      "owner": "OwnerSnapshot.faults.ssr / offline",
+      "scope": "受限",
+      "catalog_states": [
+        "service.standard",
+        "service.hardened-wait",
+        "service.recovery",
+        "service.unreachable"
+      ],
+      "D03_general": [],
+      "D03_focused": [],
+      "D03_unit_sources": [
+        "tests/protocol.test.ts",
+        "tests/owner-flows.test.ts"
+      ],
+      "D04_focused": [],
+      "boundary": "离线草稿、禁止新发送有适配器证据。服务恢复冻结与每个积压状态未逐一实测。"
+    },
+    {
+      "id": "M09",
+      "task": "私聊详情与整理",
+      "r29": "§30.4.1",
+      "route": "conversation/settings",
+      "in_registry": true,
+      "component": "privateDetails",
+      "source": [
+        "products/web/src/app/App.tsx",
+        "products/web/src/features/chat/ChatView.tsx"
+      ],
+      "owner": "OrganizationPort · conversation-preference",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [],
+      "D03_focused": [
+        "Q09"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q09"
+      ],
+      "boundary": "复查置顶后菜单变化及会话详情。未遍历个人偏好的全部排列。"
+    },
+    {
+      "id": "G01",
+      "task": "独立群组概览",
+      "r29": "§30.5.7",
+      "route": "group/overview",
+      "in_registry": true,
+      "component": "GroupRail / GroupOverview",
+      "source": [
+        "products/web/src/features/navigation/OrganizationNavigation.tsx",
+        "products/web/src/app/App.tsx",
+        "products/web/src/features/navigation/location-memory.ts"
+      ],
+      "owner": "OrganizationPort · select-group",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [
+        "B02",
+        "B03"
+      ],
+      "D03_focused": [
+        "Q10"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q10"
+      ],
+      "boundary": "检查独立 Group 切换、治理概览和无输入区。未检查全域授权图。"
+    },
+    {
+      "id": "G02",
+      "task": "空间引用及导航",
+      "r29": "§30.5.7",
+      "route": "group/space",
+      "in_registry": true,
+      "component": "GroupSidebar / GroupOverview",
+      "source": [
+        "products/web/src/features/navigation/OrganizationNavigation.tsx",
+        "products/web/src/features/navigation/location-memory.ts"
+      ],
+      "owner": "OrganizationPort · select-space",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [
+        "B02",
+        "B25"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "核对 Space 收合及重命名。多个引用、隐藏上级、去重与排序的所有组合未实测。"
+    },
+    {
+      "id": "G03",
+      "task": "加密频道",
+      "r29": "§30.4.6",
+      "route": "conversation",
+      "in_registry": true,
+      "component": "GroupSidebar / ChatView",
+      "source": [
+        "products/web/src/features/navigation/OrganizationNavigation.tsx",
+        "products/web/src/features/chat/ChatView.tsx"
+      ],
+      "owner": "WorkbenchPort · selectConversation / sendMessage",
+      "scope": "合成",
+      "catalog_states": [
+        "content.group-e2ee"
+      ],
+      "D03_general": [
+        "B02",
+        "B03"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "可发与只读属于具体 Channel。不能据此声明实际加密或组密钥资格。"
+    },
+    {
+      "id": "G04",
+      "task": "成员与有效权限",
+      "r29": "§30.4.6",
+      "route": "conversation/settings",
+      "in_registry": true,
+      "component": "AccessDetails / PermissionSummary / MemberList",
+      "source": [
+        "products/web/src/features/navigation/OrganizationNavigation.tsx",
+        "products/web/src/app/App.tsx"
+      ],
+      "owner": "OrganizationProjection.effectivePermissions",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [
+        "B02",
+        "B03"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "按账户及频道核对成员与有效权限。独立群组管理权不授予频道管理权。"
+    },
+    {
+      "id": "G05",
+      "task": "独立频道与目录",
+      "r29": "§30.5.7",
+      "route": "group/overview",
+      "in_registry": true,
+      "component": "GroupOverview / GroupSidebar",
+      "source": [
+        "products/web/src/features/navigation/OrganizationNavigation.tsx",
+        "products/web/src/app/App.tsx"
+      ],
+      "owner": "OrganizationPort · select-independent-channels",
+      "scope": "受限",
+      "catalog_states": [],
+      "D03_general": [],
+      "D03_focused": [
+        "Q10"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q10"
+      ],
+      "boundary": "只验 open-call 目录条目，未加入无正文、输入框、成员投影。未验证通用自助加入。"
+    },
+    {
+      "id": "G06",
+      "task": "成员邀请、移除、退出",
+      "r29": "§30.5.7",
+      "route": "conversation/settings",
+      "in_registry": true,
+      "component": "OrganizationEditor",
+      "source": [
+        "products/web/src/features/navigation/OrganizationEditor.tsx",
+        "products/web/src/features/navigation/OrganizationNavigation.tsx",
+        "adapters/testing/organization/management.ts",
+        "adapters/testing/organization/index.ts",
+        "adapters/testing/workbench/index.ts"
+      ],
+      "owner": "OrganizationManagementPort · review / confirm / cancel / reconcile",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [
+        "B24"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "邀请仅合成会话记录，无成员资格授予。移除、过期与失联核对未逐项操作。"
+    },
+    {
+      "id": "G07",
+      "task": "空间整理",
+      "r29": "§30.5.7",
+      "route": "group/space",
+      "in_registry": true,
+      "component": "OrganizationEditor",
+      "source": [
+        "products/web/src/features/navigation/OrganizationEditor.tsx",
+        "adapters/testing/organization/management.ts",
+        "adapters/testing/organization/index.ts",
+        "adapters/testing/workbench/index.ts"
+      ],
+      "owner": "OrganizationManagementPort · space-layout",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [
+        "B25"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "检查重命名后导航变化。未遍历持有引用的全部权限交叉。"
+    },
+    {
+      "id": "G08",
+      "task": "频道资料与保密提案",
+      "r29": "§30.4.6",
+      "route": "conversation/settings",
+      "in_registry": true,
+      "component": "OrganizationEditor",
+      "source": [
+        "products/web/src/features/navigation/OrganizationEditor.tsx",
+        "adapters/testing/organization/management.ts",
+        "adapters/testing/organization/index.ts",
+        "adapters/testing/workbench/index.ts"
+      ],
+      "owner": "OrganizationManagementPort · channel-details / privacy-proposal",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [
+        "B26",
+        "B27"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "名称变更与保密提案分开验证。提案不改变实际保密模式，无法证明真实迁移。"
+    },
+    {
+      "id": "C01",
+      "task": "首次进入、拒绝与只读",
+      "r29": "§28.7",
+      "route": "group/consent",
+      "in_registry": true,
+      "component": "RiskDisclosure / ConsentFacts",
+      "source": [
+        "products/web/src/app/App.tsx",
+        "products/web/src/features/flows/FlowPanel.tsx",
+        "products/web/src/features/flows/consent-intent.ts",
+        "products/web/src/features/chat/ChatView.tsx"
+      ],
+      "owner": "UiOwnerPort · consent-request",
+      "scope": "合成",
+      "catalog_states": [
+        "content.semi-public",
+        "consent.required"
+      ],
+      "D03_general": [
+        "B04",
+        "B05"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "核对双语段落、未勾选门槛和只读返回。中文、英文字节等价需配合契约检查。"
+    },
+    {
+      "id": "C02",
+      "task": "显式确认与复查",
+      "r29": "§28.7",
+      "route": "group/consent",
+      "in_registry": true,
+      "component": "App / ChatView",
+      "source": [
+        "products/web/src/app/App.tsx",
+        "products/web/src/features/flows/consent-intent.ts",
+        "products/web/src/features/chat/ChatView.tsx"
+      ],
+      "owner": "UiOwnerPort · consent-confirm",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [
+        "B04"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "主动接受后重看及关闭，不以重看重置同意。未证明永久 ACK 或签名。"
+    },
+    {
+      "id": "C03",
+      "task": "退出、失效与晚到响应",
+      "r29": "§28.7",
+      "route": "group/consent",
+      "in_registry": true,
+      "component": "App",
+      "source": [
+        "products/web/src/app/App.tsx",
+        "products/web/src/features/flows/consent-intent.ts"
+      ],
+      "owner": "UiOwnerPort · consent-leave / consent-cancel",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [
+        "B06"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [
+        "tests/consent-intent.test.ts"
+      ],
+      "D04_focused": [],
+      "boundary": "退出后输入框撤下。失效、并发与晚到响应依赖隔离测试，不等于常规浏览器全部运行。"
+    },
+    {
+      "id": "P01",
+      "task": "界面语言",
+      "r29": "§30.8",
+      "route": "settings/language",
+      "in_registry": false,
+      "component": "PreferencePane / Select",
+      "source": [
+        "products/web/src/features/workspace/SettingsWorkspace.tsx",
+        "products/web/src/app/App.tsx",
+        "products/web/src/ui/controls.tsx"
+      ],
+      "owner": "App.locale",
+      "scope": "前端",
+      "catalog_states": [],
+      "D03_general": [
+        "B23"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "抽查正体中文切换后键位保持。未完成逐字符串校对。"
+    },
+    {
+      "id": "P02",
+      "task": "输入与快捷键",
+      "r29": "§30.4.2",
+      "route": "settings/typing",
+      "in_registry": false,
+      "component": "PreferencePane / RadioGroup",
+      "source": [
+        "products/web/src/features/workspace/SettingsWorkspace.tsx",
+        "products/web/src/features/chat/ChatView.tsx",
+        "products/web/src/ui/controls.tsx"
+      ],
+      "owner": "App.shortcut · isComposerSubmitKey",
+      "scope": "前端",
+      "catalog_states": [],
+      "D03_general": [
+        "B23"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "抽查 Enter 换行与 Ctrl+Enter 发送，不覆盖实体平台快捷键。"
+    },
+    {
+      "id": "P03",
+      "task": "主题与密度",
+      "r29": "§30.6.2",
+      "route": "preferences",
+      "in_registry": false,
+      "component": "PreferencePane / SegmentedControl",
+      "source": [
+        "products/web/src/features/workspace/SettingsWorkspace.tsx",
+        "products/web/src/features/workspace/theme-preference.ts",
+        "products/web/src/ui/controls.tsx"
+      ],
+      "owner": "ThemePreference / ReadingDensity",
+      "scope": "前端",
+      "catalog_states": [],
+      "D03_general": [
+        "B14"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "抽查深色、紧凑与高对比切换。系统媒体变化及预览像素核验需看专项报告。"
+    },
+    {
+      "id": "P04",
+      "task": "文字、动效、高对比",
+      "r29": "§30.8",
+      "route": "settings/accessibility",
+      "in_registry": false,
+      "component": "PreferencePane / Slider / Switch",
+      "source": [
+        "products/web/src/features/workspace/SettingsWorkspace.tsx",
+        "products/web/src/features/workspace/theme-preference.ts",
+        "products/web/src/ui/controls.tsx"
+      ],
+      "owner": "App.textScale / motion / ThemePreference",
+      "scope": "前端",
+      "catalog_states": [],
+      "D03_general": [
+        "B14"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "核对高对比切换不污染已有偏好。未验证真实屏幕阅读器和全部字号组合。"
+    },
+    {
+      "id": "P05",
+      "task": "连接",
+      "r29": "§30.17.1",
+      "route": "settings/connection",
+      "in_registry": false,
+      "component": "ConnectionSettings / bootstrapWeb",
+      "source": [
+        "products/web/src/features/workspace/SettingsWorkspace.tsx",
+        "products/web/runtime/bootstrap.ts",
+        "products/web/src/app/App.tsx"
+      ],
+      "owner": "ProductServices · RemoteTestApplication.connect",
+      "scope": "受限",
+      "catalog_states": [],
+      "D03_general": [],
+      "D03_focused": [
+        "Q13",
+        "Q07",
+        "Q08"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q13",
+        "Q07",
+        "Q08"
+      ],
+      "boundary": "核对同源服务发送以及拒绝生产连接，不证明真实 TLS、网络策略或断网回退。"
+    },
+    {
+      "id": "P06",
+      "task": "关于与发行",
+      "r29": "§30.17.1",
+      "route": "settings/client",
+      "in_registry": true,
+      "component": "ClientSettings / TrustInspector",
+      "source": [
+        "products/web/src/features/workspace/SettingsWorkspace.tsx",
+        "products/web/src/features/inspector/TrustInspector.tsx"
+      ],
+      "owner": "OwnerSnapshot.faults.release",
+      "scope": "受限",
+      "catalog_states": [],
+      "D03_general": [],
+      "D03_focused": [
+        "Q08"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q08"
+      ],
+      "boundary": "打开客户端信息。原生签章、安装验真和分发渠道未测试。"
+    },
+    {
+      "id": "S01",
+      "task": "安全与会话",
+      "r29": "§30.21",
+      "route": "security-home",
+      "in_registry": false,
+      "component": "SecurityHome",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx",
+        "products/web/src/features/inspector/TrustInspector.tsx"
+      ],
+      "owner": "OwnerSnapshot.session / devices",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [
+        "B07",
+        "B12"
+      ],
+      "D03_focused": [
+        "Q13"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q13"
+      ],
+      "boundary": "检查安全概览、锁定与敏感内容撤下。网络等待中是否仍可见由 Q13 单独判断。"
+    },
+    {
+      "id": "S02",
+      "task": "四项独立信任",
+      "r29": "§30.21",
+      "route": "security-home",
+      "in_registry": false,
+      "component": "TrustInspector / trustFacts",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx",
+        "products/web/src/features/inspector/TrustInspector.tsx"
+      ],
+      "owner": "§30.21 · release / tls / crl / devices",
+      "scope": "合成",
+      "catalog_states": [
+        "trust.tls-error",
+        "trust.crl-expired"
+      ],
+      "D03_general": [
+        "B07"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "核对四轴分列和回滚范围。浏览器合成结果不授予任何真实安全资格。"
+    },
+    {
+      "id": "S03",
+      "task": "设备登记与观察期",
+      "r29": "§30.23",
+      "route": "security/devices",
+      "in_registry": true,
+      "component": "Devices / DeviceMark",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx"
+      ],
+      "owner": "OwnerSnapshot.devices",
+      "scope": "合成",
+      "catalog_states": [
+        "device.current",
+        "device.observation",
+        "device.mature"
+      ],
+      "D03_general": [
+        "B08",
+        "B18"
+      ],
+      "D03_focused": [
+        "Q03"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q03"
+      ],
+      "boundary": "检查本机与观察期 Pixel 独立详情。未测试等待期届满、成熟晋级或独立资格提供方。"
+    },
+    {
+      "id": "S04",
+      "task": "具名撤销",
+      "r29": "§30.3.6",
+      "route": "security/device",
+      "in_registry": true,
+      "component": "DeviceDetail / Modal",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx",
+        "products/web/src/ui/primitives.tsx",
+        "adapters/testing/synthetic-owner/index.ts"
+      ],
+      "owner": "UiOwnerPort · device-revoke",
+      "scope": "合成",
+      "catalog_states": [
+        "device.retired",
+        "device.uv-unavailable"
+      ],
+      "D03_general": [
+        "B08",
+        "B19",
+        "B21"
+      ],
+      "D03_focused": [
+        "Q03"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q03"
+      ],
+      "boundary": "核对具名撤销、已撤销后锁定和本机解锁权限。未证明远端更新或密钥修复。"
+    },
+    {
+      "id": "S05",
+      "task": "远程擦除",
+      "r29": "§30.3.6",
+      "route": "security/device",
+      "in_registry": true,
+      "component": "DeviceDetail / Modal",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx",
+        "products/web/src/ui/primitives.tsx",
+        "adapters/testing/synthetic-owner/index.ts"
+      ],
+      "owner": "UiOwnerPort · device-wipe",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [
+        "B08",
+        "B18"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "请求、撤销、交付和结果未知分开。无物理删除证据，未测试冷却、指令丢包与迟到回执。"
+    },
+    {
+      "id": "R01",
+      "task": "备份检查",
+      "r29": "§30.5.1",
+      "route": "backup",
+      "in_registry": true,
+      "component": "Backup",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx"
+      ],
+      "owner": "UiOwnerPort · backup-verify",
+      "scope": "受限",
+      "catalog_states": [],
+      "D03_general": [
+        "B09",
+        "B22"
+      ],
+      "D03_focused": [
+        "Q02"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q02"
+      ],
+      "boundary": "核对合成检查和锁定中断后的恢复。无真实外部目标写入、读回、容量及全库存验证。"
+    },
+    {
+      "id": "R02",
+      "task": "备份还原",
+      "r29": "§30.5.2",
+      "route": "backup/restore",
+      "in_registry": true,
+      "component": "Backup",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx"
+      ],
+      "owner": "UiOwnerPort · backup-restore / backup-confirm-restore",
+      "scope": "合成",
+      "catalog_states": [],
+      "D03_general": [
+        "B09",
+        "B22"
+      ],
+      "D03_focused": [
+        "Q02"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q02"
+      ],
+      "boundary": "审阅、取消、确认后锁定仅为隔离效果。未执行真实恢复、原子发布或新凭证绑定。"
+    },
+    {
+      "id": "R03",
+      "task": "SHBF 暂时托管",
+      "r29": "§30.5.4",
+      "route": "backup",
+      "in_registry": true,
+      "component": "Backup",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx"
+      ],
+      "owner": "UiOwnerPort · shbf-check",
+      "scope": "受限",
+      "catalog_states": [
+        "trust.shbf-temporary"
+      ],
+      "D03_general": [
+        "B09"
+      ],
+      "D03_focused": [
+        "Q01",
+        "Q03",
+        "Q04"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q01",
+        "Q03",
+        "Q04"
+      ],
+      "boundary": "区分本机条件、账号资格、服务资格与已托管库存。未执行开通、导出迁移、清理或付费。"
+    },
+    {
+      "id": "R04",
+      "task": "MIHR 受管恢复",
+      "r29": "§30.5.6",
+      "route": "managed/recovery",
+      "in_registry": true,
+      "component": "ManagedRecovery",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx"
+      ],
+      "owner": "§4.8 · OwnerSnapshot.backup.mihr",
+      "scope": "待接入",
+      "catalog_states": [],
+      "D03_general": [
+        "B10"
+      ],
+      "D03_focused": [
+        "Q05"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q05"
+      ],
+      "boundary": "普通 Web 只能查看资格边界。独立受管版的提供者、SPKI 修复、PRF、包装器等未接入且不应模拟成可用登录。"
+    },
+    {
+      "id": "R05",
+      "task": "恢复密钥复看与清除",
+      "r29": "§30.3.5",
+      "route": "security/recovery-key",
+      "in_registry": true,
+      "component": "RecoveryKey",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx"
+      ],
+      "owner": "UiOwnerPort · mnemonic-begin (review) / mnemonic-quiz / mnemonic-answer / mnemonic-close",
+      "scope": "受限",
+      "catalog_states": [],
+      "D03_general": [
+        "B17"
+      ],
+      "D03_focused": [
+        "Q06"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q06"
+      ],
+      "boundary": "复看仅允许无效标签。离开和返回不应恢复敏感面板，真实轮替、受保护采集及物理擦除未验证。"
+    },
+    {
+      "id": "R06",
+      "task": "V7.4 迁移与切换",
+      "r29": "§30.5.3",
+      "route": "account/migrate",
+      "in_registry": true,
+      "component": "Migration",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx",
+        "adapters/testing/synthetic-owner/index.ts"
+      ],
+      "owner": "UiOwnerPort · migration-inspect / migration-new-device / migration-choice / migration-cutover",
+      "scope": "合成",
+      "catalog_states": [
+        "migration.history-staging",
+        "migration.new-device",
+        "migration.cutover-pending"
+      ],
+      "D03_general": [
+        "B11",
+        "B20"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "合成检查、准备、明确切换与异步导入分开。未读取真实历史或迁移凭据。"
+    },
+    {
+      "id": "R07",
+      "task": "旧发件箱",
+      "r29": "§30.19.2",
+      "route": "account/migrate",
+      "in_registry": true,
+      "component": "Migration",
+      "source": [
+        "products/web/src/features/workspace/SecurityWorkspace.tsx"
+      ],
+      "owner": "UiOwnerPort · migration-reconcile",
+      "scope": "合成",
+      "catalog_states": [
+        "migration.unknown-outbox"
+      ],
+      "D03_general": [
+        "B11"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "检查旧操作核对入口，不能据此证明所有历史消息均已传递。"
+    },
+    {
+      "id": "F01",
+      "task": "附件传输",
+      "r29": "§30.5.5",
+      "route": "attachment",
+      "in_registry": true,
+      "component": "Attachment",
+      "source": [
+        "products/web/src/features/flows/FlowPanel.tsx",
+        "products/web/src/features/chat/ChatView.tsx"
+      ],
+      "owner": "UiOwnerPort · attachment-fetch / attachment-pause / attachment-resume / attachment-cancel",
+      "scope": "合成",
+      "catalog_states": [
+        "attachment.placeholder",
+        "attachment.paused"
+      ],
+      "D03_general": [
+        "B13"
+      ],
+      "D03_focused": [
+        "Q11"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q11"
+      ],
+      "boundary": "检查合成文本的下载、暂停与续传。真实字节、验证器、损坏与取消竞态未独立运行。"
+    },
+    {
+      "id": "F02",
+      "task": "受限预览",
+      "r29": "§30.5.5",
+      "route": "attachment",
+      "in_registry": true,
+      "component": "Attachment",
+      "source": [
+        "products/web/src/features/flows/FlowPanel.tsx"
+      ],
+      "owner": "UiOwnerPort · attachment-preview / attachment-close-preview",
+      "scope": "受限",
+      "catalog_states": [
+        "attachment.text-ready",
+        "attachment.unsupported"
+      ],
+      "D03_general": [
+        "B13"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "核对受限文本预览。未验其他格式的宿主隔离、安全查看器或真实沙箱。"
+    },
+    {
+      "id": "F03",
+      "task": "来源与历史",
+      "r29": "§30.17.2",
+      "route": "attachment/provenance",
+      "in_registry": true,
+      "component": "SourcePanel",
+      "source": [
+        "products/web/src/features/flows/FlowPanel.tsx"
+      ],
+      "owner": "§32 · SourceProofProjection",
+      "scope": "合成",
+      "catalog_states": [
+        "source.partial-history",
+        "source.absent"
+      ],
+      "D03_general": [
+        "B13"
+      ],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "打开来源详情。未覆盖各轴冲突、历史缺失、签署权限变化或密码学验证。"
+    },
+    {
+      "id": "F04",
+      "task": "明文导出与取消",
+      "r29": "§30.22",
+      "route": "attachment",
+      "in_registry": true,
+      "component": "ExportPanel",
+      "source": [
+        "products/web/src/features/flows/FlowPanel.tsx"
+      ],
+      "owner": "UiOwnerPort · export-begin / export-confirm / export-cancel",
+      "scope": "受限",
+      "catalog_states": [
+        "export.confirm"
+      ],
+      "D03_general": [],
+      "D03_focused": [
+        "Q11"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q11"
+      ],
+      "boundary": "检查明文导出警告和取消后无下载。未提交真实明文、历史身份披露或系统原子导出。"
+    },
+    {
+      "id": "F05",
+      "task": "新来源生成",
+      "r29": "§30.5.8",
+      "route": "attachment/provenance",
+      "in_registry": true,
+      "component": "SourcePanel",
+      "source": [
+        "products/web/src/features/flows/FlowPanel.tsx"
+      ],
+      "owner": "§32.6 · unqualified-intent",
+      "scope": "禁止",
+      "catalog_states": [],
+      "D03_general": [],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "禁止当前 Web 签发新来源证明。历史验证界面不能作为生成能力的证据。"
+    },
+    {
+      "id": "X01",
+      "task": "菜单、焦点、弹层与反馈",
+      "r29": "§30.6.4",
+      "route": "app",
+      "in_registry": false,
+      "component": "Modal / ActionMenu / ContextMenu / StatusNotice",
+      "source": [
+        "products/web/src/ui/primitives.tsx",
+        "products/web/src/ui/controls.tsx",
+        "products/web/src/ui/ActionMenu.tsx",
+        "products/web/src/ui/ContextMenu.tsx"
+      ],
+      "owner": "调用页面的现有 Owner 权限",
+      "scope": "前端",
+      "catalog_states": [],
+      "D03_general": [
+        "B04",
+        "B08"
+      ],
+      "D03_focused": [
+        "Q09"
+      ],
+      "D03_unit_sources": [],
+      "D04_focused": [
+        "Q09"
+      ],
+      "boundary": "抽查弹层、菜单及键盘焦点。未把全组件注册视为已验证全状态。"
+    },
+    {
+      "id": "X02",
+      "task": "响应式与主题",
+      "r29": "§30.8",
+      "route": "app",
+      "in_registry": false,
+      "component": "App / SettingsSidebar / ChatView",
+      "source": [
+        "products/web/src/app/App.tsx",
+        "products/web/src/features/workspace/SettingsWorkspace.tsx",
+        "products/web/src/features/chat/ChatView.tsx"
+      ],
+      "owner": "本地窗口、媒体偏好、键盘与触控",
+      "scope": "前端",
+      "catalog_states": [],
+      "D03_general": [],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "本复查只使用 1440 × 900，其他宽度和触控模式须参阅单独的浏览器报告。"
+    },
+    {
+      "id": "X03",
+      "task": "命令行输出与终端限制",
+      "r29": "§30.19.5",
+      "route": "cli",
+      "in_registry": false,
+      "component": null,
+      "source": [],
+      "owner": null,
+      "scope": "不适用",
+      "catalog_states": [
+        "cli.sanitized",
+        "cli.metadata-only",
+        "cli.capture-limit"
+      ],
+      "D03_general": [],
+      "D03_focused": [],
+      "D03_unit_sources": [],
+      "D04_focused": [],
+      "boundary": "只适用于 CLI，本轮不运行。"
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "screens": [
+    [
+      "24-authorized",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "25-private-details",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "26-logout",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "27-genesis",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "28-cleared",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "01-private",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "02-admission",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "03-general",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "04-appearance",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "05-dark",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "06-contrast",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "07-reading",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "08-account",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "09-connection",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "10-about",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "11-security",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "12-fact-0",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "12-fact-1",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "12-fact-2",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "12-fact-3",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "13-device",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "14-group",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "15-channel",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "16-review",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "17-confirm",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "18-readonly",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "19-disclosure",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "20-reminder",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "21-wide-dark",
+      {
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    [
+      "22-service",
+      {
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    [
+      "23-compact",
+      {
+        "width": 430,
+        "height": 860
+      }
+    ]
+  ],
+  "errors": [],
+  "checks": [
+    "M02/M04/M09 contact, pin, details and IME event, A01/A03/A05 logout, empty genesis practice, five responses and restart",
+    "draft, scoped admission and reply",
+    "four themes, follow-system changes, compact retained across settings",
+    "four trust details, device, Group overview, independent Channel admin, review and confirmed rename, read-only, bilingual ACK",
+    "HTTP service send, long text, production block and local restart"
+  ],
+  "runtime": {
+    "event": "test-runtime-ready",
+    "version": "2.2.0",
+    "commit": "e0d03b91ebf563055dd43b7df594e7f1c5023304",
+    "checkoutCommit": "e0d03b91ebf563055dd43b7df594e7f1c5023304",
+    "sourceDirty": true,
+    "sourceFingerprint": "b39a9be8f5aaa154e2bff8a2cd2300bf6d09dbe455943f593cde739076cbac7b",
+    "fingerprintScope": "authored-all-products-site-runtime-v1",
+    "provenanceMode": "checkout",
+    "recordedFingerprintMatches": false,
+    "buildId": "eccp-v8-product-2.2.0+e0d03b91ebf5.working-tree",
+    "profile": "test-only",
+    "qualification": "SYNTHETIC-BACKEND-ONLY",
+    "productionWeb": "BLOCKED_BY_R29_NC003",
+    "os": "linux/x64",
+    "url": "http://127.0.0.1:4287",
+    "memoryOnly": true
+  },
+  "browser": "158.0.8127.0",
+  "passed": true
+}

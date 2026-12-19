@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="ec-icon-network-title ec-icon-network-desc" focusable="false">
+<title id="ec-icon-network-title">連接狀態 / Connection state</title>
+<desc id="ec-icon-network-desc">圖標含義由相鄰狀態文字與當前授權結果共同決定；顏色或圖形不能單獨證明操作完成。</desc>
+<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a12 12 0 0 1 16 0M7 11a7.5 7.5 0 0 1 10 0M10 15a3 3 0 0 1 4 0"/><circle cx="12" cy="19" r=".75"/></g>
+</svg>

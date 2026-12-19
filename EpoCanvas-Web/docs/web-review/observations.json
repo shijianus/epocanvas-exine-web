@@ -1,0 +1,275 @@
+{
+  "report": "独立浏览器观察，仅适用于下列资源指纹和已执行交互。",
+  "build": {
+    "version": "2.2.0",
+    "commit": "e0d03b91ebf563055dd43b7df594e7f1c5023304",
+    "checkoutCommit": "e0d03b91ebf563055dd43b7df594e7f1c5023304",
+    "sourceDirty": true,
+    "sourceFingerprint": "7d6e04ec32eb5bbef16a7d6be629f349eaadc5e43765250d81e7de47627c4238",
+    "fingerprintScope": "authored-all-products-site-runtime-v1",
+    "provenanceMode": "checkout",
+    "recordedFingerprintMatches": false,
+    "buildId": "eccp-v8-product-2.2.0+e0d03b91ebf5.working-tree",
+    "profile": "test-only",
+    "qualification": "SYNTHETIC-BACKEND-ONLY",
+    "productionWeb": "BLOCKED_BY_R29_NC003"
+  },
+  "assets": {
+    "assets/index-BU9dOARQ.css": "a6e8af488e20d03867bf3796e9b8f81548296977b1230a16c836c09b3a996aed",
+    "assets/index-DOAX38gf.js": "bcb4ff98c8513d19ce77e3cc21b01b97d71ac21d13b3860b0cbd69a5be3b0336"
+  },
+  "browser": "158.0.8127.0",
+  "viewport": "1440 × 900",
+  "locale": "en-US",
+  "tz": "Asia/Taipei",
+  "fixture": "community · isolated local",
+  "evidence": [
+    {
+      "id": "B01",
+      "task_ids": [
+        "E01",
+        "M01",
+        "M03",
+        "M06"
+      ],
+      "observed": "首次进入出现双语测试标识。检索不存在词后重置，输入繁体消息并发送。当前会话最后一条取得来源接纳，未当作已读。",
+      "image": "browser/B01.jpg"
+    },
+    {
+      "id": "B02",
+      "task_ids": [
+        "G01",
+        "G02",
+        "G03",
+        "G04"
+      ],
+      "observed": "Harbor → 收合并重开 Projects → summer-exhibition，检查群组无输入框、频道可写、有成员列表。有效权限显示可发送、不可管理。",
+      "image": "browser/B02.jpg"
+    },
+    {
+      "id": "B03",
+      "task_ids": [
+        "G01",
+        "G03",
+        "G04"
+      ],
+      "observed": "在 Harbor、Weekend People 间反复选择，再进入 announcements。只读提示可见，编辑器不存在。",
+      "image": "browser/B03.jpg"
+    },
+    {
+      "id": "B04",
+      "task_ids": [
+        "C01",
+        "C02",
+        "M05",
+        "X01"
+      ],
+      "observed": "先检查未勾选时接受按钮禁用及双语段落共两项。主动接受后输入草稿，从输入区、标题两次查看并关闭，草稿未丢失且编辑器仍可用。",
+      "image": "browser/B04.jpg"
+    },
+    {
+      "id": "B05",
+      "task_ids": [
+        "C01"
+      ],
+      "observed": "在首次披露中不勾选，使用 Esc 退出。正文范围仍有可读提醒，编辑框未开放。",
+      "image": "browser/B05.jpg"
+    },
+    {
+      "id": "B06",
+      "task_ids": [
+        "C03"
+      ],
+      "observed": "收到测试 ACK 后，从披露页选择退出频道，确认回到群组概览，频道引用和输入框均撤下。",
+      "image": "browser/B06.jpg"
+    },
+    {
+      "id": "B07",
+      "task_ids": [
+        "S01",
+        "S02"
+      ],
+      "observed": "安全中心打开第四轴。详情保有 4 个独立分区，检查防回滚边界。",
+      "image": "browser/B07.jpg"
+    },
+    {
+      "id": "B08",
+      "task_ids": [
+        "S03",
+        "S04",
+        "S05",
+        "X01"
+      ],
+      "observed": "打开 Pixel 的撤销与擦除审阅。两次确认按钮起始均禁用，分别取消，没有发送请求。",
+      "image": "browser/B08.jpg"
+    },
+    {
+      "id": "B09",
+      "task_ids": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "observed": "查询 SHBF 资格，核查备份完成后进入还原审阅。未确认发布还原数据。",
+      "image": "browser/B09.jpg"
+    },
+    {
+      "id": "B10",
+      "task_ids": [
+        "R04",
+        "A06"
+      ],
+      "observed": "账号恢复 → 受管恢复。检查受管资格限制，并从允许入口返回备份。",
+      "image": "browser/B10.jpg"
+    },
+    {
+      "id": "B11",
+      "task_ids": [
+        "R06",
+        "R07"
+      ],
+      "observed": "核对旧操作后准备新设备，打开切换审阅，确认未勾选时不可提交，然后退出。",
+      "image": "browser/B11.jpg"
+    },
+    {
+      "id": "B12",
+      "task_ids": [
+        "A07",
+        "S01"
+      ],
+      "observed": "在私聊里输入未保存文字，进入安全中心锁定。锁定期间无会话行、编辑框或测试联系人。",
+      "image": "browser/B12.jpg"
+    },
+    {
+      "id": "B13",
+      "task_ids": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "observed": "打开合成附件，下载后暂停、续传，开启受限文本并关闭，再展开来源详情。",
+      "image": "browser/B13.jpg"
+    },
+    {
+      "id": "B14",
+      "task_ids": [
+        "P03",
+        "P04"
+      ],
+      "observed": "设置深色及紧凑，开启再关闭高对比。检查深色与密度仍在。",
+      "image": "browser/B14.jpg"
+    },
+    {
+      "id": "B15",
+      "task_ids": [
+        "A04"
+      ],
+      "observed": "检查配对比对倒数，取消弹窗返回。合成继续比对、转移、启用，在连接设备页检查观察期提示。",
+      "image": "browser/B15.jpg"
+    },
+    {
+      "id": "B16",
+      "task_ids": [
+        "A07"
+      ],
+      "observed": "手动锁定后本机解锁，返回有资格的私聊。",
+      "image": "browser/B16.jpg"
+    },
+    {
+      "id": "B17",
+      "task_ids": [
+        "R05"
+      ],
+      "observed": "只在合成复看中检查仪式容器出现。关闭后容器与标签撤下，轮替操作要求受保护的原生端。",
+      "image": "browser/B17.jpg"
+    },
+    {
+      "id": "B18",
+      "task_ids": [
+        "S03",
+        "S05"
+      ],
+      "observed": "仅对合成 Pixel 请求擦除，检查同步撤销、待接收、命令交付及最终结果未知。无物理擦除成功声明。",
+      "image": "browser/B18.jpg"
+    },
+    {
+      "id": "B19",
+      "task_ids": [
+        "S04"
+      ],
+      "observed": "仅对合成 Pixel 确认撤销，再次撤销不可用。",
+      "image": "browser/B19.jpg"
+    },
+    {
+      "id": "B20",
+      "task_ids": [
+        "R06"
+      ],
+      "observed": "合成迁移选择替换，核对后切换。检查历史导入与合成会话分别展示。",
+      "image": "browser/B20.jpg"
+    },
+    {
+      "id": "B21",
+      "task_ids": [
+        "S04",
+        "A07"
+      ],
+      "observed": "合成当前工作站确认撤销后锁定。本机解锁后查看私聊，非空输入时发送仍被禁用。",
+      "image": "browser/B21.jpg"
+    },
+    {
+      "id": "B22",
+      "task_ids": [
+        "R01",
+        "R02"
+      ],
+      "observed": "合成备份核对后，对还原执行取消、再审阅、确认，最终锁定。",
+      "image": "browser/B22.jpg"
+    },
+    {
+      "id": "B23",
+      "task_ids": [
+        "P01",
+        "P02",
+        "M06"
+      ],
+      "observed": "先改用 Ctrl + Enter 发送，再切换正体中文。私聊中回车只换行，Ctrl + Enter 收到合成来源接纳。",
+      "image": "browser/B23.jpg"
+    },
+    {
+      "id": "B24",
+      "task_ids": [
+        "G06"
+      ],
+      "observed": "在 Harbor 管理页输入 iris，核对审阅目标，取消后再提交。检查邀请未自动给予成员资格的结果。",
+      "image": "browser/B24.jpg"
+    },
+    {
+      "id": "B25",
+      "task_ids": [
+        "G07",
+        "G02"
+      ],
+      "observed": "合成群组把 Projects 重命名，提交后确认导航名称更新，原频道仍在。",
+      "image": "browser/B25.jpg"
+    },
+    {
+      "id": "B26",
+      "task_ids": [
+        "G08"
+      ],
+      "observed": "在本人有独立管理权限的 website-refresh 提交频道改名，确认列表可见新名称。",
+      "image": "browser/B26.jpg"
+    },
+    {
+      "id": "B27",
+      "task_ids": [
+        "G08"
+      ],
+      "observed": "在 website-refresh 提交半公开提案。检查提案未改变当前保密模式及提醒。",
+      "image": "browser/B27.jpg"
+    }
+  ],
+  "fail": [],
+  "errors": []
+}

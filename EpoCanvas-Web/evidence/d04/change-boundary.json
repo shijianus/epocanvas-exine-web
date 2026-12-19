@@ -1,0 +1,10 @@
+{
+  "pre": "b39a9be8f5aaa154e2bff8a2cd2300bf6d09dbe455943f593cde739076cbac7b",
+  "post": "7d6e04ec32eb5bbef16a7d6be629f349eaadc5e43765250d81e7de47627c4238",
+  "same_js_sha256": "bcb4ff98c8513d19ce77e3cc21b01b97d71ac21d13b3860b0cbd69a5be3b0336",
+  "only_product_diff": [
+    "products/web/src/styles/folio.css"
+  ],
+  "append": "/* The labels need their own intrinsic width even with a narrow, resized list. */\n.product-ui .list-filters{flex-shrink:0;scrollbar-width:thin}\n.product-ui .list-filters button{flex:0 0 auto;min-width:max-content;white-space:nowrap}\n:root:is([data-text-scale=\"150\"],[data-text-scale=\"200\"]) .product-ui .list-filters{\n display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;max-height:none;gap:3px 8px;padding:0 10px 9px;overflow:visible\n}\n:root:is([data-text-scale=\"150\"],[data-text-scale=\"200\"]) .product-ui .list-filters button{\n width:100%;height:auto;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.32;padding:6px 2px\n}\n",
+  "note": "审查脚本位于 docs 内，另新增筛选按钮文字尺寸断言。"
+}

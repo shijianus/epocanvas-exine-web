@@ -1,0 +1,144 @@
+{
+  "screens": [
+    [
+      "private",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "group",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "channel",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "readonly",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "general",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "appearance",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "dark",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "contrast",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "accessibility",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "account",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "connection",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "about",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "security",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "devices",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "device",
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    [
+      "phone-device",
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    [
+      "phone",
+      {
+        "width": 390,
+        "height": 844
+      }
+    ]
+  ],
+  "errors": [],
+  "checks": [],
+  "runtime": {
+    "event": "test-runtime-ready",
+    "version": "2.2.0",
+    "commit": "source-export",
+    "checkoutCommit": null,
+    "sourceDirty": false,
+    "sourceFingerprint": "b39a9be8f5aaa154e2bff8a2cd2300bf6d09dbe455943f593cde739076cbac7b",
+    "fingerprintScope": "authored-all-products-site-runtime-v1",
+    "provenanceMode": "source-export",
+    "recordedFingerprintMatches": false,
+    "buildId": "eccp-v8-product-2.2.0+source-expor",
+    "profile": "test-only",
+    "qualification": "SYNTHETIC-BACKEND-ONLY",
+    "productionWeb": "BLOCKED_BY_R29_NC003",
+    "os": "linux/x64",
+    "url": "http://127.0.0.1:4261",
+    "memoryOnly": true
+  },
+  "browser": "158.0.8127.0"
+}

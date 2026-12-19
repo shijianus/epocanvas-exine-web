@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="ec-icon-source-title ec-icon-source-desc" focusable="false">
+<title id="ec-icon-source-title">設備來源證據 / Device-origin evidence</title>
+<desc id="ec-icon-source-desc">圖標含義由相鄰狀態文字與當前授權結果共同決定；顏色或圖形不能單獨證明操作完成。</desc>
+<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h5"/></g>
+</svg>

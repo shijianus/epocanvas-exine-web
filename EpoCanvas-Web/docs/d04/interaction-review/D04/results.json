@@ -1,0 +1,1600 @@
+{
+  "identity": {
+    "version": "2.2.0",
+    "commit": "e0d03b91ebf563055dd43b7df594e7f1c5023304",
+    "checkoutCommit": "e0d03b91ebf563055dd43b7df594e7f1c5023304",
+    "sourceDirty": true,
+    "sourceFingerprint": "7414f29c7d873ebb6c8c421b34d1306c64d9f253737254ac65c3c24207b59ea7",
+    "fingerprintScope": "authored-all-products-site-runtime-v1",
+    "provenanceMode": "checkout",
+    "recordedFingerprintMatches": false,
+    "buildId": "eccp-v8-product-2.2.0+e0d03b91ebf5.working-tree",
+    "profile": "test-only",
+    "qualification": "SYNTHETIC-BACKEND-ONLY",
+    "productionWeb": "BLOCKED_BY_R29_NC003"
+  },
+  "entrySha256": "e8d761330b504f18273a22f80d51c4334eda3f6fe771230785bfe5caa65ae9f2",
+  "procedureSha256": "9f9fa024189b065fd0d58caaebaa71cda09a07bbfec08aa913c2552b6b4f484a",
+  "fixture": "Fresh isolated client per viewport, Alex Lin / Maya Chen / Harbor Collective, default synthetic seed",
+  "conditions": {
+    "locale": "en-US",
+    "timezoneId": "Asia/Taipei",
+    "colorScheme": "light",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "no-preference"
+  },
+  "browser": "Chromium 158.0.8127.0",
+  "runs": [
+    {
+      "id": "390x844",
+      "touch": true,
+      "checks": {
+        "private-selected": true,
+        "open-private-focus": true,
+        "menu-escape": true,
+        "message-actions": true,
+        "message-actions-focus": true,
+        "search-escape-stays": true,
+        "search-escape-closes": true,
+        "search-escape-focus": true,
+        "draft-after-search": true,
+        "attachment-visible": true,
+        "attachment-focus": true,
+        "attachment-escape": true,
+        "draft-after-file": true,
+        "list-escape-focus": true,
+        "appearance-heading": true,
+        "dark-applied": true,
+        "preferences-return-focus": true,
+        "scale-independent": true,
+        "settings-resume": true,
+        "settings-resume-focus": true,
+        "group-no-composer": true,
+        "channel-selected": true,
+        "open-channel-focus": true,
+        "members-return": true,
+        "group-search-focus": true,
+        "horizontal-overflow-absent": true
+      },
+      "observations": {
+        "private": {
+          "focus": "button conversation-title-button Conversation details for Maya Chen",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            137,
+            390,
+            596
+          ],
+          "composer": [
+            0,
+            733,
+            390,
+            111
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "message-actions": {
+          "focus": "button  Reply",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            137,
+            390,
+            548
+          ],
+          "composer": [
+            0,
+            685,
+            390,
+            159
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "search": {
+          "focus": "button icon-button  Previous result",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            246,
+            390,
+            439
+          ],
+          "composer": [
+            0,
+            685,
+            390,
+            159
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "search-return": {
+          "focus": "button icon-button  Find a message",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            137,
+            390,
+            548
+          ],
+          "composer": [
+            0,
+            685,
+            390,
+            159
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": true,
+          "activeInNavigation": false
+        },
+        "attachment": {
+          "focus": "button text-button Back to conversation",
+          "title": "Shared file",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "attachment-return": {
+          "focus": "button icon-button  Open attachment",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            137,
+            390,
+            548
+          ],
+          "composer": [
+            0,
+            685,
+            390,
+            159
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "list": {
+          "focus": "button conversation-row selected Maya Chen, 1:1 Sovereign E2EE, No unread messages, Draft",
+          "title": null,
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        },
+        "appearance": {
+          "focus": "button text-button Settings",
+          "title": "Appearance",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "dark": {
+          "focus": "input",
+          "title": "Appearance",
+          "theme": "dark",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "preferences-return": {
+          "focus": "button  AppearanceDark · Comfortable",
+          "title": null,
+          "theme": "dark",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        },
+        "scale": {
+          "focus": "input",
+          "title": "Accessibility",
+          "theme": "dark",
+          "textScale": "112",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "chat-return": {
+          "focus": "button icon-button  Back to chats",
+          "title": "Maya Chen",
+          "theme": "dark",
+          "textScale": "112",
+          "messageList": [
+            0,
+            143,
+            390,
+            587
+          ],
+          "composer": [
+            0,
+            730,
+            390,
+            114
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "group": {
+          "focus": "h1  Harbor Collective",
+          "title": "Harbor Collective",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "channel": {
+          "focus": "button conversation-title-button Conversation details for summer-exhibition",
+          "title": "summer-exhibition",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            156,
+            390,
+            577
+          ],
+          "composer": [
+            0,
+            733,
+            390,
+            111
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "members-return": {
+          "focus": "button icon-button Conversation menu",
+          "title": "summer-exhibition",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            156,
+            390,
+            577
+          ],
+          "composer": [
+            0,
+            733,
+            390,
+            111
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "group-search": {
+          "focus": "input  Search channels in this Group",
+          "title": null,
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        }
+      }
+    },
+    {
+      "id": "1366x768",
+      "touch": false,
+      "checks": {
+        "private-selected": true,
+        "menu-escape": true,
+        "message-actions": true,
+        "message-actions-focus": true,
+        "search-escape-stays": true,
+        "search-escape-closes": true,
+        "search-escape-focus": true,
+        "draft-after-search": true,
+        "attachment-visible": true,
+        "attachment-focus": true,
+        "attachment-escape": true,
+        "draft-after-file": true,
+        "appearance-heading": true,
+        "dark-applied": true,
+        "scale-independent": true,
+        "settings-resume": true,
+        "settings-resume-focus": true,
+        "group-no-composer": true,
+        "channel-selected": true,
+        "members-return": true,
+        "group-search-focus": true,
+        "horizontal-overflow-absent": true
+      },
+      "observations": {
+        "private": {
+          "focus": "button conversation-row selected Maya Chen, 1:1 Sovereign E2EE, No unread messages",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            488,
+            122,
+            878,
+            529
+          ],
+          "composer": [
+            488,
+            651,
+            878,
+            117
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        },
+        "message-actions": {
+          "focus": "button  Reply",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            488,
+            122,
+            878,
+            481
+          ],
+          "composer": [
+            488,
+            603,
+            878,
+            165
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "search": {
+          "focus": "button icon-button  Previous result",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            488,
+            183,
+            878,
+            420
+          ],
+          "composer": [
+            488,
+            603,
+            878,
+            165
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "search-return": {
+          "focus": "button icon-button  Find a message",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            488,
+            122,
+            878,
+            481
+          ],
+          "composer": [
+            488,
+            603,
+            878,
+            165
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": true,
+          "activeInNavigation": false
+        },
+        "attachment": {
+          "focus": "button text-button Back to conversation",
+          "title": "Shared file",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "attachment-return": {
+          "focus": "button icon-button  Open attachment",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            488,
+            122,
+            878,
+            481
+          ],
+          "composer": [
+            488,
+            603,
+            878,
+            165
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "appearance": {
+          "focus": "h1  Appearance",
+          "title": "Appearance",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "dark": {
+          "focus": "input",
+          "title": "Appearance",
+          "theme": "dark",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "scale": {
+          "focus": "input",
+          "title": "Accessibility",
+          "theme": "dark",
+          "textScale": "112",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "chat-return": {
+          "focus": "button conversation-title-button Conversation details for Maya Chen",
+          "title": "Maya Chen",
+          "theme": "dark",
+          "textScale": "112",
+          "messageList": [
+            488,
+            124,
+            878,
+            524
+          ],
+          "composer": [
+            488,
+            648,
+            878,
+            120
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "group": {
+          "focus": "h1  Harbor Collective",
+          "title": "Harbor Collective",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "channel": {
+          "focus": "button channel-row selected  summer-exhibition, E2EE channel, Joined",
+          "title": "summer-exhibition",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            488,
+            148,
+            646,
+            503
+          ],
+          "composer": [
+            488,
+            651,
+            646,
+            117
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        },
+        "members-return": {
+          "focus": "button members-header-button Members and access",
+          "title": "summer-exhibition",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            488,
+            148,
+            646,
+            503
+          ],
+          "composer": [
+            488,
+            651,
+            646,
+            117
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "group-search": {
+          "focus": "input  Search channels in this Group",
+          "title": "summer-exhibition",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            488,
+            148,
+            646,
+            503
+          ],
+          "composer": [
+            488,
+            651,
+            646,
+            117
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        }
+      }
+    },
+    {
+      "id": "768x1024",
+      "touch": true,
+      "checks": {
+        "private-selected": true,
+        "open-private-focus": true,
+        "menu-escape": true,
+        "message-actions": true,
+        "message-actions-focus": true,
+        "search-escape-stays": true,
+        "search-escape-closes": true,
+        "search-escape-focus": true,
+        "draft-after-search": true,
+        "attachment-visible": true,
+        "attachment-focus": true,
+        "attachment-escape": true,
+        "draft-after-file": true,
+        "list-escape-focus": true,
+        "appearance-heading": true,
+        "dark-applied": true,
+        "preferences-return-focus": true,
+        "scale-independent": true,
+        "settings-resume": true,
+        "settings-resume-focus": true,
+        "group-no-composer": true,
+        "channel-selected": true,
+        "open-channel-focus": true,
+        "members-return": true,
+        "group-search-focus": true,
+        "horizontal-overflow-absent": true
+      },
+      "observations": {
+        "private": {
+          "focus": "button conversation-title-button Conversation details for Maya Chen",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            122,
+            768,
+            791
+          ],
+          "composer": [
+            0,
+            913,
+            768,
+            111
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "message-actions": {
+          "focus": "button  Reply",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            122,
+            768,
+            743
+          ],
+          "composer": [
+            0,
+            865,
+            768,
+            159
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "search": {
+          "focus": "button icon-button  Previous result",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            231,
+            768,
+            634
+          ],
+          "composer": [
+            0,
+            865,
+            768,
+            159
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "search-return": {
+          "focus": "button icon-button  Find a message",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            122,
+            768,
+            743
+          ],
+          "composer": [
+            0,
+            865,
+            768,
+            159
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": true,
+          "activeInNavigation": false
+        },
+        "attachment": {
+          "focus": "button text-button Back to conversation",
+          "title": "Shared file",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "attachment-return": {
+          "focus": "button icon-button  Open attachment",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            122,
+            768,
+            743
+          ],
+          "composer": [
+            0,
+            865,
+            768,
+            159
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "list": {
+          "focus": "button conversation-row selected Maya Chen, 1:1 Sovereign E2EE, No unread messages, Draft",
+          "title": null,
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        },
+        "appearance": {
+          "focus": "button text-button Settings",
+          "title": "Appearance",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "dark": {
+          "focus": "input",
+          "title": "Appearance",
+          "theme": "dark",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "preferences-return": {
+          "focus": "button  AppearanceDark · Comfortable",
+          "title": null,
+          "theme": "dark",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        },
+        "scale": {
+          "focus": "input",
+          "title": "Accessibility",
+          "theme": "dark",
+          "textScale": "112",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "chat-return": {
+          "focus": "button icon-button  Back to chats",
+          "title": "Maya Chen",
+          "theme": "dark",
+          "textScale": "112",
+          "messageList": [
+            0,
+            127,
+            768,
+            783
+          ],
+          "composer": [
+            0,
+            910,
+            768,
+            114
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "group": {
+          "focus": "h1  Harbor Collective",
+          "title": "Harbor Collective",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "channel": {
+          "focus": "button conversation-title-button Conversation details for summer-exhibition",
+          "title": "summer-exhibition",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            140,
+            768,
+            773
+          ],
+          "composer": [
+            0,
+            913,
+            768,
+            111
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "members-return": {
+          "focus": "button icon-button Conversation menu",
+          "title": "summer-exhibition",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            140,
+            768,
+            773
+          ],
+          "composer": [
+            0,
+            913,
+            768,
+            111
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "group-search": {
+          "focus": "input  Search channels in this Group",
+          "title": null,
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        }
+      }
+    },
+    {
+      "id": "1024x768",
+      "touch": false,
+      "checks": {
+        "private-selected": true,
+        "menu-escape": true,
+        "message-actions": true,
+        "message-actions-focus": true,
+        "search-escape-stays": true,
+        "search-escape-closes": true,
+        "search-escape-focus": true,
+        "draft-after-search": true,
+        "attachment-visible": true,
+        "attachment-focus": true,
+        "attachment-escape": true,
+        "draft-after-file": true,
+        "appearance-heading": true,
+        "dark-applied": true,
+        "scale-independent": true,
+        "settings-resume": true,
+        "settings-resume-focus": true,
+        "group-no-composer": true,
+        "channel-selected": true,
+        "members-return": true,
+        "group-search-focus": true,
+        "horizontal-overflow-absent": true
+      },
+      "observations": {
+        "private": {
+          "focus": "button conversation-row selected Maya Chen, 1:1 Sovereign E2EE, No unread messages",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            384,
+            122,
+            640,
+            533
+          ],
+          "composer": [
+            384,
+            655,
+            640,
+            113
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        },
+        "message-actions": {
+          "focus": "button  Reply",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            384,
+            122,
+            640,
+            485
+          ],
+          "composer": [
+            384,
+            607,
+            640,
+            161
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "search": {
+          "focus": "button icon-button  Previous result",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            384,
+            183,
+            640,
+            424
+          ],
+          "composer": [
+            384,
+            607,
+            640,
+            161
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "search-return": {
+          "focus": "button icon-button  Find a message",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            384,
+            122,
+            640,
+            485
+          ],
+          "composer": [
+            384,
+            607,
+            640,
+            161
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": true,
+          "activeInNavigation": false
+        },
+        "attachment": {
+          "focus": "button text-button Back to conversation",
+          "title": "Shared file",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "attachment-return": {
+          "focus": "button icon-button  Open attachment",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            384,
+            122,
+            640,
+            485
+          ],
+          "composer": [
+            384,
+            607,
+            640,
+            161
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "appearance": {
+          "focus": "h1  Appearance",
+          "title": "Appearance",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "dark": {
+          "focus": "input",
+          "title": "Appearance",
+          "theme": "dark",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "scale": {
+          "focus": "input",
+          "title": "Accessibility",
+          "theme": "dark",
+          "textScale": "112",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "chat-return": {
+          "focus": "button conversation-title-button Conversation details for Maya Chen",
+          "title": "Maya Chen",
+          "theme": "dark",
+          "textScale": "112",
+          "messageList": [
+            384,
+            124,
+            640,
+            528
+          ],
+          "composer": [
+            384,
+            652,
+            640,
+            116
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "group": {
+          "focus": "h1  Harbor Collective",
+          "title": "Harbor Collective",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "channel": {
+          "focus": "button channel-row selected  summer-exhibition, E2EE channel, Joined",
+          "title": "summer-exhibition",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            384,
+            122,
+            640,
+            533
+          ],
+          "composer": [
+            384,
+            655,
+            640,
+            113
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        },
+        "members-return": {
+          "focus": "button members-header-button Members and access",
+          "title": "summer-exhibition",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            384,
+            122,
+            640,
+            533
+          ],
+          "composer": [
+            384,
+            655,
+            640,
+            113
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "group-search": {
+          "focus": "input  Search channels in this Group",
+          "title": "summer-exhibition",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            384,
+            122,
+            640,
+            533
+          ],
+          "composer": [
+            384,
+            655,
+            640,
+            113
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        }
+      }
+    },
+    {
+      "id": "360x740",
+      "touch": true,
+      "checks": {
+        "private-selected": true,
+        "open-private-focus": true,
+        "menu-escape": true,
+        "message-actions": true,
+        "message-actions-focus": true,
+        "search-escape-stays": true,
+        "search-escape-closes": true,
+        "search-escape-focus": true,
+        "draft-after-search": true,
+        "attachment-visible": true,
+        "attachment-focus": true,
+        "attachment-escape": true,
+        "draft-after-file": true,
+        "list-escape-focus": true,
+        "appearance-heading": true,
+        "dark-applied": true,
+        "preferences-return-focus": true,
+        "scale-independent": true,
+        "settings-resume": true,
+        "settings-resume-focus": true,
+        "group-no-composer": true,
+        "channel-selected": true,
+        "open-channel-focus": true,
+        "members-return": true,
+        "group-search-focus": true,
+        "horizontal-overflow-absent": true
+      },
+      "observations": {
+        "private": {
+          "focus": "button conversation-title-button Conversation details for Maya Chen",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            137,
+            360,
+            492
+          ],
+          "composer": [
+            0,
+            629,
+            360,
+            111
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "message-actions": {
+          "focus": "button  Reply",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            137,
+            360,
+            444
+          ],
+          "composer": [
+            0,
+            581,
+            360,
+            159
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "search": {
+          "focus": "button icon-button  Previous result",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            246,
+            360,
+            335
+          ],
+          "composer": [
+            0,
+            581,
+            360,
+            159
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "search-return": {
+          "focus": "button icon-button  Find a message",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            137,
+            360,
+            444
+          ],
+          "composer": [
+            0,
+            581,
+            360,
+            159
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": true,
+          "activeInNavigation": false
+        },
+        "attachment": {
+          "focus": "button text-button Back to conversation",
+          "title": "Shared file",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "attachment-return": {
+          "focus": "button icon-button  Open attachment",
+          "title": "Maya Chen",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            137,
+            360,
+            444
+          ],
+          "composer": [
+            0,
+            581,
+            360,
+            159
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "list": {
+          "focus": "button conversation-row selected Maya Chen, 1:1 Sovereign E2EE, No unread messages, Draft",
+          "title": null,
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        },
+        "appearance": {
+          "focus": "button text-button Settings",
+          "title": "Appearance",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "dark": {
+          "focus": "input",
+          "title": "Appearance",
+          "theme": "dark",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "preferences-return": {
+          "focus": "button  AppearanceDark · Comfortable",
+          "title": null,
+          "theme": "dark",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        },
+        "scale": {
+          "focus": "input",
+          "title": "Accessibility",
+          "theme": "dark",
+          "textScale": "112",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "chat-return": {
+          "focus": "button icon-button  Back to chats",
+          "title": "Maya Chen",
+          "theme": "dark",
+          "textScale": "112",
+          "messageList": [
+            0,
+            161,
+            360,
+            465
+          ],
+          "composer": [
+            0,
+            626,
+            360,
+            114
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "group": {
+          "focus": "h1  Harbor Collective",
+          "title": "Harbor Collective",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "channel": {
+          "focus": "button conversation-title-button Conversation details for summer-exhibition",
+          "title": "summer-exhibition",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            172,
+            360,
+            457
+          ],
+          "composer": [
+            0,
+            629,
+            360,
+            111
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "members-return": {
+          "focus": "button icon-button Conversation menu",
+          "title": "summer-exhibition",
+          "theme": "light",
+          "textScale": "100",
+          "messageList": [
+            0,
+            172,
+            360,
+            457
+          ],
+          "composer": [
+            0,
+            629,
+            360,
+            111
+          ],
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": true,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": false
+        },
+        "group-search": {
+          "focus": "input  Search channels in this Group",
+          "title": null,
+          "theme": "light",
+          "textScale": "100",
+          "messageList": null,
+          "composer": null,
+          "viewOverflow": false,
+          "offscreenFocus": false,
+          "activeInHeader": false,
+          "activeOnSearchTrigger": false,
+          "activeInNavigation": true
+        }
+      }
+    }
+  ],
+  "errors": []
+}

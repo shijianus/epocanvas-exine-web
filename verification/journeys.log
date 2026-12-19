@@ -1,0 +1,20 @@
+PAGE restore-warning
+PAGE after-unlock
+OK restore
+PAGE meeting-text
+PAGE video-view
+PAGE sharing
+PAGE sharing-only
+OK share
+PAGE switch
+OK answer
+PAGE new-invite
+PAGE invite-created
+PAGE logs
+OK invite
+PAGE participate
+OK signup
+PAGE file-open
+PAGE media-open
+OK attachments
+ERRORS [] []

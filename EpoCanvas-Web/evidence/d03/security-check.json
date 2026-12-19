@@ -1,0 +1,541 @@
+{
+  "profile": "DEMO / TEST ONLY",
+  "scope": "Current Web/shared boundaries, frozen sources/assets; historical Tauri config checks are not current Desktop qualification",
+  "created_at": "2026-12-15T12:53:59.394Z",
+  "checks": [
+    {
+      "id": "RENDERER_SCAN_NOT_EMPTY",
+      "status": "PASS",
+      "detail": "51 renderer/shared sources checked after extraction"
+    },
+    {
+      "id": "FROZEN_METHOD_COUNT",
+      "status": "PASS",
+      "detail": "Closed r29 method union"
+    },
+    {
+      "id": "FROZEN_FRAME_COUNT",
+      "status": "PASS",
+      "detail": "Closed r29 frame union"
+    },
+    {
+      "id": "STATE_COUNT",
+      "status": "PASS",
+      "detail": "47 catalog states"
+    },
+    {
+      "id": "WINDOWS_STATE_COUNT",
+      "status": "PASS",
+      "detail": "44 Windows-applicable states"
+    },
+    {
+      "id": "CENTRAL_ERROR_COUNT",
+      "status": "PASS",
+      "detail": "128 central errors"
+    },
+    {
+      "id": "HASH:contracts/ecipc1.schema.json",
+      "status": "PASS",
+      "detail": "Immutable uploaded source bytes"
+    },
+    {
+      "id": "HASH:contracts/ui_catalog.json",
+      "status": "PASS",
+      "detail": "Immutable uploaded source bytes"
+    },
+    {
+      "id": "HASH:contracts/error_registry.json",
+      "status": "PASS",
+      "detail": "Immutable uploaded source bytes"
+    },
+    {
+      "id": "HASH:contracts/source-receipt-v1.schema.json",
+      "status": "PASS",
+      "detail": "Immutable uploaded source bytes"
+    },
+    {
+      "id": "SEMANTIC:service.standard",
+      "status": "PASS",
+      "detail": "settings / neutral"
+    },
+    {
+      "id": "SEMANTIC:send.draft-saved",
+      "status": "PASS",
+      "detail": "conversation / neutral"
+    },
+    {
+      "id": "SEMANTIC:send.source-admitted",
+      "status": "PASS",
+      "detail": "sent / pending"
+    },
+    {
+      "id": "SEMANTIC:send.uncertain",
+      "status": "PASS",
+      "detail": "alert / warning"
+    },
+    {
+      "id": "LOCAL_BUNDLED_RESOURCES",
+      "status": "PASS",
+      "detail": "Bundled renderer with no remote dev URL"
+    },
+    {
+      "id": "CSP_NO_DYNAMIC_SCRIPT",
+      "status": "PASS",
+      "detail": "No remote script source or unsafe eval/inline"
+    },
+    {
+      "id": "CSP_REMOTE_DISABLED",
+      "status": "PASS",
+      "detail": "Closed default, objects and frames"
+    },
+    {
+      "id": "EXACT_NATIVE_CAPABILITY",
+      "status": "PASS",
+      "detail": "Only main window nonsecret status and native-lock observations"
+    },
+    {
+      "id": "ORIGINAL_ASSET_COUNT",
+      "status": "PASS",
+      "detail": "24 generic + 9 brand/reserved + geometry"
+    },
+    {
+      "id": "ASSET:extension.android",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.archive",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.brand-lockup-contrast",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.brand-lockup-dark",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.brand-lockup-light",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.channel",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.check",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.chevron-down",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.chevron-left",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.chevron-right",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.chevron-up",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.cli",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.clock",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.close",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.collapse",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.contrast",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.copy",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.download-package",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.expand",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.external",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.eye-off",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.eye",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.filter",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.group",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.info",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.ios",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.lab",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.lock",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.menu",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.moon",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.palette",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.plus",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.refresh",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.reply",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.search",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.sun",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.terminal",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.unlock",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.web",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:extension.windows",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.favicon",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.layer0-reference-shield",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.logo-mark",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.logo-wordmark",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.mihr-recovery-status-v1",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.shbf-account-temporary",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.shbf-eligibility-badge-blocked",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.shbf-eligibility-badge-default",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.shbf-eligibility-badge-enabled",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.icon_geometry",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.alert",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.attachment",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.backup",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.content-private",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.conversation",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.device",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.download",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.hierarchy",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.identity-change",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.key",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.more",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.network",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.offline",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.partial",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.pause",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.person",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.recovery",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.retry",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.send",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.sending",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.sent",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.server-readable",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.settings",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:original.source",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:reference.icons",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:reference.android-journey",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:reference.android-journey",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:reference.attachment-device",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:reference.attachment-device",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:reference.cli-control",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:reference.cli-control",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:reference.control-state-atlas",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:reference.control-state-atlas",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:reference.desktop-workspace",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:reference.desktop-workspace",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:reference.login-migration",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    },
+    {
+      "id": "ASSET:reference.login-migration",
+      "status": "PASS",
+      "detail": "Asset hash matches manifest"
+    }
+  ],
+  "errors": [],
+  "pass": 106,
+  "fail": 0,
+  "native_status": "NOT_EXECUTED"
+}

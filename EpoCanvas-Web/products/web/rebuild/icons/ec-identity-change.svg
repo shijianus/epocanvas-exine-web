@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="ec-icon-identity-change-title ec-icon-identity-change-desc" focusable="false">
+<title id="ec-icon-identity-change-title">身份資料發生變更 / Identity information changed</title>
+<desc id="ec-icon-identity-change-desc">圖標含義由相鄰狀態文字與當前授權結果共同決定；顏色或圖形不能單獨證明操作完成。</desc>
+<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8a7 7 0 0 1 12-3l2 2M19 3v4h-4M19 16a7 7 0 0 1-12 3l-2-2M5 21v-4h4"/><path d="M12 9v4m0 3h.01"/></g>
+</svg>

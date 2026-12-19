@@ -1,0 +1,500 @@
+[
+ {
+  "key": "VIEW_CHANNEL",
+  "label": "檢視頻道|View Channels",
+  "scope": "all",
+  "cat": "基本與治理|Governance"
+ },
+ {
+  "key": "MANAGE_CHANNELS",
+  "label": "管理頻道|Manage Channels",
+  "scope": "all",
+  "cat": "基本與治理|Governance"
+ },
+ {
+  "key": "MANAGE_ROLES",
+  "label": "管理許可權|Manage Roles",
+  "scope": "all",
+  "cat": "高風險操作|Sensitive actions"
+ },
+ {
+  "key": "CREATE_GUILD_EXPRESSIONS",
+  "label": "建立表情與聲音|Create Expressions",
+  "scope": "group",
+  "cat": "基本與治理|Governance"
+ },
+ {
+  "key": "MANAGE_GUILD_EXPRESSIONS",
+  "label": "管理表情與聲音|Manage Expressions",
+  "scope": "group",
+  "cat": "基本與治理|Governance"
+ },
+ {
+  "key": "VIEW_AUDIT_LOG",
+  "label": "檢視審計日誌|View Audit Log",
+  "scope": "group",
+  "cat": "基本與治理|Governance"
+ },
+ {
+  "key": "MANAGE_WEBHOOKS",
+  "label": "管理 Webhook|Manage Webhooks",
+  "scope": "all",
+  "cat": "應用與指令|Integrations"
+ },
+ {
+  "key": "MANAGE_GUILD",
+  "label": "管理伺服器|Manage Server",
+  "scope": "group",
+  "cat": "高風險操作|Sensitive actions"
+ },
+ {
+  "key": "CREATE_INSTANT_INVITE",
+  "label": "建立邀請|Create Invite",
+  "scope": "all",
+  "cat": "成員與處置|Moderation"
+ },
+ {
+  "key": "CHANGE_NICKNAME",
+  "label": "修改自己的暱稱|Change Nickname",
+  "scope": "group",
+  "cat": "成員與處置|Moderation"
+ },
+ {
+  "key": "MANAGE_NICKNAMES",
+  "label": "管理暱稱|Manage Nicknames",
+  "scope": "group",
+  "cat": "成員與處置|Moderation"
+ },
+ {
+  "key": "KICK_MEMBERS",
+  "label": "踢出成員|Kick Members",
+  "scope": "group",
+  "cat": "成員與處置|Moderation"
+ },
+ {
+  "key": "BAN_MEMBERS",
+  "label": "封禁成員|Ban Members",
+  "scope": "group",
+  "cat": "成員與處置|Moderation"
+ },
+ {
+  "key": "MODERATE_MEMBERS",
+  "label": "禁言成員|Timeout Members",
+  "scope": "group",
+  "cat": "成員與處置|Moderation"
+ },
+ {
+  "key": "SEND_MESSAGES",
+  "label": "傳送訊息|Send Messages",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "SEND_MESSAGES_IN_THREADS",
+  "label": "在討論串發言|Send Messages in Threads",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "CREATE_PUBLIC_THREADS",
+  "label": "建立公開討論串|Create Public Threads",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "CREATE_PRIVATE_THREADS",
+  "label": "建立私密討論串|Create Private Threads",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "EMBED_LINKS",
+  "label": "嵌入連結|Embed Links",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "ATTACH_FILES",
+  "label": "上傳檔案|Attach Files",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "ADD_REACTIONS",
+  "label": "新增新反應|Add Reactions",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "USE_EXTERNAL_EMOJIS",
+  "label": "使用外部 Emoji|Use External Emoji",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "USE_EXTERNAL_STICKERS",
+  "label": "使用外部貼紙|Use External Stickers",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "MENTION_EVERYONE",
+  "label": "提及全體與所有角色|Mention @everyone, @here, and All Roles",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "MANAGE_MESSAGES",
+  "label": "管理訊息|Manage Messages",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "PIN_MESSAGES",
+  "label": "置頂訊息|Pin Messages",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "BYPASS_SLOWMODE",
+  "label": "繞過慢速模式|Bypass Slowmode",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "MANAGE_THREADS",
+  "label": "管理討論串與帖子|Manage Threads",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "READ_MESSAGE_HISTORY",
+  "label": "讀取訊息歷史|Read Message History",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "SEND_TTS_MESSAGES",
+  "label": "傳送語音朗讀訊息|Send Text-to-Speech Messages",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "USE_APPLICATION_COMMANDS",
+  "label": "使用應用指令|Use Application Commands",
+  "scope": "all",
+  "cat": "應用與指令|Integrations"
+ },
+ {
+  "key": "SEND_VOICE_MESSAGES",
+  "label": "傳送語音訊息|Send Voice Messages",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "SEND_POLLS",
+  "label": "建立投票|Create Polls",
+  "scope": "all",
+  "cat": "訊息與討論|Messaging"
+ },
+ {
+  "key": "USE_EXTERNAL_APPS",
+  "label": "使用外部應用|Use External Apps",
+  "scope": "all",
+  "cat": "應用與指令|Integrations"
+ },
+ {
+  "key": "CONNECT",
+  "label": "連線語音|Connect",
+  "scope": "all",
+  "cat": "語音與視訊|Voice & video"
+ },
+ {
+  "key": "SPEAK",
+  "label": "發言|Speak",
+  "scope": "all",
+  "cat": "語音與視訊|Voice & video"
+ },
+ {
+  "key": "STREAM",
+  "label": "影片與直播|Video",
+  "scope": "all",
+  "cat": "語音與視訊|Voice & video"
+ },
+ {
+  "key": "USE_EMBEDDED_ACTIVITIES",
+  "label": "使用活動|Use Activities",
+  "scope": "all",
+  "cat": "活動|Events"
+ },
+ {
+  "key": "USE_SOUNDBOARD",
+  "label": "使用音效板|Use Soundboard",
+  "scope": "all",
+  "cat": "語音與視訊|Voice & video"
+ },
+ {
+  "key": "USE_EXTERNAL_SOUNDS",
+  "label": "使用外部聲音|Use External Sounds",
+  "scope": "all",
+  "cat": "語音與視訊|Voice & video"
+ },
+ {
+  "key": "USE_VAD",
+  "label": "使用語音活動檢測|Use Voice Activity",
+  "scope": "all",
+  "cat": "語音與視訊|Voice & video"
+ },
+ {
+  "key": "PRIORITY_SPEAKER",
+  "label": "優先發言|Priority Speaker",
+  "scope": "all",
+  "cat": "語音與視訊|Voice & video"
+ },
+ {
+  "key": "MUTE_MEMBERS",
+  "label": "伺服器靜音成員|Mute Members",
+  "scope": "all",
+  "cat": "語音與視訊|Voice & video"
+ },
+ {
+  "key": "DEAFEN_MEMBERS",
+  "label": "伺服器拒聽成員|Deafen Members",
+  "scope": "all",
+  "cat": "語音與視訊|Voice & video"
+ },
+ {
+  "key": "MOVE_MEMBERS",
+  "label": "移動成員|Move Members",
+  "scope": "all",
+  "cat": "語音與視訊|Voice & video"
+ },
+ {
+  "key": "REQUEST_TO_SPEAK",
+  "label": "申請上臺發言|Request to Speak",
+  "scope": "all",
+  "cat": "語音與視訊|Voice & video"
+ },
+ {
+  "key": "SET_VOICE_CHANNEL_STATUS",
+  "label": "設定語音訊道狀態|Voice Channel Status",
+  "scope": "all",
+  "cat": "語音與視訊|Voice & video"
+ },
+ {
+  "key": "CREATE_EVENTS",
+  "label": "建立活動|Create Events",
+  "scope": "all",
+  "cat": "活動|Events"
+ },
+ {
+  "key": "MANAGE_EVENTS",
+  "label": "管理活動|Manage Events",
+  "scope": "all",
+  "cat": "活動|Events"
+ },
+ {
+  "key": "admin.can_manage_chat",
+  "label": "管理聊天（基礎）|Manage chat",
+  "scope": "chat",
+  "cat": "管理員權限|Administrators"
+ },
+ {
+  "key": "admin.can_delete_messages",
+  "label": "刪除他人訊息|Delete messages",
+  "scope": "chat",
+  "cat": "管理員權限|Administrators"
+ },
+ {
+  "key": "admin.can_manage_video_chats",
+  "label": "管理影片聊天/直播|Manage video chats",
+  "scope": "chat",
+  "cat": "管理員權限|Administrators"
+ },
+ {
+  "key": "admin.can_restrict_members",
+  "label": "封禁/限制成員|Restrict members",
+  "scope": "chat",
+  "cat": "管理員權限|Administrators"
+ },
+ {
+  "key": "admin.can_promote_members",
+  "label": "新增新管理員|Promote members",
+  "scope": "chat",
+  "cat": "管理員權限|Administrators"
+ },
+ {
+  "key": "admin.can_change_info",
+  "label": "修改聊天資訊|Change info",
+  "scope": "chat",
+  "cat": "管理員權限|Administrators"
+ },
+ {
+  "key": "admin.can_invite_users",
+  "label": "透過連結邀請|Invite users",
+  "scope": "chat",
+  "cat": "管理員權限|Administrators"
+ },
+ {
+  "key": "admin.can_post_messages",
+  "label": "釋出訊息|Post messages",
+  "scope": "chat",
+  "cat": "管理員權限|Administrators"
+ },
+ {
+  "key": "admin.can_edit_messages",
+  "label": "編輯他人訊息|Edit messages",
+  "scope": "chat",
+  "cat": "管理員權限|Administrators"
+ },
+ {
+  "key": "admin.can_pin_messages",
+  "label": "置頂訊息|Pin messages",
+  "scope": "chat",
+  "cat": "管理員權限|Administrators"
+ },
+ {
+  "key": "admin.can_manage_topics",
+  "label": "管理話題|Manage topics",
+  "scope": "chat",
+  "cat": "管理員權限|Administrators"
+ },
+ {
+  "key": "admin.can_manage_tags",
+  "label": "管理成員標籤|Manage tags",
+  "scope": "chat",
+  "cat": "管理員權限|Administrators"
+ },
+ {
+  "key": "admin.can_send_welcome_messages",
+  "label": "管理歡迎訊息|Send welcome messages",
+  "scope": "chat",
+  "cat": "管理員權限|Administrators"
+ },
+ {
+  "key": "send_messages",
+  "label": "發送訊息|Send messages",
+  "scope": "chat",
+  "cat": "內容與互動|Content"
+ },
+ {
+  "key": "send_media",
+  "label": "媒體總開關|Send media",
+  "scope": "chat",
+  "cat": "傳送媒體|Media"
+ },
+ {
+  "key": "send_stickers",
+  "label": "貼圖|Send stickers",
+  "scope": "chat",
+  "cat": "傳送媒體|Media"
+ },
+ {
+  "key": "send_gifs",
+  "label": "動圖|Send gifs",
+  "scope": "chat",
+  "cat": "傳送媒體|Media"
+ },
+ {
+  "key": "send_games",
+  "label": "遊戲|Send games",
+  "scope": "chat",
+  "cat": "內容與互動|Content"
+ },
+ {
+  "key": "send_inline",
+  "label": "內嵌應用|Send inline",
+  "scope": "chat",
+  "cat": "內容與互動|Content"
+ },
+ {
+  "key": "embed_links",
+  "label": "連結預覽|Embed links",
+  "scope": "chat",
+  "cat": "內容與互動|Content"
+ },
+ {
+  "key": "send_polls",
+  "label": "投票|Send polls",
+  "scope": "chat",
+  "cat": "內容與互動|Content"
+ },
+ {
+  "key": "change_info",
+  "label": "更改資料|Change info",
+  "scope": "chat",
+  "cat": "內容與互動|Content"
+ },
+ {
+  "key": "invite_users",
+  "label": "邀請成員|Invite users",
+  "scope": "chat",
+  "cat": "內容與互動|Content"
+ },
+ {
+  "key": "pin_messages",
+  "label": "置頂訊息|Pin messages",
+  "scope": "chat",
+  "cat": "內容與互動|Content"
+ },
+ {
+  "key": "manage_topics",
+  "label": "建立話題|Manage topics",
+  "scope": "chat",
+  "cat": "內容與互動|Content"
+ },
+ {
+  "key": "send_photos",
+  "label": "照片|Send photos",
+  "scope": "chat",
+  "cat": "傳送媒體|Media"
+ },
+ {
+  "key": "send_videos",
+  "label": "影片|Send videos",
+  "scope": "chat",
+  "cat": "傳送媒體|Media"
+ },
+ {
+  "key": "send_roundvideos",
+  "label": "圓形影片|Send roundvideos",
+  "scope": "chat",
+  "cat": "傳送媒體|Media"
+ },
+ {
+  "key": "send_audios",
+  "label": "音樂|Send audios",
+  "scope": "chat",
+  "cat": "傳送媒體|Media"
+ },
+ {
+  "key": "send_voices",
+  "label": "語音|Send voices",
+  "scope": "chat",
+  "cat": "傳送媒體|Media"
+ },
+ {
+  "key": "send_docs",
+  "label": "檔案|Send docs",
+  "scope": "chat",
+  "cat": "傳送媒體|Media"
+ },
+ {
+  "key": "send_plain",
+  "label": "文字|Send plain",
+  "scope": "chat",
+  "cat": "內容與互動|Content"
+ },
+ {
+  "key": "edit_rank",
+  "label": "編輯標籤|Edit rank",
+  "scope": "chat",
+  "cat": "內容與互動|Content"
+ },
+ {
+  "key": "send_reactions",
+  "label": "回應|Send reactions",
+  "scope": "chat",
+  "cat": "內容與互動|Content"
+ }
+]

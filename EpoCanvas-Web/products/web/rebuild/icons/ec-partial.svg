@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="ec-icon-partial-title ec-icon-partial-desc" focusable="false">
+<title id="ec-icon-partial-title">部分目標已接收 / Some required queues accepted</title>
+<desc id="ec-icon-partial-desc">圖標含義由相鄰狀態文字與當前授權結果共同決定；顏色或圖形不能單獨證明操作完成。</desc>
+<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M5 12l2.5 2.5L10 11"/></g>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "version": "2.2.0",
+  "commit": "source-export",
+  "checkoutCommit": null,
+  "sourceDirty": false,
+  "sourceFingerprint": "84296cb8d8637d0483c75e8a1b53e81aa4d0f5422c80ddb35908e9e9a4c8deed",
+  "fingerprintScope": "authored-all-products-site-runtime-v1",
+  "provenanceMode": "source-export",
+  "recordedFingerprintMatches": false,
+  "buildId": "eccp-v8-product-2.2.0+source-expor",
+  "profile": "test-only",
+  "qualification": "SYNTHETIC-BACKEND-ONLY",
+  "productionWeb": "BLOCKED_BY_R29_NC003"
+}

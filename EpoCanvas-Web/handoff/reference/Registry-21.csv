@@ -1,0 +1,22 @@
+﻿r29 入口,权限依据（据 D04 核对）,设计对应,范围
+startup,"§31 authenticated release/admission/runtime; build/profile manifest, §22 negotiation, §7 runtime health, §3 trust",Startup,隔离设计或受限信息层，未执行资格判断
+settings/client,§31 release/update and local-read admission owners,About,隔离设计或受限信息层，未执行资格判断
+account/create,§4.3 registration and §4.4.1 Genesis ceremony,Genesis,隔离设计或受限信息层，未执行资格判断
+account/login,§4.3 password-attempt/TOTP state,Login,隔离设计或受限信息层，未执行资格判断
+account/recover,"§§4.3–4.7, §15, §16.1",Restore,隔离设计或受限信息层，未执行资格判断
+security/unlock,§7.3 bootstrap state,Lock,隔离设计或受限信息层，未执行资格判断
+security/recovery-key,§4.4.1 maturity/presence and §6.1,RK,隔离设计或受限信息层，未执行资格判断
+security/devices,§23.4.9 registration and §§4.4.1/9,Devices,隔离设计或受限信息层，未执行资格判断
+security/device,Same registration plus verified transfer/wipe record,H09,隔离设计或受限信息层，未执行资格判断
+chats,Committed local message index plus §8 applied sync state,A01,隔离设计或受限信息层，未执行资格判断
+conversation,§§13/16/23/28 message and current access owners,A04,隔离设计或受限信息层，未执行资格判断
+conversation/settings,"Current signed room state, §13 or §28",H05,隔离设计或受限信息层，未执行资格判断
+group/overview,§28 Group Master authorization DAG,A03,隔离设计或受限信息层，未执行资格判断
+group/space,§28 declared hierarchy,Spaces,隔离设计或受限信息层，未执行资格判断
+backup,"§§4.5/15 export, provider and readback records",Backup,隔离设计或受限信息层，未执行资格判断
+backup/restore,§15 staging/validation/publication state,RestoreFlow,隔离设计或受限信息层，未执行资格判断
+account/migrate,§14 signed migration and target account owner,MigrateAccount,隔离设计或受限信息层，未执行资格判断
+attachment,§29 verified descriptor projection and local journal,E05,隔离设计或受限信息层，未执行资格判断
+managed/recovery,§4.8 qualified isolated build and wrapper results,MIHR3,隔离设计或受限信息层，未执行资格判断
+group/consent,§28.7 exact tuple and disclosure version,Consent,隔离设计或受限信息层，未执行资格判断
+attachment/provenance,§32 bounded verifier and explicitly labeled §29 legacy reader,Provenance,隔离设计或受限信息层，未执行资格判断

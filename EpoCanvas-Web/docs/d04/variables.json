@@ -1,0 +1,98 @@
+{
+  "status": "isolated candidate / no Figma write",
+  "modes": {
+    "light": {
+      "canvas": "#f5f5f9",
+      "surface": "#fff",
+      "surface-alt": "#eff0f5",
+      "text": "#232438",
+      "muted": "#596379",
+      "border": "#dee3ec",
+      "strong-border": "#828ca1",
+      "accent": "#5041b2",
+      "accent-hover": "#3f3195",
+      "accent-soft": "#edeaff",
+      "on-accent": "#fff",
+      "focus": "#285ebc",
+      "rail": "#222337",
+      "on-rail": "#e1e7f8",
+      "rail-alt": "#393b56",
+      "signal": "#c3baff",
+      "own-bubble": "#e3dfff",
+      "own-text": "#26214a",
+      "own-muted": "#555278",
+      "private": "#00675b",
+      "space": "#2655a3",
+      "neutral-bg": "#eef1f7",
+      "neutral-fg": "#44506b"
+    },
+    "dark": {
+      "canvas": "#141724",
+      "surface": "#1e2334",
+      "surface-alt": "#292f43",
+      "text": "#f4f4fb",
+      "muted": "#b5bed6",
+      "border": "#343b52",
+      "strong-border": "#8996b5",
+      "accent": "#c2b7ff",
+      "accent-hover": "#d8cdff",
+      "accent-soft": "#393257",
+      "on-accent": "#21183e",
+      "focus": "#a7caff",
+      "rail": "#0d101c",
+      "rail-alt": "#272e44",
+      "on-rail": "#d9e2fa",
+      "signal": "#c3baff",
+      "own-bubble": "#413963",
+      "own-text": "#f6f4ff",
+      "own-muted": "#d5cfff",
+      "private": "#6dddc7",
+      "space": "#a2c7ff",
+      "veil": "#0009",
+      "neutral-bg": "#2b3144",
+      "neutral-fg": "#c2cbe3"
+    },
+    "contrast": {
+      "canvas": "#000",
+      "surface": "#000",
+      "surface-alt": "#151515",
+      "text": "#fff",
+      "muted": "#eee",
+      "accent": "#81e7ff",
+      "accent-hover": "#b9f4ff",
+      "accent-soft": "#072531",
+      "border": "#999",
+      "strong-border": "#fff",
+      "focus": "#60e6ff",
+      "rail": "#000",
+      "on-rail": "#fff",
+      "rail-alt": "#222",
+      "signal": "#81e7ff",
+      "on-accent": "#000",
+      "own-bubble": "#072531",
+      "own-text": "#fff",
+      "own-muted": "#81e7ff",
+      "private": "#7affe1",
+      "space": "#a0d4ff"
+    }
+  },
+  "system": "resolve prefers-color-scheme to dark or light",
+  "density": [
+    "focused",
+    "compact"
+  ],
+  "face": "DM Sans / system-ui / CJK fallback",
+  "rail": {
+    "named": 176,
+    "personal": 76
+  },
+  "channelAccess": {
+    "minContainerWidth": 836,
+    "panel": 232
+  },
+  "motion": [
+    100,
+    160,
+    220
+  ]
+}

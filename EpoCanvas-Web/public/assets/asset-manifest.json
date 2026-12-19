@@ -1,0 +1,1297 @@
+{
+  "version": "1.0.0",
+  "originalCount": 34,
+  "extensionCount": 40,
+  "referenceCount": 13,
+  "originalIntegrity": "34/34 byte-identical to uploaded assets.zip",
+  "entries": [
+    {
+      "id": "extension.android",
+      "name": "android",
+      "path": "/assets/extensions/android.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 385,
+      "sha256": "4e777b2783e54aaaa6e9bdfa87b27ea72b01b5b21de9a82319fb59611e34d47e",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.archive",
+      "name": "archive",
+      "path": "/assets/extensions/archive.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 353,
+      "sha256": "d57ad72a3ad1af8c124470af80177b88c6ceb9d14c5ec600f0f0c808e5bb13bd",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.brand-lockup-contrast",
+      "name": "brand-lockup-contrast",
+      "path": "/assets/extensions/brand-lockup-contrast.svg",
+      "kind": "brand",
+      "origin": "V8 UI extension",
+      "semantic": "Brand identity, not a trust verdict",
+      "reserved": false,
+      "bytes": 1297,
+      "sha256": "0ceee8a0d22e1aff023faa44ae3fee8fa7c24feeda6c23c618d0f5f596484372",
+      "geometry": null
+    },
+    {
+      "id": "extension.brand-lockup-dark",
+      "name": "brand-lockup-dark",
+      "path": "/assets/extensions/brand-lockup-dark.svg",
+      "kind": "brand",
+      "origin": "V8 UI extension",
+      "semantic": "Brand identity, not a trust verdict",
+      "reserved": false,
+      "bytes": 1297,
+      "sha256": "23d4fc515f80d652489bf750221f605d506803ecf8c264fc254044ddffe0bf08",
+      "geometry": null
+    },
+    {
+      "id": "extension.brand-lockup-light",
+      "name": "brand-lockup-light",
+      "path": "/assets/extensions/brand-lockup-light.svg",
+      "kind": "brand",
+      "origin": "V8 UI extension",
+      "semantic": "Brand identity, not a trust verdict",
+      "reserved": false,
+      "bytes": 1297,
+      "sha256": "526a1d1d9c2c4c02fea4eb0b456923bc718809ade37789c17202d636a51e3fb6",
+      "geometry": null
+    },
+    {
+      "id": "extension.channel",
+      "name": "channel",
+      "path": "/assets/extensions/channel.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 356,
+      "sha256": "ba6737ab97d66d395e2d07f784057449e6c4872b38ae57f13a9d8e0912c2216d",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.check",
+      "name": "check",
+      "path": "/assets/extensions/check.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 335,
+      "sha256": "eade9eb20bd57310ccd5bf4db5731c928f8bff489e5f6624f951fe0e3df51046",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.chevron-down",
+      "name": "chevron-down",
+      "path": "/assets/extensions/chevron-down.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 333,
+      "sha256": "97c69f0de8d803cabc985791dacdac3764b7d3b145f1bc6130f7d7040ba17a90",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.chevron-left",
+      "name": "chevron-left",
+      "path": "/assets/extensions/chevron-left.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 334,
+      "sha256": "b70cd141392a27c67168ffc514415e39c6d7c04f414d4dd1105fcf32596dc68c",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.chevron-right",
+      "name": "chevron-right",
+      "path": "/assets/extensions/chevron-right.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 333,
+      "sha256": "fb1b3fea98eeb4c7ce2212ef41b19985162a8bb13071c4a2d07bd815c5898a4b",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.chevron-up",
+      "name": "chevron-up",
+      "path": "/assets/extensions/chevron-up.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 334,
+      "sha256": "5a19b7c855a8cad4a7d242bb48552cda405d4088c9f612e3cfc42ecdac7aae71",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.cli",
+      "name": "cli",
+      "path": "/assets/extensions/cli.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 390,
+      "sha256": "a9bd9054db2e3c7a6c8590f9497e24507e7ace4a825b747287413dc43cfcd81d",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.clock",
+      "name": "clock",
+      "path": "/assets/extensions/clock.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 363,
+      "sha256": "f8b892969194515b41f1cc3fcc1168fabc464b48ad2db2349b5019ad01dbf46d",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.close",
+      "name": "close",
+      "path": "/assets/extensions/close.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 341,
+      "sha256": "233236a2ee3eaea22a76125ded8c8f2ef63e690eb487248e6645d0e98bf54003",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.collapse",
+      "name": "collapse",
+      "path": "/assets/extensions/collapse.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 360,
+      "sha256": "e35d3c82134882206517915c7cb6c90f2b498a1adff845b16470297f8f3329f0",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.contrast",
+      "name": "contrast",
+      "path": "/assets/extensions/contrast.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 396,
+      "sha256": "3358d05f9dd6935c239c74c4659557d7bee7fb0f23c18966ffbea3dbee6babd1",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.copy",
+      "name": "copy",
+      "path": "/assets/extensions/copy.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 425,
+      "sha256": "72841e489fbf8f4559b9513989cd7d1a3da54aff5f5d9161a902f7028fec60f4",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.download-package",
+      "name": "download-package",
+      "path": "/assets/extensions/download-package.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 388,
+      "sha256": "009247a129b37532f6f6454265d95421d6e01941827302e72b6a80596c5ef510",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.expand",
+      "name": "expand",
+      "path": "/assets/extensions/expand.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 359,
+      "sha256": "de5d4c1ec0e569eab02443d2b63ae25cc37355c3af7d590a049d60cc06a2cdb0",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.external",
+      "name": "external",
+      "path": "/assets/extensions/external.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 399,
+      "sha256": "9b8842e7adb44a38d6c13ff007421194fd14e487d8160e6a8f6e58b4f94c6db4",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.eye-off",
+      "name": "eye-off",
+      "path": "/assets/extensions/eye-off.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 424,
+      "sha256": "b89eb637d90876d9e81314828b834f7c180ee42f27545165f0535e8c1fb5e2ba",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.eye",
+      "name": "eye",
+      "path": "/assets/extensions/eye.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 396,
+      "sha256": "dc62eeeb4a9ae38078be6ffafebc23b2e7c7f261f9d1ca8d37dfaff61a4ee029",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.filter",
+      "name": "filter",
+      "path": "/assets/extensions/filter.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 344,
+      "sha256": "090bec1f214b64b47c354972b45e44eeca8a2f7efb7d88319425cc5b5a22f61e",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.group",
+      "name": "group",
+      "path": "/assets/extensions/group.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 416,
+      "sha256": "b5dcd6e55ee9b05bedce77678280b7e9cbebf67580b5aeecd4c3d0c91bae0cfc",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.info",
+      "name": "info",
+      "path": "/assets/extensions/info.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 369,
+      "sha256": "d86deda11075234d016012daa269fad1d41a745c56ff622a4ed72374903cdb33",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.ios",
+      "name": "ios",
+      "path": "/assets/extensions/ios.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 385,
+      "sha256": "d72d9fd928a67a466ba58af552cdd8864a8ec9b52ca2db4a552059c511e46d9e",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.lab",
+      "name": "lab",
+      "path": "/assets/extensions/lab.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 393,
+      "sha256": "c4dd7b16539e93fd93b8a86c358cf5d8e6ca4853a8a45366d6bcf300c7b06df9",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.lock",
+      "name": "lock",
+      "path": "/assets/extensions/lock.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 402,
+      "sha256": "0967ea04974f5b2ee37e606c0fca98a5a0e3ce82a25275579b486b025a3207b6",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.menu",
+      "name": "menu",
+      "path": "/assets/extensions/menu.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 344,
+      "sha256": "ef7ddaf056d47eb92af5eb4b4e1fd4a062e0248ba0f83686e017ca2fa8cb6369",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.moon",
+      "name": "moon",
+      "path": "/assets/extensions/moon.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 365,
+      "sha256": "1aa86ae00b7bd97fae1c46e538c787b48d3b046f822e059c3761d06504711cb4",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.palette",
+      "name": "palette",
+      "path": "/assets/extensions/palette.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 471,
+      "sha256": "9f18a5fc938a73b05f471850483484ddc36c05f608751ca35b3d0220cbeda698",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.plus",
+      "name": "plus",
+      "path": "/assets/extensions/plus.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 337,
+      "sha256": "48298ed2939085a5440f7abf1335c1a2fb993b124357772bd33af102366b8ff0",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.refresh",
+      "name": "refresh",
+      "path": "/assets/extensions/refresh.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 395,
+      "sha256": "91ff1b0595ee6feb0a039e1e8f049620e15098944ae56ce5194a5740c48d8382",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.reply",
+      "name": "reply",
+      "path": "/assets/extensions/reply.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 355,
+      "sha256": "e399182a35894f067964d522d7bcf93072d490ad7e0c769447dde42f722b33b9",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.search",
+      "name": "search",
+      "path": "/assets/extensions/search.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 368,
+      "sha256": "361220f95cb24282932a9170910ce942a693e4b5886b3a8538ce7727af417906",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.sun",
+      "name": "sun",
+      "path": "/assets/extensions/sun.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 448,
+      "sha256": "fb75b16c398782e839bcfdbddb468ccc1ef025eb62f59ba5c6d1cc88051eead1",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.terminal",
+      "name": "terminal",
+      "path": "/assets/extensions/terminal.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 390,
+      "sha256": "a9bd9054db2e3c7a6c8590f9497e24507e7ace4a825b747287413dc43cfcd81d",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.unlock",
+      "name": "unlock",
+      "path": "/assets/extensions/unlock.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 404,
+      "sha256": "60374bc270ff5c8cea3ca5e6af45a74b7789638b5f38c76029a300c44c2cd682",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.web",
+      "name": "web",
+      "path": "/assets/extensions/web.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 415,
+      "sha256": "ef2db6f5115dd22eb61036e6ca4d4b7804d745e490cb4cef95501ec228ff2f85",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "extension.windows",
+      "name": "windows",
+      "path": "/assets/extensions/windows.svg",
+      "kind": "icon",
+      "origin": "V8 UI extension",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 400,
+      "sha256": "7de853113031dd91ced93c5526eeffca753d367a6a2ba9e36f9c2fce675602a3",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.favicon",
+      "name": "favicon",
+      "path": "/assets/original/brand/favicon.svg",
+      "kind": "brand",
+      "origin": "V27 original",
+      "semantic": "Brand identity, not a trust verdict",
+      "reserved": false,
+      "bytes": 833,
+      "sha256": "cd5f518014c509e51e92c53a51705d85cf329fefefe734c129fd19731231c07f",
+      "geometry": null
+    },
+    {
+      "id": "original.layer0-reference-shield",
+      "name": "layer0-reference-shield",
+      "path": "/assets/original/brand/layer0-reference-shield.svg",
+      "kind": "brand",
+      "origin": "V27 original",
+      "semantic": "Layer 0 server trust only",
+      "reserved": true,
+      "bytes": 612,
+      "sha256": "cb38d89184b8f4ca6d8d31c33c694117bc6783eff88eb2b9b2b35e4e5055bd08",
+      "geometry": null
+    },
+    {
+      "id": "original.logo-mark",
+      "name": "logo-mark",
+      "path": "/assets/original/brand/logo-mark.svg",
+      "kind": "brand",
+      "origin": "V27 original",
+      "semantic": "Brand identity, not a trust verdict",
+      "reserved": false,
+      "bytes": 784,
+      "sha256": "1ea81ddee3b966b08291a6c22a6543b0ecd5dedb7b89211f0aa0e4656a5c5281",
+      "geometry": null
+    },
+    {
+      "id": "original.logo-wordmark",
+      "name": "logo-wordmark",
+      "path": "/assets/original/brand/logo-wordmark.svg",
+      "kind": "brand",
+      "origin": "V27 original",
+      "semantic": "Brand identity, not a trust verdict",
+      "reserved": false,
+      "bytes": 1513,
+      "sha256": "911b5313f4c67b67c690ad1936eac74dff68822f31cd999facf4c3effc9ea21e",
+      "geometry": null
+    },
+    {
+      "id": "original.mihr-recovery-status-v1",
+      "name": "mihr-recovery-status-v1",
+      "path": "/assets/original/brand/mihr-recovery-status-v1.svg",
+      "kind": "brand",
+      "origin": "V27 original",
+      "semantic": "MIHR managed recovery only",
+      "reserved": true,
+      "bytes": 699,
+      "sha256": "0a299288c6fcecee287e319f0a52b9feadb6b2b2b22367dd2a19a018d586fb3c",
+      "geometry": null
+    },
+    {
+      "id": "original.shbf-account-temporary",
+      "name": "shbf-account-temporary",
+      "path": "/assets/original/brand/shbf-account-temporary.svg",
+      "kind": "brand",
+      "origin": "V27 original",
+      "semantic": "SHBF temporary custody only",
+      "reserved": true,
+      "bytes": 1668,
+      "sha256": "5dc63773b8b49bb9a32e27a8b7d019bb5716ea4b2760562afcf65a55069fe2da",
+      "geometry": null
+    },
+    {
+      "id": "original.shbf-eligibility-badge-blocked",
+      "name": "shbf-eligibility-badge-blocked",
+      "path": "/assets/original/brand/shbf-eligibility-badge-blocked.svg",
+      "kind": "brand",
+      "origin": "V27 original",
+      "semantic": "SHBF temporary custody only",
+      "reserved": true,
+      "bytes": 1597,
+      "sha256": "8f62789b8060583f263324c660ba5f022577ce5cb2d31c6da65b7d01f507ef9b",
+      "geometry": null
+    },
+    {
+      "id": "original.shbf-eligibility-badge-default",
+      "name": "shbf-eligibility-badge-default",
+      "path": "/assets/original/brand/shbf-eligibility-badge-default.svg",
+      "kind": "brand",
+      "origin": "V27 original",
+      "semantic": "SHBF temporary custody only",
+      "reserved": true,
+      "bytes": 1079,
+      "sha256": "6230be50ed97b74ba98bbb84766a48da9810bf625da94ecd2c26eaf19af5a882",
+      "geometry": null
+    },
+    {
+      "id": "original.shbf-eligibility-badge-enabled",
+      "name": "shbf-eligibility-badge-enabled",
+      "path": "/assets/original/brand/shbf-eligibility-badge-enabled.svg",
+      "kind": "brand",
+      "origin": "V27 original",
+      "semantic": "SHBF temporary custody only",
+      "reserved": true,
+      "bytes": 1540,
+      "sha256": "a7b3fc692436509fcb4090a92235e6cedac317e4b0ae4685a5650fd57f693a81",
+      "geometry": null
+    },
+    {
+      "id": "original.icon_geometry",
+      "name": "icon_geometry",
+      "path": "/assets/original/icon_geometry.json",
+      "kind": "geometry",
+      "origin": "V27 original",
+      "semantic": "Design geometry / reference",
+      "reserved": false,
+      "bytes": 9787,
+      "sha256": "0af6d29d94d7516b8a85db031b8087392fa42f363d3f4ef72666538c61ffd34b",
+      "geometry": null
+    },
+    {
+      "id": "original.alert",
+      "name": "alert",
+      "path": "/assets/original/icons/alert.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 619,
+      "sha256": "b6e22fa9e6126aa9c6757445e5419e71480925453b67e6587569c694c292e6e8",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.attachment",
+      "name": "attachment",
+      "path": "/assets/original/icons/attachment.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 596,
+      "sha256": "ed1bf9fd192c9f16ae4abb259923b3f6c83dc4a33c67ed01a2cffff3d7d37436",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.backup",
+      "name": "backup",
+      "path": "/assets/original/icons/backup.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 566,
+      "sha256": "61f8208d2d4829330f109aa538073d42d134f4d4d3f1667efc7809987f703fb3",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.content-private",
+      "name": "content-private",
+      "path": "/assets/original/icons/content-private.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 666,
+      "sha256": "7c1979734221fcc1ccebb7f6a622ce05242f7280296e5f60065f53b7a27c9aa9",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.conversation",
+      "name": "conversation",
+      "path": "/assets/original/icons/conversation.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 631,
+      "sha256": "2b89bb457cdbf14f400da99d9ab6a4cdd40caa8ea50a6c0e2aa17d33304c4ba2",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.device",
+      "name": "device",
+      "path": "/assets/original/icons/device.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 570,
+      "sha256": "690d441ebdb7b555f256458af5a57cbc36ad0ac6ebb15f025b52cff6f29fd621",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.download",
+      "name": "download",
+      "path": "/assets/original/icons/download.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 574,
+      "sha256": "72039426177656acc4bcdfa5713a098d95f46838b7ff8474910e1431bd051b18",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.hierarchy",
+      "name": "hierarchy",
+      "path": "/assets/original/icons/hierarchy.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 609,
+      "sha256": "5357903994249789136bedd2304dd8c575878910875bfa58f0453f2c2acd4a34",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.identity-change",
+      "name": "identity-change",
+      "path": "/assets/original/icons/identity-change.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 685,
+      "sha256": "ad6d62f510bdda6944a8f5fbde58b245309ebad2bd7d277741bdf0cc095467ad",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.key",
+      "name": "key",
+      "path": "/assets/original/icons/key.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 572,
+      "sha256": "02f426af440f49c7aff1aa46adbb7219c6e1e9b4492f15bb00512895bcdf2d17",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.more",
+      "name": "more",
+      "path": "/assets/original/icons/more.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 597,
+      "sha256": "e6ac1d47cad6b2451904262adc521857a96f1988d2244cf0e1c2b9632aac8f99",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.network",
+      "name": "network",
+      "path": "/assets/original/icons/network.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 631,
+      "sha256": "ec0d8cd3a9ac63b48550a942e257bcd9466028d3ed09ecb2827827a1e6de38e1",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.offline",
+      "name": "offline",
+      "path": "/assets/original/icons/offline.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 676,
+      "sha256": "9f0cc7deb43096d470d0b7bde2c4a60ba25287bb6fc4f9d72675ab415b647a79",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.partial",
+      "name": "partial",
+      "path": "/assets/original/icons/partial.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 613,
+      "sha256": "381a4e640a03549bbac596978aca42af3f209db7c7b1d23ec7a736deb60e6c34",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.pause",
+      "name": "pause",
+      "path": "/assets/original/icons/pause.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 527,
+      "sha256": "aacac8883580450a08107b8febe262d8926db4654b05e7e0f2ae9efbf40d1e16",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.person",
+      "name": "person",
+      "path": "/assets/original/icons/person.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 599,
+      "sha256": "30c258734e91a5a8ad0b10621871ed00b46da5518081c3b74b26d89a6898e2d1",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.recovery",
+      "name": "recovery",
+      "path": "/assets/original/icons/recovery.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 570,
+      "sha256": "3f20d7985b8e279594e5a4d06fe9c65e2d42b893dbc0ef61c2d3126497c17ff7",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.retry",
+      "name": "retry",
+      "path": "/assets/original/icons/retry.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 578,
+      "sha256": "dbd72fcff83fe966b7de23bc38e03d8abe369fc0f1fba59620d8a1f5e7ff25d3",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.send",
+      "name": "send",
+      "path": "/assets/original/icons/send.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 547,
+      "sha256": "3954b9ce40555933b2d24afd74479cd90b4eb620ebd553b04b9e499ef0bfdaf2",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.sending",
+      "name": "sending",
+      "path": "/assets/original/icons/sending.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 590,
+      "sha256": "583a06d52b4388c160cdcaf0949eb145804d386df07511a4fcc37084673c4239",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.sent",
+      "name": "sent",
+      "path": "/assets/original/icons/sent.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 549,
+      "sha256": "152d4ca4b83126d7fe9dff6ef22c8344f4ef2dda2dfb24219cefc3a9f77db8a9",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.server-readable",
+      "name": "server-readable",
+      "path": "/assets/original/icons/server-readable.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 711,
+      "sha256": "28a4223b2e902b4acd54f6002e4dfc7a74f6eebf1f4d22af69ccba79b8f132f3",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.settings",
+      "name": "settings",
+      "path": "/assets/original/icons/settings.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 636,
+      "sha256": "0866a6b1508ba2dbc02b66b34a7dc288018ce8a715d5ac4f28c521dd5380b6df",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "original.source",
+      "name": "source",
+      "path": "/assets/original/icons/source.svg",
+      "kind": "icon",
+      "origin": "V27 original",
+      "semantic": "UI action; see frozen state catalog for security semantics",
+      "reserved": false,
+      "bytes": 581,
+      "sha256": "b90086a4999060162bf54c731fc08f52918da571cce05c03c512422ae0bd631f",
+      "geometry": {
+        "viewBox": "0 0 24 24",
+        "stroke": "currentColor",
+        "strokeWidth": 1.75
+      }
+    },
+    {
+      "id": "reference.icons",
+      "name": "icons",
+      "path": "/assets/original/icons.svg",
+      "kind": "reference",
+      "origin": "V27 reference",
+      "semantic": "Design geometry / reference",
+      "reserved": false,
+      "bytes": 6044,
+      "sha256": "6b226854035d255c0e151913f10f5c2cfc3e518eb1daadd9954a881ad0df0aa1",
+      "geometry": null
+    },
+    {
+      "id": "reference.android-journey",
+      "name": "android-journey",
+      "path": "/assets/original/screens/android-journey.png",
+      "kind": "reference",
+      "origin": "V27 reference",
+      "semantic": "Design geometry / reference",
+      "reserved": false,
+      "bytes": 263285,
+      "sha256": "f63b8f48460908aedc531100e9622f9532e6b56b550086efec498d51815fd1b2",
+      "geometry": null
+    },
+    {
+      "id": "reference.android-journey",
+      "name": "android-journey",
+      "path": "/assets/original/screens/android-journey.svg",
+      "kind": "reference",
+      "origin": "V27 reference",
+      "semantic": "Design geometry / reference",
+      "reserved": false,
+      "bytes": 10786,
+      "sha256": "66f0a9881644a155f5c087524bcbd596f1a5816583acdc00766869dfc212043c",
+      "geometry": null
+    },
+    {
+      "id": "reference.attachment-device",
+      "name": "attachment-device",
+      "path": "/assets/original/screens/attachment-device.png",
+      "kind": "reference",
+      "origin": "V27 reference",
+      "semantic": "Design geometry / reference",
+      "reserved": false,
+      "bytes": 261261,
+      "sha256": "e120af35a7edae1db7583ad74ceea86428bf751d4dd88ec7d0f597e0f548adec",
+      "geometry": null
+    },
+    {
+      "id": "reference.attachment-device",
+      "name": "attachment-device",
+      "path": "/assets/original/screens/attachment-device.svg",
+      "kind": "reference",
+      "origin": "V27 reference",
+      "semantic": "Design geometry / reference",
+      "reserved": false,
+      "bytes": 10923,
+      "sha256": "a9df3e8a4a2049ba32fe088de577aa6eba00c46757c93ecd1e69b6c2761f9ff7",
+      "geometry": null
+    },
+    {
+      "id": "reference.cli-control",
+      "name": "cli-control",
+      "path": "/assets/original/screens/cli-control.png",
+      "kind": "reference",
+      "origin": "V27 reference",
+      "semantic": "Design geometry / reference",
+      "reserved": false,
+      "bytes": 265752,
+      "sha256": "2ce363929f54e4e636f0b63c88645d3b93201ba9f3bd1d6e3bce0bc4a5386f0a",
+      "geometry": null
+    },
+    {
+      "id": "reference.cli-control",
+      "name": "cli-control",
+      "path": "/assets/original/screens/cli-control.svg",
+      "kind": "reference",
+      "origin": "V27 reference",
+      "semantic": "Design geometry / reference",
+      "reserved": false,
+      "bytes": 9440,
+      "sha256": "86b1a773a3a6e13972e3bae8afd8b880c9407ab7b406142c1ef3f4688bde6760",
+      "geometry": null
+    },
+    {
+      "id": "reference.control-state-atlas",
+      "name": "control-state-atlas",
+      "path": "/assets/original/screens/control-state-atlas.png",
+      "kind": "reference",
+      "origin": "V27 reference",
+      "semantic": "Design geometry / reference",
+      "reserved": false,
+      "bytes": 287117,
+      "sha256": "1b91d12bbddf6d60929e77c3496f417aaa93bc73dc44d241c4e78b967ff64e35",
+      "geometry": null
+    },
+    {
+      "id": "reference.control-state-atlas",
+      "name": "control-state-atlas",
+      "path": "/assets/original/screens/control-state-atlas.svg",
+      "kind": "reference",
+      "origin": "V27 reference",
+      "semantic": "Design geometry / reference",
+      "reserved": false,
+      "bytes": 13377,
+      "sha256": "c8b32d655152b5baeefedfb2d5f544f567d51e2371eb62cac838f50bbb9e7e77",
+      "geometry": null
+    },
+    {
+      "id": "reference.desktop-workspace",
+      "name": "desktop-workspace",
+      "path": "/assets/original/screens/desktop-workspace.png",
+      "kind": "reference",
+      "origin": "V27 reference",
+      "semantic": "Design geometry / reference",
+      "reserved": false,
+      "bytes": 276514,
+      "sha256": "3ba99369e6a06915a2ff3f85e92afc5f8b52ff00115fc5e1559963eaa32d408a",
+      "geometry": null
+    },
+    {
+      "id": "reference.desktop-workspace",
+      "name": "desktop-workspace",
+      "path": "/assets/original/screens/desktop-workspace.svg",
+      "kind": "reference",
+      "origin": "V27 reference",
+      "semantic": "Design geometry / reference",
+      "reserved": false,
+      "bytes": 13065,
+      "sha256": "a6db49e0bd14cbf6c57462afbaf5a8f2d2063180d29e8f176b8bb1e9c31e1ea3",
+      "geometry": null
+    },
+    {
+      "id": "reference.login-migration",
+      "name": "login-migration",
+      "path": "/assets/original/screens/login-migration.png",
+      "kind": "reference",
+      "origin": "V27 reference",
+      "semantic": "Design geometry / reference",
+      "reserved": false,
+      "bytes": 237927,
+      "sha256": "acfd9cd3551225abd4738f0950991b4ea325e271cf1a81dd5777a6b5d40bea68",
+      "geometry": null
+    },
+    {
+      "id": "reference.login-migration",
+      "name": "login-migration",
+      "path": "/assets/original/screens/login-migration.svg",
+      "kind": "reference",
+      "origin": "V27 reference",
+      "semantic": "Design geometry / reference",
+      "reserved": false,
+      "bytes": 11265,
+      "sha256": "e9270fa6f761e3e6af514aa609f063c94d053a40e810802591f709b780dcf43b",
+      "geometry": null
+    }
+  ]
+}

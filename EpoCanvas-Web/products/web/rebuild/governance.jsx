@@ -1,0 +1,978 @@
+import React, { useState, useEffect, useRef } from 'react';
+import {
+  client,
+  s,
+  u,
+  p,
+  x,
+  me,
+  who,
+  get,
+  set,
+  L,
+  Avatar,
+  I,
+  B,
+  Row,
+  Select,
+  Toggle,
+  menu,
+  dialog,
+  input,
+  ask,
+  pref,
+  go,
+  back,
+  profile,
+  settings,
+  submit,
+  status,
+  stamp,
+  up,
+  close,
+  toast,
+  error,
+} from './ui';
+import { id } from './port';
+import catalog from './permissions.json';
+function wording(value) {
+  if (value == null || value === 'null') return L('預設|Default');
+  if (value === true || value === 'true') return L('允許|Allow');
+  if (value === false || value === 'false') return L('禁止|Deny');
+  return Number(value) > 1e11 ? stamp(+value) : String(value);
+}
+function detailLine(entry) {
+  const [k, detail] = entry.split(' · ');
+  const labels = {
+    space: '移動頻道引用|Channel reference moved',
+    order: '調整排序|Reordered',
+    links: '調整邀請連結|Invitations changed',
+    rules: '調整指令|Commands',
+    hook: 'Webhook',
+    level: '預設成員等級|Default member level',
+    postLevel: '發言門檻|Post threshold',
+    filter: '關鍵字過濾|Filter',
+    words: '關鍵字|Keywords',
+    approval: '加入審核|Join approval',
+    pause: '暫停邀請|Invitations paused',
+    commands: '應用指令|Commands',
+    bot: '直接提及|Direct mentions',
+    protect: '限制轉寄|Restrict forwarding',
+    slow: '慢速模式|Slow mode',
+  };
+  if (!detail || ['links', 'rules', 'words', 'hook'].includes(k))
+    return L(labels[k] || entry);
+  const [sub, key] = k.split(':');
+  const action = {
+    mute: '禁言|Muted',
+    unmute: '取消禁言|Unmuted',
+    ban: '封鎖|Banned',
+    kick: '移除|Removed',
+    unban: '解除封鎖|Unbanned',
+    approve: '批准|Approved',
+    reject: '拒絕|Declined',
+  };
+  if (action[detail]) return memberName(k) + ' · ' + L(action[detail]);
+  const title =
+    labels[k] ||
+    (sub === 'until'
+      ? '例外期限|Duration'
+      : sub === 'power'
+        ? '成員等級|Level'
+        : catalog.find((t) => t.key === key)?.label || k);
+  return L(title) + ' · ' + detail.split(' → ').map(wording).join(' → ');
+}
+const memberName = (v) => who(v).name;
+export function Permissions({ a, initial }) {
+  const [base, baseSet] = useState(a),
+    [draft, change] = useState({}),
+    [full, mode] = useState(false),
+    [subject, choose] = useState(initial || 'default'),
+    [filter, query] = useState(''),
+    [busy, spin] = useState(false);
+  const group = a.kind === 'group',
+    topics = group
+      ? catalog.filter((i) => i.scope !== 'chat')
+      : catalog.filter(
+          (i) =>
+            i.scope === 'chat' ||
+            (i.scope === 'all' &&
+              ![
+                'SEND_MESSAGES',
+                'ATTACH_FILES',
+                'SEND_POLLS',
+                'PIN_MESSAGES',
+                'SEND_VOICE_MESSAGES',
+                'ADD_REACTIONS',
+                'EMBED_LINKS',
+              ].includes(i.key)),
+        );
+  const roles = Object.fromEntries(a.roles.map((m) => [m.id, m.name])),
+    persons = Object.fromEntries(
+      a.members.filter((k) => k !== s.me).map((k) => [k, memberName(k)]),
+    );
+  const subjects = {
+    default: '預設成員|Default members',
+    ...roles,
+    ...persons,
+  };
+  const dirty = Object.keys(draft).length > 0;
+  const store = { ...base.policy, ...draft },
+    label = (k) =>
+      L(
+        k === 'postLevel'
+          ? '發言門檻|Posting threshold'
+          : k.startsWith('until:')
+            ? '例外期限|Duration'
+            : topics.find((t) => k.endsWith(':' + t.key))?.label ||
+              '成員等級|Level',
+      );
+  const defaultOn = (k) => a.defaults?.[k] === true;
+  const source = (obj, sub, k) =>
+    a.roles.find((r) => r.members.includes(sub) && obj[r.id + ':' + k] != null);
+  const fallback = (obj, sub, k) =>
+    obj[source(obj, sub, k)?.id + ':' + k] ??
+    obj['default:' + k] ??
+    defaultOn(k);
+  const flag = (k) => store[subject + ':' + k] ?? fallback(store, subject, k);
+  function patch(obj) {
+    const next = { ...draft, ...obj };
+    for (const [k, v] of Object.entries(next)) {
+      if (
+        k === 'postLevel' ||
+        k === 'level' ||
+        k.startsWith('power:') ||
+        k.startsWith('until:')
+      ) {
+        if (v === base.policy[k]) delete next[k];
+        continue;
+      }
+      const key = k.slice(k.indexOf(':') + 1);
+      if ((base.policy[k] ?? fallback(base.policy, k.split(':')[0], key)) === v)
+        delete next[k];
+    }
+    change(next);
+  }
+  useEffect(() => {
+    if (!dirty) return;
+    const guard = (fn) =>
+      dialog(
+        '尚未儲存|Unsaved changes',
+        <p>
+          {L(
+            '保留在此頁繼續編輯，或放棄變更後離開。|Keep editing or discard your changes.',
+          )}
+        </p>,
+        '放棄變更|Discard',
+        () => {
+          u.guard = null;
+          close();
+          change({});
+          if (typeof fn === 'function') fn();
+          else back();
+        },
+        true,
+      );
+    u.guard = guard;
+    return () => {
+      if (u.guard === guard) u.guard = null;
+    };
+  }, [dirty]);
+  function review() {
+    const edits = Object.entries(draft);
+    dialog(
+      '檢查變更|Review changes',
+      <>
+        <p>
+          {a.name} · {edits.length} {L('項變更|changes')}
+        </p>
+        {edits.map(([k, v]) => (
+          <Row
+            key={k}
+            l={label(k)}
+            sub={subjects[k.split(':')[0]]}
+            end={wording(base.policy[k]) + ' → ' + wording(v)}
+          />
+        ))}
+        <div className="notice">
+          {L(
+            '變更可能限制成員發言或管理能力。不會授予其他頻道的閱讀權。|Changes affect this resource only. No access to other channels is granted.',
+          )}
+        </div>
+      </>,
+      '確認儲存|Save changes',
+      async () => {
+        spin(true);
+        try {
+          await submit('policy', { diff: draft }, a.id, base.version);
+          change({});
+          baseSet(get(a.id));
+          toast('已儲存|Saved');
+        } catch (e) {
+          if (e.message !== 'conflict') throw e;
+          const fresh = get(a.id);
+          dialog(
+            '版本衝突|Version conflict',
+            <>
+              <p>{L('原值 ／ 目前 ／ 你的修改|Base / Current / Yours')}</p>
+              {edits.map(([k, v]) => (
+                <Row
+                  key={k}
+                  l={label(k)}
+                  end={[base.policy[k] ?? '—', fresh.policy[k] ?? '—', v].join(
+                    ' / ',
+                  )}
+                />
+              ))}
+              <Row
+                n="refresh-cw"
+                l="重新載入並放棄草稿|Reload and discard"
+                on={() => {
+                  change({});
+                  baseSet(fresh);
+                  close();
+                }}
+              />
+            </>,
+            '保留草稿並重核|Rebase draft',
+            () => baseSet(fresh),
+          );
+        } finally {
+          spin(false);
+        }
+      },
+    );
+  }
+  if (!a.admin)
+    return (
+      <>
+        <Row l="成員等級|Member level" end={String(a.power)} />
+        <Row n="user-round" l="目前身分|My status" end="成員|Member" />
+        <Row
+          l="發送訊息|Post messages"
+          end={a.canWrite ? '允許|Allowed' : '不允許|Denied'}
+        />
+        <p>
+          {L('你沒有管理這個資源的權限。|You cannot manage this resource.')}
+        </p>
+      </>
+    );
+  const groups = [...new Set(topics.map((t) => t.cat))];
+  return (
+    <>
+      <div className="subject">
+        <Select l="設定對象|Subject" opts={subjects} v={subject} on={choose} />
+        <Toggle
+          l="完整權限模式|Full permissions"
+          v={full}
+          on={mode}
+          sub="切換顯示方式不會改變設定|Both views share this draft"
+        />
+      </div>
+      <Row l="預設成員等級|Default member level" sub="0 – 100">
+        <input
+          aria-label="Level"
+          type="number"
+          min="0"
+          max="100"
+          value={store.level}
+          style={{ width: 88 }}
+          onChange={(e) => patch({ level: +e.target.value })}
+        />
+      </Row>
+      {!group && full && (
+        <Row l="發言門檻|Posting threshold" sub="0 – 100">
+          <input
+            aria-label="Posting threshold"
+            type="number"
+            min="0"
+            max="100"
+            value={store.postLevel ?? 0}
+            style={{ width: 88 }}
+            onChange={(e) => patch({ postLevel: +e.target.value })}
+          />
+        </Row>
+      )}
+      {persons[subject] && (
+        <>
+          <Row
+            l="成員等級|Member level"
+            sub={
+              store['power:' + subject] == null
+                ? '使用預設|Default'
+                : '已指定|Override'
+            }
+          >
+            <input
+              aria-label="Member level"
+              type="number"
+              min="0"
+              max="100"
+              value={store['power:' + subject] ?? store.level}
+              style={{ width: 88 }}
+              onChange={(e) => patch({ ['power:' + subject]: +e.target.value })}
+            />
+          </Row>
+          <Row
+            l="重設個別權限|Clear individual overrides"
+            on={() => {
+              const next = { ...draft };
+              for (const k of Object.keys(store))
+                if (
+                  k.startsWith(subject + ':') ||
+                  k === 'power:' + subject ||
+                  k === 'until:' + subject
+                ) {
+                  if (base.policy[k] != null) next[k] = null;
+                  else delete next[k];
+                }
+              change(next);
+            }}
+          />
+        </>
+      )}
+      {persons[subject] && (
+        <Select
+          l="例外期限|Exception duration"
+          opts={{
+            0: '永久|Permanent',
+            1: '1 小時|Hour',
+            24: '1 天|Day',
+            168: '7 天|Week',
+          }}
+          v={Math.max(
+            0,
+            Math.round(
+              ((store['until:' + subject] || 0) - Date.now()) / 3600000,
+            ),
+          )}
+          on={(v) =>
+            patch({ ['until:' + subject]: +v ? Date.now() + 3600000 * v : 0 })
+          }
+        />
+      )}
+      {full && (
+        <input
+          style={{ width: '100%' }}
+          placeholder={L('尋找權限|Find permission')}
+          value={filter}
+          onChange={(e) => query(e.target.value)}
+        />
+      )}
+      <h4>
+        {L(
+          group
+            ? '組織角色 · 不授予頻道存取權|Group only · no channel access'
+            : '獨立授權 · 僅適用於此處|Independent grants for this resource',
+        )}
+      </h4>
+      {groups.map((cat) => {
+        const items = topics.filter(
+          (t) =>
+            t.cat === cat &&
+            (!full || t.label.toLowerCase().includes(filter.toLowerCase())),
+        );
+        if (!items.length) return null;
+        const count = items.filter((t) => flag(t.key)).length,
+          all = count === items.length;
+        if (!full)
+          return (
+            <Row
+              key={cat}
+              l={cat}
+              sub={items
+                .slice(0, 3)
+                .map((t) => L(t.label))
+                .join(' · ')}
+              on={() =>
+                dialog(
+                  cat,
+                  <>
+                    <p>
+                      {L(
+                        '這項操作會變更下列權限|The following rights will change',
+                      )}
+                    </p>
+                    {items.map((i) => (
+                      <Row
+                        l={i.label}
+                        end={flag(i.key) ? '允許|Allowed' : '禁止|Denied'}
+                        key={i.key}
+                      />
+                    ))}
+                    <Row
+                      n="check"
+                      l="全部允許|Allow all"
+                      on={() => batch(true)}
+                    />
+                    <Row
+                      n="circle-x"
+                      l="全部禁止|Deny all"
+                      on={() => batch(false)}
+                    />
+                  </>,
+                )
+              }
+              end={
+                (all
+                  ? L('允許|Allow')
+                  : count
+                    ? L('部分|Mixed')
+                    : L('禁止|Deny')) +
+                ' ' +
+                count +
+                '/' +
+                items.length
+              }
+            />
+          );
+        function batch(v) {
+          patch(
+            Object.fromEntries(items.map((i) => [subject + ':' + i.key, v])),
+          );
+          close();
+        }
+        return (
+          <section key={cat}>
+            <h4>{L(cat)}</h4>
+            {items.map((i) => (
+              <Toggle
+                key={i.key}
+                l={i.label}
+                sub={
+                  i.key.startsWith('send_') &&
+                  i.key !== 'send_messages' &&
+                  !flag('send_messages')
+                    ? '發送總權限已關閉|Sending is disabled'
+                    : store[subject + ':' + i.key] == null
+                      ? source(store, subject, i.key)?.name ||
+                        '使用預設|Default rule'
+                      : '已指定|Explicit rule'
+                }
+                v={flag(i.key)}
+                on={(v) => patch({ [subject + ':' + i.key]: v })}
+              />
+            ))}
+          </section>
+        );
+      })}
+      {dirty && (
+        <footer className="save">
+          <button onClick={() => change({})}>{L('還原|Revert')}</button>
+          <button className="primary" disabled={busy} onClick={review}>
+            {L('檢查變更|Review changes')} · {Object.keys(draft).length}
+          </button>
+        </footer>
+      )}
+    </>
+  );
+}
+export function Governance({ a, k, nav }) {
+  const write = (type, data) => submit(type, data, a.id, a.version);
+  const policy = (diff) => write('policy', { diff });
+  const roles = (roles) => write('role', { roles }),
+    q = a.policy,
+    links = q.links || [],
+    members = a.members.filter((m) => m !== s.me);
+  const [target, select] = useState('default');
+  const [filter, F] = useState('');
+  useEffect(() => F(''), [k]);
+  const find = (
+    <input
+      style={{ width: '100%' }}
+      placeholder={L('篩選|Filter')}
+      value={filter}
+      onChange={(e) => F(e.target.value)}
+    />
+  );
+  function role(item, copy = false) {
+    dialog(
+      '角色設定|Role settings',
+      <>
+        {input('名稱|Name', 'name', item?.name || '')}
+        <h4>{L('成員|Members')}</h4>
+        {members.map((m) => (
+          <label className="row" key={m}>
+            <input
+              type="checkbox"
+              name="member"
+              value={m}
+              defaultChecked={!copy && item?.members.includes(m)}
+            />
+            {memberName(m)}
+          </label>
+        ))}
+      </>,
+      '儲存|Save',
+      async (d, f) => {
+        let r = {
+          id: item && !copy ? item.id : id(),
+          name: d.name,
+          members: new FormData(f).getAll('member'),
+        };
+        await roles(
+          item && !copy
+            ? a.roles.map((v) => (v === item ? r : v))
+            : [...a.roles, r],
+        );
+        if (copy) {
+          const diff = Object.fromEntries(
+            Object.entries(q)
+              .filter(([k]) => k.startsWith(item.id + ':'))
+              .map(([k, v]) => [k.replace(item.id, r.id), v]),
+          );
+          if (Object.keys(diff).length)
+            await submit('policy', { diff }, a.id, get(a.id).version);
+        }
+      },
+    );
+  }
+  function manage(m) {
+    const act = (action, l) =>
+      ask(
+        l,
+        memberName(m) + ' · ' + a.name,
+        () => write('member', { id: m, action }),
+        l,
+        true,
+      );
+    dialog(
+      memberName(m),
+      <>
+        <Row
+          n="user-round"
+          l="個人資料|Profile"
+          on={() => {
+            close();
+            set({ stage: 'home' });
+            profile(m);
+          }}
+        />
+        {a.admin && m !== s.me && (
+          <>
+            <Row
+              n="sliders-horizontal"
+              l="權限與例外|Permissions"
+              on={() => {
+                close();
+                select(m);
+                nav('rights');
+              }}
+            />
+            {[
+              [
+                q['mute:' + m] > Date.now() ? 'unmute' : 'mute',
+                q['mute:' + m] > Date.now()
+                  ? '解除禁言|Unmute'
+                  : '禁言一小時|Mute for 1h',
+              ],
+              ['kick', '移出|Remove'],
+              ['ban', '封鎖加入|Ban'],
+            ].map(([action, l]) => (
+              <Row key={action} l={l} danger on={() => act(action, l)} />
+            ))}
+          </>
+        )}
+      </>,
+    );
+  }
+  if (k === 'rights') return <Permissions a={a} initial={target} />;
+  if (k === 'roles')
+    return (
+      <>
+        {find}
+        <Row n="plus" l="新增角色|Create role" on={() => role()} />
+        {a.roles.map(
+          (r, i) =>
+            r.name.includes(filter) && (
+              <Row
+                key={r.id}
+                l={r.name}
+                sub={
+                  r.members.map(memberName).join('、') || '沒有成員|No members'
+                }
+              >
+                {i > 0 && !filter && (
+                  <B
+                    n="arrow-up"
+                    l="上移|Move up"
+                    on={() => roles(up(a.roles, i)).catch(error)}
+                  />
+                )}
+                <B n="pencil" l="編輯|Edit" on={() => role(r)} />
+                <B
+                  n="ellipsis"
+                  l="更多|More"
+                  on={(e) =>
+                    menu(e, [
+                      ['copy', '複製|Copy', () => role(r, true)],
+                      [
+                        'trash-2',
+                        '刪除|Delete',
+                        () =>
+                          ask(
+                            '刪除角色|Delete role',
+                            r.name +
+                              ' · ' +
+                              r.members.map(memberName).join(', '),
+                            () => roles(a.roles.filter((y) => y !== r)),
+                            '刪除|Delete',
+                            true,
+                          ),
+                        true,
+                      ],
+                    ])
+                  }
+                />
+              </Row>
+            ),
+        )}
+        <Row
+          n="sliders-horizontal"
+          l="編輯角色權限|Edit permissions"
+          on={() => nav('rights')}
+        />
+      </>
+    );
+  if (k === 'members')
+    return (
+      <>
+        {find}
+        {a.members.map(
+          (m) =>
+            memberName(m).toLowerCase().includes(filter.toLowerCase()) && (
+              <button className="row" key={m} onClick={() => manage(m)}>
+                <Avatar a={who(m)} size={38} />
+                <span className="flex">
+                  {memberName(m)}
+                  <small>
+                    {a.roles
+                      .filter((r) => r.members.includes(m))
+                      .map((r) => r.name)
+                      .join(' · ')}
+                  </small>
+                </span>
+                {q['mute:' + m] > Date.now() && L('禁言|Muted')}
+                <I n="chevron-right" />
+              </button>
+            ),
+        )}
+        {Object.keys(q)
+          .filter((k) => k.startsWith('ban:') && q[k])
+          .map((k) => (
+            <Row
+              key={k}
+              l={memberName(k.slice(4))}
+              end="解除封鎖|Unban"
+              on={() =>
+                write('member', { id: k.slice(4), action: 'unban' }).catch(
+                  error,
+                )
+              }
+            />
+          ))}
+      </>
+    );
+  if (k === 'invite')
+    return (
+      <>
+        <Toggle
+          l="暫停邀請|Pause invitations"
+          v={q.pause}
+          on={(pause) => policy({ pause }).catch(error)}
+        />
+        <Row
+          n="plus"
+          l="建立邀請碼|New invite"
+          disabled={q.pause}
+          on={() =>
+            dialog(
+              '建立邀請碼|New invite',
+              <>
+                {input('名稱|Name', 'name')}
+                {input('有效天數|Days', 'days', 7, {
+                  type: 'number',
+                  min: 1,
+                  max: 365,
+                })}
+                {input('次數上限|Limit', 'count', 10, {
+                  type: 'number',
+                  min: 1,
+                  max: 9999,
+                })}
+                <label className="row">
+                  <input name="approval" type="checkbox" />{' '}
+                  {L('需要審核|Require approval')}
+                </label>
+              </>,
+              '建立|Create',
+              (d) =>
+                policy({
+                  links: [
+                    ...links,
+                    {
+                      name: d.name,
+                      code: id().slice(0, 8),
+                      expiry: Date.now() + d.days * 86400000,
+                      limit: +d.count,
+                      used: 0,
+                      approval: !!d.approval,
+                    },
+                  ],
+                }),
+            )
+          }
+        />
+        {links.map((v) => (
+          <Row
+            key={v.code}
+            l={v.name + ' · ' + v.code}
+            sub={stamp(v.expiry) + ' · ' + v.used + '/' + v.limit}
+          >
+            <B
+              n="copy"
+              l="複製|Copy"
+              on={() =>
+                navigator.clipboard
+                  .writeText(v.code)
+                  .then(() => toast('已複製|Copied'))
+                  .catch(error)
+              }
+            />
+            <B
+              n="trash-2"
+              l="撤銷|Revoke"
+              on={() =>
+                ask('撤銷邀請|Revoke invite', v.name, () =>
+                  policy({ links: links.filter((a) => a !== v) }),
+                )
+              }
+            />
+          </Row>
+        ))}
+        <h4>{L('加入申請|Join requests')}</h4>
+        {!q.requests?.length && (
+          <p>{L('沒有待審核的申請|No pending requests')}</p>
+        )}
+        {q.requests?.map((m) => (
+          <Row l={memberName(m)} key={m}>
+            {['approve', 'reject'].map((action, i) => (
+              <button
+                key={action}
+                className="action"
+                onClick={() => write('member', { action, id: m }).catch(error)}
+              >
+                {L(i ? '拒絕|Reject' : '批准|Approve')}
+              </button>
+            ))}
+          </Row>
+        ))}
+      </>
+    );
+  if (k === 'audit')
+    return (
+      <>
+        {find}
+        {!a.audit.length && <p>{L('暫無變更記錄|No changes recorded')}</p>}
+        {a.audit
+          .filter((v) => JSON.stringify(v).includes(filter))
+          .map((v, i) => (
+            <Row
+              key={i}
+              l={
+                who(v.actor).name +
+                ' · ' +
+                L(
+                  {
+                    policy: '權限與策略|Policies',
+                    member: '成員|Member',
+                    role: '角色|Role',
+                    rename: '資料|Profile',
+                    icon: '圖示|Icon',
+                    move: '移動引用|Move reference',
+                  }[v.type],
+                )
+              }
+              sub={stamp(v.time)}
+              on={() =>
+                dialog(
+                  '變更內容|Changes',
+                  v.changes.length
+                    ? v.changes.map((c, j) => <p key={j}>{detailLine(c)}</p>)
+                    : a.name,
+                )
+              }
+            />
+          ))}
+      </>
+    );
+  if (k === 'spaces') {
+    const list = s.list
+      .filter((y) => y.group === a.id)
+      .sort(
+        (l, r) => (q.order || []).indexOf(l.id) - (q.order || []).indexOf(r.id),
+      );
+    return (
+      <>
+        <Row
+          n="plus"
+          l="新增頻道|New channel"
+          on={() =>
+            dialog(
+              '新增頻道|New channel',
+              <>
+                {input('空間|Space', 'space')}
+                {input('頻道名稱|Channel name', 'name')}
+                <select name="layout">
+                  {[
+                    '文字|Text',
+                    '媒體|Media',
+                    '展示|Gallery',
+                    '語音|Voice',
+                  ].map((v, i) => (
+                    <option
+                      key={i}
+                      value={['text', 'media', 'show', 'voice'][i]}
+                    >
+                      {L(v)}
+                    </option>
+                  ))}
+                </select>
+              </>,
+              '建立|Create',
+              async (d) =>
+                go(await submit('create', { ...d, kind: 'channel' }, a.id)),
+            )
+          }
+        />
+        {list.map((y, i) => (
+          <Row key={y.id} n="channel" l={y.name} sub={y.space}>
+            {i > 0 && (
+              <B
+                n="arrow-up"
+                l="上移|Move up"
+                on={() =>
+                  policy({
+                    order: up(
+                      list.map((v) => v.id),
+                      i,
+                    ),
+                  }).catch(error)
+                }
+              />
+            )}
+            <B
+              n="space"
+              l="移動至其他空間|Move to space"
+              on={() =>
+                dialog(
+                  '移動頻道引用|Move channel reference',
+                  <>
+                    {input('空間|Space', 'space', y.space)}
+                    <p>
+                      {L(
+                        '僅變更排列，不調整成員與權限。|This changes organization only. Membership and permissions stay the same.',
+                      )}
+                    </p>
+                  </>,
+                  '移動|Move',
+                  (d) =>
+                    write('move', { channel: y.id, space: d.space.trim() }),
+                )
+              }
+            />
+            <B n="settings" l="設定|Settings" on={() => settings(y.id)} />
+          </Row>
+        ))}
+      </>
+    );
+  }
+  const toggle = (name, l) => (
+    <Toggle l={l} v={q[name]} on={(v) => policy({ [name]: v }).catch(error)} />
+  );
+  if (k === 'apps')
+    return (
+      <>
+        {toggle('commands', '成員可使用應用指令|Allow commands')}
+        {toggle('bot', '只接收直接提及的指令|Only receive mentions')}
+        <Row
+          n="link"
+          l="Webhook"
+          sub="僅設定目的地，不產生憑證|Destination only. No credentials issued"
+          end={q.hook}
+          on={() =>
+            dialog(
+              'Webhook',
+              input('顯示名稱|Display name', 'name', q.hook),
+              '儲存|Save',
+              (d) => policy({ hook: d.name }),
+            )
+          }
+        />
+        <Row
+          n="plus"
+          l="新增指令規則|Add command rule"
+          on={() =>
+            dialog(
+              '指令|Command',
+              <>
+                {input('指令|Command', 'cmd', '/poll')}
+                <select name="role">
+                  {a.roles.map((r) => (
+                    <option key={r.id}>{r.name}</option>
+                  ))}
+                </select>
+              </>,
+              '儲存|Save',
+              (d) => policy({ rules: [...(q.rules || []), d] }),
+            )
+          }
+        />
+        {q.rules?.map((r, i) => (
+          <Row
+            key={i}
+            l={r.cmd}
+            end={r.role}
+            on={() =>
+              ask('移除規則|Remove rule', r.cmd, () =>
+                policy({ rules: q.rules.filter((y) => y !== r) }),
+              )
+            }
+          />
+        ))}
+      </>
+    );
+  return (
+    <>
+      {toggle('approval', '加入需審核|Approve new members')}
+      {toggle('protect', '限制轉寄與複製|Restrict forwarding and copying')}
+      <Select
+        l="慢速模式|Slow mode"
+        opts={{ 0: '關閉|Off', 10: '10 s', 60: '60 s', 300: '300 s' }}
+        v={q.slow || 0}
+        on={(slow) => policy({ slow: +slow }).catch(error)}
+      />
+      <h4>{L('自動審核|Auto moderation')}</h4>
+      {toggle('filter', '攔截指定字詞|Block keywords')}
+      <Row
+        l="指定字詞|Keywords"
+        end={q.words}
+        on={() =>
+          dialog(
+            '攔截字詞|Blocked terms',
+            input('以半形逗號分隔|Comma separated', 'words', q.words),
+            '儲存|Save',
+            policy,
+          )
+        }
+      />
+      <h4>{L('歷史與保密|History and privacy')}</h4>
+      <Row n="history" l="歷史範圍|History" end="自加入起|Since joining" />
+      <Row
+        n="lock-keyhole"
+        l="內容模式|Content"
+        end={a.semi ? '伺服器可讀|Server readable' : '限成員|Members only'}
+      />
+    </>
+  );
+}

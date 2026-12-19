@@ -1,0 +1,4 @@
+docs/d03/web-only.patch:832: trailing whitespace.
+   
+warning: 1 line adds whitespace errors.
+Patch applies on original 9e46420f9630 tree. Patched files are byte-identical to the Web export. Reverse check OK. D03 delta applies to extracted D03.

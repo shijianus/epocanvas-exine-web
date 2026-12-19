@@ -1,0 +1,258 @@
+{
+  "scope": "桌面 Web · 默认隔离主体及同源合成服务。数据均为内建样本，不调用生产服务。",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "locale": "en-US",
+  "timezone": "Asia/Taipei",
+  "hashes": {
+    "build/web/index.html": "006dcf2ee7cf712aee1c03a939e2d91f139f9e8ac9656c53df5b37c211039626",
+    "build/web/build-identity.json": "89dda719b620a61099955c7889c7b778b45b3a0dd1ee82c48f01442af224e8b4",
+    "build/runtime/test-server.mjs": "4eb734c78c40c4245b13db752a574dcc60f8c66d96c0c0ed19259f92001293ce",
+    "build/web/assets/index-0MWorBOE.js": "f720009fd048169bdde226f0b6761c6d3a9f971d04fcdf1c9a4b220b25d6b2cb",
+    "build/web/assets/index-BlBs9coz.css": "156b90a810429191d74692eba1e0505a43554e89be1c85352f388c9ce15d26f3"
+  },
+  "errors": [],
+  "records": [
+    {
+      "id": "Q13",
+      "tasks": [
+        "A07",
+        "S01",
+        "P05"
+      ],
+      "what": "同源隔离服务中暂缓一次锁定请求，核查等待期间是否已经撤下受保护内容。",
+      "facts": {
+        "intent_paused": true,
+        "context_exposed_while_waiting": true,
+        "premature_unlock": false
+      },
+      "issues": [
+        "同源服务等待响应时仍显示账号及安全内容，遮蔽与网络完成存在依赖。"
+      ],
+      "image": "Q13.jpg",
+      "status": "issue"
+    },
+    {
+      "id": "Q01",
+      "tasks": [
+        "A01",
+        "A03",
+        "A06",
+        "R03"
+      ],
+      "what": "先核对合成账号的临时托管资格，登出后再走备份恢复入口。",
+      "facts": {
+        "local_prerequisites_only": false,
+        "before_signout_account_eligible": true,
+        "server_not_supplied": true,
+        "backup_available_signed_out": true,
+        "eligible_after_signout": true,
+        "verify_enabled_after_signout": true
+      },
+      "issues": [
+        "登出后仍展示原主体的合成托管资格。"
+      ],
+      "image": "Q01.jpg",
+      "status": "issue"
+    },
+    {
+      "id": "Q02",
+      "tasks": [
+        "A07",
+        "R01",
+        "R02"
+      ],
+      "what": "备份检查开始后锁定，解锁并重访，等候超过原检查周期。",
+      "facts": {
+        "still_checking": true,
+        "retry_available": false
+      },
+      "issues": [
+        "锁定中断备份检查后，解锁仍停留在检查中且不能重试。"
+      ],
+      "image": "Q02.jpg",
+      "status": "issue"
+    },
+    {
+      "id": "Q03",
+      "tasks": [
+        "A04",
+        "A07",
+        "S03",
+        "S04",
+        "R03"
+      ],
+      "what": "撤销当前设备，再本机解锁，检查临时托管资格查询与设备配对入口。",
+      "facts": {
+        "eligible_after_revoke": true,
+        "pair_started_after_revoke": true,
+        "can_activate_from_revoked_source": true
+      },
+      "issues": [
+        "已撤销的主体在本机解锁后仍取得新的账号托管资格判断。",
+        "撤销后仍可从原工作站进行合成配对及移转，没有验证新的合格来源。"
+      ],
+      "image": "Q03.jpg",
+      "status": "issue"
+    },
+    {
+      "id": "Q04",
+      "tasks": [
+        "A04",
+        "A05",
+        "A06",
+        "R03"
+      ],
+      "what": "进入配对倒数后核查当前主体可见的其他入口。",
+      "facts": {
+        "create_enabled_while_pairing": true,
+        "recover_enabled_while_pairing": true,
+        "bootstrap_grants_shbf_result": true
+      },
+      "issues": [
+        "配对引导会话仍能进入创建身份。",
+        "配对引导会话仍能进行非配对的账号资格查询。"
+      ],
+      "image": "Q04.jpg",
+      "status": "issue"
+    },
+    {
+      "id": "Q05",
+      "tasks": [
+        "R04",
+        "A06"
+      ],
+      "what": "普通 Web 查看受管恢复的资格说明与受保护输入限制。",
+      "facts": {
+        "managed_form_inputs": 0
+      },
+      "issues": [],
+      "image": "Q05.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q06",
+      "tasks": [
+        "R05"
+      ],
+      "what": "打开无效标签的复看仪式，切换到安全总览再返回。",
+      "facts": {
+        "review_reappeared_without_new_action": false
+      },
+      "issues": [],
+      "image": "Q06.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q07",
+      "tasks": [
+        "E01",
+        "E02",
+        "E03",
+        "P05"
+      ],
+      "what": "生产连接被拒，浏览器不收集真实凭证。",
+      "facts": {
+        "blocked": true
+      },
+      "issues": [],
+      "image": "Q07.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q08",
+      "tasks": [
+        "P05",
+        "P06",
+        "M06"
+      ],
+      "what": "在同源隔离服务发送一条消息，只核对来源接纳，检查连接和发行信息。",
+      "facts": {
+        "client_information": true
+      },
+      "issues": [],
+      "image": "Q08.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q09",
+      "tasks": [
+        "M02",
+        "M04",
+        "M09",
+        "X01"
+      ],
+      "what": "检索获准联系人，打开私聊，置顶后复查菜单并引用，检查输入未夹带原文。",
+      "facts": {
+        "quote_editors": 0
+      },
+      "issues": [],
+      "image": "Q09.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q10",
+      "tasks": [
+        "G01",
+        "G05"
+      ],
+      "what": "打开仅可发现、未加入的 open-call。检查隐藏频道名称、正文、输入和成员投影。",
+      "facts": {
+        "rows_or_composer": 0,
+        "disclosure_open": 0
+      },
+      "issues": [],
+      "image": "Q10.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q11",
+      "tasks": [
+        "F01",
+        "F04"
+      ],
+      "what": "确认明文导出前的警告，取消并核对没有发生浏览器下载。",
+      "facts": {
+        "downloaded": false
+      },
+      "issues": [],
+      "image": "Q11.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q12",
+      "tasks": [
+        "A01",
+        "A03",
+        "A05"
+      ],
+      "what": "登出，另开空白身份演练，核对不含原私聊、真实凭证或私人文件入口。",
+      "facts": {
+        "old_history_count": 0
+      },
+      "issues": [],
+      "image": "Q12.jpg",
+      "status": "observed"
+    }
+  ],
+  "runtime": {
+    "event": "test-runtime-ready",
+    "version": "2.2.0",
+    "commit": "source-export",
+    "checkoutCommit": null,
+    "sourceDirty": false,
+    "sourceFingerprint": "84296cb8d8637d0483c75e8a1b53e81aa4d0f5422c80ddb35908e9e9a4c8deed",
+    "fingerprintScope": "authored-all-products-site-runtime-v1",
+    "provenanceMode": "source-export",
+    "recordedFingerprintMatches": false,
+    "buildId": "eccp-v8-product-2.2.0+source-expor",
+    "profile": "test-only",
+    "qualification": "SYNTHETIC-BACKEND-ONLY",
+    "productionWeb": "BLOCKED_BY_R29_NC003",
+    "os": "linux/x64",
+    "memoryOnly": true
+  },
+  "browser": "158.0.8127.0"
+}

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1020" viewBox="0 0 1520 1020" role="img" aria-labelledby="title desc"><title id="title">Open deliberately. Verify the exact claim. / 有意識地開啟，核驗精確而有界的主張</title><desc id="desc">Synthetic parked UI planning. English controls; zh-Hant assists. Native U01–U11 NOT_EXECUTED.</desc>
+<rect x="0" y="0" width="1520" height="1020" rx="0" fill="#F7F6F2"/>
+<rect x="0" y="0" width="1520" height="100" rx="0" fill="#FFFFFF"/>
+<rect x="36" y="27" width="44" height="44" rx="12" fill="#166A5B"/>
+<text x="45" y="58" font-family="Noto Sans CJK TC, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF">E</text>
+<text x="98" y="45" font-family="Noto Sans CJK TC, sans-serif" font-size="25" font-weight="700" fill="#172522">Open deliberately. Verify the exact claim.</text>
+<text x="98" y="76" font-family="Noto Sans CJK TC, sans-serif" font-size="17" font-weight="400" fill="#53625D">有意識地開啟，核驗精確而有界的主張</text>
+<rect x="1218" y="30" width="264" height="32" rx="8" fill="#EDF1ED"/>
+<text x="1230" y="52" font-family="Noto Sans CJK TC, sans-serif" font-size="13" font-weight="600" fill="#45564E">PARKED · SYNTHETIC REVIEW</text>
+<text x="36" y="992" font-family="Noto Sans CJK TC, sans-serif" font-size="13" font-weight="400" fill="#53625D">r29 · 2026-12-01 PST (UTC−08:00) · Design evidence only · Native U01–U11 NOT_EXECUTED</text>
+<rect x="36" y="126" width="900" height="820" rx="14" fill="#FFFFFF"/>
+<text x="61" y="165" font-family="Noto Sans CJK TC, sans-serif" font-size="25" font-weight="700" fill="#172522">field-notes.txt</text>
+<rect x="61" y="184" width="243.875" height="32" rx="8" fill="#EDF1ED"/>
+<text x="73" y="206" font-family="Noto Sans CJK TC, sans-serif" font-size="13" font-weight="600" fill="#45564E">Verified metadata · not downloaded</text>
+<text x="61" y="239" font-family="Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#53625D">12 KiB · manual network policy · synthetic object</text>
+<rect x="61" y="263" width="850" height="9" rx="4" fill="#EEF2ED"/>
+<text x="61" y="303" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#172522">Attachment activity never sends a read receipt.</text>
+<text x="61" y="332" font-family="Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#53625D">附件操作不傳送已讀回條。</text>
+<rect x="61" y="355" width="184" height="42" rx="8" fill="#166A5B"/>
+<text x="75" y="383" font-family="Noto Sans CJK TC, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Download / 下載</text>
+<rect x="260" y="355" width="184" height="42" rx="8" fill="#FFFFFF" stroke="#70837A" stroke-width="1"/>
+<text x="274" y="383" font-family="Noto Sans CJK TC, sans-serif" font-size="15" font-weight="600" fill="#172522">Pause / 暫停</text>
+<path d="M60 424H912" stroke="#D8DFD9" stroke-width="1"/>
+<text x="61" y="465" font-family="Noto Sans CJK TC, sans-serif" font-size="22" font-weight="700" fill="#172522">Isolated reader / 隔離閱讀器</text>
+<text x="61" y="501" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#172522">Ubuntu: bounded text only. Images need later</text>
+<text x="61" y="528" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#172522">platform qualification; PDF/DOCX remain deferred.</text>
+<text x="61" y="596" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#7A4A00">未合格格式維持加密，不喚起宿主外部閱讀器。</text>
+<rect x="488" y="449" width="424" height="230" rx="12" fill="#EEF2ED"/>
+<text x="510" y="480" font-family="Noto Sans CJK TC, sans-serif" font-size="19" font-weight="600" fill="#172522">SourceReceiptV1</text>
+<text x="510" y="514" font-family="Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#53625D">File binding</text>
+<text x="692" y="514" font-family="Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#172522">match · sample</text>
+<text x="510" y="544" font-family="Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#53625D">Signature</text>
+<text x="692" y="544" font-family="Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#172522">valid · sample</text>
+<text x="510" y="574" font-family="Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#53625D">Signer trust</text>
+<text x="692" y="574" font-family="Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#172522">accepted · sample</text>
+<text x="510" y="604" font-family="Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#53625D">Declared history</text>
+<text x="692" y="604" font-family="Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#7A4A00">partial</text>
+<text x="510" y="634" font-family="Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#53625D">Auxiliary</text>
+<text x="692" y="634" font-family="Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#172522">not checked</text>
+<rect x="61" y="705" width="850" height="205" rx="14" fill="#FFF4DD"/>
+<g transform="translate(82 725) scale(1.0416666666666667)" color="#7A4A00"><g xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></g>
+</g>
+<text x="123" y="747" font-family="Noto Sans CJK TC, sans-serif" font-size="22" font-weight="600" fill="#7A4A00">Plaintext export is a separate decision</text>
+<text x="83" y="787" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#172522">Confirm the exact destination and required factors. The original file may leave protected storage; the sidecar</text>
+<text x="83" y="814" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#172522">is evidence, not encryption.</text>
+<text x="83" y="858" font-family="Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#7A4A00">明確確認目的地與必要因子；旁車憑據不會重新加密匯出的明文。</text>
+<rect x="956" y="126" width="528" height="820" rx="14" fill="#FFFFFF"/>
+<text x="980" y="165" font-family="Noto Sans CJK TC, sans-serif" font-size="23" font-weight="700" fill="#172522">Devices &amp; permitted actions</text>
+<text x="980" y="198" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#53625D">設備狀態與操作權限分開</text>
+<rect x="976" y="224" width="488" height="136" rx="14" fill="#FFFFFF" stroke="#D8DFD9" stroke-width="1"/>
+<rect x="976" y="224" width="5" height="136" rx="2" fill="#45564E"/>
+<g transform="translate(996 245) scale(1.0)" color="#45564E"><g xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" /><path d="M10 18h4" /></g>
+</g>
+<text x="1032" y="262" font-family="Noto Sans CJK TC, sans-serif" font-size="18" font-weight="600" fill="#172522">Current device</text>
+<text x="996" y="293" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="500" fill="#45564E">目前設備</text>
+<text x="996" y="344" font-family="Noto Sans CJK TC, sans-serif" font-size="12" font-weight="400" fill="#53625D">§4.4.1 · §23.4.9 · §30.23</text>
+<rect x="976" y="370" width="488" height="136" rx="14" fill="#FFFFFF" stroke="#D8DFD9" stroke-width="1"/>
+<rect x="976" y="370" width="5" height="136" rx="2" fill="#6F5005"/>
+<g transform="translate(996 391) scale(1.0)" color="#6F5005"><g xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" /><path d="M10 18h4" /></g>
+</g>
+<text x="1032" y="408" font-family="Noto Sans CJK TC, sans-serif" font-size="18" font-weight="600" fill="#172522">Observation period · eligibility not yet</text>
+<text x="1032" y="434" font-family="Noto Sans CJK TC, sans-serif" font-size="18" font-weight="600" fill="#172522">confirmed</text>
+<text x="996" y="465" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="500" fill="#6F5005">觀察期・尚未確認資格</text>
+<text x="996" y="490" font-family="Noto Sans CJK TC, sans-serif" font-size="12" font-weight="400" fill="#53625D">§4.4.1 · §30.23</text>
+<rect x="976" y="516" width="488" height="136" rx="14" fill="#FFFFFF" stroke="#D8DFD9" stroke-width="1"/>
+<rect x="976" y="516" width="5" height="136" rx="2" fill="#45564E"/>
+<g transform="translate(996 537) scale(1.0)" color="#45564E"><g xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" /><path d="M10 18h4" /></g>
+</g>
+<text x="1032" y="554" font-family="Noto Sans CJK TC, sans-serif" font-size="18" font-weight="600" fill="#172522">Retired source device · historical record</text>
+<text x="996" y="585" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="500" fill="#45564E">已退休來源設備・歷史紀錄</text>
+<text x="996" y="636" font-family="Noto Sans CJK TC, sans-serif" font-size="12" font-weight="400" fill="#53625D">§9.1 · §33.3.4</text>
+<rect x="978" y="666" width="486" height="92" rx="10" fill="#EEF2ED"/>
+<text x="997" y="696" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#172522">Day 12 / 30 · owner-derived estimate</text>
+<rect x="997" y="713" width="444" height="8" rx="4" fill="#D6DFD8"/>
+<rect x="997" y="713" width="178" height="8" rx="4" fill="#166A5B"/>
+<text x="997" y="744" font-family="Noto Sans CJK TC, sans-serif" font-size="13" font-weight="400" fill="#53625D">倒數歸零不自動授權；新設備不繼承成熟期。</text>
+<rect x="976" y="776" width="488" height="154" rx="14" fill="#FFFFFF" stroke="#D8DFD9" stroke-width="1"/>
+<rect x="976" y="776" width="5" height="154" rx="2" fill="#7A4A00"/>
+<g transform="translate(996 797) scale(1.0)" color="#7A4A00"><g xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4" /><path d="m11 11 10 10m-5-5 3-3m-6 0 3-3" /></g>
+</g>
+<text x="1032" y="814" font-family="Noto Sans CJK TC, sans-serif" font-size="18" font-weight="600" fill="#172522">Qualified UV unavailable for this action</text>
+<text x="996" y="845" font-family="Noto Sans CJK TC, sans-serif" font-size="16" font-weight="500" fill="#7A4A00">此操作缺少合格 UV</text>
+<text x="996" y="914" font-family="Noto Sans CJK TC, sans-serif" font-size="12" font-weight="400" fill="#53625D">§33.6.1 · §30.23</text>
+</svg>

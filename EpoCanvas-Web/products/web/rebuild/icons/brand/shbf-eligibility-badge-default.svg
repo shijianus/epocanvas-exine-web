@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-labelledby="ec-shbf-default-title ec-shbf-default-desc" focusable="false">
+<title id="ec-shbf-default-title">SHBF 共享圖形 / SHBF shared glyph</title>
+<desc id="ec-shbf-default-desc">圓形琥珀徽章內為桶和向上上傳箭頭。本圖形沒有資格結論；不能獨立表示 SHBF 已允許或帳戶已啟用。</desc>
+<defs><linearGradient id="ec-shbf-default-border" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FDE68A"/><stop offset="1" stop-color="#D97706"/></linearGradient><linearGradient id="ec-shbf-default-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F59E0B"/><stop offset="1" stop-color="#78350F"/></linearGradient></defs><g transform="translate(0 0) scale(1)"><circle cx="24" cy="24" r="21" fill="url(#ec-shbf-default-fill)" stroke="url(#ec-shbf-default-border)" stroke-width="3"/><g fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 24h22l-2 13H15zM24 27V11m-6 6 6-6 6 6"/></g></g>
+</svg>

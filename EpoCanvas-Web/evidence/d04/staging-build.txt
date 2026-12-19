@@ -1,0 +1,65 @@
+660 33490413
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 65 packages in 12s
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> epocanvas-v8-full@2.2.0 build
+> npm run build:web && npm run build:runtime
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> epocanvas-v8-full@2.2.0 build:web
+> vite build --config products/web/vite.config.ts
+
+vite v8.3.8 building client environment for production...
+transforming...
+
+/assets/folio/typography/dm-sans-latin-wght-normal.woff2 referenced in /assets/folio/typography/dm-sans-latin-wght-normal.woff2 didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/assets/folio/people.webp referenced in /assets/folio/people.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 57 modules transformed.
+rendering chunks...
+computing gzip size...
+build/web/index.html                  22.42 kB │ gzip:   3.61 kB
+build/web/assets/index-BU9dOARQ.css  198.08 kB │ gzip:  34.93 kB
+build/web/assets/index-DOAX38gf.js   817.32 kB │ gzip: 211.80 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.45s
+[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 2.0s of this 4.4s build (46%).
+1 callback is listed without a time. Its calls overlapped, so the time inside one call includes work from other calls. To find its cost, profile the build with `node --cpu-prof`:
+  - plugin vite:css transform (2 calls)
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> epocanvas-v8-full@2.2.0 build:runtime
+> vite build --config demo-runtime/vite.runtime.config.ts
+
+vite v8.3.8 building ssr environment for production...
+transforming...
+✓ 19 modules transformed.
+rendering chunks...
+computing gzip size...
+build/runtime/test-server.mjs  534.89 kB │ gzip: 89.59 kB
+
+✓ built in 490ms
+{
+  "version": "2.2.0",
+  "commit": "source-export",
+  "checkoutCommit": null,
+  "sourceDirty": false,
+  "sourceFingerprint": "7d6e04ec32eb5bbef16a7d6be629f349eaadc5e43765250d81e7de47627c4238",
+  "fingerprintScope": "authored-all-products-site-runtime-v1",
+  "provenanceMode": "source-export",
+  "recordedFingerprintMatches": false,
+  "buildId": "eccp-v8-product-2.2.0+source-expor",
+  "profile": "test-only",
+  "qualification": "SYNTHETIC-BACKEND-ONLY",
+  "productionWeb": "BLOCKED_BY_R29_NC003"
+}

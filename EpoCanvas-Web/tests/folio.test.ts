@@ -1,0 +1,94 @@
+import {expect,it} from 'vitest';
+import {createWorkbench} from '../adapters/testing/workbench';
+async function community(){
+  const w=createWorkbench({fixture:'community'}); w.mock.setFaults({delayMs:0});
+  await w.initialize(); return w;
+}
+it('backlog keeps drafts and rejects new sends at the adapter',async()=>{
+  const w=await community();
+  await w.owner.dispatch({type:'fault',name:'backlog',value:true});
+  await w.saveDraft('saved while paused');
+  expect(w.getSnapshot().drafts[0]?.text).toBe('saved while paused');
+  await expect(w.sendMessage('blocked')).rejects.toThrow(/paused/);
+  expect(w.getSnapshot().messages.some(m=>m.text==='blocked')).toBe(false);
+  w.dispose();
+});
+it('local management binds review to one authorized change, preserves mode and detects stale requests',async()=>{
+  const w=await community(), f=w.owner.getSnapshot().fence, m=w.management!;
+  const change={kind:'channel-details' as const,channelId:'harbor-website',name:'Web team',topic:'Layout'};
+  expect((await m.review({...change,channelId:'harbor-lounge'},f)).status).toBe('denied');
+  const r=await m.review(change,f),s=await m.review(change,f);
+  if(r.status!=='prepared'||s.status!=='prepared')throw Error('missing review');
+  change.name='wrong';
+  const answer=await m.confirm(r.reviewHandle,f);
+  expect(answer.status).toBe('confirmed');
+  expect(await m.confirm(r.reviewHandle,f)).toEqual(answer);
+  expect(await m.reconcile(r.reviewHandle,f)).toEqual(answer);
+  expect((await m.confirm(s.reviewHandle,f)).status).toBe('revoked');
+  expect(w.getSnapshot().conversations.find(c=>c.id===change.channelId)?.name).toBe('Web team');
+  const proposal=await m.review({kind:'privacy-proposal',target:'semi-public',reason:'studio',channelId:change.channelId},f);
+  if(proposal.status!=='prepared')throw Error('proposal');
+  await m.confirm(proposal.reviewHandle,f);
+  expect(w.getSnapshot().organization?.channels.find(c=>c.id===change.channelId)?.kind).toBe('group-e2ee');
+  await w.testControl.dispatch({type:'switch-principal',principalId:'sam'});
+  expect((await m.reconcile(r.reviewHandle,f)).status).toBe('revoked');
+  expect(w.owner.getSnapshot().devices.some(d=>d.id==='demo-android-02')).toBe(false);
+  w.dispose();
+});
+it('edits group references without revealing confidential entries or granting chat rights',async()=>{
+  const w=await community(), f=w.owner.getSnapshot().fence, m=w.management!;
+  const c={kind:'space-layout' as const,groupId:'harbor',spaceId:'harbor-operations',ordering:0,name:'Roster',channelIds:['harbor-budget']};
+  expect((await m.review({...c,channelIds:['harbor-board']},f)).status).toBe('denied');
+  const r=await m.review(c,f);
+  if(r.status!=='prepared')throw Error('missing review');
+  await m.confirm(r.reviewHandle,f);
+  const o=w.getSnapshot().organization!;
+  expect(o.spaces[0]).toMatchObject({name:'Roster',channelIds:['harbor-budget']});
+  expect(o.channels.find(c=>c.id==='harbor-budget')?.effectivePermissions.send.allowed).toBe(false);
+  expect(JSON.stringify(o)).not.toContain('harbor-board');
+  w.dispose();
+});
+it('wipe immediately revokes, pauses offline and never asserts erasure',async()=>{
+  const w=await community(), action={type:'device-wipe' as const,id:'demo-android-02'};
+  const pixel=()=>w.owner.getSnapshot().devices.find(d=>d.id===action.id)!;
+  await w.owner.dispatch(action);
+  expect(pixel()).toMatchObject({status:'retired',wipe:'wipe_requested'});
+  await w.owner.dispatch({type:'fault',name:'offline',value:true});
+  w.owner.tick(Date.now()+5000);
+  expect(pixel().wipe).toBe('wipe_requested');
+  await w.owner.dispatch({type:'fault',name:'offline',value:false});
+  w.owner.tick(Date.now()+6000);
+  expect(pixel().wipe).toBe('wipe_outcome_unknown');
+  await w.owner.dispatch(action);
+  expect(pixel().wipe).toBe('wipe_outcome_unknown');
+  w.dispose();
+});
+it('cancels one review, refuses another after logout, and isolates Channel removal from Group and private chat',async()=>{
+  const w=await community(), f=w.owner.getSnapshot().fence, m=w.management!;
+  const c={kind:'member-remove' as const,scope:'channel' as const,resourceId:'harbor-website',memberId:'maya',reason:'Transfer'};
+  const review=await m.review(c,f);
+  if(review.status!=='prepared')throw Error('missing review');
+  await m.cancel(review.reviewHandle);
+  expect((await m.confirm(review.reviewHandle,f)).status).toBe('revoked');
+  const edit=await m.review(c,f);
+  if(edit.status!=='prepared')throw Error('missing review');
+  expect((await m.confirm(edit.reviewHandle,f)).status).toBe('confirmed');
+  const o=w.getSnapshot().organization!;
+  expect(o.channels.find(r=>r.id===c.resourceId)?.members?.some(m=>m.id==='maya')).toBe(false);
+  expect(o.groups.find(r=>r.id==='harbor')?.members?.some(m=>m.id==='maya')).toBe(true);
+  expect(o.contacts.find(r=>r.id==='maya')?.canStart.allowed).toBe(true);
+  const next=await m.review({kind:'member-invite',scope:'group',resourceId:'harbor',accountReference:'iris'},f);
+  if(next.status!=='prepared')throw Error('missing review');
+  await w.owner.dispatch({type:'session-logout'});
+  expect((await m.confirm(next.reviewHandle,f)).status).toBe('revoked');
+  w.dispose();
+});
+it('local wipe immediately retires the current device and blocks future sends even after a local unlock',async()=>{
+  const w=await community();
+  await w.owner.dispatch({type:'device-wipe',id:'demo-win'});
+  expect(w.owner.getSnapshot().faults.locked).toBe(true);
+  expect(w.getSnapshot().messages).toHaveLength(0);
+  await w.owner.dispatch({type:'session-unlock'});
+  await expect(w.sendMessage('retired')).rejects.toThrow(/retired/);
+  w.dispose();
+});

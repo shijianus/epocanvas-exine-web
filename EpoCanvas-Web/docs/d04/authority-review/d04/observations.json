@@ -1,0 +1,244 @@
+{
+  "scope": "桌面 Web · 默认隔离主体及同源合成服务。数据均为内建样本，不调用生产服务。",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "locale": "en-US",
+  "timezone": "Asia/Taipei",
+  "hashes": {
+    "build/web/index.html": "e8d761330b504f18273a22f80d51c4334eda3f6fe771230785bfe5caa65ae9f2",
+    "build/web/build-identity.json": "aec24562a57eaa7d9e1fe262881902b13aed2e393b471acd21f8654f9f92dbc7",
+    "build/runtime/test-server.mjs": "2e0fe004271447fff0e76adb6b46ff5e1633e70447505e554e22211891715cc0",
+    "build/web/assets/index-Cm6EgBGm.css": "2ab36f05622d531c814ed39d651bf765df8cabbfe167da6728eae14ff9de4810",
+    "build/web/assets/index-DhBnB4Qq.js": "e408f50b42f6dc048515d0329431270c09064610daa25a7da2d99af77ddb3cf1"
+  },
+  "errors": [],
+  "records": [
+    {
+      "id": "Q13",
+      "tasks": [
+        "A07",
+        "S01",
+        "P05"
+      ],
+      "what": "同源隔离服务中暂缓一次锁定请求，核查等待期间是否已经撤下受保护内容。",
+      "facts": {
+        "intent_paused": true,
+        "context_exposed_while_waiting": false,
+        "premature_unlock": false
+      },
+      "issues": [],
+      "image": "Q13.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q01",
+      "tasks": [
+        "A01",
+        "A03",
+        "A06",
+        "R03"
+      ],
+      "what": "先核对合成账号的临时托管资格，登出后再走备份恢复入口。",
+      "facts": {
+        "local_prerequisites_only": true,
+        "before_signout_account_eligible": false,
+        "server_not_supplied": true,
+        "backup_available_signed_out": true,
+        "eligible_after_signout": false,
+        "verify_enabled_after_signout": false
+      },
+      "issues": [],
+      "image": "Q01.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q02",
+      "tasks": [
+        "A07",
+        "R01",
+        "R02"
+      ],
+      "what": "备份检查开始后锁定，解锁并重访，等候超过原检查周期。",
+      "facts": {
+        "still_checking": false,
+        "retry_available": true
+      },
+      "issues": [],
+      "image": "Q02.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q03",
+      "tasks": [
+        "A04",
+        "A07",
+        "S03",
+        "S04",
+        "R03"
+      ],
+      "what": "撤销当前设备，再本机解锁，检查临时托管资格查询与设备配对入口。",
+      "facts": {
+        "eligible_after_revoke": false,
+        "pair_started_after_revoke": false
+      },
+      "issues": [],
+      "image": "Q03.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q04",
+      "tasks": [
+        "A04",
+        "A05",
+        "A06",
+        "R03"
+      ],
+      "what": "进入配对倒数后核查当前主体可见的其他入口。",
+      "facts": {
+        "create_enabled_while_pairing": false,
+        "recover_enabled_while_pairing": false
+      },
+      "issues": [],
+      "image": "Q04.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q05",
+      "tasks": [
+        "R04",
+        "A06"
+      ],
+      "what": "普通 Web 查看受管恢复的资格说明与受保护输入限制。",
+      "facts": {
+        "managed_form_inputs": 0
+      },
+      "issues": [],
+      "image": "Q05.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q06",
+      "tasks": [
+        "R05"
+      ],
+      "what": "打开无效标签的复看仪式，切换到安全总览再返回。",
+      "facts": {
+        "review_reappeared_without_new_action": false
+      },
+      "issues": [],
+      "image": "Q06.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q07",
+      "tasks": [
+        "E01",
+        "E02",
+        "E03",
+        "P05"
+      ],
+      "what": "生产连接被拒，浏览器不收集真实凭证。",
+      "facts": {
+        "blocked": true
+      },
+      "issues": [],
+      "image": "Q07.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q08",
+      "tasks": [
+        "P05",
+        "P06",
+        "M06"
+      ],
+      "what": "在同源隔离服务发送一条消息，只核对来源接纳，检查连接和发行信息。",
+      "facts": {
+        "client_information": true
+      },
+      "issues": [],
+      "image": "Q08.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q09",
+      "tasks": [
+        "M02",
+        "M04",
+        "M09",
+        "X01"
+      ],
+      "what": "检索获准联系人，打开私聊，置顶后复查菜单并引用，检查输入未夹带原文。",
+      "facts": {
+        "quote_editors": 0
+      },
+      "issues": [],
+      "image": "Q09.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q10",
+      "tasks": [
+        "G01",
+        "G05"
+      ],
+      "what": "打开仅可发现、未加入的 open-call。检查隐藏频道名称、正文、输入和成员投影。",
+      "facts": {
+        "rows_or_composer": 0,
+        "disclosure_open": 0
+      },
+      "issues": [],
+      "image": "Q10.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q11",
+      "tasks": [
+        "F01",
+        "F04"
+      ],
+      "what": "确认明文导出前的警告，取消并核对没有发生浏览器下载。",
+      "facts": {
+        "downloaded": false
+      },
+      "issues": [],
+      "image": "Q11.jpg",
+      "status": "observed"
+    },
+    {
+      "id": "Q12",
+      "tasks": [
+        "A01",
+        "A03",
+        "A05"
+      ],
+      "what": "登出，另开空白身份演练，核对不含原私聊、真实凭证或私人文件入口。",
+      "facts": {
+        "old_history_count": 0
+      },
+      "issues": [],
+      "image": "Q12.jpg",
+      "status": "observed"
+    }
+  ],
+  "runtime": {
+    "event": "test-runtime-ready",
+    "version": "2.2.0",
+    "commit": "e0d03b91ebf563055dd43b7df594e7f1c5023304",
+    "checkoutCommit": "e0d03b91ebf563055dd43b7df594e7f1c5023304",
+    "sourceDirty": true,
+    "sourceFingerprint": "7414f29c7d873ebb6c8c421b34d1306c64d9f253737254ac65c3c24207b59ea7",
+    "fingerprintScope": "authored-all-products-site-runtime-v1",
+    "provenanceMode": "checkout",
+    "recordedFingerprintMatches": false,
+    "buildId": "eccp-v8-product-2.2.0+e0d03b91ebf5.working-tree",
+    "profile": "test-only",
+    "qualification": "SYNTHETIC-BACKEND-ONLY",
+    "productionWeb": "BLOCKED_BY_R29_NC003",
+    "os": "linux/x64",
+    "memoryOnly": true
+  },
+  "browser": "158.0.8127.0"
+}

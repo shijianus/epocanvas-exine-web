@@ -1,0 +1,388 @@
+{
+  "identity": {
+    "version": "2.2.0",
+    "commit": "e0d03b91ebf563055dd43b7df594e7f1c5023304",
+    "checkoutCommit": "e0d03b91ebf563055dd43b7df594e7f1c5023304",
+    "sourceDirty": true,
+    "sourceFingerprint": "7d6e04ec32eb5bbef16a7d6be629f349eaadc5e43765250d81e7de47627c4238",
+    "fingerprintScope": "authored-all-products-site-runtime-v1",
+    "provenanceMode": "checkout",
+    "recordedFingerprintMatches": false,
+    "buildId": "eccp-v8-product-2.2.0+e0d03b91ebf5.working-tree",
+    "profile": "test-only",
+    "qualification": "SYNTHETIC-BACKEND-ONLY",
+    "productionWeb": "BLOCKED_BY_R29_NC003"
+  },
+  "chromium": "158.0.8127.0",
+  "runs": [
+    {
+      "id": "360-740-200-en-US",
+      "checks": {
+        "scale": true,
+        "filter-labels-fit": true,
+        "private-width": true,
+        "private-readable": true,
+        "menu-width": true,
+        "menu-bounds": true,
+        "menu-end": true,
+        "escape-restores-focus": true,
+        "group-width": true,
+        "no-group-composer": true,
+        "collapse-space": true,
+        "expand-space": true,
+        "channel-width": true,
+        "channel-readable": true,
+        "members-width": true,
+        "members-open": true,
+        "close-members": true,
+        "appearance-dark-width": true,
+        "theme-dark": true,
+        "appearance-contrast-width": true,
+        "theme-contrast": true,
+        "appearance-system-width": true,
+        "theme-system": true,
+        "appearance-light-width": true,
+        "theme-light": true,
+        "settings-return": true,
+        "draft-restored": true,
+        "restored-width": true,
+        "gated": true,
+        "disclosure-width": true,
+        "blocked-before-check": true,
+        "ack-width": true,
+        "ack-readable": true,
+        "draft-width": true,
+        "ack-retained": true
+      },
+      "layout": {
+        "private": {
+          "height": 230,
+          "visible": 230,
+          "overlap": 0
+        },
+        "menu": {
+          "top": 302,
+          "bottom": 728
+        },
+        "channel": {
+          "height": 230,
+          "visible": 230,
+          "overlap": 0
+        },
+        "ack": {
+          "height": 230,
+          "visible": 230,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "id": "390-844-100-en-US",
+      "checks": {
+        "scale": true,
+        "filter-labels-fit": true,
+        "private-width": true,
+        "private-readable": true,
+        "menu-width": true,
+        "menu-bounds": true,
+        "menu-end": true,
+        "escape-restores-focus": true,
+        "group-width": true,
+        "no-group-composer": true,
+        "collapse-space": true,
+        "expand-space": true,
+        "channel-width": true,
+        "channel-readable": true,
+        "members-width": true,
+        "members-open": true,
+        "close-members": true,
+        "appearance-dark-width": true,
+        "theme-dark": true,
+        "appearance-contrast-width": true,
+        "theme-contrast": true,
+        "appearance-system-width": true,
+        "theme-system": true,
+        "appearance-light-width": true,
+        "theme-light": true,
+        "settings-return": true,
+        "draft-restored": true,
+        "restored-width": true,
+        "gated": true,
+        "disclosure-width": true,
+        "blocked-before-check": true,
+        "ack-width": true,
+        "ack-readable": true,
+        "draft-width": true,
+        "ack-retained": true
+      },
+      "layout": {
+        "private": {
+          "height": 596,
+          "visible": 596,
+          "overlap": 0
+        },
+        "menu": {
+          "top": 558,
+          "bottom": 832
+        },
+        "channel": {
+          "height": 577,
+          "visible": 577,
+          "overlap": 0
+        },
+        "ack": {
+          "height": 421,
+          "visible": 421,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "id": "768-1024-100-zh-TW",
+      "checks": {
+        "scale": true,
+        "filter-labels-fit": true,
+        "private-width": true,
+        "private-readable": true,
+        "menu-width": true,
+        "menu-bounds": true,
+        "menu-end": true,
+        "escape-restores-focus": true,
+        "group-width": true,
+        "no-group-composer": true,
+        "collapse-space": true,
+        "expand-space": true,
+        "channel-width": true,
+        "channel-readable": true,
+        "members-width": true,
+        "members-open": true,
+        "close-members": true,
+        "appearance-dark-width": true,
+        "theme-dark": true,
+        "appearance-contrast-width": true,
+        "theme-contrast": true,
+        "appearance-system-width": true,
+        "theme-system": true,
+        "appearance-light-width": true,
+        "theme-light": true,
+        "settings-return": true,
+        "draft-restored": true,
+        "restored-width": true,
+        "gated": true,
+        "disclosure-width": true,
+        "blocked-before-check": true,
+        "ack-width": true,
+        "ack-readable": true,
+        "draft-width": true,
+        "ack-retained": true
+      },
+      "layout": {
+        "private": {
+          "height": 791,
+          "visible": 791,
+          "overlap": 0
+        },
+        "menu": {
+          "top": 110,
+          "bottom": 384
+        },
+        "channel": {
+          "height": 773,
+          "visible": 773,
+          "overlap": 0
+        },
+        "ack": {
+          "height": 693,
+          "visible": 693,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "id": "1024-768-200-en-US",
+      "checks": {
+        "scale": true,
+        "filter-labels-fit": true,
+        "private-width": true,
+        "private-readable": true,
+        "menu-width": true,
+        "menu-bounds": true,
+        "menu-end": true,
+        "escape-restores-focus": true,
+        "group-width": true,
+        "no-group-composer": true,
+        "collapse-space": true,
+        "expand-space": true,
+        "channel-width": true,
+        "channel-readable": true,
+        "one-channel-selected": true,
+        "members-width": true,
+        "members-open": true,
+        "close-members": true,
+        "appearance-dark-width": true,
+        "theme-dark": true,
+        "appearance-contrast-width": true,
+        "theme-contrast": true,
+        "appearance-system-width": true,
+        "theme-system": true,
+        "appearance-light-width": true,
+        "theme-light": true,
+        "settings-return": true,
+        "draft-restored": true,
+        "restored-width": true,
+        "gated": true,
+        "disclosure-width": true,
+        "blocked-before-check": true,
+        "ack-width": true,
+        "ack-readable": true,
+        "draft-width": true,
+        "ack-retained": true
+      },
+      "layout": {
+        "private": {
+          "height": 452,
+          "visible": 452,
+          "overlap": 0
+        },
+        "menu": {
+          "top": 156,
+          "bottom": 596
+        },
+        "channel": {
+          "height": 276,
+          "visible": 276,
+          "overlap": 0
+        },
+        "ack": {
+          "height": 230,
+          "visible": 230,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "id": "1440-900-100-en-US",
+      "checks": {
+        "scale": true,
+        "filter-labels-fit": true,
+        "private-width": true,
+        "private-readable": true,
+        "menu-width": true,
+        "menu-bounds": true,
+        "menu-end": true,
+        "escape-restores-focus": true,
+        "group-width": true,
+        "no-group-composer": true,
+        "collapse-space": true,
+        "expand-space": true,
+        "channel-width": true,
+        "channel-readable": true,
+        "one-channel-selected": true,
+        "members-width": true,
+        "members-open": true,
+        "close-members": true,
+        "appearance-dark-width": true,
+        "theme-dark": true,
+        "appearance-contrast-width": true,
+        "theme-contrast": true,
+        "appearance-system-width": true,
+        "theme-system": true,
+        "appearance-light-width": true,
+        "theme-light": true,
+        "settings-return": true,
+        "draft-restored": true,
+        "restored-width": true,
+        "gated": true,
+        "disclosure-width": true,
+        "blocked-before-check": true,
+        "ack-width": true,
+        "ack-readable": true,
+        "draft-width": true,
+        "ack-retained": true
+      },
+      "layout": {
+        "private": {
+          "height": 661,
+          "visible": 661,
+          "overlap": 0
+        },
+        "menu": {
+          "top": 110,
+          "bottom": 384
+        },
+        "channel": {
+          "height": 635,
+          "visible": 635,
+          "overlap": 0
+        },
+        "ack": {
+          "height": 581,
+          "visible": 581,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "id": "360-640-100-en-US",
+      "checks": {
+        "scale": true,
+        "filter-labels-fit": true,
+        "private-width": true,
+        "private-readable": true,
+        "menu-width": true,
+        "menu-bounds": true,
+        "menu-end": true,
+        "escape-restores-focus": true,
+        "group-width": true,
+        "no-group-composer": true,
+        "collapse-space": true,
+        "expand-space": true,
+        "channel-width": true,
+        "channel-readable": true,
+        "members-width": true,
+        "members-open": true,
+        "close-members": true,
+        "appearance-dark-width": true,
+        "theme-dark": true,
+        "appearance-contrast-width": true,
+        "theme-contrast": true,
+        "appearance-system-width": true,
+        "theme-system": true,
+        "appearance-light-width": true,
+        "theme-light": true,
+        "settings-return": true,
+        "draft-restored": true,
+        "restored-width": true,
+        "gated": true,
+        "disclosure-width": true,
+        "blocked-before-check": true,
+        "ack-width": true,
+        "ack-readable": true,
+        "draft-width": true,
+        "ack-retained": true
+      },
+      "layout": {
+        "private": {
+          "height": 392,
+          "visible": 392,
+          "overlap": 0
+        },
+        "menu": {
+          "top": 354,
+          "bottom": 628
+        },
+        "channel": {
+          "height": 357,
+          "visible": 357,
+          "overlap": 0
+        },
+        "ack": {
+          "height": 230,
+          "visible": 230,
+          "overlap": 0
+        }
+      }
+    }
+  ],
+  "errors": []
+}

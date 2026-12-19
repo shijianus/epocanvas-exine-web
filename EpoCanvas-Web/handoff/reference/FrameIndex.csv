@@ -1,0 +1,521 @@
+﻿检索名,画框名称,本地节点（非云端链接）,宽,高,画布 X,画布 Y,本地预览
+A01,A01    /    Maya Chen   ·   私人對話,1663086148:135,1440,900,0,0,Preview/A01.png
+A03,A03    /    Harbor Collective,1663086148:454,1440,900,2060,0,Preview/A03.png
+A04,A04    /    design   ·   頻道,1663086148:722,1440,900,4120,0,Preview/A04.png
+F09,F09    /    閱讀 design   ·   每週會議保持連線,1663086148:964,1440,900,6180,0,Preview/F09.png
+A02,A02    /    置頂與回覆,1663086148:1217,1440,900,8240,0,Preview/A02.png
+ToneSound,ToneSound    /    Sound,1663086148:1457,1440,900,0,1440,Preview/ToneSound.png
+ToneDusk,ToneDusk    /    Dusk,1663086148:1668,1440,900,2060,1440,Preview/ToneDusk.png
+ToneContrast,ToneContrast    /    Contrast,1663086148:1881,1440,900,4120,1440,Preview/ToneContrast.png
+ToneJuniper,ToneJuniper    /    Juniper,1663086148:2092,1440,900,6180,1440,Preview/ToneJuniper.png
+Toner29,Toner29    /    r29,1663086148:2303,1440,900,8240,1440,Preview/Toner29.png
+People,People    /    私人,1663086148:2515,360,836,0,2880,Preview/People.png
+Groups,Groups    /    群組,1663086148:2684,360,836,2060,2880,Preview/Groups.png
+Unread,Unread    /    未讀,1663086148:2825,360,836,4120,2880,Preview/Unread.png
+A10,A10    /    置頂 × 未讀 × 靜音 × 失敗,1663086148:2989,1440,900,6180,2880,Preview/A10.png
+Filter,Filter    /    全部類型,1663086148:3208,360,836,8240,2880,Preview/Filter.png
+GroupFilter,GroupFilter    /    頻道中篩選,1663086148:3488,360,836,0,4100,Preview/GroupFilter.png
+DarkFilter,DarkFilter    /    深色類型,1663086148:3733,360,836,2060,4100,Preview/DarkFilter.png
+Select1,Select1    /    類型選取,1663086148:3972,360,836,4120,4100,Preview/Select1.png
+Select2,Select2    /    類型選取,1663086148:4184,360,836,6180,4100,Preview/Select2.png
+Select3,Select3    /    類型選取,1663086148:4341,360,836,8240,4100,Preview/Select3.png
+Select4,Select4    /    類型選取,1663086148:4518,360,836,0,5320,Preview/Select4.png
+Select5,Select5    /    類型選取,1663086148:4685,360,836,2060,5320,Preview/Select5.png
+Archived,Archived    /    已封存,1663086148:4867,360,836,4120,5320,Preview/Archived.png
+Silent,Silent    /    已靜音,1663086148:4986,360,836,6180,5320,Preview/Silent.png
+Pinned,Pinned    /    已置頂,1663086148:5119,360,836,8240,5320,Preview/Pinned.png
+Drafts,Drafts    /    有草稿,1663086148:5255,360,836,0,6540,Preview/Drafts.png
+Rooms,Rooms    /    Rooms,1663086148:5374,360,836,2060,6540,Preview/Rooms.png
+SpacesFilter,SpacesFilter    /    SpacesFilter,1663086148:5494,360,836,4120,6540,Preview/SpacesFilter.png
+ChannelsFilter,ChannelsFilter    /    ChannelsFilter,1663086148:5624,360,836,6180,6540,Preview/ChannelsFilter.png
+ListStates,ListStates    /    狀態及整理,1663086148:5768,360,836,8240,6540,Preview/ListStates.png
+New,New    /    開始通訊,1663086148:6009,360,836,0,7760,Preview/New.png
+Contacts,Contacts    /    選擇聯絡人,1663086148:6243,360,836,2060,7760,Preview/Contacts.png
+Project,Project    /    專案,1663086148:6415,1440,900,4120,7760,Preview/Project.png
+DailySpace,DailySpace    /    日常交流,1663086148:6593,1440,900,6180,7760,Preview/DailySpace.png
+ArtSpace,ArtSpace    /    創作分享,1663086148:6766,1440,900,8240,7760,Preview/ArtSpace.png
+Grace,Grace    /    Grace Yu,1663086148:6938,1440,900,0,8980,Preview/Grace.png
+Oliver,Oliver    /    Oliver Su,1663086148:7120,1440,900,2060,8980,Preview/Oliver.png
+Nina,Nina    /    Nina Huang,1663086148:7302,1440,900,4120,8980,Preview/Nina.png
+Daniel,Daniel    /    Daniel Lee,1663086148:7483,1440,900,6180,8980,Preview/Daniel.png
+Noah,Noah    /    Noah Park,1663086148:7664,1440,900,8240,8980,Preview/Noah.png
+Iris,Iris    /    Iris Chang,1663086148:7845,1440,900,0,10200,Preview/Iris.png
+Eli,Eli    /    Eli Wu,1663086148:8026,1440,900,2060,10200,Preview/Eli.png
+Studio,Studio    /    Design Studio,1663086148:8207,1440,900,4120,10200,Preview/Studio.png
+Weekend,Weekend    /    Weekend Club,1663086148:8357,1440,900,6180,10200,Preview/Weekend.png
+StudioCh,StudioCh    /    作品集,1663086148:8507,1440,900,8240,10200,Preview/StudioCh.png
+WeekCh,WeekCh    /    健行,1663086148:8678,1440,900,0,11420,Preview/WeekCh.png
+General,General    /    一般討論,1663086148:8849,1440,900,2060,11420,Preview/General.png
+Development,Development    /    development,1663086148:9066,1440,900,4120,11420,Preview/Development.png
+A05,A05    /    公告,1663086148:9285,1440,900,6180,11420,Preview/A05.png
+Fold,Fold    /    收合協作,1663086148:9477,1440,900,8240,11420,Preview/Fold.png
+GroupMenu,GroupMenu    /    組織工具,1663086148:9690,1440,900,0,12640,Preview/GroupMenu.png
+ChannelMenu,ChannelMenu    /    頻道工具,1663086148:9928,1440,900,2060,12640,Preview/ChannelMenu.png
+A06,A06    /    我在這裡能做什麼,1663086148:10168,1440,900,4120,12640,Preview/A06.png
+A07,A07    /    攝影與影片,1663086148:10442,1440,900,6180,12640,Preview/A07.png
+A08,A08    /    作品展示,1663086148:10733,1440,900,8240,12640,Preview/A08.png
+ChatMenu,ChatMenu    /    對話工具,1663086148:10935,1440,900,0,14080,Preview/ChatMenu.png
+B01,B01    /    Maya Chen,1663086148:11169,1440,900,2060,14080,Preview/B01.png
+B02,B02    /    聯絡人資料,1663086148:11421,1440,900,4120,14080,Preview/B02.png
+B03,B03    /    帳戶選單,1663086148:11608,1440,900,6180,14080,Preview/B03.png
+B04,B04    /    狀態編輯,1663086148:11844,1440,900,8240,14080,Preview/B04.png
+ClearStatus,ClearStatus    /    狀態編輯,1663086148:12082,1440,900,0,15300,Preview/ClearStatus.png
+Expiry,Expiry    /    個人狀態,1663086148:12317,1440,900,2060,15300,Preview/Expiry.png
+Audience,Audience    /    個人狀態,1663086148:12547,1440,900,4120,15300,Preview/Audience.png
+StatusPick,StatusPick    /    個人狀態,1663086148:12767,1440,900,6180,15300,Preview/StatusPick.png
+StatusOff,StatusOff    /    已清除個人狀態,1663086148:12991,1440,900,8240,15300,Preview/StatusOff.png
+B05,B05    /    正在輸入,1663086148:13202,1440,900,0,16520,Preview/B05.png
+C01,C01    /    快速回應與回覆,1663086148:13414,1440,900,0,17960,Preview/C01.png
+C02,C02    /    本人訊息,1663086148:13635,1440,900,2060,17960,Preview/C02.png
+C03,C03    /    收到的訊息,1663086148:13895,1440,900,4120,17960,Preview/C03.png
+C04,C04    /    檔案,1663086148:14131,1440,900,6180,17960,Preview/C04.png
+C05,C05    /    相片,1663086148:14377,1440,900,8240,17960,Preview/C05.png
+Touch,Touch    /    長按與鍵盤入口,1663086148:14615,1440,900,0,19180,Preview/Touch.png
+C13,C13    /    編輯訊息,1663086148:14861,1440,900,2060,19180,Preview/C13.png
+C14,C14    /    選取訊息,1663086148:15076,1440,900,4120,19180,Preview/C14.png
+C15,C15    /    引用已無法存取,1663086148:15266,1440,900,6180,19180,Preview/C15.png
+Copied,Copied    /    已複製文字,1663086148:15442,1440,900,8240,19180,Preview/Copied.png
+Reacted,Reacted    /    已加入回應,1663086148:15655,1440,900,0,20400,Preview/Reacted.png
+Saved,Saved    /    草稿已儲存在此裝置,1663086148:15871,1440,900,2060,20400,Preview/Saved.png
+React,React    /    選擇表情,1663086148:16084,1440,900,4120,20400,Preview/React.png
+Emoji,Emoji    /    選擇表情,1663086148:16319,1440,900,6180,20400,Preview/Emoji.png
+Forward,Forward    /    轉發給,1663086148:16553,1440,900,8240,20400,Preview/Forward.png
+ForwardCheck,ForwardCheck    /    轉發確認,1663086148:16793,1440,900,0,21620,Preview/ForwardCheck.png
+Detail,Detail    /    訊息詳情,1663086148:16983,1440,900,2060,21620,Preview/Detail.png
+C06,C06    /    正在發送…,1663086148:17214,1440,900,4120,21620,Preview/C06.png
+Failed,Failed    /    失敗,1663086148:17429,1440,900,6180,21620,Preview/Failed.png
+Delivery,Delivery    /    傳送紀錄,1663086148:17644,1440,900,8240,21620,Preview/Delivery.png
+Reconcile,Reconcile    /    核對結果,1663086148:17907,1440,900,0,22840,Preview/Reconcile.png
+Draft,Draft    /    Draft,1663086148:18126,1440,900,2060,22840,Preview/Draft.png
+Reply,Reply    /    Reply,1663086148:18337,1440,900,4120,22840,Preview/Reply.png
+Multi,Multi    /    Multi,1663086148:18552,1440,900,6180,22840,Preview/Multi.png
+ChDraft,ChDraft    /    ChDraft,1663086148:18762,1440,900,8240,22840,Preview/ChDraft.png
+ChSent,ChSent    /    ChSent,1663086148:18979,1440,900,0,24060,Preview/ChSent.png
+C08,C08    /    原始訊息,1663086148:19202,1280,760,0,25500,Preview/C08.png
+C09,C09    /    刪除此裝置副本,1663086148:19236,1280,760,2060,25500,Preview/C09.png
+C10,C10    /    移除此裝置的檔案訊息,1663086148:19269,1280,760,4120,25500,Preview/C10.png
+C11,C11    /    撤回紀錄,1663086148:19306,1280,760,6180,25500,Preview/C11.png
+Delete,Delete    /    刪除此裝置上的訊息？,1663086148:19335,1440,900,8240,25500,Preview/Delete.png
+ClearFile,ClearFile    /    清除已下載的檔案？,1663086148:19554,1440,900,0,26720,Preview/ClearFile.png
+DeleteFile,DeleteFile    /    移除檔案訊息？,1663086148:19773,1440,900,2060,26720,Preview/DeleteFile.png
+C12,C12    /    撤回分支,1663086148:19992,1280,760,4120,26720,Preview/C12.png
+Recall1,Recall1    /    私聊   ·   確認未見,1663086148:20038,1440,900,6180,26720,Preview/Recall1.png
+Recall1Result,Recall1Result    /    私聊   ·   確認未見,1663086148:20257,1280,760,8240,26720,Preview/Recall1Result.png
+Recall2,Recall2    /    私聊   ·   可能已見,1663086148:20287,1440,900,0,27940,Preview/Recall2.png
+Recall2Result,Recall2Result    /    私聊   ·   可能已見,1663086148:20506,1280,760,2060,27940,Preview/Recall2Result.png
+Recall3,Recall3    /    頻道   ·   確認未讀,1663086148:20536,1440,900,4120,27940,Preview/Recall3.png
+Recall3Result,Recall3Result    /    頻道   ·   確認未讀,1663086148:20761,1280,760,6180,27940,Preview/Recall3Result.png
+Recall4,Recall4    /    頻道   ·   可能已讀,1663086148:20791,1440,900,8240,27940,Preview/Recall4.png
+Recall4Result,Recall4Result    /    頻道   ·   可能已讀,1663086148:21016,1280,760,0,29160,Preview/Recall4Result.png
+Recall5,Recall5    /    頻道   ·   超過 15 分鐘,1663086148:21046,1440,900,2060,29160,Preview/Recall5.png
+Recall5Result,Recall5Result    /    頻道   ·   超過 15 分鐘,1663086148:21271,1280,760,4120,29160,Preview/Recall5Result.png
+C07,C07    /    操作時間與送達狀態,1663086148:21301,1280,760,6180,29160,Preview/C07.png
+D03,D03    /    閱讀歷史與草稿,1663086148:21353,1440,900,0,30600,Preview/D03.png
+D02,D02    /    所有可見結果,1663086148:21559,360,836,2060,30600,Preview/D02.png
+D01,D01    /    這段私聊,1663086148:21743,360,836,4120,30600,Preview/D01.png
+D04,D04    /    無符合項目,1663086148:21890,360,836,6180,30600,Preview/D04.png
+ChannelSearch,ChannelSearch    /    目前頻道,1663086148:22002,360,836,8240,30600,Preview/ChannelSearch.png
+GroupSearch,GroupSearch    /    組織內開啟搜尋,1663086148:22115,360,836,0,31820,Preview/GroupSearch.png
+SearchLoading,SearchLoading    /    本機索引搜尋中,1663086148:22280,360,836,2060,31820,Preview/SearchLoading.png
+HistorySearch,HistorySearch    /    保留閱讀位置,1663086148:22402,360,836,4120,31820,Preview/HistorySearch.png
+MeetSearch,MeetSearch    /    會議不中斷,1663086148:22556,360,724,6180,31820,Preview/MeetSearch.png
+VoiceSearch,VoiceSearch    /    通話中搜尋,1663086148:22735,360,836,8240,31820,Preview/VoiceSearch.png
+MessagesOnly,MessagesOnly    /    訊息結果,1663086148:22914,360,836,0,33040,Preview/MessagesOnly.png
+FilesOnly,FilesOnly    /    檔案結果,1663086148:23054,360,836,2060,33040,Preview/FilesOnly.png
+MediaOnly,MediaOnly    /    媒體結果,1663086148:23179,360,836,4120,33040,Preview/MediaOnly.png
+QueryFilter,QueryFilter    /    搜尋範圍,1663086148:23304,360,836,6180,33040,Preview/QueryFilter.png
+Query1,Query1    /    私聊 搜尋,1663086148:23503,360,836,8240,33040,Preview/Query1.png
+Query2,Query2    /    Room 搜尋,1663086148:23644,360,836,0,34260,Preview/Query2.png
+Query3,Query3    /    Group 搜尋,1663086148:23761,360,836,2060,34260,Preview/Query3.png
+Query4,Query4    /    Space 搜尋,1663086148:23875,360,836,4120,34260,Preview/Query4.png
+Query5,Query5    /    Channel 搜尋,1663086148:23989,360,836,6180,34260,Preview/Query5.png
+HitFile,HitFile    /    Maya Chen    /    河濱散步.zip,1663086148:24110,1440,900,8240,34260,Preview/HitFile.png
+HitText,HitText    /    Maya Chen    /    河濱那組有三張逆光。,1663086148:24309,1440,900,0,35480,Preview/HitText.png
+HitChannel,HitChannel    /    Harbor Collective / 專案 / design    /    河濱的逆光照，適合做封面。,1663086148:24499,1440,900,2060,35480,Preview/HitChannel.png
+HitRoom,HitRoom    /    週末走讀    /    河濱集合地點改在 3 號水門。,1663086148:24696,1440,900,4120,35480,Preview/HitRoom.png
+HitPhoto,HitPhoto    /    Maya Chen    /    河濱夕照.jpg,1663086148:24883,1440,900,6180,35480,Preview/HitPhoto.png
+RiverGroup,RiverGroup    /    河濱攝影社    /    Group,1663086148:25096,1440,900,8240,35480,Preview/RiverGroup.png
+RiverSpace,RiverSpace    /    Harbor Collective / 河濱企劃    /    Space,1663086148:25224,1440,900,0,36700,Preview/RiverSpace.png
+RiverCh,RiverCh    /    Harbor Collective / 河濱企劃 / 河濱選片    /    Channel,1663086148:25351,1440,900,2060,36700,Preview/RiverCh.png
+LiveHitFile,LiveHitFile    /    Maya Chen    /    河濱散步.zip,1663086148:25482,1440,900,4120,36700,Preview/LiveHitFile.png
+LiveHitText,LiveHitText    /    Maya Chen    /    河濱那組有三張逆光。,1663086148:25700,1440,900,6180,36700,Preview/LiveHitText.png
+LiveHitChannel,LiveHitChannel    /    Harbor Collective / 專案 / design    /    河濱的逆光照，適合做封面。,1663086148:25912,1440,900,8240,36700,Preview/LiveHitChannel.png
+LiveHitRoom,LiveHitRoom    /    週末走讀    /    河濱集合地點改在 3 號水門。,1663086148:26132,1440,900,0,37920,Preview/LiveHitRoom.png
+LiveHitPhoto,LiveHitPhoto    /    Maya Chen    /    河濱夕照.jpg,1663086148:26334,1440,900,2060,37920,Preview/LiveHitPhoto.png
+LiveRiverGroup,LiveRiverGroup    /    河濱攝影社    /    Group,1663086148:26557,1440,900,4120,37920,Preview/LiveRiverGroup.png
+LiveRiverSpace,LiveRiverSpace    /    Harbor Collective / 河濱企劃    /    Space,1663086148:26698,1440,900,6180,37920,Preview/LiveRiverSpace.png
+LiveRiverCh,LiveRiverCh    /    Harbor Collective / 河濱企劃 / 河濱選片    /    Channel,1663086148:26844,1440,900,8240,37920,Preview/LiveRiverCh.png
+PhoneHitFile,PhoneHitFile    /    Maya Chen    /    河濱散步.zip,1663086148:26997,1440,900,0,39140,Preview/PhoneHitFile.png
+PhoneHitText,PhoneHitText    /    Maya Chen    /    河濱那組有三張逆光。,1663086148:27197,1440,900,2060,39140,Preview/PhoneHitText.png
+PhoneHitChannel,PhoneHitChannel    /    Harbor Collective / 專案 / design    /    河濱的逆光照，適合做封面。,1663086148:27391,1440,900,4120,39140,Preview/PhoneHitChannel.png
+PhoneHitRoom,PhoneHitRoom    /    週末走讀    /    河濱集合地點改在 3 號水門。,1663086148:27592,1440,900,6180,39140,Preview/PhoneHitRoom.png
+PhoneHitPhoto,PhoneHitPhoto    /    Maya Chen    /    河濱夕照.jpg,1663086148:27776,1440,900,8240,39140,Preview/PhoneHitPhoto.png
+PhoneRiverGroup,PhoneRiverGroup    /    河濱攝影社    /    Group,1663086148:27981,1440,900,0,40360,Preview/PhoneRiverGroup.png
+PhoneRiverSpace,PhoneRiverSpace    /    Harbor Collective / 河濱企劃    /    Space,1663086148:28104,1440,900,2060,40360,Preview/PhoneRiverSpace.png
+PhoneRiverCh,PhoneRiverCh    /    Harbor Collective / 河濱企劃 / 河濱選片    /    Channel,1663086148:28232,1440,900,4120,40360,Preview/PhoneRiverCh.png
+HitLoading,HitLoading    /    正在載入這段歷史…,1663086148:28367,1440,900,6180,40360,Preview/HitLoading.png
+HitGone,HitGone    /    這則訊息已刪除,1663086148:28518,1440,900,8240,40360,Preview/HitGone.png
+HitRecall,HitRecall    /    這則訊息已被撤回,1663086148:28668,1440,900,0,41580,Preview/HitRecall.png
+HitLost,HitLost    /    已失去存取權，相關結果已移除。,1663086148:28818,1440,900,2060,41580,Preview/HitLost.png
+E01,E01    /    加入附件,1663086148:28822,1440,900,4120,41580,Preview/E01.png
+E02,E02    /    活動,1663086148:29058,1440,900,6180,41580,Preview/E02.png
+List,List    /    活動,1663086148:29280,1440,900,8240,41580,Preview/List.png
+Poll,Poll    /    活動,1663086148:29520,1440,900,0,42800,Preview/Poll.png
+Activity,Activity    /    預覽,1663086148:29757,1440,900,2060,42800,Preview/Activity.png
+PickMedia,PickMedia    /    最近的相片,1663086148:29976,1440,900,4120,42800,Preview/PickMedia.png
+E03,E03    /    一般附件,1663086148:30267,1440,900,6180,42800,Preview/E03.png
+E04,E04    /    外部拖入的獨立檢視,1663086148:30485,1440,900,8240,42800,Preview/E04.png
+E05,E05    /    檔案,1663086148:30754,1440,900,0,44020,Preview/E05.png
+Transfer,Transfer    /    檔案,1663086148:30991,1440,900,2060,44020,Preview/Transfer.png
+FileView,FileView    /    檔案,1663086148:31226,1440,900,4120,44020,Preview/FileView.png
+Paused,Paused    /    下載已暫停,1663086148:31459,1440,900,6180,44020,Preview/Paused.png
+E06,E06    /    錄音與試聽,1663086148:31678,1440,900,8240,44020,Preview/E06.png
+Listen,Listen    /    錄音與試聽,1663086148:31962,1440,900,0,45240,Preview/Listen.png
+Playing,Playing    /    錄音與試聽,1663086148:32249,1440,900,2060,45240,Preview/Playing.png
+ImageView,ImageView    /    媒體檢視,1663086148:32532,1440,900,4120,45240,Preview/ImageView.png
+VideoView,VideoView    /    媒體檢視,1663086148:32728,1440,900,6180,45240,Preview/VideoView.png
+E07,E07    /    允許使用位置？,1663086148:32917,1440,900,0,46680,Preview/E07.png
+LocWait,LocWait    /    正在取得裝置位置…,1663086148:33145,1440,900,2060,46680,Preview/LocWait.png
+LocDenied,LocDenied    /    定位未開啟,1663086148:33371,1440,900,4120,46680,Preview/LocDenied.png
+E08,E08    /    河濱公園附近,1663086148:33593,1440,900,6180,46680,Preview/E08.png
+E09,E09    /    只能取得大致範圍,1663086148:33856,1440,900,8240,46680,Preview/E09.png
+E10,E10    /    即時位置共享中,1663086148:34108,1440,900,0,47900,Preview/E10.png
+E11,E11    /    Maya 的位置,1663086148:34361,1440,900,2060,47900,Preview/E11.png
+LocEnd,LocEnd    /    已停止共享,1663086148:34614,1440,900,4120,47900,Preview/LocEnd.png
+F01,F01    /    Maya Chen   /   04:16,1663086148:34837,1440,900,0,49340,Preview/F01.png
+CallMute,CallMute    /    Maya Chen   /   04:16,1663086148:35058,1440,900,2060,49340,Preview/CallMute.png
+F03,F03    /    Maya Chen   /   04:16,1663086148:35281,1440,900,4120,49340,Preview/F03.png
+Ring,Ring    /    Maya Chen   /   04:16,1663086148:35503,1440,900,6180,49340,Preview/Ring.png
+CallAudio,CallAudio    /    Maya Chen   /   04:16,1663086148:35724,1440,900,8240,49340,Preview/CallAudio.png
+CallMenu,CallMenu    /    Maya Chen   /   04:16,1663086148:35960,1440,900,0,50560,Preview/CallMenu.png
+F12,F12    /    Maya Chen   /   04:16,1663086148:36192,1440,900,2060,50560,Preview/F12.png
+Away,Away    /    瀏覽 Grace   ·   Maya 通話保留,1663086148:36421,1440,900,4120,50560,Preview/Away.png
+Ended,Ended    /    通話結束,1663086148:36605,1440,900,6180,50560,Preview/Ended.png
+F02,F02    /    私人視訊,1663086148:36818,1440,900,8240,50560,Preview/F02.png
+F10,F10    /    會議進行中,1663086148:36994,1440,900,0,51780,Preview/F10.png
+MeetGrace,MeetGrace    /    會議進行中,1663086148:37227,1440,900,2060,51780,Preview/MeetGrace.png
+F11,F11    /    會議進行中,1663086148:37429,1440,900,4120,51780,Preview/F11.png
+MeetRead,MeetRead    /    會議進行中,1663086148:37664,1440,900,6180,51780,Preview/MeetRead.png
+MeetGeneral,MeetGeneral    /    會議進行中,1663086148:37872,1440,900,8240,51780,Preview/MeetGeneral.png
+MeetStudio,MeetStudio    /    瀏覽其他組織,1663086148:38112,1440,900,0,53000,Preview/MeetStudio.png
+MeetHome,MeetHome    /    會議中瀏覽組織,1663086148:38281,1440,900,2060,53000,Preview/MeetHome.png
+F04,F04    /    每週會議  /  語音,1663086148:38500,1440,900,0,54440,Preview/F04.png
+F05,F05    /    每週會議  /  語音,1663086148:38784,1440,900,2060,54440,Preview/F05.png
+F06,F06    /    每週會議  /  視訊,1663086148:39071,1440,900,4120,54440,Preview/F06.png
+F07,F07    /    每週會議  /  螢幕共享,1663086148:39326,1440,900,6180,54440,Preview/F07.png
+F08,F08    /    每週會議  /  螢幕共享,1663086148:39608,1440,900,8240,54440,Preview/F08.png
+Muted,Muted    /    每週會議  /  語音,1663086148:39829,1440,900,0,55660,Preview/Muted.png
+ShareAsk,ShareAsk    /    每週會議  /  語音,1663086148:40088,1440,900,2060,55660,Preview/ShareAsk.png
+Sharing,Sharing    /    每週會議  /  螢幕共享,1663086148:40355,1440,900,4120,55660,Preview/Sharing.png
+Audio,Audio    /    每週會議  /  語音,1663086148:40613,1440,900,6180,55660,Preview/Audio.png
+CameraDenied,CameraDenied    /    每週會議  /  語音,1663086148:40893,1440,900,8240,55660,Preview/CameraDenied.png
+Reconnect,Reconnect    /    每週會議  /  語音,1663086148:41160,1440,900,0,56880,Preview/Reconnect.png
+G01,G01    /    會議狀態,1663086148:41419,1280,620,0,58320,Preview/G01.png
+G02,G02    /    發言中的圓形波紋,1663086148:41499,1280,580,2060,58320,Preview/G02.png
+Wave0,Wave0    /    聲波關鍵幀 0,1663086148:41546,420,380,4120,58320,Preview/Wave0.png
+Wave1,Wave1    /    聲波關鍵幀 1,1663086148:41562,420,380,6180,58320,Preview/Wave1.png
+Wave2,Wave2    /    聲波關鍵幀 2,1663086148:41575,420,380,8240,58320,Preview/Wave2.png
+Wave3,Wave3    /    聲波關鍵幀 3,1663086148:41588,420,380,0,59540,Preview/Wave3.png
+G03,G03    /    麥克風內部填充,1663086148:41596,1280,500,2060,59540,Preview/G03.png
+G04,G04    /    網路狀態優先,1663086148:41634,1280,500,4120,59540,Preview/G04.png
+H02,H02    /    外觀,1663086148:41729,1440,900,0,60980,Preview/H02.png
+AppearanceDark,AppearanceDark    /    外觀,1663086148:41989,1440,900,2060,60980,Preview/AppearanceDark.png
+AppearanceContrast,AppearanceContrast    /    外觀,1663086148:42149,1440,900,4120,60980,Preview/AppearanceContrast.png
+AppearanceSystem,AppearanceSystem    /    外觀,1663086148:42309,1440,900,6180,60980,Preview/AppearanceSystem.png
+Compact,Compact    /    外觀,1663086148:42469,1440,900,8240,60980,Preview/Compact.png
+Large,Large    /    外觀,1663086148:42629,1440,900,0,62200,Preview/Large.png
+AppearanceJuniper,AppearanceJuniper    /    外觀,1663086148:42791,1440,900,2060,62200,Preview/AppearanceJuniper.png
+H01,H01    /    訊息操作與記錄,1663086148:42951,1440,900,4120,62200,Preview/H01.png
+RecordEdit,RecordEdit    /    訊息操作與記錄,1663086148:43074,1440,900,6180,62200,Preview/RecordEdit.png
+RecordTint,RecordTint    /    訊息操作與記錄,1663086148:43191,1440,900,8240,62200,Preview/RecordTint.png
+SavedPref,SavedPref    /    訊息操作與記錄,1663086148:43305,1440,900,0,63420,Preview/SavedPref.png
+Unsaved,Unsaved    /    放棄修改？,1663086148:43417,1440,900,2060,63420,Preview/Unsaved.png
+Reset,Reset    /    恢復預設值？,1663086148:43508,1440,900,4120,63420,Preview/Reset.png
+Profile,Profile    /    帳號與個人資料,1663086148:43588,1440,900,6180,63420,Preview/Profile.png
+EditProfile,EditProfile    /    編輯個人資料,1663086148:43690,1440,900,8240,63420,Preview/EditProfile.png
+SaveFailure,SaveFailure    /    編輯個人資料,1663086148:43766,1440,900,0,64640,Preview/SaveFailure.png
+H03,H03    /    音訊與視訊,1663086148:43847,1440,900,2060,64640,Preview/H03.png
+Inputs,Inputs    /    麥克風,1663086148:44000,1440,900,4120,64640,Preview/Inputs.png
+Outputs,Outputs    /    音訊輸出,1663086148:44093,1440,900,6180,64640,Preview/Outputs.png
+Language,Language    /    語言,1663086148:44184,1440,900,8240,64640,Preview/Language.png
+English,English    /    Language,1663086148:44283,1440,900,0,65860,Preview/English.png
+ChatPrefs,ChatPrefs    /    聊天,1663086148:44368,1440,900,2060,65860,Preview/ChatPrefs.png
+Notifications,Notifications    /    通知,1663086148:44468,1440,900,4120,65860,Preview/Notifications.png
+Input,Input    /    輸入與快捷鍵,1663086148:44568,1440,900,6180,65860,Preview/Input.png
+Access,Access    /    無障礙,1663086148:44672,1440,900,8240,65860,Preview/Access.png
+Connection,Connection    /    連線,1663086148:44772,1440,900,0,67080,Preview/Connection.png
+About,About    /    關於 EpoCanvas,1663086148:44870,1440,900,2060,67080,Preview/About.png
+License,License    /    圖示授權,1663086148:44964,1440,900,4120,67080,Preview/License.png
+H04,H04    /    組織資料,1663086148:45044,1440,900,0,68520,Preview/H04.png
+GroupMembers,GroupMembers    /    組織成員,1663086148:45162,1440,900,2060,68520,Preview/GroupMembers.png
+ChannelMembers,ChannelMembers    /    頻道成員,1663086148:45257,1440,900,4120,68520,Preview/ChannelMembers.png
+Member,Member    /    Maya Chen,1663086148:45369,1440,900,6180,68520,Preview/Member.png
+Roles,Roles    /    組織角色,1663086148:45427,1440,900,8240,68520,Preview/Roles.png
+Spaces,Spaces    /    空間與引用,1663086148:45492,1440,900,0,69740,Preview/Spaces.png
+OrgManage,OrgManage    /    管理變更,1663086148:45563,1440,900,2060,69740,Preview/OrgManage.png
+Invite,Invite    /    邀請成員,1663086148:45629,1440,900,4120,69740,Preview/Invite.png
+Move,Move    /    移動 design 引用？,1663086148:45696,1440,900,6180,69740,Preview/Move.png
+RoleReview,RoleReview    /    調整 Maya 的組織角色？,1663086148:45753,1440,900,8240,69740,Preview/RoleReview.png
+RemoveMember,RemoveMember    /    移除 Maya Chen？,1663086148:45810,1440,900,0,70960,Preview/RemoveMember.png
+InviteReview,InviteReview    /    邀請 Grace Yu？,1663086148:45867,1440,900,2060,70960,Preview/InviteReview.png
+ReviewOrg,ReviewOrg    /    更新組織簡介？,1663086148:45924,1440,900,4120,70960,Preview/ReviewOrg.png
+LeaveGroup,LeaveGroup    /    退出 Harbor Collective？,1663086148:45981,1440,900,6180,70960,Preview/LeaveGroup.png
+OrgPending,OrgPending    /    正在核對變更,1663086148:46038,1440,900,8240,70960,Preview/OrgPending.png
+ChannelInfo,ChannelInfo    /    頻道資料,1663086148:46093,1440,900,0,72180,Preview/ChannelInfo.png
+H05,H05    /    我的有效權限,1663086148:46181,1440,900,2060,72180,Preview/H05.png
+ChRoles,ChRoles    /    頻道角色,1663086148:46272,1440,900,4120,72180,Preview/ChRoles.png
+Privacy,Privacy    /    內容模式,1663086148:46335,1440,900,6180,72180,Preview/Privacy.png
+ChInvite,ChInvite    /    邀請,1663086148:46401,1440,900,8240,72180,Preview/ChInvite.png
+LeaveChannel,LeaveChannel    /    退出 design？,1663086148:46464,1440,900,0,73400,Preview/LeaveChannel.png
+AdminChannel,AdminChannel    /    管理頻道,1663086148:46520,1440,900,2060,73400,Preview/AdminChannel.png
+Grant,Grant    /    允許 Nina 發言？,1663086148:46583,1440,900,4120,73400,Preview/Grant.png
+InviteChReview,InviteChReview    /    邀請 Grace Yu？,1663086148:46639,1440,900,6180,73400,Preview/InviteChReview.png
+Transition,Transition    /    複核半公開政策,1663086148:46695,1440,900,8240,73400,Preview/Transition.png
+AdminPending,AdminPending    /    等待頻道確認,1663086148:46751,1440,900,0,74620,Preview/AdminPending.png
+Revoked,Revoked    /    存取權變動,1663086148:46805,1440,900,2060,74620,Preview/Revoked.png
+H06,H06    /    閱讀模式,1663086148:46817,1440,900,0,76060,Preview/H06.png
+H07,H07    /    已收到本裝置的有效確認,1663086148:47005,1440,900,2060,76060,Preview/H07.png
+Consent,Consent    /    半公開風險,1663086148:47197,1440,900,4120,76060,Preview/Consent.png
+ReviewACK,ReviewACK    /    半公開風險,1663086148:47384,1440,900,6180,76060,Preview/ReviewACK.png
+ConsentWait,ConsentWait    /    半公開風險,1663086148:47564,1440,900,8240,76060,Preview/ConsentWait.png
+ConsentError,ConsentError    /    半公開風險,1663086148:47748,1440,900,0,77280,Preview/ConsentError.png
+ConsentExpired,ConsentExpired    /    半公開風險,1663086148:47932,1440,900,2060,77280,Preview/ConsentExpired.png
+AckCheck,AckCheck    /    核對同意回執,1663086148:48116,1440,900,4120,77280,Preview/AckCheck.png
+SafeLeave,SafeLeave    /    清除頻道資料,1663086148:48308,1440,900,6180,77280,Preview/SafeLeave.png
+PurgeError,PurgeError    /    清除不完整,1663086148:48500,1440,900,8240,77280,Preview/PurgeError.png
+H08,H08    /    安全與裝置,1663086148:48510,1440,900,0,78720,Preview/H08.png
+SecurityDark,SecurityDark    /    安全與裝置,1663086148:48667,1440,900,2060,78720,Preview/SecurityDark.png
+SecurityContrast,SecurityContrast    /    安全與裝置,1663086148:48769,1440,900,4120,78720,Preview/SecurityContrast.png
+SecurityJuniper,SecurityJuniper    /    安全與裝置,1663086148:48871,1440,900,6180,78720,Preview/SecurityJuniper.png
+Release,Release    /    用戶端發行,1663086148:48973,1440,900,8240,78720,Preview/Release.png
+TLS,TLS    /    傳輸連線  ·  TLS,1663086148:49037,1440,900,0,79940,Preview/TLS.png
+L0,L0    /    伺服器身分  ·  Layer-0,1663086148:49100,1440,900,2060,79940,Preview/L0.png
+Rollback,Rollback    /    裝置與回滾保護,1663086148:49163,1440,900,4120,79940,Preview/Rollback.png
+Update,Update    /    更新限制,1663086148:49226,1440,900,6180,79940,Preview/Update.png
+ReconnectService,ReconnectService    /    重新連線,1663086148:49282,1440,900,8240,79940,Preview/ReconnectService.png
+Identity,Identity    /    通訊身分,1663086148:49340,1440,900,0,81160,Preview/Identity.png
+Devices,Devices    /    我的裝置,1663086148:49399,1440,900,2060,81160,Preview/Devices.png
+H09,H09    /    裝置詳情,1663086148:49481,1440,900,4120,81160,Preview/H09.png
+Current,Current    /    裝置詳情,1663086148:49560,1440,900,6180,81160,Preview/Current.png
+Revoke,Revoke    /    撤銷 Pixel 的存取？,1663086148:49625,1440,900,8240,81160,Preview/Revoke.png
+Wipe,Wipe    /    撤銷並請求清除,1663086148:49681,1440,900,0,82380,Preview/Wipe.png
+WipeBlock,WipeBlock    /    Pixel  /  操作結果,1663086148:49739,1440,900,2060,82380,Preview/WipeBlock.png
+RevokeWait,RevokeWait    /    Pixel  /  操作結果,1663086148:49791,1440,900,4120,82380,Preview/RevokeWait.png
+RevokeUnknown,RevokeUnknown    /    Pixel  /  操作結果,1663086148:49843,1440,900,6180,82380,Preview/RevokeUnknown.png
+RevokeDone,RevokeDone    /    Pixel  /  操作結果,1663086148:49895,1440,900,8240,82380,Preview/RevokeDone.png
+WipeWait,WipeWait    /    Pixel  /  操作結果,1663086148:49947,1440,900,0,83600,Preview/WipeWait.png
+WipeUnknown,WipeUnknown    /    Pixel  /  操作結果,1663086148:49999,1440,900,2060,83600,Preview/WipeUnknown.png
+Pair,Pair    /    連結新裝置,1663086148:50052,1440,900,0,85040,Preview/Pair.png
+SAS,SAS    /    比對兩部裝置,1663086148:50121,1440,900,2060,85040,Preview/SAS.png
+PairCheck,PairCheck    /    確認登記結果,1663086148:50175,1440,900,4120,85040,Preview/PairCheck.png
+Backup,Backup    /    備份與還原,1663086148:50233,1440,900,6180,85040,Preview/Backup.png
+BackupReview,BackupReview    /    備份範圍,1663086148:50323,1440,900,8240,85040,Preview/BackupReview.png
+Restore,Restore    /    選擇恢復來源,1663086148:50382,1440,900,0,86260,Preview/Restore.png
+RK,RK    /    恢復金鑰,1663086148:50450,1440,900,2060,86260,Preview/RK.png
+Rotate,Rotate    /    輪換恢復金鑰,1663086148:50525,1440,900,4120,86260,Preview/Rotate.png
+AuditKey,AuditKey    /    檢查恢復能力,1663086148:50585,1440,900,6180,86260,Preview/AuditKey.png
+SHBF,SHBF    /    伺服器暫存備份,1663086148:50641,1440,900,8240,86260,Preview/SHBF.png
+Temp,Temp    /    帳號的暫存備份,1663086148:50703,1440,900,0,87480,Preview/Temp.png
+MIHR0,MIHR0    /    受管理的身分恢復,1663086148:50758,1440,900,2060,87480,Preview/MIHR0.png
+MIHR1,MIHR1    /    受管理的身分恢復,1663086148:50822,1440,900,4120,87480,Preview/MIHR1.png
+MIHR2,MIHR2    /    受管理的身分恢復,1663086148:50882,1440,900,6180,87480,Preview/MIHR2.png
+MIHR3,MIHR3    /    受管理的身分恢復,1663086148:50942,1440,900,8240,87480,Preview/MIHR3.png
+Binding,Binding    /    伺服器身分綁定變更,1663086148:51002,1440,900,0,88700,Preview/Binding.png
+Migration,Migration    /    檢查歷史資料,1663086148:51060,1440,900,2060,88700,Preview/Migration.png
+Fresh,Fresh    /    登記全新 V8 裝置,1663086148:51127,1440,900,4120,88700,Preview/Fresh.png
+Cutover,Cutover    /    等待授權切換,1663086148:51188,1440,900,6180,88700,Preview/Cutover.png
+Outbox,Outbox    /    舊傳送結果未知,1663086148:51249,1440,900,8240,88700,Preview/Outbox.png
+Startup,Startup    /    正在檢查用戶端,1663086148:51311,1440,900,0,90140,Preview/Startup.png
+Gate,Gate    /    僅可在隔離環境中使用,1663086148:51327,1440,900,2060,90140,Preview/Gate.png
+Login,Login    /    選擇帳號,1663086148:51338,1440,900,4120,90140,Preview/Login.png
+Proof,Proof    /    證明此已登記裝置,1663086148:51349,1440,900,6180,90140,Preview/Proof.png
+OriginalLogin,OriginalLogin    /    核對原登入結果,1663086148:51360,1440,900,8240,90140,Preview/OriginalLogin.png
+Expired,Expired    /    本次登入已逾期,1663086148:51371,1440,900,0,91360,Preview/Expired.png
+Genesis,Genesis    /    建立隔離帳戶,1663086148:51382,1440,900,2060,91360,Preview/Genesis.png
+Lock,Lock    /    工作階段已鎖定,1663086148:51393,1440,900,4120,91360,Preview/Lock.png
+Switch,Switch    /    切換帳號,1663086148:51406,1440,900,6180,91360,Preview/Switch.png
+Logout,Logout    /    登出這個工作階段？,1663086148:51417,1440,900,8240,91360,Preview/Logout.png
+Isolated,Isolated    /    隔離 Web 適配,1663086148:51428,1440,936,0,92580,Preview/Isolated.png
+Provenance,Provenance    /    檔案來源,1663086148:51643,1440,900,0,94020,Preview/Provenance.png
+Unsupported,Unsupported    /    不能預覽這個格式,1663086148:51730,1440,900,2060,94020,Preview/Unsupported.png
+SourceMissing,SourceMissing    /    缺少來源記錄,1663086148:51808,1440,900,4120,94020,Preview/SourceMissing.png
+Export,Export    /    檢查匯出範圍,1663086148:51886,1440,900,6180,94020,Preview/Export.png
+MigrateAccount,MigrateAccount    /    轉移帳號,1663086148:51966,1440,900,8240,94020,Preview/MigrateAccount.png
+HistoryScope,HistoryScope    /    加入頻道,1663086148:52025,1440,900,0,95240,Preview/HistoryScope.png
+JoinReview,JoinReview    /    加入 design？,1663086148:52084,1440,900,2060,95240,Preview/JoinReview.png
+RiskLost,RiskLost    /    撤銷發言權,1663086148:52140,1440,900,4120,95240,Preview/RiskLost.png
+Wide,Wide    /    1920 × 1080,1663086148:52197,1920,1080,0,96680,Preview/Wide.png
+Laptop,Laptop    /    1366 × 768,1663086148:52408,1366,768,2060,96680,Preview/Laptop.png
+Small,Small    /    1024 × 768,1663086148:52637,1024,768,4120,96680,Preview/Small.png
+Tablet,Tablet    /    768 × 1024,1663086148:52842,768,1024,6180,96680,Preview/Tablet.png
+I01,I01    /    Web  /  390,1663086148:52911,390,844,8240,96680,Preview/I01.png
+MobileList,MobileList    /    Web  /  390,1663086148:52985,390,844,0,97900,Preview/MobileList.png
+MobileGroup,MobileGroup    /    Web  /  390,1663086148:53118,390,844,2060,97900,Preview/MobileGroup.png
+Narrow,Narrow    /    Web  /  320,1663086148:53263,320,680,4120,97900,Preview/Narrow.png
+MobileDark,MobileDark    /    Web  /  390,1663086148:53336,390,844,6180,97900,Preview/MobileDark.png
+MobileContrast,MobileContrast    /    Web  /  390,1663086148:53397,390,844,8240,97900,Preview/MobileContrast.png
+Zoom,Zoom    /    Web  /  390,1663086148:53458,390,844,0,99120,Preview/Zoom.png
+MobileDetails,MobileDetails    /    Web  /  390,1663086148:53486,390,844,2060,99120,Preview/MobileDetails.png
+MobileRisk,MobileRisk    /    Web  /  390,1663086148:53515,390,844,4120,99120,Preview/MobileRisk.png
+MobileWipe,MobileWipe    /    要求清除 Pixel？,1663086148:53539,390,844,6180,99120,Preview/MobileWipe.png
+MobileRevoke,MobileRevoke    /    撤銷 Pixel？,1663086148:53546,390,844,8240,99120,Preview/MobileRevoke.png
+MobileWait,MobileWait    /    同意尚未確認,1663086148:53551,390,844,0,100340,Preview/MobileWait.png
+Reduce,Reduce    /    減少動態效果,1663086148:53556,1440,900,2060,100340,Preview/Reduce.png
+I02,I02    /    4 · 16 · 24  /  訊息節奏,1663086148:53767,1440,900,4120,100340,Preview/I02.png
+A09,A09    /    保留選取與草稿,1663086148:53978,1440,900,6180,100340,Preview/A09.png
+GroupDraft,GroupDraft    /    設計頻道  /  返回保留草稿,1663086148:54189,1440,900,8240,100340,Preview/GroupDraft.png
+Phone430,Phone430    /    Web  /  430,1663086148:54406,430,900,0,101560,Preview/Phone430.png
+G05,G05    /    控制項狀態,1663086148:54848,1180,740,0,103000,Preview/G05.png
+G06,G06    /    控制項狀態,1663086148:54994,1180,740,2060,103000,Preview/G06.png
+G07,G07    /    控制項狀態,1663086148:55138,1180,740,4120,103000,Preview/G07.png
+ToolsDark,ToolsDark    /    控制項狀態,1663086148:55263,1180,740,6180,103000,Preview/ToolsDark.png
+ButtonMotion,ButtonMotion    /    加入附件  /  開合,1663086148:55407,820,310,8240,103000,Preview/ButtonMotion.png
+MediaToggle,MediaToggle    /    裝置變體,1663086148:55429,1060,420,0,104220,Preview/MediaToggle.png
+Fold1,Fold1    /    收合空間,1663086148:55778,1440,900,0,105660,Preview/Fold1.png
+Fold2,Fold2    /    收合空間,1663086148:55983,1440,900,2060,105660,Preview/Fold2.png
+Fold3,Fold3    /    收合空間,1663086148:56190,1440,900,4120,105660,Preview/Fold3.png
+CallBrowse,CallBrowse    /    私人通話中瀏覽頻道,1663086148:56399,1440,900,6180,105660,Preview/CallBrowse.png
+MeetDraft,MeetDraft    /    會議中保留草稿,1663086148:56620,1440,900,8240,105660,Preview/MeetDraft.png
+PublicDraft,PublicDraft    /    同意仍有效,1663086148:56860,1440,900,0,106880,Preview/PublicDraft.png
+PublicSend,PublicSend    /    半公開傳送中,1663086148:57051,1440,900,2060,106880,Preview/PublicSend.png
+DraftACK,DraftACK    /    查看已同意的內容,1663086148:57247,1440,900,4120,106880,Preview/DraftACK.png
+DiscardAudio,DiscardAudio    /    刪除錄音,1663086148:57451,1440,900,6180,106880,Preview/DiscardAudio.png
+AttachSending,AttachSending    /    正在傳送附件,1663086148:57670,1440,900,8240,106880,Preview/AttachSending.png
+CancelSend,CancelSend    /    取消傳送,1663086148:57851,1440,900,0,108100,Preview/CancelSend.png
+Edited,Edited    /    已編輯的內容,1663086148:58070,1440,900,2060,108100,Preview/Edited.png
+DragLess,DragLess    /    移除其中一個檔案,1663086148:58245,1440,900,4120,108100,Preview/DragLess.png
+MeetRoom,MeetRoom    /    週末走讀    /    Room,1663086148:58495,1440,900,6180,108100,Preview/MeetRoom.png
+CallRoom,CallRoom    /    週末走讀    /    Room,1663086148:58733,1440,900,8240,108100,Preview/CallRoom.png
+MeetAccess,MeetAccess    /    會議中的頻道權限,1663086148:58936,1440,900,0,109320,Preview/MeetAccess.png
+MeetMenu,MeetMenu    /    會議中開啟頻道工具,1663086148:59190,1440,900,2060,109320,Preview/MeetMenu.png
+MobileCh,MobileCh    /    design,1663086148:59444,390,844,0,110760,Preview/MobileCh.png
+MobilePrefs,MobilePrefs    /    個人設定,1663086148:59511,390,844,2060,110760,Preview/MobilePrefs.png
+MobileAppearance,MobileAppearance    /    外觀,1663086148:59609,390,844,4120,110760,Preview/MobileAppearance.png
+MobileSecurity,MobileSecurity    /    安全與裝置,1663086148:59630,390,844,6180,110760,Preview/MobileSecurity.png
+MobileAccess,MobileAccess    /    我的有效權限,1663086148:59655,390,844,8240,110760,Preview/MobileAccess.png
+Offline,Offline    /    驗證服務暫時無法連線,1663086148:59666,1440,900,0,111980,Preview/Offline.png
+Pending,Pending    /    等待獨立檢查點,1663086148:59720,1440,900,2060,111980,Preview/Pending.png
+Recovery,Recovery    /    服務正在恢復,1663086148:59774,1440,900,4120,111980,Preview/Recovery.png
+Witness,Witness    /    正在等待防回滾狀態確認,1663086148:59828,1440,900,6180,111980,Preview/Witness.png
+Backlog,Backlog    /    此設備已暫停新傳送,1663086148:59882,1440,900,8240,111980,Preview/Backlog.png
+Standard,Standard    /    本機耐久寫入,1663086148:59936,1440,900,0,113200,Preview/Standard.png
+TLSFail,TLSFail    /    無法驗證傳輸連線,1663086148:59990,1440,900,2060,113200,Preview/TLSFail.png
+PreviewText,PreviewText    /    文字預覽,1663086148:60044,1440,900,4120,113200,Preview/PreviewText.png
+NeedUpdate,NeedUpdate    /    此版本必須更新,1663086148:60098,1440,900,6180,113200,Preview/NeedUpdate.png
+RuntimeBlocked,RuntimeBlocked    /    執行環境完整性驗證失敗,1663086148:60109,1440,900,8240,113200,Preview/RuntimeBlocked.png
+Stale,Stale    /    安全資料已過期,1663086148:60119,1440,900,0,114420,Preview/Stale.png
+Long,Long    /    長內容與程式碼,1663086148:60130,1440,900,0,115860,Preview/Long.png
+PinnedGone,PinnedGone    /    原文已不可見,1663086148:60318,1440,900,2060,115860,Preview/PinnedGone.png
+VoiceNote,VoiceNote    /    語音訊息,1663086148:60501,1440,900,4120,115860,Preview/VoiceNote.png
+LongName,LongName    /    長名稱及多位數未讀,1663086148:60724,1440,900,6180,115860,Preview/LongName.png
+ChannelJuniper,ChannelJuniper    /    工作階段與頻道,1663086148:60941,1440,900,8240,115860,Preview/ChannelJuniper.png
+ChannelDark,ChannelDark    /    工作階段與頻道,1663086148:61181,1440,900,0,117080,Preview/ChannelDark.png
+ChannelContrast,ChannelContrast    /    工作階段與頻道,1663086148:61421,1440,900,2060,117080,Preview/ChannelContrast.png
+RiskJuniper,RiskJuniper    /    已確認   /   持續告知,1663086148:61661,1440,900,4120,117080,Preview/RiskJuniper.png
+RiskDark,RiskDark    /    已確認   /   持續告知,1663086148:61852,1440,900,6180,117080,Preview/RiskDark.png
+RiskContrast,RiskContrast    /    已確認   /   持續告知,1663086148:62043,1440,900,8240,117080,Preview/RiskContrast.png
+ToneHover,ToneHover    /    發言後的快速操作,1663086148:62234,1440,900,0,118300,Preview/ToneHover.png
+ToneHoverB,ToneHoverB    /    發言後的快速操作,1663086148:62461,1440,900,2060,118300,Preview/ToneHoverB.png
+FourPane,FourPane    /    成員面板與會議同時開啟,1663086148:62689,1366,768,0,119740,Preview/FourPane.png
+Directory,Directory    /    獨立頻道,1663086148:62957,1440,900,2060,119740,Preview/Directory.png
+DirectChannel,DirectChannel    /    獨立頻道,1663086148:63109,1440,900,4120,119740,Preview/DirectChannel.png
+FocusMenu,FocusMenu    /    鍵盤焦點,1663086148:63295,1440,900,6180,119740,Preview/FocusMenu.png
+DropReady,DropReady    /    已加入附件,1663086148:63539,1440,900,8240,119740,Preview/DropReady.png
+RestoreFlow,RestoreFlow    /    還原前檢查,1663086148:63765,1440,900,0,120960,Preview/RestoreFlow.png
+Room,Room    /    週末走讀    /    Room,1663086148:63828,1440,900,0,122400,Preview/Room.png
+RoomDark,RoomDark    /    週末走讀    /    Room,1663086148:64027,1440,900,2060,122400,Preview/RoomDark.png
+RoomRead,RoomRead    /    週末走讀    /    Room,1663086148:64226,1440,900,4120,122400,Preview/RoomRead.png
+RoomDraft,RoomDraft    /    週末走讀    /    Room,1663086148:64425,1440,900,6180,122400,Preview/RoomDraft.png
+RoomPending,RoomPending    /    週末走讀    /    Room,1663086148:64625,1440,900,8240,122400,Preview/RoomPending.png
+RoomSearch,RoomSearch    /    週末走讀    /    Room,1663086148:64825,360,836,0,123620,Preview/RoomSearch.png
+RoomInfo,RoomInfo    /    週末走讀    /    Room,1663086148:64934,1440,900,2060,123620,Preview/RoomInfo.png
+RoomPrefs,RoomPrefs    /    房間資料,1663086148:65176,1440,900,4120,123620,Preview/RoomPrefs.png
+RoomMembers,RoomMembers    /    成員,1663086148:65270,1440,900,6180,123620,Preview/RoomMembers.png
+RoomMode,RoomMode    /    內容模式,1663086148:65362,1440,900,8240,123620,Preview/RoomMode.png
+RoomAlerts,RoomAlerts    /    房間通知,1663086148:65416,1440,900,0,124840,Preview/RoomAlerts.png
+RoomLeave,RoomLeave    /    退出週末走讀？,1663086148:65468,1440,900,2060,124840,Preview/RoomLeave.png
+RoomInvite,RoomInvite    /    加入河岸夜拍,1663086148:65517,1440,900,4120,124840,Preview/RoomInvite.png
+RoomCreate,RoomCreate    /    建立 Room,1663086148:65736,1440,900,6180,124840,Preview/RoomCreate.png
+NewGroup,NewGroup    /    建立 Group,1663086148:65955,1440,900,8240,124840,Preview/NewGroup.png
+RoomWait,RoomWait    /    尚未取得結果,1663086148:66174,1440,900,0,126060,Preview/RoomWait.png
+RoomDenied,RoomDenied    /    目前無法加入,1663086148:66393,1440,900,2060,126060,Preview/RoomDenied.png
+MyStatus,MyStatus    /    個人狀態,1663086148:66612,1440,900,4120,126060,Preview/MyStatus.png
+StatusChanged,StatusChanged    /    個人狀態,1663086148:66704,1440,900,6180,126060,Preview/StatusChanged.png
+ChannelNotify,ChannelNotify    /    我的通知,1663086148:66780,1440,900,8240,126060,Preview/ChannelNotify.png
+NotifyEdit,NotifyEdit    /    我的通知,1663086148:66834,1440,900,0,127280,Preview/NotifyEdit.png
+NotifyFailure,NotifyFailure    /    我的通知,1663086148:66892,1440,900,2060,127280,Preview/NotifyFailure.png
+NotifySaved,NotifySaved    /    我的通知,1663086148:66955,1440,900,4120,127280,Preview/NotifySaved.png
+NotifyCancel,NotifyCancel    /    放棄變更？,1663086148:67012,1440,900,6180,127280,Preview/NotifyCancel.png
+ProfileDiscard,ProfileDiscard    /    放棄編輯？,1663086148:67068,1440,900,8240,127280,Preview/ProfileDiscard.png
+MeetSettings,MeetSettings    /    音訊與視訊,1663086148:67148,1440,900,0,128500,Preview/MeetSettings.png
+CallSettings,CallSettings    /    音訊與視訊,1663086148:67252,1440,900,2060,128500,Preview/CallSettings.png
+SafeList,SafeList    /    重新檢查可用內容,1663086148:67352,1440,900,4120,128500,Preview/SafeList.png
+MobileFilter,MobileFilter    /    Web  /  390,1663086148:67360,390,844,0,129940,Preview/MobileFilter.png
+MobileSearch,MobileSearch    /    Web  /  390,1663086148:67521,390,844,2060,129940,Preview/MobileSearch.png
+MType1,MType1    /    Web  /  390,1663086148:67574,390,844,4120,129940,Preview/MType1.png
+GType1,GType1    /    頻道中檢視 私聊,1663086148:67665,360,836,6180,129940,Preview/GType1.png
+DarkType1,DarkType1    /    深色 私聊,1663086148:67827,360,836,8240,129940,Preview/DarkType1.png
+MType2,MType2    /    Web  /  390,1663086148:67996,390,844,0,131160,Preview/MType2.png
+GType2,GType2    /    頻道中檢視 Room,1663086148:68038,360,836,2060,131160,Preview/GType2.png
+DarkType2,DarkType2    /    深色 Room,1663086148:68152,360,836,4120,131160,Preview/DarkType2.png
+MType3,MType3    /    Web  /  390,1663086148:68272,390,844,6180,131160,Preview/MType3.png
+GType3,GType3    /    頻道中檢視 Group,1663086148:68334,360,836,8240,131160,Preview/GType3.png
+DarkType3,DarkType3    /    深色 Group,1663086148:68468,360,836,0,132380,Preview/DarkType3.png
+MType4,MType4    /    Web  /  390,1663086148:68608,390,844,2060,132380,Preview/MType4.png
+GType4,GType4    /    頻道中檢視 Space,1663086148:68660,360,836,4120,132380,Preview/GType4.png
+DarkType4,DarkType4    /    深色 Space,1663086148:68784,360,836,6180,132380,Preview/DarkType4.png
+MType5,MType5    /    Web  /  390,1663086148:68914,390,844,8240,132380,Preview/MType5.png
+GType5,GType5    /    頻道中檢視 Channel,1663086148:68980,360,836,0,133600,Preview/GType5.png
+DarkType5,DarkType5    /    深色 Channel,1663086148:69118,360,836,2060,133600,Preview/DarkType5.png
+MobileFile,MobileFile    /    河濱散步.zip,1663086148:69262,390,844,4120,133600,Preview/MobileFile.png
+MobilePDF,MobilePDF    /    首頁提案.pdf,1663086148:69279,390,844,6180,133600,Preview/MobilePDF.png
+MobileLocate,MobileLocate    /    Maya Chen,1663086148:69296,390,844,8240,133600,Preview/MobileLocate.png
+MobileLocateCh,MobileLocateCh    /    design,1663086148:69317,390,844,0,134820,Preview/MobileLocateCh.png
+MobileLocateRoom,MobileLocateRoom    /    週末走讀,1663086148:69332,390,844,2060,134820,Preview/MobileLocateRoom.png
+MobileRoom,MobileRoom    /    週末走讀,1663086148:69349,390,844,4120,134820,Preview/MobileRoom.png
+MobilePhoto,MobilePhoto    /    河濱夕照,1663086148:69369,390,844,6180,134820,Preview/MobilePhoto.png
+MobileRoomPrefs,MobileRoomPrefs    /    房間設定,1663086148:69399,390,844,8240,134820,Preview/MobileRoomPrefs.png
+LocatedFile,LocatedFile    /    河濱散步.zip,1663086148:69414,1440,900,0,136040,Preview/LocatedFile.png
+MobileRelease,MobileRelease    /    尚未取得正式 Web 發行資格。,1663086148:69428,390,844,2060,136040,Preview/MobileRelease.png
+MobileTLS,MobileTLS    /    此連線的憑證符合預期。,1663086148:69435,390,844,4120,136040,Preview/MobileTLS.png
+MobileL0,MobileL0    /    撤銷清單已過期，暫停相關操作。,1663086148:69441,390,844,6180,136040,Preview/MobileL0.png
+MobileRollback,MobileRollback    /    這部裝置仍在觀察期。,1663086148:69447,390,844,8240,136040,Preview/MobileRollback.png
+SafePrivate,SafePrivate    /    可用的私聊,1663086148:69453,1440,900,0,137260,Preview/SafePrivate.png
+RoomReadAccess,RoomReadAccess    /    我的房間權限,1663086148:69503,1440,900,2060,137260,Preview/RoomReadAccess.png
+RecordTime,RecordTime    /    操作時間,1663086148:69549,1440,900,0,138700,Preview/RecordTime.png
+RecordPeers,RecordPeers    /    刪除後的訊息,1663086148:69632,1440,900,2060,138700,Preview/RecordPeers.png
+RecordEmoji0,RecordEmoji0    /    常用回應,1663086148:69713,1440,900,4120,138700,Preview/RecordEmoji0.png
+RecordEmoji1,RecordEmoji1    /    常用回應,1663086148:69795,1440,900,6180,138700,Preview/RecordEmoji1.png
+RecordEmojiLaugh,RecordEmojiLaugh    /    常用回應,1663086148:69877,1440,900,8240,138700,Preview/RecordEmojiLaugh.png
+CameraPrivacy,CameraPrivacy    /    攝影機權限,1663086148:69957,1440,900,0,139920,Preview/CameraPrivacy.png
+MutedList,MutedList    /    已靜音的對話,1663086148:70035,1440,900,2060,139920,Preview/MutedList.png
+MigrationReview,MigrationReview    /    未確認的舊訊息,1663086148:70118,1440,900,4120,139920,Preview/MigrationReview.png
+ChWriteLost,ChWriteLost    /    權限已變更,1663086148:70172,1440,900,6180,139920,Preview/ChWriteLost.png
+DesignRead,DesignRead    /    發言權已變更,1663086148:70226,1440,900,8240,139920,Preview/DesignRead.png
+PhoneProfile,PhoneProfile    /    帳號與個人資料,1663086148:70403,390,844,0,141140,Preview/PhoneProfile.png
+PhoneMyStatus,PhoneMyStatus    /    個人狀態,1663086148:70420,390,844,2060,141140,Preview/PhoneMyStatus.png
+PhoneChatPrefs,PhoneChatPrefs    /    聊天,1663086148:70436,390,844,4120,141140,Preview/PhoneChatPrefs.png
+PhoneH01,PhoneH01    /    訊息操作與記錄,1663086148:70445,390,844,6180,141140,Preview/PhoneH01.png
+PhoneLanguage,PhoneLanguage    /    語言,1663086148:70458,390,844,8240,141140,Preview/PhoneLanguage.png
+PhoneInput,PhoneInput    /    輸入與快捷鍵,1663086148:70468,390,844,0,142360,Preview/PhoneInput.png
+PhoneNotifications,PhoneNotifications    /    通知,1663086148:70477,390,844,2060,142360,Preview/PhoneNotifications.png
+PhoneAccess,PhoneAccess    /    無障礙,1663086148:70486,390,844,4120,142360,Preview/PhoneAccess.png
+PhoneH03,PhoneH03    /    音訊與視訊,1663086148:70495,390,844,6180,142360,Preview/PhoneH03.png
+PhoneConnection,PhoneConnection    /    連線,1663086148:70504,390,844,8240,142360,Preview/PhoneConnection.png
+PhoneAbout,PhoneAbout    /    關於,1663086148:70514,390,844,0,143580,Preview/PhoneAbout.png
+PrefsDark,PrefsDark    /    外觀,1663086148:70524,390,844,2060,143580,Preview/PrefsDark.png
+PrefsContrast,PrefsContrast    /    外觀,1663086148:70559,390,844,4120,143580,Preview/PrefsContrast.png
+SearchLost,SearchLost    /    正在核對搜尋結果的存取權,1663086148:70594,1440,900,6180,143580,Preview/SearchLost.png
+Index,Index    /    設計評審,1663086148:70602,1440,900,0,145020,Preview/Index.png
+Path0,Path0    /    通訊與導覽,1663086148:70667,1440,900,2060,145020,Preview/Path0.png
+Path1,Path1    /    訊息與歷史,1663086148:70785,1440,900,4120,145020,Preview/Path1.png
+Path2,Path2    /    輸入、附件與位置,1663086148:70906,1440,900,6180,145020,Preview/Path2.png
+Path3,Path3    /    通話與會議,1663086148:71027,1440,900,8240,145020,Preview/Path3.png
+Path4,Path4    /    控制項與聲波,1663086148:71143,1440,900,0,146240,Preview/Path4.png
+Path5,Path5    /    個人與組織,1663086148:71204,1440,900,2060,146240,Preview/Path5.png
+Path6,Path6    /    同意與權限,1663086148:71325,1440,900,4120,146240,Preview/Path6.png
+Path7,Path7    /    安全與恢復,1663086148:71406,1440,900,6180,146240,Preview/Path7.png
+Path8,Path8    /    入口與受限狀態,1663086148:71522,1440,900,8240,146240,Preview/Path8.png
+Path9,Path9    /    外觀比較,1663086148:71618,1440,900,0,147460,Preview/Path9.png
+Path10,Path10    /    瀏覽器尺寸,1663086148:71719,1440,900,2060,147460,Preview/Path10.png
+Path11,Path11    /    本輪交接,1663086148:71830,1440,900,4120,147460,Preview/Path11.png

@@ -1,0 +1,4 @@
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+export default defineConfig({ plugins: [react(),tailwindcss(), {name:'eccp-local-csp',apply:'build',transformIndexHtml(html){return html.replace('<meta charset="UTF-8"/>',`<meta charset="UTF-8"/><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'"/>`);}}], base:'./', server:{host:'0.0.0.0'}, test:{environment:'node',include:['tests/**/*.test.ts'],reporters:['default','json'],outputFile:'evidence/vitest-results.json'}, build:{target:'es2022',sourcemap:false} });

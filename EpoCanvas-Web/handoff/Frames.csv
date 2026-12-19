@@ -1,0 +1,521 @@
+﻿R2 ID,基線狀態,離線節點,歷史連接數,目前入口或最近同類,處理,最近模組（products/web/rebuild）,證據 PNG 編號,狀態
+A01,A01    /    Maya Chen   ·   私人對話,1663086148:135,40,會話清單或組織,返回會話清單,main.jsx,01,代表狀態已截圖，非逐像素驗收
+A03,A03    /    Harbor Collective,1663086148:454,40,會話清單或組織,返回會話清單,main.jsx,03,代表狀態已截圖，非逐像素驗收
+A04,A04    /    design   ·   頻道,1663086148:722,46,會話清單或組織,返回會話清單,main.jsx,04,代表狀態已截圖，非逐像素驗收
+F09,F09    /    閱讀 design   ·   每週會議保持連線,1663086148:964,39,通話或會議,停靠、返回或掛斷,calls.jsx,06,代表狀態已截圖，非逐像素驗收
+A02,A02    /    置頂與回覆,1663086148:1217,40,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+ToneSound,ToneSound    /    Sound,1663086148:1457,39,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+ToneDusk,ToneDusk    /    Dusk,1663086148:1668,39,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+ToneContrast,ToneContrast    /    Contrast,1663086148:1881,39,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+ToneJuniper,ToneJuniper    /    Juniper,1663086148:2092,39,視窗、主題及控制項,還原視窗或設定,style.css,,未復現原狀態或本版受限
+Toner29,Toner29    /    r29,1663086148:2303,39,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+People,People    /    私人,1663086148:2515,14,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+Groups,Groups    /    群組,1663086148:2684,9,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+Unread,Unread    /    未讀,1663086148:2825,11,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+A10,A10    /    置頂 × 未讀 × 靜音 × 失敗,1663086148:2989,39,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+Filter,Filter    /    全部類型,1663086148:3208,24,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+GroupFilter,GroupFilter    /    頻道中篩選,1663086148:3488,39,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+DarkFilter,DarkFilter    /    深色類型,1663086148:3733,24,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+Select1,Select1    /    類型選取,1663086148:3972,20,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+Select2,Select2    /    類型選取,1663086148:4184,13,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+Select3,Select3    /    類型選取,1663086148:4341,15,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+Select4,Select4    /    類型選取,1663086148:4518,15,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+Select5,Select5    /    類型選取,1663086148:4685,17,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+Archived,Archived    /    已封存,1663086148:4867,7,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+Silent,Silent    /    已靜音,1663086148:4986,9,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+Pinned,Pinned    /    已置頂,1663086148:5119,9,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+Drafts,Drafts    /    有草稿,1663086148:5255,8,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Rooms,Rooms    /    Rooms,1663086148:5374,7,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+SpacesFilter,SpacesFilter    /    SpacesFilter,1663086148:5494,9,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+ChannelsFilter,ChannelsFilter    /    ChannelsFilter,1663086148:5624,11,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+ListStates,ListStates    /    狀態及整理,1663086148:5768,22,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+New,New    /    開始通訊,1663086148:6009,22,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+Contacts,Contacts    /    選擇聯絡人,1663086148:6243,14,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+Project,Project    /    專案,1663086148:6415,38,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+DailySpace,DailySpace    /    日常交流,1663086148:6593,38,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+ArtSpace,ArtSpace    /    創作分享,1663086148:6766,38,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+Grace,Grace    /    Grace Yu,1663086148:6938,29,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+Oliver,Oliver    /    Oliver Su,1663086148:7120,29,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+Nina,Nina    /    Nina Huang,1663086148:7302,29,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+Daniel,Daniel    /    Daniel Lee,1663086148:7483,29,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+Noah,Noah    /    Noah Park,1663086148:7664,29,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+Iris,Iris    /    Iris Chang,1663086148:7845,29,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+Eli,Eli    /    Eli Wu,1663086148:8026,29,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+Studio,Studio    /    Design Studio,1663086148:8207,23,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+Weekend,Weekend    /    Weekend Club,1663086148:8357,23,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+StudioCh,StudioCh    /    作品集,1663086148:8507,31,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+WeekCh,WeekCh    /    健行,1663086148:8678,31,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+General,General    /    一般討論,1663086148:8849,42,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+Development,Development    /    development,1663086148:9066,42,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+A05,A05    /    公告,1663086148:9285,35,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+Fold,Fold    /    收合協作,1663086148:9477,46,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+GroupMenu,GroupMenu    /    組織工具,1663086148:9690,51,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+ChannelMenu,ChannelMenu    /    頻道工具,1663086148:9928,51,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+A06,A06    /    我在這裡能做什麼,1663086148:10168,50,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+A07,A07    /    攝影與影片,1663086148:10442,41,會話清單或組織,返回會話清單,main.jsx,30,代表狀態已截圖，非逐像素驗收
+A08,A08    /    作品展示,1663086148:10733,38,會話清單或組織,返回會話清單,main.jsx,31,代表狀態已截圖，非逐像素驗收
+ChatMenu,ChatMenu    /    對話工具,1663086148:10935,44,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+B01,B01    /    Maya Chen,1663086148:11169,45,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+B02,B02    /    聯絡人資料,1663086148:11421,29,身份頭或齒輪,返回來源,settings.jsx,14,代表狀態已截圖，非逐像素驗收
+B03,B03    /    帳戶選單,1663086148:11608,44,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+B04,B04    /    狀態編輯,1663086148:11844,45,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+ClearStatus,ClearStatus    /    狀態編輯,1663086148:12082,44,身份頭或齒輪,返回來源,settings.jsx,,未復現原狀態或本版受限
+Expiry,Expiry    /    個人狀態,1663086148:12317,44,身份頭或齒輪,返回來源,settings.jsx,,未復現原狀態或本版受限
+Audience,Audience    /    個人狀態,1663086148:12547,42,身份頭或齒輪,返回來源,settings.jsx,,未復現原狀態或本版受限
+StatusPick,StatusPick    /    個人狀態,1663086148:12767,43,身份頭或齒輪,返回來源,settings.jsx,,未復現原狀態或本版受限
+StatusOff,StatusOff    /    已清除個人狀態,1663086148:12991,39,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+B05,B05    /    正在輸入,1663086148:13202,39,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+C01,C01    /    快速回應與回覆,1663086148:13414,41,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+C02,C02    /    本人訊息,1663086148:13635,47,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+C03,C03    /    收到的訊息,1663086148:13895,44,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+C04,C04    /    檔案,1663086148:14131,46,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+C05,C05    /    相片,1663086148:14377,45,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Touch,Touch    /    長按與鍵盤入口,1663086148:14615,48,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+C13,C13    /    編輯訊息,1663086148:14861,39,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+C14,C14    /    選取訊息,1663086148:15076,31,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+C15,C15    /    引用已無法存取,1663086148:15266,30,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Copied,Copied    /    已複製文字,1663086148:15442,40,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Reacted,Reacted    /    已加入回應,1663086148:15655,40,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Saved,Saved    /    草稿已儲存在此裝置,1663086148:15871,40,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+React,React    /    選擇表情,1663086148:16084,58,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Emoji,Emoji    /    選擇表情,1663086148:16319,57,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Forward,Forward    /    轉發給,1663086148:16553,44,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+ForwardCheck,ForwardCheck    /    轉發確認,1663086148:16793,33,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Detail,Detail    /    訊息詳情,1663086148:16983,40,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+C06,C06    /    正在發送…,1663086148:17214,40,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Failed,Failed    /    失敗,1663086148:17429,39,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Delivery,Delivery    /    傳送紀錄,1663086148:17644,46,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Reconcile,Reconcile    /    核對結果,1663086148:17907,42,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Draft,Draft    /    Draft,1663086148:18126,38,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Reply,Reply    /    Reply,1663086148:18337,39,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Multi,Multi    /    Multi,1663086148:18552,37,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+ChDraft,ChDraft    /    ChDraft,1663086148:18762,46,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+ChSent,ChSent    /    ChSent,1663086148:18979,48,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+C08,C08    /    原始訊息,1663086148:19202,2,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+C09,C09    /    刪除此裝置副本,1663086148:19236,2,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+C10,C10    /    移除此裝置的檔案訊息,1663086148:19269,4,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+C11,C11    /    撤回紀錄,1663086148:19306,2,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Delete,Delete    /    刪除此裝置上的訊息？,1663086148:19335,42,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+ClearFile,ClearFile    /    清除已下載的檔案？,1663086148:19554,42,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+DeleteFile,DeleteFile    /    移除檔案訊息？,1663086148:19773,42,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+C12,C12    /    撤回分支,1663086148:19992,5,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Recall1,Recall1    /    私聊   ·   確認未見,1663086148:20038,42,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+Recall1Result,Recall1Result    /    私聊   ·   確認未見,1663086148:20257,6,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+Recall2,Recall2    /    私聊   ·   可能已見,1663086148:20287,42,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+Recall2Result,Recall2Result    /    私聊   ·   可能已見,1663086148:20506,6,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+Recall3,Recall3    /    頻道   ·   確認未讀,1663086148:20536,50,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+Recall3Result,Recall3Result    /    頻道   ·   確認未讀,1663086148:20761,6,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+Recall4,Recall4    /    頻道   ·   可能已讀,1663086148:20791,50,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+Recall4Result,Recall4Result    /    頻道   ·   可能已讀,1663086148:21016,6,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+Recall5,Recall5    /    頻道   ·   超過 15 分鐘,1663086148:21046,50,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+Recall5Result,Recall5Result    /    頻道   ·   超過 15 分鐘,1663086148:21271,6,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+C07,C07    /    操作時間與送達狀態,1663086148:21301,7,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+D03,D03    /    閱讀歷史與草稿,1663086148:21353,31,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+D02,D02    /    所有可見結果,1663086148:21559,16,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,07,代表狀態已截圖，非逐像素驗收
+D01,D01    /    這段私聊,1663086148:21743,12,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+D04,D04    /    無符合項目,1663086148:21890,6,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+ChannelSearch,ChannelSearch    /    目前頻道,1663086148:22002,6,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+GroupSearch,GroupSearch    /    組織內開啟搜尋,1663086148:22115,17,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+SearchLoading,SearchLoading    /    本機索引搜尋中,1663086148:22280,10,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+HistorySearch,HistorySearch    /    保留閱讀位置,1663086148:22402,16,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+MeetSearch,MeetSearch    /    會議不中斷,1663086148:22556,9,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+VoiceSearch,VoiceSearch    /    通話中搜尋,1663086148:22735,9,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+MessagesOnly,MessagesOnly    /    訊息結果,1663086148:22914,11,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+FilesOnly,FilesOnly    /    檔案結果,1663086148:23054,9,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+MediaOnly,MediaOnly    /    媒體結果,1663086148:23179,9,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+QueryFilter,QueryFilter    /    搜尋範圍,1663086148:23304,22,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+Query1,Query1    /    私聊 搜尋,1663086148:23503,12,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+Query2,Query2    /    Room 搜尋,1663086148:23644,6,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+Query3,Query3    /    Group 搜尋,1663086148:23761,6,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+Query4,Query4    /    Space 搜尋,1663086148:23875,6,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+Query5,Query5    /    Channel 搜尋,1663086148:23989,7,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+HitFile,HitFile    /    Maya Chen    /    河濱散步.zip,1663086148:24110,33,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+HitText,HitText    /    Maya Chen    /    河濱那組有三張逆光。,1663086148:24309,31,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+HitChannel,HitChannel    /    Harbor Collective / 專案 / design    /    河濱的逆光照，適合做封面。,1663086148:24499,45,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+HitRoom,HitRoom    /    週末走讀    /    河濱集合地點改在 3 號水門。,1663086148:24696,26,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+HitPhoto,HitPhoto    /    Maya Chen    /    河濱夕照.jpg,1663086148:24883,31,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+RiverGroup,RiverGroup    /    河濱攝影社    /    Group,1663086148:25096,24,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+RiverSpace,RiverSpace    /    Harbor Collective / 河濱企劃    /    Space,1663086148:25224,26,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+RiverCh,RiverCh    /    Harbor Collective / 河濱企劃 / 河濱選片    /    Channel,1663086148:25351,28,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+LiveHitFile,LiveHitFile    /    Maya Chen    /    河濱散步.zip,1663086148:25482,34,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+LiveHitText,LiveHitText    /    Maya Chen    /    河濱那組有三張逆光。,1663086148:25700,32,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+LiveHitChannel,LiveHitChannel    /    Harbor Collective / 專案 / design    /    河濱的逆光照，適合做封面。,1663086148:25912,39,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+LiveHitRoom,LiveHitRoom    /    週末走讀    /    河濱集合地點改在 3 號水門。,1663086148:26132,27,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+LiveHitPhoto,LiveHitPhoto    /    Maya Chen    /    河濱夕照.jpg,1663086148:26334,32,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+LiveRiverGroup,LiveRiverGroup    /    河濱攝影社    /    Group,1663086148:26557,25,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+LiveRiverSpace,LiveRiverSpace    /    Harbor Collective / 河濱企劃    /    Space,1663086148:26698,26,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+LiveRiverCh,LiveRiverCh    /    Harbor Collective / 河濱企劃 / 河濱選片    /    Channel,1663086148:26844,29,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+PhoneHitFile,PhoneHitFile    /    Maya Chen    /    河濱散步.zip,1663086148:26997,26,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+PhoneHitText,PhoneHitText    /    Maya Chen    /    河濱那組有三張逆光。,1663086148:27197,24,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+PhoneHitChannel,PhoneHitChannel    /    Harbor Collective / 專案 / design    /    河濱的逆光照，適合做封面。,1663086148:27391,38,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+PhoneHitRoom,PhoneHitRoom    /    週末走讀    /    河濱集合地點改在 3 號水門。,1663086148:27592,19,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+PhoneHitPhoto,PhoneHitPhoto    /    Maya Chen    /    河濱夕照.jpg,1663086148:27776,24,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+PhoneRiverGroup,PhoneRiverGroup    /    河濱攝影社    /    Group,1663086148:27981,17,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+PhoneRiverSpace,PhoneRiverSpace    /    Harbor Collective / 河濱企劃    /    Space,1663086148:28104,19,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+PhoneRiverCh,PhoneRiverCh    /    Harbor Collective / 河濱企劃 / 河濱選片    /    Channel,1663086148:28232,22,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+HitLoading,HitLoading    /    正在載入這段歷史…,1663086148:28367,37,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+HitGone,HitGone    /    這則訊息已刪除,1663086148:28518,36,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+HitRecall,HitRecall    /    這則訊息已被撤回,1663086148:28668,36,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+HitLost,HitLost    /    已失去存取權，相關結果已移除。,1663086148:28818,1,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+E01,E01    /    加入附件,1663086148:28822,44,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+E02,E02    /    活動,1663086148:29058,42,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+List,List    /    活動,1663086148:29280,44,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Poll,Poll    /    活動,1663086148:29520,44,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Activity,Activity    /    預覽,1663086148:29757,42,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+PickMedia,PickMedia    /    最近的相片,1663086148:29976,43,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+E03,E03    /    一般附件,1663086148:30267,40,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+E04,E04    /    外部拖入的獨立檢視,1663086148:30485,48,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+E05,E05    /    檔案,1663086148:30754,43,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Transfer,Transfer    /    檔案,1663086148:30991,42,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+FileView,FileView    /    檔案,1663086148:31226,43,時間線、更多或輸入區,取消或返回時間線,messages.jsx,18,代表狀態已截圖，非逐像素驗收
+Paused,Paused    /    下載已暫停,1663086148:31459,42,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+E06,E06    /    錄音與試聽,1663086148:31678,36,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Listen,Listen    /    錄音與試聽,1663086148:31962,37,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Playing,Playing    /    錄音與試聽,1663086148:32249,36,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+ImageView,ImageView    /    媒體檢視,1663086148:32532,28,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+VideoView,VideoView    /    媒體檢視,1663086148:32728,29,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+E07,E07    /    允許使用位置？,1663086148:32917,42,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+LocWait,LocWait    /    正在取得裝置位置…,1663086148:33145,42,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+LocDenied,LocDenied    /    定位未開啟,1663086148:33371,41,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+E08,E08    /    河濱公園附近,1663086148:33593,42,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+E09,E09    /    只能取得大致範圍,1663086148:33856,41,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+E10,E10    /    即時位置共享中,1663086148:34108,41,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+E11,E11    /    Maya 的位置,1663086148:34361,41,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+LocEnd,LocEnd    /    已停止共享,1663086148:34614,41,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+F01,F01    /    Maya Chen   /   04:16,1663086148:34837,31,通話或會議,停靠、返回或掛斷,calls.jsx,22,代表狀態已截圖，非逐像素驗收
+CallMute,CallMute    /    Maya Chen   /   04:16,1663086148:35058,33,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+F03,F03    /    Maya Chen   /   04:16,1663086148:35281,33,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+Ring,Ring    /    Maya Chen   /   04:16,1663086148:35503,34,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+CallAudio,CallAudio    /    Maya Chen   /   04:16,1663086148:35724,35,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+CallMenu,CallMenu    /    Maya Chen   /   04:16,1663086148:35960,34,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+F12,F12    /    Maya Chen   /   04:16,1663086148:36192,36,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+Away,Away    /    瀏覽 Grace   ·   Maya 通話保留,1663086148:36421,22,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+Ended,Ended    /    通話結束,1663086148:36605,40,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+F02,F02    /    私人視訊,1663086148:36818,20,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+F10,F10    /    會議進行中,1663086148:36994,39,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+MeetGrace,MeetGrace    /    會議進行中,1663086148:37227,31,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+F11,F11    /    會議進行中,1663086148:37429,40,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+MeetRead,MeetRead    /    會議進行中,1663086148:37664,29,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+MeetGeneral,MeetGeneral    /    會議進行中,1663086148:37872,36,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+MeetStudio,MeetStudio    /    瀏覽其他組織,1663086148:38112,24,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+MeetHome,MeetHome    /    會議中瀏覽組織,1663086148:38281,35,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+F04,F04    /    每週會議  /  語音,1663086148:38500,34,通話或會議,停靠、返回或掛斷,calls.jsx,05,代表狀態已截圖，非逐像素驗收
+F05,F05    /    每週會議  /  語音,1663086148:38784,38,通話或會議,停靠、返回或掛斷,calls.jsx,25,代表狀態已截圖，非逐像素驗收
+F06,F06    /    每週會議  /  視訊,1663086148:39071,32,通話或會議,停靠、返回或掛斷,calls.jsx,32,代表狀態已截圖，非逐像素驗收
+F07,F07    /    每週會議  /  螢幕共享,1663086148:39326,34,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+F08,F08    /    每週會議  /  螢幕共享,1663086148:39608,34,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+Muted,Muted    /    每週會議  /  語音,1663086148:39829,39,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+ShareAsk,ShareAsk    /    每週會議  /  語音,1663086148:40088,41,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+Sharing,Sharing    /    每週會議  /  螢幕共享,1663086148:40355,34,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+Audio,Audio    /    每週會議  /  語音,1663086148:40613,41,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+CameraDenied,CameraDenied    /    每週會議  /  語音,1663086148:40893,42,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+Reconnect,Reconnect    /    每週會議  /  語音,1663086148:41160,39,通話或會議,停靠、返回或掛斷,calls.jsx,33,代表狀態已截圖，非逐像素驗收
+G01,G01    /    會議狀態,1663086148:41419,0,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+G02,G02    /    發言中的圓形波紋,1663086148:41499,4,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+Wave0,Wave0    /    聲波關鍵幀 0,1663086148:41546,1,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+Wave1,Wave1    /    聲波關鍵幀 1,1663086148:41562,1,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+Wave2,Wave2    /    聲波關鍵幀 2,1663086148:41575,1,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+Wave3,Wave3    /    聲波關鍵幀 3,1663086148:41588,1,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+G03,G03    /    麥克風內部填充,1663086148:41596,0,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+G04,G04    /    網路狀態優先,1663086148:41634,0,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+H02,H02    /    外觀,1663086148:41729,21,身份頭或齒輪,返回來源,settings.jsx,08,代表狀態已截圖，非逐像素驗收
+AppearanceDark,AppearanceDark    /    外觀,1663086148:41989,23,身份頭或齒輪,返回來源,settings.jsx,09,代表狀態已截圖，非逐像素驗收
+AppearanceContrast,AppearanceContrast    /    外觀,1663086148:42149,23,身份頭或齒輪,返回來源,settings.jsx,10,代表狀態已截圖，非逐像素驗收
+AppearanceSystem,AppearanceSystem    /    外觀,1663086148:42309,23,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+Compact,Compact    /    外觀,1663086148:42469,23,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+Large,Large    /    外觀,1663086148:42629,23,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+AppearanceJuniper,AppearanceJuniper    /    外觀,1663086148:42791,24,身份頭或齒輪,返回來源,settings.jsx,,未復現原狀態或本版受限
+H01,H01    /    訊息操作與記錄,1663086148:42951,20,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+RecordEdit,RecordEdit    /    訊息操作與記錄,1663086148:43074,23,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+RecordTint,RecordTint    /    訊息操作與記錄,1663086148:43191,23,身份頭或齒輪,返回來源,settings.jsx,,未復現原狀態或本版受限
+SavedPref,SavedPref    /    訊息操作與記錄,1663086148:43305,22,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+Unsaved,Unsaved    /    放棄修改？,1663086148:43417,17,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+Reset,Reset    /    恢復預設值？,1663086148:43508,17,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+Profile,Profile    /    帳號與個人資料,1663086148:43588,20,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+EditProfile,EditProfile    /    編輯個人資料,1663086148:43690,17,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+SaveFailure,SaveFailure    /    編輯個人資料,1663086148:43766,17,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+H03,H03    /    音訊與視訊,1663086148:43847,18,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+Inputs,Inputs    /    麥克風,1663086148:44000,18,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+Outputs,Outputs    /    音訊輸出,1663086148:44093,18,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+Language,Language    /    語言,1663086148:44184,15,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+English,English    /    Language,1663086148:44283,17,身份頭或齒輪,返回來源,settings.jsx,23,代表狀態已截圖，非逐像素驗收
+ChatPrefs,ChatPrefs    /    聊天,1663086148:44368,16,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+Notifications,Notifications    /    通知,1663086148:44468,15,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+Input,Input    /    輸入與快捷鍵,1663086148:44568,14,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+Access,Access    /    無障礙,1663086148:44672,17,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+Connection,Connection    /    連線,1663086148:44772,17,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+About,About    /    關於 EpoCanvas,1663086148:44870,17,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+License,License    /    圖示授權,1663086148:44964,16,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+H04,H04    /    組織資料,1663086148:45044,11,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+GroupMembers,GroupMembers    /    組織成員,1663086148:45162,13,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+ChannelMembers,ChannelMembers    /    頻道成員,1663086148:45257,12,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+Member,Member    /    Maya Chen,1663086148:45369,11,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+Roles,Roles    /    組織角色,1663086148:45427,9,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+Spaces,Spaces    /    空間與引用,1663086148:45492,9,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+OrgManage,OrgManage    /    管理變更,1663086148:45563,9,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+Invite,Invite    /    邀請成員,1663086148:45629,10,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+Move,Move    /    移動 design 引用？,1663086148:45696,11,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+RoleReview,RoleReview    /    調整 Maya 的組織角色？,1663086148:45753,11,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+RemoveMember,RemoveMember    /    移除 Maya Chen？,1663086148:45810,11,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+InviteReview,InviteReview    /    邀請 Grace Yu？,1663086148:45867,11,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+ReviewOrg,ReviewOrg    /    更新組織簡介？,1663086148:45924,11,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+LeaveGroup,LeaveGroup    /    退出 Harbor Collective？,1663086148:45981,10,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+OrgPending,OrgPending    /    正在核對變更,1663086148:46038,10,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+ChannelInfo,ChannelInfo    /    頻道資料,1663086148:46093,12,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+H05,H05    /    我的有效權限,1663086148:46181,10,資源選單 → 設定,取消或重新確認後離開,governance.jsx,12,代表狀態已截圖，非逐像素驗收
+ChRoles,ChRoles    /    頻道角色,1663086148:46272,8,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+Privacy,Privacy    /    內容模式,1663086148:46335,9,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+ChInvite,ChInvite    /    邀請,1663086148:46401,10,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+LeaveChannel,LeaveChannel    /    退出 design？,1663086148:46464,10,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+AdminChannel,AdminChannel    /    管理頻道,1663086148:46520,12,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+Grant,Grant    /    允許 Nina 發言？,1663086148:46583,11,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+InviteChReview,InviteChReview    /    邀請 Grace Yu？,1663086148:46639,11,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+Transition,Transition    /    複核半公開政策,1663086148:46695,11,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未復現原狀態或本版受限
+AdminPending,AdminPending    /    等待頻道確認,1663086148:46751,10,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+Revoked,Revoked    /    存取權變動,1663086148:46805,1,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+H06,H06    /    閱讀模式,1663086148:46817,37,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+H07,H07    /    已收到本裝置的有效確認,1663086148:47005,41,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Consent,Consent    /    半公開風險,1663086148:47197,40,時間線、更多或輸入區,取消或返回時間線,messages.jsx,20,代表狀態已截圖，非逐像素驗收
+ReviewACK,ReviewACK    /    半公開風險,1663086148:47384,38,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+ConsentWait,ConsentWait    /    半公開風險,1663086148:47564,40,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+ConsentError,ConsentError    /    半公開風險,1663086148:47748,40,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+ConsentExpired,ConsentExpired    /    半公開風險,1663086148:47932,40,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+AckCheck,AckCheck    /    核對同意回執,1663086148:48116,41,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+SafeLeave,SafeLeave    /    清除頻道資料,1663086148:48308,41,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+PurgeError,PurgeError    /    清除不完整,1663086148:48500,3,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+H08,H08    /    安全與裝置,1663086148:48510,16,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,11,代表狀態已截圖，非逐像素驗收
+SecurityDark,SecurityDark    /    安全與裝置,1663086148:48667,17,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+SecurityContrast,SecurityContrast    /    安全與裝置,1663086148:48769,17,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+SecurityJuniper,SecurityJuniper    /    安全與裝置,1663086148:48871,17,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未復現原狀態或本版受限
+Release,Release    /    用戶端發行,1663086148:48973,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+TLS,TLS    /    傳輸連線  ·  TLS,1663086148:49037,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+L0,L0    /    伺服器身分  ·  Layer-0,1663086148:49100,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Rollback,Rollback    /    裝置與回滾保護,1663086148:49163,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Update,Update    /    更新限制,1663086148:49226,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未復現原狀態或本版受限
+ReconnectService,ReconnectService    /    重新連線,1663086148:49282,12,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Identity,Identity    /    通訊身分,1663086148:49340,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Devices,Devices    /    我的裝置,1663086148:49399,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+H09,H09    /    裝置詳情,1663086148:49481,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Current,Current    /    裝置詳情,1663086148:49560,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Revoke,Revoke    /    撤銷 Pixel 的存取？,1663086148:49625,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Wipe,Wipe    /    撤銷並請求清除,1663086148:49681,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+WipeBlock,WipeBlock    /    Pixel  /  操作結果,1663086148:49739,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+RevokeWait,RevokeWait    /    Pixel  /  操作結果,1663086148:49791,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+RevokeUnknown,RevokeUnknown    /    Pixel  /  操作結果,1663086148:49843,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+RevokeDone,RevokeDone    /    Pixel  /  操作結果,1663086148:49895,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+WipeWait,WipeWait    /    Pixel  /  操作結果,1663086148:49947,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+WipeUnknown,WipeUnknown    /    Pixel  /  操作結果,1663086148:49999,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Pair,Pair    /    連結新裝置,1663086148:50052,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+SAS,SAS    /    比對兩部裝置,1663086148:50121,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+PairCheck,PairCheck    /    確認登記結果,1663086148:50175,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Backup,Backup    /    備份與還原,1663086148:50233,13,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+BackupReview,BackupReview    /    備份範圍,1663086148:50323,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Restore,Restore    /    選擇恢復來源,1663086148:50382,13,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+RK,RK    /    恢復金鑰,1663086148:50450,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Rotate,Rotate    /    輪換恢復金鑰,1663086148:50525,12,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未復現原狀態或本版受限
+AuditKey,AuditKey    /    檢查恢復能力,1663086148:50585,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+SHBF,SHBF    /    伺服器暫存備份,1663086148:50641,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Temp,Temp    /    帳號的暫存備份,1663086148:50703,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+MIHR0,MIHR0    /    受管理的身分恢復,1663086148:50758,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+MIHR1,MIHR1    /    受管理的身分恢復,1663086148:50822,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+MIHR2,MIHR2    /    受管理的身分恢復,1663086148:50882,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+MIHR3,MIHR3    /    受管理的身分恢復,1663086148:50942,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Binding,Binding    /    伺服器身分綁定變更,1663086148:51002,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未復現原狀態或本版受限
+Migration,Migration    /    檢查歷史資料,1663086148:51060,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Fresh,Fresh    /    登記全新 V8 裝置,1663086148:51127,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Cutover,Cutover    /    等待授權切換,1663086148:51188,11,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Outbox,Outbox    /    舊傳送結果未知,1663086148:51249,11,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+Startup,Startup    /    正在檢查用戶端,1663086148:51311,2,啟動及環境限制,受限或返回啟動器,main.jsx,,未逐畫框驗證
+Gate,Gate    /    僅可在隔離環境中使用,1663086148:51327,2,啟動及環境限制,受限或返回啟動器,main.jsx,,未逐畫框驗證
+Login,Login    /    選擇帳號,1663086148:51338,2,啟動及環境限制,受限或返回啟動器,main.jsx,,未復現原狀態或本版受限
+Proof,Proof    /    證明此已登記裝置,1663086148:51349,2,啟動及環境限制,受限或返回啟動器,main.jsx,,未復現原狀態或本版受限
+OriginalLogin,OriginalLogin    /    核對原登入結果,1663086148:51360,2,啟動及環境限制,受限或返回啟動器,main.jsx,,未復現原狀態或本版受限
+Expired,Expired    /    本次登入已逾期,1663086148:51371,2,啟動及環境限制,受限或返回啟動器,main.jsx,,未逐畫框驗證
+Genesis,Genesis    /    建立隔離帳戶,1663086148:51382,2,啟動及環境限制,受限或返回啟動器,main.jsx,,未復現原狀態或本版受限
+Lock,Lock    /    工作階段已鎖定,1663086148:51393,2,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Switch,Switch    /    切換帳號,1663086148:51406,2,啟動及環境限制,受限或返回啟動器,main.jsx,,未逐畫框驗證
+Logout,Logout    /    登出這個工作階段？,1663086148:51417,2,啟動及環境限制,受限或返回啟動器,main.jsx,,未逐畫框驗證
+Isolated,Isolated    /    隔離 Web 適配,1663086148:51428,39,啟動及環境限制,受限或返回啟動器,main.jsx,,未逐畫框驗證
+Provenance,Provenance    /    檔案來源,1663086148:51643,18,啟動及環境限制,受限或返回啟動器,main.jsx,,未逐畫框驗證
+Unsupported,Unsupported    /    不能預覽這個格式,1663086148:51730,17,啟動及環境限制,受限或返回啟動器,main.jsx,,未逐畫框驗證
+SourceMissing,SourceMissing    /    缺少來源記錄,1663086148:51808,17,啟動及環境限制,受限或返回啟動器,main.jsx,,未逐畫框驗證
+Export,Export    /    檢查匯出範圍,1663086148:51886,17,啟動及環境限制,受限或返回啟動器,main.jsx,,未逐畫框驗證
+MigrateAccount,MigrateAccount    /    轉移帳號,1663086148:51966,10,啟動及環境限制,受限或返回啟動器,main.jsx,,未逐畫框驗證
+HistoryScope,HistoryScope    /    加入頻道,1663086148:52025,10,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+JoinReview,JoinReview    /    加入 design？,1663086148:52084,11,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+RiskLost,RiskLost    /    撤銷發言權,1663086148:52140,10,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Wide,Wide    /    1920 × 1080,1663086148:52197,39,視窗、主題及控制項,還原視窗或設定,style.css,26,代表狀態已截圖，非逐像素驗收
+Laptop,Laptop    /    1366 × 768,1663086148:52408,47,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+Small,Small    /    1024 × 768,1663086148:52637,37,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+Tablet,Tablet    /    768 × 1024,1663086148:52842,16,視窗、主題及控制項,還原視窗或設定,style.css,21,代表狀態已截圖，非逐像素驗收
+I01,I01    /    Web  /  390,1663086148:52911,4,會話清單或組織,返回會話清單,main.jsx,15,代表狀態已截圖，非逐像素驗收
+MobileList,MobileList    /    Web  /  390,1663086148:52985,7,外層清單或相近功能,依入口返回,navigation.jsx,16,代表狀態已截圖，非逐像素驗收
+MobileGroup,MobileGroup    /    Web  /  390,1663086148:53118,8,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+Narrow,Narrow    /    Web  /  320,1663086148:53263,1,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+MobileDark,MobileDark    /    Web  /  390,1663086148:53336,3,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+MobileContrast,MobileContrast    /    Web  /  390,1663086148:53397,3,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+Zoom,Zoom    /    Web  /  390,1663086148:53458,1,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+MobileDetails,MobileDetails    /    Web  /  390,1663086148:53486,3,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+MobileRisk,MobileRisk    /    Web  /  390,1663086148:53515,4,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+MobileWipe,MobileWipe    /    要求清除 Pixel？,1663086148:53539,1,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+MobileRevoke,MobileRevoke    /    撤銷 Pixel？,1663086148:53546,1,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+MobileWait,MobileWait    /    同意尚未確認,1663086148:53551,1,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Reduce,Reduce    /    減少動態效果,1663086148:53556,39,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+I02,I02    /    4 · 16 · 24  /  訊息節奏,1663086148:53767,39,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+A09,A09    /    保留選取與草稿,1663086148:53978,39,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+GroupDraft,GroupDraft    /    設計頻道  /  返回保留草稿,1663086148:54189,47,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Phone430,Phone430    /    Web  /  430,1663086148:54406,1,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+G05,G05    /    控制項狀態,1663086148:54848,0,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+G06,G06    /    控制項狀態,1663086148:54994,0,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+G07,G07    /    控制項狀態,1663086148:55138,0,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+ToolsDark,ToolsDark    /    控制項狀態,1663086148:55263,0,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+ButtonMotion,ButtonMotion    /    加入附件  /  開合,1663086148:55407,4,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+MediaToggle,MediaToggle    /    裝置變體,1663086148:55429,8,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Fold1,Fold1    /    收合空間,1663086148:55778,45,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+Fold2,Fold2    /    收合空間,1663086148:55983,45,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+Fold3,Fold3    /    收合空間,1663086148:56190,45,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+CallBrowse,CallBrowse    /    私人通話中瀏覽頻道,1663086148:56399,40,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+MeetDraft,MeetDraft    /    會議中保留草稿,1663086148:56620,40,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+PublicDraft,PublicDraft    /    同意仍有效,1663086148:56860,41,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+PublicSend,PublicSend    /    半公開傳送中,1663086148:57051,42,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+DraftACK,DraftACK    /    查看已同意的內容,1663086148:57247,43,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+DiscardAudio,DiscardAudio    /    刪除錄音,1663086148:57451,42,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+AttachSending,AttachSending    /    正在傳送附件,1663086148:57670,33,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+CancelSend,CancelSend    /    取消傳送,1663086148:57851,42,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Edited,Edited    /    已編輯的內容,1663086148:58070,31,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+DragLess,DragLess    /    移除其中一個檔案,1663086148:58245,47,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+MeetRoom,MeetRoom    /    週末走讀    /    Room,1663086148:58495,25,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+CallRoom,CallRoom    /    週末走讀    /    Room,1663086148:58733,17,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+MeetAccess,MeetAccess    /    會議中的頻道權限,1663086148:58936,40,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+MeetMenu,MeetMenu    /    會議中開啟頻道工具,1663086148:59190,44,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+MobileCh,MobileCh    /    design,1663086148:59444,5,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+MobilePrefs,MobilePrefs    /    個人設定,1663086148:59511,14,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+MobileAppearance,MobileAppearance    /    外觀,1663086148:59609,5,身份頭或齒輪,返回來源,settings.jsx,17,代表狀態已截圖，非逐像素驗收
+MobileSecurity,MobileSecurity    /    安全與裝置,1663086148:59630,6,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+MobileAccess,MobileAccess    /    我的有效權限,1663086148:59655,1,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+Offline,Offline    /    驗證服務暫時無法連線,1663086148:59666,10,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+Pending,Pending    /    等待獨立檢查點,1663086148:59720,10,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+Recovery,Recovery    /    服務正在恢復,1663086148:59774,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Witness,Witness    /    正在等待防回滾狀態確認,1663086148:59828,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未復現原狀態或本版受限
+Backlog,Backlog    /    此設備已暫停新傳送,1663086148:59882,10,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+Standard,Standard    /    本機耐久寫入,1663086148:59936,10,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+TLSFail,TLSFail    /    無法驗證傳輸連線,1663086148:59990,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+PreviewText,PreviewText    /    文字預覽,1663086148:60044,10,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+NeedUpdate,NeedUpdate    /    此版本必須更新,1663086148:60098,3,啟動及環境限制,受限或返回啟動器,main.jsx,,未逐畫框驗證
+RuntimeBlocked,RuntimeBlocked    /    執行環境完整性驗證失敗,1663086148:60109,3,啟動及環境限制,受限或返回啟動器,main.jsx,,未逐畫框驗證
+Stale,Stale    /    安全資料已過期,1663086148:60119,3,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+Long,Long    /    長內容與程式碼,1663086148:60130,33,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+PinnedGone,PinnedGone    /    原文已不可見,1663086148:60318,31,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+VoiceNote,VoiceNote    /    語音訊息,1663086148:60501,31,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+LongName,LongName    /    長名稱及多位數未讀,1663086148:60724,39,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+ChannelJuniper,ChannelJuniper    /    工作階段與頻道,1663086148:60941,41,會話清單或組織,返回會話清單,main.jsx,,未復現原狀態或本版受限
+ChannelDark,ChannelDark    /    工作階段與頻道,1663086148:61181,41,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+ChannelContrast,ChannelContrast    /    工作階段與頻道,1663086148:61421,41,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+RiskJuniper,RiskJuniper    /    已確認   /   持續告知,1663086148:61661,41,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未復現原狀態或本版受限
+RiskDark,RiskDark    /    已確認   /   持續告知,1663086148:61852,41,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+RiskContrast,RiskContrast    /    已確認   /   持續告知,1663086148:62043,41,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+ToneHover,ToneHover    /    發言後的快速操作,1663086148:62234,35,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+ToneHoverB,ToneHoverB    /    發言後的快速操作,1663086148:62461,35,視窗、主題及控制項,還原視窗或設定,style.css,,未逐畫框驗證
+FourPane,FourPane    /    成員面板與會議同時開啟,1663086148:62689,43,視窗、主題及控制項,還原視窗或設定,style.css,,未復現原狀態或本版受限
+Directory,Directory    /    獨立頻道,1663086148:62957,32,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+DirectChannel,DirectChannel    /    獨立頻道,1663086148:63109,31,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+FocusMenu,FocusMenu    /    鍵盤焦點,1663086148:63295,47,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+DropReady,DropReady    /    已加入附件,1663086148:63539,41,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+RestoreFlow,RestoreFlow    /    還原前檢查,1663086148:63765,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+Room,Room    /    週末走讀    /    Room,1663086148:63828,24,會話清單或組織,返回會話清單,main.jsx,02,代表狀態已截圖，非逐像素驗收
+RoomDark,RoomDark    /    週末走讀    /    Room,1663086148:64027,25,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+RoomRead,RoomRead    /    週末走讀    /    Room,1663086148:64226,25,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+RoomDraft,RoomDraft    /    週末走讀    /    Room,1663086148:64425,25,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+RoomPending,RoomPending    /    週末走讀    /    Room,1663086148:64625,25,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+RoomSearch,RoomSearch    /    週末走讀    /    Room,1663086148:64825,6,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+RoomInfo,RoomInfo    /    週末走讀    /    Room,1663086148:64934,27,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+RoomPrefs,RoomPrefs    /    房間資料,1663086148:65176,8,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+RoomMembers,RoomMembers    /    成員,1663086148:65270,6,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+RoomMode,RoomMode    /    內容模式,1663086148:65362,6,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+RoomAlerts,RoomAlerts    /    房間通知,1663086148:65416,6,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+RoomLeave,RoomLeave    /    退出週末走讀？,1663086148:65468,8,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+RoomInvite,RoomInvite    /    加入河岸夜拍,1663086148:65517,42,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+RoomCreate,RoomCreate    /    建立 Room,1663086148:65736,42,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+NewGroup,NewGroup    /    建立 Group,1663086148:65955,42,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+RoomWait,RoomWait    /    尚未取得結果,1663086148:66174,42,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+RoomDenied,RoomDenied    /    目前無法加入,1663086148:66393,42,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+MyStatus,MyStatus    /    個人狀態,1663086148:66612,17,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+StatusChanged,StatusChanged    /    個人狀態,1663086148:66704,17,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+ChannelNotify,ChannelNotify    /    我的通知,1663086148:66780,10,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+NotifyEdit,NotifyEdit    /    我的通知,1663086148:66834,12,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+NotifyFailure,NotifyFailure    /    我的通知,1663086148:66892,13,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+NotifySaved,NotifySaved    /    我的通知,1663086148:66955,12,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+NotifyCancel,NotifyCancel    /    放棄變更？,1663086148:67012,11,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+ProfileDiscard,ProfileDiscard    /    放棄編輯？,1663086148:67068,17,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+MeetSettings,MeetSettings    /    音訊與視訊,1663086148:67148,18,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+CallSettings,CallSettings    /    音訊與視訊,1663086148:67252,18,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+SafeList,SafeList    /    重新檢查可用內容,1663086148:67352,1,外層清單或相近功能,依入口返回,navigation.jsx,,未逐畫框驗證
+MobileFilter,MobileFilter    /    Web  /  390,1663086148:67360,12,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+MobileSearch,MobileSearch    /    Web  /  390,1663086148:67521,5,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+MType1,MType1    /    Web  /  390,1663086148:67574,4,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+GType1,GType1    /    頻道中檢視 私聊,1663086148:67665,14,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+DarkType1,DarkType1    /    深色 私聊,1663086148:67827,14,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+MType2,MType2    /    Web  /  390,1663086148:67996,4,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+GType2,GType2    /    頻道中檢視 Room,1663086148:68038,7,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+DarkType2,DarkType2    /    深色 Room,1663086148:68152,7,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+MType3,MType3    /    Web  /  390,1663086148:68272,4,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+GType3,GType3    /    頻道中檢視 Group,1663086148:68334,9,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+DarkType3,DarkType3    /    深色 Group,1663086148:68468,9,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+MType4,MType4    /    Web  /  390,1663086148:68608,3,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+GType4,GType4    /    頻道中檢視 Space,1663086148:68660,9,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+DarkType4,DarkType4    /    深色 Space,1663086148:68784,9,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+MType5,MType5    /    Web  /  390,1663086148:68914,4,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+GType5,GType5    /    頻道中檢視 Channel,1663086148:68980,11,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+DarkType5,DarkType5    /    深色 Channel,1663086148:69118,11,聚焦列表上方,取消舊物件下拉，改平鋪,navigation.jsx,,未逐畫框驗證
+MobileFile,MobileFile    /    河濱散步.zip,1663086148:69262,2,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+MobilePDF,MobilePDF    /    首頁提案.pdf,1663086148:69279,2,外層清單或相近功能,依入口返回,navigation.jsx,,未復現原狀態或本版受限
+MobileLocate,MobileLocate    /    Maya Chen,1663086148:69296,4,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+MobileLocateCh,MobileLocateCh    /    design,1663086148:69317,2,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+MobileLocateRoom,MobileLocateRoom    /    週末走讀,1663086148:69332,2,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+MobileRoom,MobileRoom    /    週末走讀,1663086148:69349,3,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+MobilePhoto,MobilePhoto    /    河濱夕照,1663086148:69369,1,時間線、更多或輸入區,取消或返回時間線,messages.jsx,,未逐畫框驗證
+MobileRoomPrefs,MobileRoomPrefs    /    房間設定,1663086148:69399,1,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+LocatedFile,LocatedFile    /    河濱散步.zip,1663086148:69414,2,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+MobileRelease,MobileRelease    /    尚未取得正式 Web 發行資格。,1663086148:69428,1,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+MobileTLS,MobileTLS    /    此連線的憑證符合預期。,1663086148:69435,1,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+MobileL0,MobileL0    /    撤銷清單已過期，暫停相關操作。,1663086148:69441,1,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+MobileRollback,MobileRollback    /    這部裝置仍在觀察期。,1663086148:69447,1,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+SafePrivate,SafePrivate    /    可用的私聊,1663086148:69453,6,會話清單或組織,返回會話清單,main.jsx,,未逐畫框驗證
+RoomReadAccess,RoomReadAccess    /    我的房間權限,1663086148:69503,8,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+RecordTime,RecordTime    /    操作時間,1663086148:69549,16,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+RecordPeers,RecordPeers    /    刪除後的訊息,1663086148:69632,16,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+RecordEmoji0,RecordEmoji0    /    常用回應,1663086148:69713,18,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+RecordEmoji1,RecordEmoji1    /    常用回應,1663086148:69795,18,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+RecordEmojiLaugh,RecordEmojiLaugh    /    常用回應,1663086148:69877,18,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+CameraPrivacy,CameraPrivacy    /    攝影機權限,1663086148:69957,16,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+MutedList,MutedList    /    已靜音的對話,1663086148:70035,16,通話或會議,停靠、返回或掛斷,calls.jsx,,未逐畫框驗證
+MigrationReview,MigrationReview    /    未確認的舊訊息,1663086148:70118,10,個人設定 → 安全與裝置,安全總覽或關閉,security.jsx,,未逐畫框驗證
+ChWriteLost,ChWriteLost    /    權限已變更,1663086148:70172,3,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+DesignRead,DesignRead    /    發言權已變更,1663086148:70226,38,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+PhoneProfile,PhoneProfile    /    帳號與個人資料,1663086148:70403,2,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+PhoneMyStatus,PhoneMyStatus    /    個人狀態,1663086148:70420,2,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+PhoneChatPrefs,PhoneChatPrefs    /    聊天,1663086148:70436,1,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+PhoneH01,PhoneH01    /    訊息操作與記錄,1663086148:70445,1,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+PhoneLanguage,PhoneLanguage    /    語言,1663086148:70458,1,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+PhoneInput,PhoneInput    /    輸入與快捷鍵,1663086148:70468,1,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+PhoneNotifications,PhoneNotifications    /    通知,1663086148:70477,1,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+PhoneAccess,PhoneAccess    /    無障礙,1663086148:70486,1,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+PhoneH03,PhoneH03    /    音訊與視訊,1663086148:70495,1,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+PhoneConnection,PhoneConnection    /    連線,1663086148:70504,1,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+PhoneAbout,PhoneAbout    /    關於,1663086148:70514,1,身份頭或齒輪,返回來源,settings.jsx,,未逐畫框驗證
+PrefsDark,PrefsDark    /    外觀,1663086148:70524,4,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+PrefsContrast,PrefsContrast    /    外觀,1663086148:70559,4,資源選單 → 設定,取消或重新確認後離開,governance.jsx,,未逐畫框驗證
+SearchLost,SearchLost    /    正在核對搜尋結果的存取權,1663086148:70594,1,唯一搜尋框,返回原結果或先前閱讀位置,navigation.jsx,,未逐畫框驗證
+Index,Index    /    設計評審,1663086148:70602,12,畫布導航,不屬應用,—,,歷史路線索引
+Path0,Path0    /    通訊與導覽,1663086148:70667,23,畫布導航,不屬應用,—,,歷史路線索引
+Path1,Path1    /    訊息與歷史,1663086148:70785,24,畫布導航,不屬應用,—,,歷史路線索引
+Path2,Path2    /    輸入、附件與位置,1663086148:70906,24,畫布導航,不屬應用,—,,歷史路線索引
+Path3,Path3    /    通話與會議,1663086148:71027,23,畫布導航,不屬應用,—,,歷史路線索引
+Path4,Path4    /    控制項與聲波,1663086148:71143,12,畫布導航,不屬應用,—,,歷史路線索引
+Path5,Path5    /    個人與組織,1663086148:71204,24,畫布導航,不屬應用,—,,歷史路線索引
+Path6,Path6    /    同意與權限,1663086148:71325,16,畫布導航,不屬應用,—,,歷史路線索引
+Path7,Path7    /    安全與恢復,1663086148:71406,23,畫布導航,不屬應用,—,,歷史路線索引
+Path8,Path8    /    入口與受限狀態,1663086148:71522,19,畫布導航,不屬應用,—,,歷史路線索引
+Path9,Path9    /    外觀比較,1663086148:71618,20,畫布導航,不屬應用,—,,歷史路線索引
+Path10,Path10    /    瀏覽器尺寸,1663086148:71719,22,畫布導航,不屬應用,—,,歷史路線索引
+Path11,Path11    /    本輪交接,1663086148:71830,25,畫布導航,不屬應用,—,,歷史路線索引

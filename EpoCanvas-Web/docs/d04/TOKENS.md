@@ -1,0 +1,72 @@
+# Folio D04 · 隔离候选差异
+
+冻结值来自 tokens.css 的同名普通角色。“新增”表示该主题在基础文件中没有该同名显式值。完整候选变量、对比度和资产摘要见 evidence/d04/design.json。
+
+|主题|角色|基础|D03|D04|
+|---|---|---|---|---|
+| light | canvas | #f7f6f2 | #f5f6fa | #f5f5f9 |
+| light | surface | #ffffff | #fff | #fff |
+| light | surface-alt | #eef2ed | #edf0f6 | #eff0f5 |
+| light | text | #172522 | #21283d | #232438 |
+| light | muted | #53625d | #596379 | #596379 |
+| light | border | #d8dfd9 | #dee3ec | #dee3ec |
+| light | strong-border | #70837a | #828ca1 | #828ca1 |
+| light | accent | #166a5b | #ae3e23 | #5041b2 |
+| light | accent-hover | #105747 | #902d16 | #3f3195 |
+| light | accent-soft | #eef2ed | #ffebe2 | #edeaff |
+| light | on-accent | #ffffff | #fff | #fff |
+| light | focus | #245d9e | #285ebc | #285ebc |
+| light | rail | #f7f6f2 | #1e253b | #222337 |
+| light | on-rail | 新增 | #e1e7f8 | #e1e7f8 |
+| light | rail-alt | 新增 | #333d58 | #393b56 |
+| light | signal | 新增 | #ff9872 | #c3baff |
+| light | own-bubble | #eef2ed | #fee4d6 | #e3dfff |
+| light | own-text | #172522 | #37221c | #26214a |
+| light | own-muted | #53625d | #764536 | #555278 |
+| light | private | 新增 | #00675b | #00675b |
+| light | space | 新增 | #2655a3 | #2655a3 |
+| light | neutral-bg | #edf1ed | #eef1f7 | #eef1f7 |
+| light | neutral-fg | #45564e | #44506b | #44506b |
+| dark | canvas | #17191c | #141724 | #141724 |
+| dark | surface | #202327 | #1e2334 | #1e2334 |
+| dark | surface-alt | #2b2f33 | #292f43 | #292f43 |
+| dark | text | #e9ecef | #f4f4fb | #f4f4fb |
+| dark | muted | #b4bac0 | #b5bed6 | #b5bed6 |
+| dark | border | #3b4147 | #343b52 | #343b52 |
+| dark | strong-border | #89949c | #8996b5 | #8996b5 |
+| dark | accent | #8cccb3 | #ffad89 | #c2b7ff |
+| dark | accent-hover | #a9ddc6 | #ffbe9f | #d8cdff |
+| dark | accent-soft | #293c36 | #4b302e | #393257 |
+| dark | on-accent | #14251f | #351607 | #21183e |
+| dark | focus | #a5c8ff | #a7caff | #a7caff |
+| dark | rail | #191c20 | #0d101c | #0d101c |
+| dark | rail-alt | 新增 | #272e44 | #272e44 |
+| dark | on-rail | 新增 | #d9e2fa | #d9e2fa |
+| dark | signal | 新增 | #ff9872 | #c3baff |
+| dark | own-bubble | #303d39 | #54332d | #413963 |
+| dark | own-text | #e9ecef | #fff2eb | #f6f4ff |
+| dark | own-muted | #bdc9c3 | #efc5b5 | #d5cfff |
+| dark | private | 新增 | #6dddc7 | #6dddc7 |
+| dark | space | 新增 | #a2c7ff | #a2c7ff |
+| dark | veil | 新增 | #0009 | #0009 |
+| dark | neutral-bg | #2b3035 | #2b3144 | #2b3144 |
+| dark | neutral-fg | #d2d8dc | #c2cbe3 | #c2cbe3 |
+| contrast | canvas | #000000 | #000 | #000 |
+| contrast | surface | #000000 | #000 | #000 |
+| contrast | text | #ffffff | #fff | #fff |
+| contrast | muted | #e2e2e2 | #eee | #eee |
+| contrast | accent | #ffec8b | #ffec8b | #81e7ff |
+| contrast | accent-hover | #fff8c8 | #fff8c8 | #b9f4ff |
+| contrast | accent-soft | #252100 | #252100 | #072531 |
+| contrast | border | #999999 | #999 | #999 |
+| contrast | strong-border | #ffffff | #fff | #fff |
+| contrast | rail | #000000 | #000 | #000 |
+| contrast | on-rail | 新增 | #fff | #fff |
+| contrast | rail-alt | 新增 | #222 | #222 |
+| contrast | signal | 新增 | #ffec8b | #81e7ff |
+| contrast | on-accent | #000000 | #000 | #000 |
+| contrast | own-bubble | #ffec8b | #252100 | #072531 |
+| contrast | own-text | #000000 | #fff | #fff |
+| contrast | own-muted | #252100 | #ffec8b | #81e7ff |
+| contrast | private | 新增 | #7affe1 | #7affe1 |
+| contrast | space | 新增 | #a0d4ff | #a0d4ff |

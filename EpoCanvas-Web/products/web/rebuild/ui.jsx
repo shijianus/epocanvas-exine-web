@@ -1,0 +1,513 @@
+import React, { useState, useRef, useLayoutEffect, useEffect } from 'react';
+import theme from './Themes.json';
+import { id } from './port';
+import {
+  localClockTime,
+  localDateTime,
+  localDayKey,
+} from '../../../shared/presentation/local-time';
+const icons = import.meta.glob('./icons/*.svg', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
+export const u = {
+  history: [],
+  scroll: {},
+  out: [],
+  fold: {},
+  last: {},
+  stage: 'home',
+  mobile: 'list',
+  tag: '',
+  query: '',
+  scope: '',
+  source: '',
+  kind: '',
+  day: '',
+  page: 1,
+};
+export let client, s, p, x, me, render;
+export function init(c, update) {
+  client = c;
+  render = update;
+  sync();
+  u.current ??= s.list[0]?.id;
+  sync();
+}
+export function sync() {
+  s = client.snapshot();
+  p = s.prefs;
+  x = get(u.current);
+  me = { id: s.me, kind: 'chat', ...p.profile };
+  if (!me.name)
+    me.name = client.owner.getSnapshot().session.account.split(' · ')[0];
+}
+export const get = (k) => s.list.find((a) => a.id === k);
+export const who = (k) =>
+  k === s.me ? me : get(k) || { name: k, kind: 'chat' };
+export const L = (v) =>
+  typeof v === 'string'
+    ? (v.split('|')[p?.lang === 'en' ? 1 : 0] ?? v.split('|')[0])
+    : v;
+export const pref = (diff) => submit('prefer', { diff }).catch(error);
+export const submit = (
+  type,
+  data = {},
+  resource = u.current,
+  version,
+  op = id(),
+  signal,
+) =>
+  client.submit(
+    { actor: s.me, device: s.device, type, data, resource, version, op },
+    signal,
+  );
+export const time = (n) =>
+  localDayKey(n) === localDayKey(Date.now())
+    ? localClockTime(n)
+    : new Date(n).toLocaleDateString('en-US', {
+        month: '2-digit',
+        day: '2-digit',
+        ...(new Date(n).getFullYear() !== new Date().getFullYear()
+          ? { year: 'numeric' }
+          : {}),
+      });
+export const stamp = (n) => localDateTime(n, p.lang || 'zh-Hant');
+export const status = (a) =>
+  a.status === 'online'
+    ? L('線上|Online')
+    : a.status
+      ? L('最近上線 |Last seen ') + a.status
+      : '';
+export function colors(name) {
+  const c =
+    name === 'System'
+      ? matchMedia('(prefers-color-scheme:dark)').matches
+        ? 'Dusk'
+        : 'Sound'
+      : name || 'Sound';
+  return Object.fromEntries(
+    theme.words.map((k, i) => ['--' + k, '#' + theme.palette[c][i]]),
+  );
+}
+export function I({ n, z = 20 }) {
+  const suffix = React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  const svg = icons['./icons/' + n + '.svg'];
+  return (
+    <i
+      aria-hidden="true"
+      style={{ width: z, height: z }}
+      dangerouslySetInnerHTML={{
+        __html:
+          svg?.replaceAll('tube', 'tube' + suffix) ||
+          icons['./icons/circle-dot.svg'],
+      }}
+    />
+  );
+}
+export function B({ n, l, on, z, c = '', ...rest }) {
+  return (
+    <button
+      type="button"
+      className={'icon ' + c}
+      title={L(l)}
+      aria-label={L(l)}
+      onClick={on}
+      {...rest}
+    >
+      <I n={n} z={z} />
+    </button>
+  );
+}
+export function Avatar({ a, size = 44 }) {
+  const src = a?.icon,
+    photo = a?.photo;
+  return (
+    <span
+      className={'avatar ' + (a?.kind || '')}
+      style={{
+        width: size,
+        height: size,
+        fontSize: size * 0.4,
+        backgroundColor:
+          { studio: '#7b598d', room: '#687456', weekend: '#be6945' }[src] ||
+          '#155671',
+        ...(photo != null && !src
+          ? {
+              backgroundImage: 'url(' + s.portraits + ')',
+              backgroundPosition:
+                (photo % 3) * 50 + '% ' + Math.floor(photo / 3) * 50 + '%',
+            }
+          : {}),
+      }}
+    >
+      {src ? (
+        src.startsWith('data:image/') ? (
+          <img src={src} />
+        ) : (
+          <I n={src} z={size * 0.68} />
+        )
+      ) : photo == null ? (
+        a?.name?.slice(0, 1)
+      ) : null}
+      {a?.status === 'online' && <em />}
+    </span>
+  );
+}
+export function Row({
+  l,
+  n,
+  on,
+  sub,
+  end,
+  active,
+  children,
+  danger = false,
+  disabled,
+}) {
+  const El = on ? 'button' : 'div';
+  return (
+    <El
+      type={on ? 'button' : undefined}
+      className={
+        'row ' + (active ? 'selected ' : '') + (danger ? 'danger' : '')
+      }
+      onClick={on}
+      disabled={disabled}
+    >
+      {n && <I n={n} />}
+      <span className="flex">
+        {L(l)}
+        {sub && <small>{L(sub)}</small>}
+      </span>
+      {children || (end && <small>{L(end)}</small>)}
+      {on && !children && <I n="chevron-right" z={16} />}
+    </El>
+  );
+}
+export function Toggle({ l, on, v, sub, disabled }) {
+  return (
+    <Row l={l} sub={sub}>
+      <button
+        type="button"
+        className="toggle"
+        role="switch"
+        disabled={disabled}
+        aria-label={L(l)}
+        aria-checked={!!v}
+        onClick={() => on(!v)}
+      >
+        <span />
+      </button>
+    </Row>
+  );
+}
+export function Select({ l, v, opts, on }) {
+  return (
+    <Row l={l}>
+      <select aria-label={L(l)} value={v} onChange={(e) => on(e.target.value)}>
+        {Object.entries(opts).map(([k, a]) => (
+          <option key={k} value={k}>
+            {L(a)}
+          </option>
+        ))}
+      </select>
+    </Row>
+  );
+}
+export function set(obj) {
+  Object.assign(u, obj);
+  render();
+}
+export const close = () => set({ modal: null, menu: null, viewing: null });
+export function toast(msg) {
+  clearTimeout(u.timer);
+  set({ toast: L(msg) });
+  u.timer = setTimeout(() => set({ toast: null }), 2900);
+}
+export function error(e) {
+  toast(
+    {
+      offline: '離線中，連線後重試|Offline. Try again when connected',
+      hierarchy: '不能更改同級、本人或最後管理員|Protected member or role',
+      denied: '沒有執行此操作的權限|Permission denied',
+      failed: '未儲存，請重試|Not saved. Try again',
+      quota: '儲存空間不足或檔案太大|Storage full or file too large',
+      expired: '內容已失效|Expired',
+      conflict: '資料已變更，請重新檢視|Data changed. Review again',
+      lost: '權限已變更|Access changed',
+      blocked: '這項內容不符合發言規則|Blocked by policy',
+      cooldown: '仍在慢速模式冷卻期間|Slow mode is active',
+    }[e.message] || '操作未完成，請重試|Could not finish. Try again',
+  );
+}
+export function dialog(title, body, ok, action, red = false, back = close) {
+  set({ modal: { title, body, ok, action, red, back }, menu: null });
+}
+export function ask(title, body, action, ok = '確認|Confirm', red = false) {
+  dialog(title, <p>{L(body)}</p>, ok, action, red);
+}
+export const input = (l, name, value = '', props = {}) => (
+  <label className="field">
+    {L(l)}
+    <input
+      required
+      maxLength={90}
+      name={name}
+      defaultValue={value}
+      {...props}
+    />
+  </label>
+);
+export function menu(e, items, rect) {
+  e.preventDefault();
+  const a = rect || e.currentTarget.getBoundingClientRect();
+  set({ menu: { a: rect || a, items: items.filter(Boolean) } });
+}
+export function Pop({ m }) {
+  const ref = useRef();
+  useLayoutEffect(() => {
+    const el = ref.current,
+      r = m.a,
+      w = innerWidth,
+      h = innerHeight,
+      b = el.offsetHeight,
+      d = el.offsetWidth;
+    const right = r.right + 8 + d < w,
+      left = r.left - 8 - d > 0;
+    el.style.left =
+      Math.min(
+        w - d - 8,
+        Math.max(8, right ? r.right + 8 : left ? r.left - 8 - d : r.left),
+      ) + 'px';
+    if (!right && !left)
+      el.style.maxHeight = Math.max(r.top - 16, h - r.bottom - 16) + 'px';
+    el.style.top =
+      (right || left
+        ? Math.max(8, Math.min(h - b - 8, r.top - 6))
+        : r.top > h - r.bottom
+          ? Math.max(8, r.top - b - 8)
+          : r.bottom + 8) + 'px';
+    const prev = document.activeElement;
+    el.querySelector('button')?.focus();
+    return () => prev?.focus?.({ preventScroll: true });
+  }, [m]);
+  return (
+    <div
+      className="veil clear"
+      onPointerDown={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+      onContextMenu={(e) => {
+        e.preventDefault();
+        close();
+      }}
+    >
+      <div
+        className="popup"
+        ref={ref}
+        role="menu"
+        onKeyDown={(e) => {
+          if (e.key === 'Escape' || e.key === 'Tab') close();
+          if (e.key.startsWith('Arrow')) {
+            e.preventDefault();
+            (e.key === 'ArrowDown'
+              ? e.target.nextElementSibling
+              : e.target.previousElementSibling
+            )?.focus();
+          }
+        }}
+      >
+        {m.items.map(([n, l, on, d], i) => (
+          <button
+            type="button"
+            role="menuitem"
+            className={d ? 'danger' : ''}
+            key={i}
+            onClick={(e) => {
+              close();
+              on(e);
+            }}
+          >
+            <I n={n} z={18} />
+            {L(l)}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+export function Modal({ m }) {
+  const ref = useRef(),
+    [busy, busySet] = useState(false);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    el.showModal();
+    el.querySelector('input')?.focus();
+    busySet(false);
+    return () => el.close();
+  }, [m]);
+  return (
+    <dialog
+      ref={ref}
+      onCancel={(e) => {
+        e.preventDefault();
+        if (!busy) m.back();
+      }}
+      aria-label={L(m.title)}
+    >
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          if (!m.action || busy) return;
+          busySet(true);
+          try {
+            let ans = await m.action(
+              Object.fromEntries(new FormData(e.currentTarget)),
+              e.currentTarget,
+            );
+            if (ans !== false && u.modal === m) close();
+          } catch (e) {
+            error(e);
+          } finally {
+            busySet(false);
+          }
+        }}
+      >
+        <header>
+          <h3 className="flex">{L(m.title)}</h3>
+          <B n="x" l="關閉|Close" on={m.back} disabled={busy} />
+        </header>
+        <article>
+          {m.body}
+          {u.toast && <small role="alert">{u.toast}</small>}
+        </article>
+        {m.action && (
+          <footer>
+            <button type="button" onClick={m.back} disabled={busy}>
+              {L('取消|Cancel')}
+            </button>
+            <button className={m.red ? 'red' : 'primary'} disabled={busy}>
+              {busy ? '…' : L(m.ok)}
+            </button>
+          </footer>
+        )}
+      </form>
+    </dialog>
+  );
+}
+export function go(k, anchor, via = false) {
+  const a = get(k);
+  if (!a) return toast('無法開啟|Unavailable');
+  if (via)
+    u.history.push({
+      current: u.current,
+      search: u.search,
+      mobile: u.mobile,
+      profile: u.profile,
+      anchor: u.anchor,
+      offset: document.querySelector('.flow')?.scrollTop,
+    });
+  else u.history = [];
+  if (a.group) u.last[a.group] = k;
+  set({
+    current: k,
+    anchor,
+    profile: null,
+    search: false,
+    modal: null,
+    menu: null,
+    mobile: 'body',
+    stage: 'home',
+    reply: null,
+    edit: null,
+  });
+  if (anchor) requestAnimationFrame(() => jump(anchor));
+}
+export function jump(k) {
+  const el = document.getElementById(k);
+  if (!el) return;
+  el.scrollIntoView({ block: 'center' });
+  el.classList.remove('hit');
+  void el.offsetWidth;
+  el.classList.add('hit');
+}
+export function back() {
+  if (u.modal) return u.modal.back();
+  if (u.menu) return close();
+  if (u.guard) return u.guard();
+  if (u.stage === 'settings') return set({ stage: 'home', mobile: u.prior });
+  if (u.profile) return set({ profile: null, mobile: u.profileFrom || 'body' });
+  if (u.search) return clearQuery();
+  const v = u.history.pop();
+  if (v && get(v.current)) {
+    u.scroll[v.current] = v.offset;
+    (u.bottom ??= {})[v.current] = false;
+    set(v);
+    requestAnimationFrame(() => {
+      const el = document.querySelector('.flow');
+      if (el && v.offset != null) el.scrollTop = v.offset;
+    });
+    return;
+  }
+  if (x?.group && u.mobile === 'body' && innerWidth <= 760)
+    return set({ mobile: 'nav' });
+  set({ mobile: 'list', current: get(u.beforeGroup)?.id || s.list[0]?.id });
+}
+export function clearQuery() {
+  set({
+    search: false,
+    query: '',
+    scope: '',
+    kind: '',
+    source: '',
+    day: '',
+    page: 1,
+    mobile: u.searchFrom || 'body',
+  });
+}
+export function search(local = false) {
+  set({
+    search: true,
+    query: '',
+    kind: '',
+    scope: '',
+    day: '',
+    source: local ? x.id : '',
+    page: 1,
+    searchFrom: u.mobile,
+    mobile: 'list',
+    resultsAt: 0,
+  });
+}
+export function settings(k = 'self', section) {
+  set({
+    prior: u.mobile,
+    stage: 'settings',
+    scopeKey: k,
+    section: section || 'info',
+    mobile: section ? 'body' : 'nav',
+    modal: null,
+    menu: null,
+  });
+}
+export function profile(k) {
+  if (k !== s.me && !get(k))
+    return dialog(
+      '個人資料|Profile',
+      <p>{L('此成員沒有公開資料。|This member has no visible profile.')}</p>,
+    );
+  set({
+    profileFrom: u.mobile,
+    profile: k,
+    modal: null,
+    menu: null,
+    mobile: 'body',
+  });
+}
+export const up = (a, b) => {
+  const c = [...a];
+  [c[b - 1], c[b]] = [c[b], c[b - 1]];
+  return c;
+};

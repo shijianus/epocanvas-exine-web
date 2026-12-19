@@ -1,0 +1,34 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> epocanvas-v8-full@2.2.0 verify:tasks
+> node docs/web-review/review.cjs
+
+Output /tmp/epocanvas-check-sMz1Qb/
+B01 ok
+B02 ok
+B03 ok
+B04 ok
+B05 ok
+B06 ok
+B07 ok
+B08 ok
+B09 ok
+B10 ok
+B11 ok
+B12 ok
+B13 ok
+B14 ok
+B15 ok
+B16 ok
+B17 ok
+B18 ok
+B19 ok
+B20 ok
+B21 ok
+B22 ok
+B23 ok
+B24 ok
+B25 ok
+B26 ok
+B27 ok
+errors []

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eccp:source-receipt:v1",
+  "title": "SourceReceiptV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_version",
+    "receipt_id",
+    "asset",
+    "statement",
+    "parent_receipt_hashes",
+    "signer_ref",
+    "issued_at_ms",
+    "signature_b64"
+  ],
+  "properties": {
+    "receipt_version": {
+      "const": 1
+    },
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{22}$"
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hash_algorithm",
+        "sha256_b64",
+        "bytes"
+      ],
+      "properties": {
+        "hash_algorithm": {
+          "const": "sha256"
+        },
+        "sha256_b64": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "bytes": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,10})$"
+        }
+      }
+    },
+    "statement": {
+      "enum": [
+        "imported",
+        "created",
+        "edited",
+        "transformed"
+      ]
+    },
+    "parent_receipt_hashes": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{43}$"
+      }
+    },
+    "signer_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$"
+    },
+    "issued_at_ms": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "signature_b64": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "statement": {
+            "enum": [
+              "created",
+              "imported"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parent_receipt_hashes": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "parent_receipt_hashes": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$comment": "Structural schema only. Complete signed JCS bytes <=8192; actual asset bytes <=68719476704; issued_at_ms <=18446744073709551615; canonical unpadded base64url exact decoded lengths; sorted parent hashes; strict UTF8/JCS duplicate rejection; trusted signer and signature checks remain mandatory."
+}

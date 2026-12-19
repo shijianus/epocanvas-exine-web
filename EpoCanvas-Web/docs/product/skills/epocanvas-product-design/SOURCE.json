@@ -1,0 +1,57 @@
+{
+  "type": "documented-source-export-not-an-activated-skill",
+  "skillId": "6b1dee868c08819195b2db63e31280bf",
+  "skillUrl": "https://chatgpt.com/skills?skill_id=6b1dee868c08819195b2db63e31280bf",
+  "upstreamChangeCommit": "e836acacce580834671034980b895473d8f6805d",
+  "savedReconciledCommit": "e836acacce580834671034980b895473d8f6805d",
+  "date": "2026-12-14 Asia/Taipei",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "bytes": 13208,
+      "sha256": "34daf3409c7ca6ee6c3601423d7cb6b4bc42d9e9c5d2323f7ae9f874f85e9935"
+    },
+    {
+      "path": "references/architecture-and-permissions.md",
+      "bytes": 5720,
+      "sha256": "4eca5d6e473efd05bdfb761b7518a1f351e04e1b4e06f5436c4a5d8ebab665c4"
+    },
+    {
+      "path": "references/native-platforms.md",
+      "bytes": 8788,
+      "sha256": "6896141fbb44a00accffbe89d056f2d8f165953c8f13c1841f4733b3082b93dd"
+    },
+    {
+      "path": "references/product-quality-remediation.md",
+      "bytes": 6177,
+      "sha256": "ee7d53982e400f87d3581d5b2f19d2470e63f4a29768ccd2d1e008b3ba0ceed0"
+    },
+    {
+      "path": "references/product-workflows.md",
+      "bytes": 10617,
+      "sha256": "2500766ee7adde62b03920aacb4cdfaff6375a582673fd9a8bab858e3df5548e"
+    },
+    {
+      "path": "references/requirements-coverage.md",
+      "bytes": 6631,
+      "sha256": "7cc8a2c4fff2280669be3bcd0f39888fd82bec486984d8a09a2e6b19b0dc0ff6"
+    },
+    {
+      "path": "references/research-and-skill-conflicts.md",
+      "bytes": 4178,
+      "sha256": "e3d1231f6e9107beacbd6c71545532ad0b31255f3ddf816d5abd98069a0a1c3b"
+    },
+    {
+      "path": "references/site-and-delivery.md",
+      "bytes": 11156,
+      "sha256": "a11972d2c12e489400792358658bfebad5edd00737cec6f1c96742fbb4b83c27"
+    },
+    {
+      "path": "references/tasks-and-evidence.md",
+      "bytes": 5819,
+      "sha256": "ae755c20b17f409c30d5c188b0c073fdee02fb0557d51b35ba201e1f2f6e28a3"
+    }
+  ],
+  "previousUpstreamChangeCommit": "faa2025853483c5a7ac21e1815ed84626a08edc7",
+  "update": "Full product/Site requirements retained; rejection-driven structural quality gate, independent actual operation, same-condition before/after, immediate authority retirement and exact composer disclosure added."
+}

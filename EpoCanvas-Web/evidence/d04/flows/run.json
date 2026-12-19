@@ -1,0 +1,92 @@
+{
+  "screens": [
+    [
+      "keyboard-menu",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "multi-line",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "return-to-draft",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "member",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "reading",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "read-only",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "export",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "wipe",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    [
+      "reading-preference",
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ]
+  ],
+  "errors": [],
+  "checks": [
+    "Context menu, keyboard, long multiline quote, search close, scoped member details, collapse and restore access, read-only channel",
+    "Confirmed synthetic export produced a local two-file archive. No user material.",
+    "430px touch, pinch zoom, reduced motion, risk review cancelled and preference restored"
+  ],
+  "runtime": {
+    "event": "test-runtime-ready",
+    "version": "2.2.0",
+    "commit": "e0d03b91ebf563055dd43b7df594e7f1c5023304",
+    "checkoutCommit": "e0d03b91ebf563055dd43b7df594e7f1c5023304",
+    "sourceDirty": true,
+    "sourceFingerprint": "b39a9be8f5aaa154e2bff8a2cd2300bf6d09dbe455943f593cde739076cbac7b",
+    "fingerprintScope": "authored-all-products-site-runtime-v1",
+    "provenanceMode": "checkout",
+    "recordedFingerprintMatches": false,
+    "buildId": "eccp-v8-product-2.2.0+e0d03b91ebf5.working-tree",
+    "profile": "test-only",
+    "qualification": "SYNTHETIC-BACKEND-ONLY",
+    "productionWeb": "BLOCKED_BY_R29_NC003",
+    "os": "linux/x64",
+    "url": "http://127.0.0.1:4312",
+    "memoryOnly": true
+  },
+  "browser": "158.0.8127.0"
+}

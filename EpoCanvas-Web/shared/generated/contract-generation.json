@@ -1,0 +1,13 @@
+{
+  "generator": "eccp-v8-ui/r29/1",
+  "methods": 16,
+  "frames": 9,
+  "states": 47,
+  "errors": 128,
+  "inputs": {
+    "ecipc1.schema.json": "98e9efa5ef066be6e39af30e58f633c8fa1c9da581e138914be6b44f36672910",
+    "ui_catalog.json": "339833bfb4ac07e98c376f06fd07f70789bd69e42f4291bdd9db1f9f5fff08fb",
+    "error_registry.json": "0b15ba10586c2672e8eaf9c696c7ba7fd2dc28882626b9ba1cc11b8ea59b164b",
+    "source-receipt-v1.schema.json": "6d9eeea223378090d94d98f01c9fc8895e1f01b0152bf8bc95702365c9283434"
+  }
+}

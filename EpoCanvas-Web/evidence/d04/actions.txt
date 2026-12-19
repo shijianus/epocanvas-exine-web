@@ -1,0 +1,15 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> epocanvas-v8-full@2.2.0 verify:d04
+> node scripts/review-d04.mjs
+
+keyboard-menu
+multi-line
+return-to-draft
+member
+reading
+read-only
+export
+wipe
+reading-preference
+D04 product checks OK

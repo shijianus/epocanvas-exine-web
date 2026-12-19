@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="ec-logo-mark-title ec-logo-mark-desc" focusable="false">
+<title id="ec-logo-mark-title">ECCP 標誌 / ECCP mark</title>
+<desc id="ec-logo-mark-desc">開放的雙向括弧與對話間隙，表達協作與交流；不表示身份認證、加密驗證或服務信譽。</desc>
+<path d="M28 10H20C12.268 10 6 16.268 6 24V40C6 47.732 12.268 54 20 54H28V46H20C16.686 46 14 43.314 14 40V24C14 20.686 16.686 18 20 18H28Z" fill="currentColor"/>
+<path d="M36 10H44C51.732 10 58 16.268 58 24V40C58 47.732 51.732 54 44 54H36V46H44C47.314 46 50 43.314 50 40V24C50 20.686 47.314 18 44 18H36Z" fill="currentColor"/>
+<path d="M24 24H40V30H24ZM24 34H36V40H24Z" fill="currentColor"/>
+</svg>

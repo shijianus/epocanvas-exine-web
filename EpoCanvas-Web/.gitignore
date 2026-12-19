@@ -1,0 +1,8 @@
+node_modules
+dist
+build
+*.tsbuildinfo
+
+handoff/browser/shots
+handoff/browser/err*.png
+evidence/vitest-results.json
