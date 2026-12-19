@@ -248,7 +248,8 @@ export function set(obj) {
   Object.assign(u, obj);
   render();
 }
-export const close = () => set({ modal: null, menu: null, viewing: null });
+export const close = () =>
+  set({ modal: null, menu: null, viewing: null, viewSource: null });
 export function toast(msg) {
   clearTimeout(u.timer);
   set({ toast: L(msg) });
@@ -532,6 +533,8 @@ export function go(k, anchor, via = false) {
       restoreScope: u.restoreScope,
       mobile: u.mobile,
       profile: u.profile,
+      folioFilters: u.folioFilters,
+      profileOffsets: u.profileOffsets,
       profileStack: u.profileStack,
       profileFrom: u.profileFrom,
       anchor: u.anchor,
@@ -647,8 +650,10 @@ export function profile(k) {
       '個人資料|Profile',
       <p>{L('此成員沒有公開資料。|This member has no visible profile.')}</p>,
     );
-  if (!u.profile) u.profileOffsets = {};
-  else if (u.profile !== k && u.profileOffsets) delete u.profileOffsets[k];
+  if (!u.profile) {
+    u.profileOffsets = {};
+    u.folioFilters = {};
+  } else if (u.profile !== k && u.profileOffsets) delete u.profileOffsets[k];
   set({
     profileFrom: u.profile ? u.profileFrom : u.mobile,
     profileStack:

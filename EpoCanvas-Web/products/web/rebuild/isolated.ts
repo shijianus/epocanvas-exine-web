@@ -335,6 +335,35 @@ export function isolated(me: string, scenario: string): ExineClient {
             !snapshot().list.some((x) => x.id === k.slice(6) && x.canWrite)
           )
             fail('denied');
+        for (const [k, v] of Object.entries(a.data.diff)) {
+          if (!k.startsWith('cover:')) continue;
+          const target = k.slice(6);
+          if (
+            target !== r ||
+            (target !== me &&
+              !snapshot().list.some((x) => x.id === target && x.canIcon))
+          )
+            fail('denied');
+          if (v !== null) {
+            if (typeof v === 'string') {
+              if (
+                v.length > 900000 ||
+                !/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(v)
+              )
+                fail('invalid');
+            } else {
+              const art = v as Record<string, number>;
+              if (
+                ![art?.shape, art?.tone, art?.seed].every(
+                  (n) => Number.isSafeInteger(n) && n >= 0,
+                ) ||
+                art.shape > 5 ||
+                art.tone > 4
+              )
+                fail('invalid');
+            }
+          }
+        }
         Object.assign(p, a.data.diff);
         save();
         return r;

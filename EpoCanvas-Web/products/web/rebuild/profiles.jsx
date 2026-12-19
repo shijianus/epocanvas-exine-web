@@ -1,6 +1,12 @@
 import React, { useState, useLayoutEffect, useRef } from 'react';
 import {
   u,
+  set,
+  submit,
+  error,
+  dialog,
+  toast,
+  close,
   p,
   s,
   get,
@@ -21,6 +27,7 @@ import {
 import { canSee } from './port';
 import { media, disclosure } from './messages';
 import { call } from './calls';
+import { Cover } from './covers';
 import './profiles.css';
 
 const labels = {
@@ -88,6 +95,7 @@ function Identity({ a, self, guest, edit }) {
   const open = () => (u.current === a.id ? back() : go(a.id, undefined, true));
   return (
     <div className="folioIdentity" data-kind={a.kind}>
+      <Cover a={a} guest={guest} />
       <Avatar
         a={
           channel && !a.icon
@@ -181,6 +189,7 @@ function Spaces({ a, self }) {
       v.members.includes(s.me) &&
       v.members.includes(a.id),
   );
+  if (!spaces.length && !self) return null;
   return (
     <section>
       <Heading
@@ -211,17 +220,49 @@ function Spaces({ a, self }) {
     </section>
   );
 }
+function useFilter(a, key, initial = '') {
+  const [value, set] = useState(u.folioFilters?.[a.id]?.[key] ?? initial);
+  return [
+    value,
+    (v) => {
+      ((u.folioFilters ??= {})[a.id] ??= {})[key] = v;
+      set(v);
+    },
+  ];
+}
+function lookup(str, q) {
+  return str.toLocaleLowerCase().includes(q.trim().toLocaleLowerCase());
+}
+function Find({ label, value, on }) {
+  return (
+    <div className="folioFind">
+      <I n="search" z={16} />
+      <input
+        type="text"
+        placeholder={L(label)}
+        aria-label={L(label)}
+        value={value}
+        onChange={(e) => on(e.target.value)}
+      />
+      {value && <B n="x" z={16} l="清除|Clear" on={() => on('')} />}
+    </div>
+  );
+}
 function Members({ a }) {
-  const people = a.members.map(person).filter((v) => v?.kind === 'chat');
+  const [q, filter] = useFilter(a, 'members');
+  const people = a.members
+    .map(person)
+    .filter((v) => v?.kind === 'chat' && lookup(v.name, q));
   return (
     <section>
-      <Heading l="成員|Members" n={a.members.length}>
+      <Heading l="成員|Members" n={q ? people.length : a.members.length}>
         <button className="action" onClick={() => settings(a.id, 'members')}>
           {L('查看全部|View all')}
           <I n="chevron-right" z={15} />
         </button>
       </Heading>
-      {people.slice(0, 7).map((v) => (
+      <Find label="尋找成員|Find a member" value={q} on={filter} />
+      {people.map((v) => (
         <button key={v.id} className="folioItem" onClick={() => profile(v.id)}>
           <Avatar a={v} size={36} />
           <span className="cut">
@@ -233,19 +274,282 @@ function Members({ a }) {
           <I n="chevron-right" z={15} />
         </button>
       ))}
+      {!people.length && (
+        <p role="status">{L('找不到符合的個人資料。|No matching profiles.')}</p>
+      )}
     </section>
   );
 }
-const isImage = (m) => ['photo', 'gif'].includes(m.type) && m.url;
+function links(m) {
+  const source = ['text', 'link'].includes(m.type) ? m.text : m.caption;
+  const found = new Set();
+  for (const part of source?.match(
+    /https?:\/\/[^\s<>"「」【】，。！？、]+/gi,
+  ) || []) {
+    try {
+      const url = new URL(part.replace(/[.,;!?）]+$/, ''));
+      if (
+        !url.username &&
+        !url.password &&
+        ['http:', 'https:'].includes(url.protocol)
+      )
+        found.add(url.href);
+    } catch {
+      /* incomplete link */
+    }
+  }
+  return Array.from(found);
+}
+function openLink(a, m, href) {
+  u.viewing = m.id;
+  u.viewSource = { id: a.id, href, body: m.text, caption: m.caption };
+  dialog(
+    '連結詳細資料|Link details',
+    <>
+      <h4>{new URL(href).hostname}</h4>
+      <p style={{ overflowWrap: 'anywhere' }}>{href}</p>
+      <small>
+        {person(m.sender)?.name} · {time(m.time)}
+      </small>
+      <p>
+        {L(
+          '外部網站會在新分頁開啟，請先確認網址。|Check the address before opening this site in a new tab.',
+        )}
+      </p>
+      <a
+        className="action"
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        referrerPolicy="no-referrer"
+      >
+        {L('開啟連結|Open link')}
+      </a>
+      <Row
+        n="copy"
+        l="複製網址|Copy address"
+        on={async () => {
+          try {
+            await navigator.clipboard.writeText(href);
+            toast('已複製|Copied');
+          } catch {
+            toast('請手動複製網址|Select and copy the address');
+          }
+        }}
+      />
+      <Row
+        n="message-square"
+        l="返回原訊息|Go to message"
+        on={() => {
+          close();
+          go(a.id, m.id, true);
+        }}
+      />
+    </>,
+  );
+}
+const categories = ['所有|All', '媒體|Media', '檔案|Files', '連結|Links'];
+function Library({ a, items, tab, choose }) {
+  const [q, filter] = useFilter(a, 'query');
+  const entries = items.flatMap((m) => [
+    ...(m.url &&
+    ['photo', 'gif', 'movie', 'audio', 'music', 'file'].includes(m.type)
+      ? [{ m, kind: m.type === 'file' ? 2 : 1 }]
+      : []),
+    ...links(m).map((href) => ({ m, kind: 3, href })),
+  ]);
+  const list = entries.filter(
+    ({ kind, m, href }) =>
+      (!tab || kind === tab) &&
+      lookup(
+        [href || m.text, href ? '' : m.caption, person(m.sender)?.name].join(
+          ' ',
+        ),
+        q,
+      ),
+  );
+  const [limit, extend] = useFilter(a, 'limit', 12);
+  const shown = list.slice(0, limit);
+  const chooseTab = (i) => {
+    choose(i);
+    filter('');
+    extend(12);
+  };
+  const photos = shown.filter(
+    ({ m, kind }) => kind === 1 && ['photo', 'gif'].includes(m.type),
+  );
+  return (
+    <section>
+      <Heading l="共享內容|Shared content" n={entries.length} />
+      <div
+        className="folioTabs"
+        role="group"
+        aria-label={L('內容分類|Categories')}
+      >
+        {categories.map((l, i) => (
+          <button key={i} aria-pressed={i === tab} onClick={() => chooseTab(i)}>
+            {L(l)}
+            {i > 0 && (
+              <small>{entries.filter((e) => e.kind === i).length}</small>
+            )}
+          </button>
+        ))}
+      </div>
+      {entries.length > 0 && (tab !== 0 || entries.length > 4) && (
+        <Find
+          label="標題、網址或分享者|Title, URL or sender"
+          value={q}
+          on={filter}
+        />
+      )}
+      {photos.length > 0 && (
+        <div className={'folioPhotos' + (!tab ? ' summary' : '')}>
+          {photos.map(({ m }) => (
+            <button
+              key={m.id}
+              className="folioPhoto"
+              onClick={() => media(m, a.id)}
+            >
+              <img loading="lazy" alt="" src={m.url} />
+              <span className="cut">{m.text}</span>
+              <small>{time(m.time)}</small>
+            </button>
+          ))}
+        </div>
+      )}
+      {shown
+        .filter((entry) => !photos.includes(entry))
+        .map(({ kind, m, href }) => (
+          <button
+            key={m.id + (href || '')}
+            className="folioItem"
+            onClick={() => (href ? openLink(a, m, href) : media(m, a.id))}
+          >
+            <span className="folioFile">
+              <I
+                n={
+                  href
+                    ? 'link'
+                    : kind === 2
+                      ? 'file-archive'
+                      : m.type === 'movie'
+                        ? 'video'
+                        : 'list-music'
+                }
+              />
+            </span>
+            <span className="cut">
+              <span>{href ? new URL(href).hostname : m.text}</span>
+              <small className="cut">
+                {[
+                  person(m.sender)?.name,
+                  href || (m.bytes ? Math.ceil(m.bytes / 1024) + ' KB' : null),
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </small>
+            </span>
+            <small>{time(m.time)}</small>
+            <I n="chevron-right" z={15} />
+          </button>
+        ))}
+      {list.length > limit && (
+        <button className="action" onClick={() => extend(limit + 12)}>
+          {L('繼續瀏覽|Browse more')} · {list.length - limit}
+        </button>
+      )}
+      {!shown.length && (
+        <div className="folioEmpty">
+          <I n={['images', 'image', 'file', 'link'][tab]} z={22} />
+          <span>
+            {L(
+              q
+                ? '沒有相符項目|No matches'
+                : [
+                    '尚未分享媒體、檔案或連結|No media, files or links shared',
+                    '還沒有共享的相片、影音|No shared images, video or audio',
+                    '尚未分享檔案|No files shared',
+                    '尚未分享連結|No shared links',
+                  ][tab],
+            )}
+          </span>
+          <button
+            className="action"
+            onClick={() =>
+              q
+                ? filter('')
+                : a.id === u.current
+                  ? back()
+                  : go(a.id, undefined, true)
+            }
+          >
+            {L(
+              q
+                ? '清除|Clear'
+                : a.canWrite
+                  ? '前往對話|Start chatting'
+                  : '查看訊息|View messages',
+            )}
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+function ConversationTools({ a }) {
+  return (
+    <section>
+      <Heading l="整理對話|Organize chat" />
+      {[
+        ['pins', 'pin', '置頂對話|Pin chat', '取消置頂|Unpin'],
+        [
+          'archived',
+          'archive',
+          '封存對話|Archive chat',
+          '移回對話清單|Move to chats',
+        ],
+      ].map(([key, n, add, remove]) => {
+        const ids = p[key] || [],
+          has = ids.includes(a.id);
+        return (
+          <Row
+            key={key}
+            n={n}
+            l={has ? remove : add}
+            on={async () => {
+              const next = has
+                ? ids.filter((id) => id !== a.id)
+                : [...ids, a.id];
+              try {
+                await submit('prefer', { diff: { [key]: next } });
+                if (
+                  key === 'archived' &&
+                  has &&
+                  u.archived &&
+                  !next.some((id) => get(id))
+                )
+                  set({ archived: false, listAt: 0 });
+              } catch (e) {
+                error(e);
+              }
+            }}
+          />
+        );
+      })}
+      <Row
+        n="eye"
+        l="誰可以看見我的資料|My profile visibility"
+        on={() => settings('self', 'privacy')}
+      />
+    </section>
+  );
+}
 function Shared({ a }) {
-  const [expanded, more] = useState(false);
+  const [tab, choose] = useFilter(a, 'tab', 0);
   const items = a.messages
     .filter((m) => canSee(m, s.me) && (m.text || m.url))
     .slice()
     .reverse();
-  const shared = items.filter((m) => m.url || m.type === 'link'),
-    photos = shared.filter(isImage),
-    docs = shared.filter((m) => !isImage(m));
   const texts = items.filter((m) => m.type === 'text'),
     pins = texts.filter((m) => m.pin);
   const jump = (m) => go(a.id, m.id, true);
@@ -274,65 +578,8 @@ function Shared({ a }) {
     );
   return (
     <>
-      {shared.length > 0 && (
-        <section>
-          <Heading l="共享內容|Shared content" n={shared.length}>
-            {shared.length > 0 && (photos.length > 3 || docs.length > 3) && (
-              <button className="action" onClick={() => more(!expanded)}>
-                {L(expanded ? '收合|Show less' : '查看全部|Show all')}
-              </button>
-            )}
-          </Heading>
-          {!!photos.length && (
-            <div className="folioPhotos">
-              {(expanded ? photos : photos.slice(0, 3)).map((m) => (
-                <button
-                  key={m.id}
-                  className="folioPhoto"
-                  onClick={() => media(m, a.id)}
-                >
-                  <img loading="lazy" alt="" src={m.url} />
-                  <span className="cut">{m.text}</span>
-                  <small>{time(m.time)}</small>
-                </button>
-              ))}
-            </div>
-          )}
-          {(expanded ? docs : docs.slice(0, 3)).map((m) => (
-            <button
-              className="folioItem"
-              key={m.id}
-              onClick={() => (m.url ? media(m, a.id) : jump(m))}
-            >
-              <span className="folioFile">
-                <I
-                  n={
-                    m.type === 'link'
-                      ? 'link'
-                      : m.type === 'file'
-                        ? 'file-archive'
-                        : 'file'
-                  }
-                />
-              </span>
-              <span className="cut">
-                {m.text}
-                <small>
-                  {[
-                    person(m.sender)?.name,
-                    m.bytes ? Math.ceil(m.bytes / 1024) + ' KB' : null,
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </small>
-              </span>
-              <small>{time(m.time)}</small>
-              <I n="chevron-right" z={15} />
-            </button>
-          ))}
-        </section>
-      )}
-      {texts.length > 0 && (
+      <Library a={a} items={items} tab={tab} choose={choose} />
+      {!tab && texts.length > 0 && (
         <section>
           <Heading
             l={pins.length ? '置頂訊息|Pinned' : '近期對話|Recent conversation'}
@@ -357,20 +604,8 @@ function Shared({ a }) {
           ))}
         </section>
       )}
-      {!shared.length && !texts.length && (
-        <section>
-          <Heading l="共享內容|Shared content" />
-          <p>
-            {L(
-              '尚無可顯示的對話或檔案。|No conversations or files to display.',
-            )}
-          </p>
-          <Row
-            n="bell"
-            l="管理通知|Notifications"
-            on={() => settings(a.id, 'notice')}
-          />
-        </section>
+      {a.kind === 'chat' && !items.some((m) => m.url || links(m).length) && (
+        <ConversationTools a={a} />
       )}
     </>
   );
@@ -412,6 +647,13 @@ export function ProfilePage({ edit, relation }) {
       </main>
     );
   const chat = a.kind === 'chat';
+  const relationship = p['block:' + a.id]
+    ? '已封鎖|Blocked'
+    : {
+        yes: '聯絡人|Contact',
+        stranger: '尚未加入聯絡人|Not in contacts',
+        pending: '已送出申請|Request pending',
+      }[p['friend:' + a.id] ?? (a.id === 'yuna' ? 'stranger' : 'yes')];
   return (
     <main className="body folioProfile">
       <header>
@@ -507,7 +749,7 @@ export function ProfilePage({ edit, relation }) {
                       <Spaces a={a} self={self} />
                       {!self && (
                         <section>
-                          <Heading l="聯絡人|Contact" />
+                          <Heading l={relationship} />
                           {relation(a)}
                         </section>
                       )}

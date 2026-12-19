@@ -254,14 +254,25 @@ function App({ c }) {
       );
       if (
         u.viewing &&
-        !s.list.some((a) =>
-          a.messages.some(
-            (m) => m.id === u.viewing && !m.deleted?.[s.me] && m.url,
-          ),
+        !s.list.some(
+          (a) =>
+            (!u.viewSource ||
+              (a.id === u.viewSource.id && !a.semi && !a.policy.protect)) &&
+            a.messages.some(
+              (m) =>
+                m.id === u.viewing &&
+                !m.recalled &&
+                !m.deleted?.[s.me] &&
+                (u.viewSource?.href
+                  ? m.text === u.viewSource.body &&
+                    m.caption === u.viewSource.caption
+                  : m.url && (!u.viewSource || m.url === u.viewSource.url)),
+            ),
         )
       ) {
         u.modal = null;
         u.viewing = null;
+        u.viewSource = null;
       }
       if (
         u.call &&
@@ -304,6 +315,9 @@ function App({ c }) {
           edited: '',
           anchor: null,
           viewing: null,
+          viewSource: null,
+          folioFilters: {},
+          profileOffsets: {},
           query: '',
           source: '',
           edit: null,

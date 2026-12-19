@@ -65,6 +65,7 @@ function bottom() {
 }
 export function media(m, origin) {
   u.viewing = m.id;
+  u.viewSource = typeof origin === 'string' ? { id: origin, url: m.url } : null;
   const show =
     m.type === 'photo' || m.type === 'gif' ? (
       <img src={m.url} style={{ width: '100%', borderRadius: 9 }} />
