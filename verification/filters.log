@@ -1,10 +1,3 @@
-set ['全部', '私聊', 'Room', 'Group', 'Space', 'Channel']
-filter 全部 6
-filter 私聊 3
-filter Room 2
-filter Group 0
-filter Space 0
-filter Channel 1
 set ['所有內容', '文字', '圖片', '影片', '檔案', '連結', '音樂', '語音', '動圖', '位置', '投票', '接龍']
 filter 所有內容 6
 filter 文字 3
@@ -37,7 +30,8 @@ result 專案 Space
 Harbor Collective / 專案 / design
 PAGE result-專案
 OK results
-call 把河濱那組整理好。
+call 2
+有！剛把河濱那組整理好。
 10:36
 最喜歡夕陽剛好落在橋上的這張。
 10:38
@@ -50,7 +44,6 @@ call 把河濱那組整理好。
 10:43
 收到了，謝謝妳！
 10:43
-私人對話
 DEMO / TEST ONLY · 合成資料
 來電
 Maya Chen

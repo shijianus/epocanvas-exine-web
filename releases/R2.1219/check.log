@@ -1,0 +1,75 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> epocanvas-v8-full@2.2.0 check
+> npm run typecheck && npm run check:security && npm test
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> epocanvas-v8-full@2.2.0 typecheck
+> tsc -b
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> epocanvas-v8-full@2.2.0 check:security
+> node scripts/security-check.mjs
+
+Security/config/source check: 106 PASS, 0 FAIL. Windows native status: NOT_EXECUTED.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> epocanvas-v8-full@2.2.0 test
+> vitest run --maxWorkers=3 --testTimeout=20000
+
+
+ RUN  v5.1.2 WORKSPACE/ux/clean
+
+ ✓ tests/owner-flows.test.ts (37 tests) 20ms
+ ✓ tests/protocol.test.ts (37 tests) 339ms
+ ✓ tests/workbench.test.ts (23 tests) 335ms
+ ✓ tests/chat-ui.test.ts (37 tests) 107ms
+ ✓ tests/organization-ui.test.ts (15 tests) 1910ms
+ ✓ tests/consent-intent.test.ts (31 tests) 1823ms
+ ✓ tests/navigation-v2.test.ts (10 tests) 132ms
+ ✓ tests/organization-authority.test.ts (28 tests) 3456ms
+   ✓ isolated application service and external Site controls (4)
+     ✓ executes community selection/send through actual HTTP business paths and retains independent session isolation 411ms
+ ✓ tests/product-runtime.test.ts (10 tests) 1066ms
+ ✓ tests/product-runtime-races.test.ts (9 tests) 2238ms
+   ✓ Asynchronous TEST service authority and conversation fences (9)
+     ✓ wipes cached disclosure and refuses replay after the service retires its token 834ms
+     ✓ does not publish an in-flight poll after disposal, even if the fetch implementation returns it late 808ms
+ ✓ tests/product-r30.test.ts (11 tests) 579ms
+ ✓ tests/location-memory.test.ts (7 tests) 694ms
+ ✓ tests/primitives-v2.test.ts (20 tests) 25ms
+ ✓ tests/local-time.test.ts (15 tests) 172ms
+ ✓ tests/source-identity.test.ts (8 tests) 3588ms
+   ✓ source identity anchors only exact committed authored bytes (8)
+     ✓ checks authored ancestor differences even when a forged record copies the current fingerprint 325ms
+     ✓ rejects invalid, stale, malformed or option-like revision records 1293ms
+     ✓ does not accept ignored untracked source or assume-unchanged modified bytes as clean 618ms
+     ✓ labels no-Git export provenance separately and hashes changed or stale exported bytes 366ms
+ ✓ tests/folio.test.ts (6 tests) 498ms
+ ✓ tests/preview-product.test.ts (4 tests) 64ms
+ ✓ tests/owner-ui.test.ts (23 tests) 56ms
+ ✓ tests/theme-preference.test.ts (4 tests) 4ms
+ ✓ tests/site-product-boundary.test.ts (6 tests) 566ms
+ ✓ tests/catalog.test.ts (95 tests) 10246ms
+   ✓ local rules / no external policy inheritance (93)
+     ✓ DC P09 S10 organisation manager cannot search design or modify it 335ms
+     ✓ DC P10 C06 C07 no preview after independent view revocation 332ms
+     ✓ TG 1 2 3 P11 media exceptions and sending gate 1661ms
+     ✓ P14 H01 H07 H09 moderation, authority floor, expired mute 995ms
+     ✓ DC S04 TG 8 10 S02 invitation review, pause and ban 2988ms
+     ✓ TG 9 slow mode and content filter 1664ms
+     ✓ rebase with member and threshold checks 674ms
+     ✓ unknown response replay is stable 884ms
+     ✓ fail closed on identity change, disclosure rotation, revocation and lock 674ms
+
+ Test Files  21 passed (21)
+      Tests  436 passed (436)
+   Start at  16:56:01
+   Duration  14.13s (tests 90%, transform 5%, import 4%)
+
+    Isolate  21 workers spawned · ~152ms startup each (spawn + environment, per file)
+             at least ~913ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to WORKSPACE/ux/clean/evidence/vitest-results.json
