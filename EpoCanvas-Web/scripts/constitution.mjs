@@ -1,16 +1,42 @@
-import {readFileSync as read} from 'node:fs'
-import assert from 'node:assert/strict'
-console.log(read('CONSTITUTION.md','utf8'))
-const src=p=>read('products/web/rebuild/'+p,'utf8')
-const nav=src('navigation.jsx'), chat=src('messages.jsx'), controls=src('controls.jsx')
-assert.equal(nav.match(/<Scope\s*\/>/g)?.length,2)
-assert(!nav.includes('className="arch"'))
-for(const marker of ['dayRail','thread archiveItem','choices fine'])assert(nav.includes(marker))
-for(const marker of ['PendingFiles','toggleMessage','Selection','Reactions','isComposing','u.drop'])assert(chat.includes(marker))
-assert(!chat.includes('className="context"'))
-for(const marker of ['OverlayScrollbars','contextual','@emoji-mart/data'])assert(controls.includes(marker))
-assert(src('refine.css').includes('prefers-reduced-motion'))
-assert(src('main.jsx').includes('TEST ONLY'))
-assert(src('settings.jsx').includes('管理標籤'))
-assert(src('governance.jsx').match(/完整權限模式/g)?.length===1)
-console.log('Static guard passed. Browser and publication checks are separate.')
+import { readFileSync as read } from 'node:fs';
+import assert from 'node:assert/strict';
+console.log(read('CONSTITUTION.md', 'utf8'));
+const src = (p) => read('products/web/rebuild/' + p, 'utf8');
+const nav = src('navigation.jsx'),
+  chat = src('messages.jsx'),
+  controls = src('controls.jsx');
+assert.equal(nav.match(/<Scope\s*\/>/g)?.length, 2);
+assert(!nav.includes('className="arch"'));
+for (const marker of ['dayRail', 'thread archiveItem', 'choices fine'])
+  assert(nav.includes(marker));
+for (const marker of [
+  'PendingFiles',
+  'toggleMessage',
+  'Selection',
+  'Reactions',
+  'isComposing',
+  'u.drop',
+])
+  assert(chat.includes(marker));
+assert(!chat.includes('className="context"'));
+for (const marker of ['OverlayScrollbars', 'contextual', '@emoji-mart/data'])
+  assert(controls.includes(marker));
+assert(src('refine.css').includes('prefers-reduced-motion'));
+assert(src('main.jsx').includes('TEST ONLY'));
+assert(src('settings.jsx').includes('管理標籤'));
+assert(src('governance.jsx').match(/完整權限模式/g)?.length === 1);
+assert(!nav.includes('className="line calendars"'));
+assert(!nav.includes('if (!u.search) search()'));
+assert(
+  !nav.slice(nav.indexOf('export function Sidebar')).includes('n="arrow-left"'),
+);
+assert(!chat.includes('upload(e.target.files'));
+assert(
+  chat.includes('stageFiles(e.target.files') &&
+    chat.includes('stageFiles(e.clipboardData.files'),
+);
+assert(!src('refine.css').includes('[data-scroller]:hover .os-epo'));
+assert(src('ui.jsx').includes('m.reserved') && controls.includes('reserved'));
+console.log(
+  'Static guard passed. Browser and publication checks are separate.',
+);

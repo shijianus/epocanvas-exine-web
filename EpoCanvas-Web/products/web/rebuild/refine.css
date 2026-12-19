@@ -19,8 +19,8 @@
   --os-handle-bg-active: var(--accent);
   --os-track-bg-hover: color-mix(in srgb, var(--line) 45%, transparent);
   --os-handle-perpendicular-size: 31%;
-  --os-handle-perpendicular-size-hover: 95%;
-  --os-handle-perpendicular-size-active: 100%;
+  --os-handle-perpendicular-size-hover: 31%;
+  --os-handle-perpendicular-size-active: 31%;
   --os-handle-interactive-area-offset: 2px;
   pointer-events: auto;
 }
@@ -28,12 +28,9 @@
   opacity: 1;
   visibility: visible;
 }
-[data-scroller]:hover .os-epo.os-scrollbar-vertical {
-  --os-handle-perpendicular-size: 95%;
-}
 .os-epo .os-scrollbar-handle {
   transition:
-    width 0.12s,
+    width 0.1s,
     background 0.1s;
 }
 .find {
@@ -84,23 +81,6 @@
 .trackArea .results {
   padding-top: 0;
 }
-.trackArea:has(.dayRail) .results {
-  padding-right: 60px;
-}
-.calendars {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: var(--sidebar);
-  font-size: 0.86em;
-  color: var(--sub);
-  padding: 4px 6px;
-  gap: 5px;
-}
-.calendars input {
-  padding: 4px;
-  color: inherit;
-}
 .results h4 {
   font-size: 0.8em;
   margin: 10px;
@@ -110,25 +90,6 @@
 .results .row {
   line-height: 1.38;
   padding: 8px;
-}
-.dayRail {
-  position: absolute;
-  top: 52px;
-  right: 13px;
-  display: grid;
-  max-height: calc(100% - 60px);
-  overflow: auto;
-  scrollbar-width: none;
-}
-.dayRail button {
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  padding: 7px 3px;
-  color: var(--sub);
-}
-.dayRail button:hover {
-  color: var(--accent);
-  background: var(--sel);
 }
 .normal,
 .railHost .rail {
@@ -483,9 +444,6 @@ dialog article {
 [data-scroller] > .results {
   padding: 0 12px 12px !important;
 }
-.trackArea:has(.dayRail) > .results {
-  padding-right: 60px !important;
-}
 [data-scroller] > .os-scrollbar-vertical {
   opacity: 0 !important;
   transition: opacity 0.14s;
@@ -498,7 +456,7 @@ dialog article {
 .os-epo .os-scrollbar-handle {
   width: 3px !important;
 }
-[data-scroller]:hover .os-epo .os-scrollbar-handle {
+.os-epo .os-scrollbar-handle:is(:hover, [data-dragging]) {
   width: 8px !important;
 }
 .os-epo.os-scrollbar-unusable {
@@ -585,7 +543,7 @@ dialog article {
     .popup
   ):hover {
   --thumb: var(--sub);
-  --edge: 2px;
+  --edge: 4px;
 }
 .app
   :is(
@@ -612,4 +570,569 @@ dialog article {
     scrollbar-color: var(--thumb) transparent;
     scrollbar-width: thin;
   }
+}
+/* Web R2.1219b • target the actual thumb, not the scrolling surface */
+.app
+  :is(
+    .scroll:not([data-overlayscrollbars-viewport]),
+    dialog article,
+    .popup
+  )::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+  background-color: var(--sub);
+}
+[data-scroller]:has([data-dragging]) > .os-scrollbar-vertical {
+  opacity: 1 !important;
+}
+.os-epo .os-scrollbar-handle {
+  margin-inline: auto;
+}
+.find > div:focus-within,
+.palette input:focus {
+  box-shadow: inset 0 0 0 1px var(--accent);
+  outline: none;
+}
+.find input:focus {
+  outline: none;
+}
+.find > div > .scope:first-child {
+  gap: 4px;
+  padding-inline: 11px 8px;
+}
+.find > div > .scope:first-child::after {
+  content: '';
+  height: 16px;
+  width: 1px;
+  background: var(--line);
+  margin-left: 4px;
+}
+.choices.fine,
+.tags {
+  padding-block: 3px 6px;
+  gap: 2px;
+}
+.choices.fine button,
+.tags button {
+  border-radius: 5px;
+  padding: 5px 9px;
+}
+.choices.fine button.selected,
+.tags button.tab {
+  box-shadow: none;
+  background: var(--hover);
+  color: var(--accent);
+}
+.trackArea:has(.dayRail) > .results {
+  padding-right: 37px !important;
+}
+.results .row {
+  gap: 10px;
+  padding: 9px 7px;
+  border-radius: 7px;
+  font-size: 0.94em;
+}
+.results .row .flex,
+.results .matchTop {
+  min-width: 0;
+}
+.matchTop {
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5px;
+}
+.matchTop b {
+  font-weight: 600;
+}
+.matchTop small {
+  flex: none;
+}
+.resultLine,
+.matchTop .cut {
+  display: block;
+}
+.resultLine {
+  color: var(--sub);
+  font-size: 0.94em;
+  margin-top: 2px;
+}
+.results mark {
+  background: var(--sel);
+  color: var(--accent);
+  font-weight: 750;
+  padding-inline: 1px;
+}
+.results h4 {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--sidebar);
+  margin: 0;
+  padding: 10px 6px 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84em;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.results h4::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.dayRail {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  top: 6px;
+  right: 12px;
+  bottom: 10px;
+  width: 24px;
+  z-index: 4;
+  justify-content: center;
+  touch-action: pan-y;
+}
+.dayRail button {
+  position: relative;
+  flex: 0 1 44px;
+  min-height: 0;
+  justify-content: flex-end;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sub);
+  padding: 0 3px;
+}
+.dayRail button::after {
+  content: '';
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.45;
+  transition:
+    width 100ms,
+    opacity 100ms;
+}
+.dayRail button[aria-current='date']::after,
+.dayRail button:is(:hover, :focus-visible)::after {
+  width: 20px;
+  background: var(--accent);
+  opacity: 1;
+}
+.dayRail button span {
+  position: absolute;
+  right: 100%;
+  white-space: nowrap;
+  font-size: 13px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 4px 8px;
+  opacity: 0;
+  border-radius: 5px;
+  pointer-events: none;
+  transition: opacity 100ms;
+}
+.dayRail button:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+.noMatch {
+  padding: 12px;
+  color: var(--sub);
+}
+/* Every menu uses the same action rhythm and grouping. */
+.popup,
+dialog {
+  border: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+  background: var(--paper);
+  box-shadow:
+    0 6px 26px #091b3421,
+    0 1px 4px #091b3410;
+  border-radius: 11px;
+}
+.popup {
+  padding: 5px;
+  min-width: min(164px, 94vw);
+  animation: menuIn 0.16s ease-out;
+  max-width: calc(100vw - 16px);
+  font-size: 0.93em;
+}
+.popup button[role='menuitem'] {
+  min-height: 35px;
+  padding: 6px 10px;
+  gap: 12px;
+  border-radius: 5px;
+  text-align: left;
+  line-height: 1.35;
+}
+.popup button[role='menuitem']:hover {
+  background: var(--hover);
+  color: var(--accent);
+}
+.popup button[role='menuitem'].danger:hover {
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--danger);
+}
+.popup [role='menuitem']:not(.danger) + .danger {
+  margin-top: 6px;
+  position: relative;
+}
+.popup [role='menuitem']:not(.danger) + .danger::before {
+  position: absolute;
+  content: '';
+  top: -4px;
+  left: 9px;
+  right: 9px;
+  height: 1px;
+  background: var(--line);
+}
+.popup[data-pointer='true'] button:focus-visible,
+.popup[data-pointer='true'] input:focus-visible {
+  outline: none;
+}
+.popup:has(.reactions) {
+  width: min(240px, calc(100vw - 16px));
+}
+.popup .reactions {
+  gap: 2px;
+  padding: 2px 2px 5px;
+}
+.popup .reactions button {
+  font-size: 21px;
+  height: 35px;
+}
+.popup.palettePanel {
+  width: min(320px, calc(100vw - 16px));
+  padding: 8px;
+}
+.emTabs {
+  padding: 0 0 6px;
+  gap: 0;
+}
+.emTabs button {
+  flex: 1;
+  min-width: 29px;
+}
+.palette input {
+  background: var(--field);
+  border: 0;
+  border-radius: 6px;
+  font-size: 0.96em;
+}
+.emGrid {
+  height: min(224px, 35dvh);
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.emGrid button {
+  height: 36px;
+  border-radius: 6px;
+}
+.glyph {
+  display: inline-block;
+  line-height: 1.1;
+  transform-origin: center 70%;
+}
+.reactions button:hover,
+.palette button:hover {
+  animation: none;
+}
+[data-reduce='false'] button:is(:hover, :focus-visible, :active) > .glyph {
+  animation: var(--play, hop) 0.22s ease-out 2;
+}
+.glyph.wave {
+  --play: salute;
+  transform-origin: 70% 95%;
+}
+.glyph.pulse {
+  --play: pulseBeat;
+}
+.glyph.giggle {
+  --play: chuckle;
+}
+@keyframes hop {
+  30% {
+    transform: translateY(-3px) rotate(-9deg);
+  }
+  70% {
+    transform: scale(1.1, 0.94);
+  }
+}
+@keyframes salute {
+  25% {
+    transform: rotate(-20deg);
+  }
+  70% {
+    transform: rotate(18deg);
+  }
+}
+@keyframes pulseBeat {
+  45% {
+    transform: scale(1.19);
+  }
+  80% {
+    transform: scale(0.95);
+  }
+}
+@keyframes chuckle {
+  25% {
+    transform: rotate(10deg) scale(0.98, 1.06);
+  }
+  70% {
+    transform: rotate(-12deg) scale(1.08, 0.91);
+  }
+}
+@keyframes menuIn {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fileTray img {
+  object-fit: cover;
+  border-radius: 5px;
+}
+.fileTray button.line {
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 44px;
+  padding: 4px;
+}
+.fileTray button.line small {
+  margin-left: auto;
+  flex: none;
+}
+.fileTray .line {
+  min-width: 0;
+}
+.fileTray {
+  background: var(--rail);
+  padding: 2px 10px 6px;
+}
+.fileTray > .line:first-child {
+  justify-content: space-between;
+}
+.app .page .row,
+.settings .row,
+.app .channel,
+dialog .row {
+  border-radius: 6px;
+}
+.app .page button.row:hover,
+.app dialog button.row:hover {
+  background: var(--hover);
+}
+.page h2 {
+  letter-spacing: -0.015em;
+  font-size: 1.48em;
+}
+.preferences .page {
+  width: min(754px, 100%);
+  padding-inline: clamp(12px, 3vw, 36px);
+}
+.preferences .page h4 {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 20px 9px 6px;
+  font-size: 0.88em;
+}
+.preferences .page h4::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.page[data-section='info'] > .identity {
+  margin: 10px 9px 14px;
+  padding: 0;
+  gap: 18px;
+}
+.page[data-section='info'] > .identity h3 {
+  font-size: 1.24em;
+}
+.page[data-section='info'] > .identity p {
+  margin: 2px 0;
+}
+.app .row select,
+dialog
+  input:not([type='checkbox'], [type='radio'], [type='file'], [type='range']),
+dialog textarea {
+  border-radius: 6px;
+  background: var(--field);
+}
+.app :is(.row, .field) select:hover {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.app button:is(.primary, .red, .action) {
+  border-radius: 7px;
+}
+.app button:is(.primary, .red):hover {
+  filter: brightness(0.92);
+}
+.app .toggle {
+  transition: background-color 0.16s;
+}
+.app .icon {
+  border-radius: 7px;
+}
+.app header button.line.flex {
+  flex: 0 1 auto;
+  max-width: 65%;
+  margin-right: auto;
+}
+@media (pointer: coarse) {
+  .popup button[role='menuitem'] {
+    min-height: 44px;
+  }
+  .emGrid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .emGrid button {
+    height: 44px;
+  }
+}
+@media (max-width: 500px) {
+  .app header button.line.flex {
+    max-width: 46%;
+  }
+  .preferences .page {
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app *,
+  .app *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.app[data-reduce='true'] *,
+.app[data-reduce='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.previewLine {
+  padding: 14px 12px;
+  gap: 12px;
+  background: var(--field);
+  border-radius: 7px;
+  margin: 5px 9px;
+}
+.previewLine b {
+  font-weight: 600;
+}
+.previewLine small {
+  display: block;
+  color: var(--sub);
+}
+.noMatch,
+.previewLine small {
+  overflow-wrap: anywhere;
+}
+body .popup[data-pointer='true'] input:focus {
+  box-shadow: none;
+}
+.results .matchTop small {
+  font-variant-numeric: tabular-nums;
+}
+.app .results .row:hover {
+  background: var(--hover);
+}
+.dayRail {
+  justify-content: center;
+  gap: 0;
+}
+.dayRail button {
+  flex-basis: 30px;
+}
+.dayRail button:nth-child(5n)::after {
+  width: 17px;
+}
+.dayRail button:is(:hover, :focus-visible)::after {
+  width: 21px;
+}
+@media (max-width: 760px) {
+  .app .body header button.line.flex {
+    min-width: 0;
+    gap: 6px;
+  }
+  .app .body header .line.flex .cut {
+    font-size: 0.92em;
+  }
+}
+
+.results .row .avatar i {
+  color: white;
+}
+.results .row .avatar.channel,
+.normal .avatar.group:has(i) {
+  background: var(--accent);
+  width: 44px;
+  height: 44px;
+}
+.popup button[role='menuitem'] i {
+  color: inherit;
+  opacity: 0.87;
+}
+.app .popup button[role='menuitem']:focus-visible {
+  outline-offset: -2px;
+}
+.app .popup[data-pointer='true'] [role='menuitem']:focus-visible {
+  outline: none;
+}
+.popup .palette {
+  display: flex;
+  flex-direction: column;
+}
+.popup .palette .emGrid {
+  height: min(216px, 34dvh);
+}
+.dayRail button {
+  flex-basis: 22px;
+}
+.dayRail button::after {
+  height: 1.5px;
+}
+.dayRail button[aria-current='date']::after {
+  height: 2px;
+}
+.app .fileTray > .line:not(:first-child) {
+  min-height: 48px;
+}
+@media (max-width: 420px) {
+  .app .body header button.line.flex {
+    max-width: none;
+  }
+  .body header button.line.flex > .avatar {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .body header button.line.flex .cut {
+    font-size: 0.86em;
+  }
+}
+
+/* Keep pointer capture on the control when the SVG subtree is refreshed. */
+button i[aria-hidden="true"], button i[aria-hidden="true"] * {
+  pointer-events: none;
+}
+
+.compose textarea {
+  min-height: 40px;
+  line-height: max(24px, 1.35em);
+}
+
+/* Percentage-width rows cannot determine the intrinsic width of a menu. */
+.popup[role='menu']:not(:has(.reactions)) {
+  width: min(clamp(176px, 13em, 268px), calc(100vw - 16px));
+  overflow-wrap: anywhere;
+}
+.popup[role='menu'] > button[role='menuitem'] {
+  white-space: normal;
+}
+.popup[role='menu'] > button[role='menuitem'] i {
+  flex: none;
 }

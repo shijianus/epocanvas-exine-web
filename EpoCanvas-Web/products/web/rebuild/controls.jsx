@@ -63,6 +63,22 @@ export function SurfaceEffects() {
     }
     document.addEventListener('pointerout', fade, true);
     document.addEventListener('scroll', fade, true);
+    let dragging;
+    function release() {
+      if (dragging) delete dragging.dataset.dragging;
+      dragging = null;
+    }
+    function down(e) {
+      const thumb = e.target.closest('.os-scrollbar-handle');
+      if (thumb) {
+        dragging = thumb;
+        thumb.dataset.dragging = 'true';
+      }
+    }
+    document.addEventListener('pointerdown', down, true);
+    document.addEventListener('pointerup', release, true);
+    document.addEventListener('pointercancel', release, true);
+    window.addEventListener('blur', release);
     const update = () => {
       for (const [el, os] of map)
         if (!el.isConnected) {
@@ -102,6 +118,10 @@ export function SurfaceEffects() {
         delete el.dataset.peek;
       }
       ob.disconnect();
+      document.removeEventListener('pointerdown', down, true);
+      document.removeEventListener('pointerup', release, true);
+      document.removeEventListener('pointercancel', release, true);
+      window.removeEventListener('blur', release);
       for (const os of map.values()) os.destroy();
     };
   }, [p.fade]);
@@ -194,9 +214,24 @@ function Palette({ pick }) {
             type="button"
             key={v.id}
             title={v.name}
+            aria-label={v.name}
             onClick={() => pick(v.skins[0].native)}
           >
-            {v.skins[0].native}
+            <span
+              aria-hidden="true"
+              className={
+                'glyph ' +
+                (/heart|love|kiss/.test(v.id)
+                  ? 'pulse'
+                  : /wave|clap|thumb/.test(v.id)
+                    ? 'wave'
+                    : /laugh|joy|grin/.test(v.id)
+                      ? 'giggle'
+                      : 'bounce')
+              }
+            >
+              {v.skins[0].native}
+            </span>
           </button>
         ))}
         {!list.length && <small>{L('找不到表情|No match')}</small>}
@@ -209,6 +244,7 @@ export function emoji(e, on, anchor) {
   set({
     menu: {
       a,
+      origin: anchor ? u.menu?.reserved : undefined,
       items: [],
       panel: (
         <Palette
@@ -234,7 +270,7 @@ export function Reactions({ on, a }) {
             on(v);
           }}
         >
-          {v}
+          <span className="glyph bounce">{v}</span>
         </button>
       ))}
       <button
@@ -307,7 +343,11 @@ export function contextual(e) {
       },
     ],
     !editable &&
-      t.closest('button:not(:disabled)') && [
+      !modal &&
+      !t.closest('.popup') &&
+      t.closest(
+        'button:not(:disabled):not(.red):not(.danger):not(.primary)',
+      ) && [
         'circle-dot',
         t.closest('button').getAttribute('aria-label') ||
           t.closest('button').innerText.trim().split('\n')[0].slice(0, 30) ||
@@ -320,6 +360,7 @@ export function contextual(e) {
       u.stage === 'settings' && ['arrow-left', '返回|Back', back],
     !modal &&
       !editable &&
+      !t.closest('button') &&
       u.stage !== 'settings' && [
         'search',
         '搜尋|Search',
@@ -327,6 +368,7 @@ export function contextual(e) {
       ],
     !modal &&
       !editable &&
+      !t.closest('button') &&
       u.stage !== 'settings' && [
         'settings',
         '個人設定|Personal settings',
@@ -334,11 +376,12 @@ export function contextual(e) {
       ],
     !modal &&
       !editable &&
+      !t.closest('button') &&
       u.stage !== 'settings' && [
         'user-round',
         '我的主頁|My profile',
         () => profile(s.me),
       ],
   ];
-  menu(e, options, a);
+  if (options.some(Boolean)) menu(e, options, a);
 }

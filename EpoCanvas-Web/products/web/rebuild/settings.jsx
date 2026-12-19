@@ -641,6 +641,33 @@ function Personal({ k, a }) {
           l="我的主頁與訪客視角|My profile and visitor view"
           on={() => openProfile(me)}
         />
+        <h4>{L('隱私與聯絡|Privacy & contacts')}</h4>
+        <Row
+          n="users-round"
+          l="管理聯絡人|Manage contacts"
+          end={String(
+            s.list.filter(
+              (o) =>
+                o.kind === 'chat' &&
+                (p['friend:' + o.id] ??
+                  (o.id === 'yuna' ? 'stranger' : 'yes')) === 'yes',
+            ).length,
+          )}
+          on={() => set({ section: 'contacts' })}
+        />
+        <Row
+          n="eye"
+          l="個人資料可見範圍|Profile visibility"
+          sub={L('頭像、狀態與個別例外|Photo, status and exceptions')}
+          on={() => set({ section: 'privacy' })}
+        />
+        <h4>{L('目前工作階段|Current session')}</h4>
+        <Row
+          n="monitor"
+          l="檢視裝置與安全狀態|Review devices and security"
+          end={s.online ? L('已連線|Connected') : L('離線|Offline')}
+          on={() => set({ section: 'security' })}
+        />
         <Row
           n="lock-keyhole"
           l="鎖定工作階段|Lock session"
@@ -807,23 +834,136 @@ function Personal({ k, a }) {
         <Row l="訊息選單|Message menu" end="Shift + F10" />
       </>
     );
-  if (k === 'notice')
+  if (k === 'notice') {
+    const self = a.id === s.me;
+    const key = 'notice:' + a.id,
+      hide = 'hide:' + a.id;
+    const stored = p[key] ?? (self ? 'all' : 'inherit');
+    const isHidden = p[hide] ?? p['hide:' + s.me] ?? false;
+    const mute = p.muted?.includes(a.id);
+    const mode = mute
+      ? 'none'
+      : stored === 'inherit'
+        ? p['notice:' + s.me] || 'all'
+        : stored;
+    const labels = {
+      all: '所有訊息|All messages',
+      mentions: '只在提及我時|Mentions only',
+      none: '靜音|Muted',
+    };
+    const overrides = s.list.filter(
+      (v) =>
+        p.muted?.includes(v.id) ||
+        p['notice:' + v.id] != null ||
+        p['hide:' + v.id] != null,
+    );
     return (
       <>
         <Select
           l="接收通知|Notifications"
-          v={p['notice:' + a.id] || 'all'}
-          on={(v) => pref({ ['notice:' + a.id]: v })}
-          opts={{
-            all: '所有訊息|All messages',
-            mentions: '只在提及我時|Mentions only',
-            none: '靜音|Muted',
-          }}
+          v={mute ? 'none' : stored}
+          on={(v) =>
+            pref({
+              [key]: v === 'inherit' ? null : v,
+              muted: (p.muted || []).filter((id) => id !== a.id),
+            })
+          }
+          opts={
+            self
+              ? labels
+              : { inherit: '沿用個人設定|Use personal preference', ...labels }
+          }
         />
         <h4>{L('清單隱私|List privacy')}</h4>
-        {toggle('hide:' + a.id, '隱藏預覽|Hide previews')}
+        <Toggle
+          l="隱藏預覽|Hide previews"
+          v={isHidden}
+          on={(v) => pref({ [hide]: v })}
+        />
+        <div className="previewLine line">
+          <Avatar a={self ? me : a} size={36} />
+          <div className="flex">
+            <b>{a.name}</b>
+            <small>
+              {L(
+                isHidden
+                  ? '已隱藏預覽|Preview hidden'
+                  : '範例 · 下午兩點見|Example · See you at two',
+              )}
+            </small>
+          </div>
+          <I n={mode === 'none' ? 'bell-off' : 'bell'} />
+        </div>
+        <h4>
+          {L(
+            self
+              ? '個別設定|Conversation overrides'
+              : '此處的偏好|Current preferences',
+          )}
+        </h4>
+        {self ? (
+          <>
+            <Row
+              l="選擇對話|Choose conversation"
+              n="plus"
+              end={String(overrides.length)}
+              on={() =>
+                dialog(
+                  '選擇對話|Choose conversation',
+                  s.list.map((v) => (
+                    <Row
+                      key={v.id}
+                      l={v.name}
+                      sub={get(v.group)?.name}
+                      on={() => {
+                        close();
+                        settings(v.id, 'notice');
+                      }}
+                    />
+                  )),
+                )
+              }
+            />
+            {overrides.map((v) => (
+              <Row
+                key={v.id}
+                l={v.name}
+                sub={get(v.group)?.name}
+                end={L(
+                  labels[
+                    p.muted?.includes(v.id)
+                      ? 'none'
+                      : p['notice:' + v.id] || mode
+                  ],
+                )}
+                on={() => settings(v.id, 'notice')}
+              />
+            ))}
+          </>
+        ) : (
+          <>
+            <Row
+              l="目前接收範圍|Current delivery preference"
+              end={labels[mode]}
+            />
+            <Row
+              n="refresh-cw"
+              l="還原個人偏好|Restore personal defaults"
+              on={() =>
+                ask('還原個人偏好？|Restore personal defaults?', a.name, () =>
+                  pref({
+                    [key]: null,
+                    [hide]: null,
+                    muted: (p.muted || []).filter((id) => id !== a.id),
+                  }),
+                )
+              }
+            />
+          </>
+        )}
       </>
     );
+  }
   if (k === 'storage')
     return (
       <>
@@ -837,6 +977,25 @@ function Personal({ k, a }) {
           .map((v) => (
             <Row key={v.id} n="pencil" l={v.name} on={() => go(v.id)} />
           ))}
+        <h4>{L('待傳送附件|Staged attachments')}</h4>
+        <Row
+          l="尚未傳送|Not sent"
+          end={String(
+            [...u.queues.values()].reduce((n, q) => n + q.files.length, 0),
+          )}
+        />
+        {[...u.queues.values()].map(
+          (q) =>
+            get(q.r) && (
+              <Row
+                key={q.r}
+                l={get(q.r).name}
+                n="file"
+                end={String(q.files.length)}
+                on={() => go(q.r)}
+              />
+            ),
+        )}
         <h4>{L('下載與清理|Downloads & cleanup')}</h4>
         <Row l="檔案下載|Downloads" end="手動確認|Manual" />
         <Row
@@ -868,6 +1027,27 @@ function Personal({ k, a }) {
           l="需要重試|Needs retry"
           end={String(u.out.filter((o) => o.state === 'failed').length)}
         />
+        <Row
+          n="clock"
+          l="結果待核對|Needs reconciliation"
+          end={String(
+            u.out.filter(
+              (o) => o.state === 'unknown' || o.state === 'uncertain',
+            ).length,
+          )}
+        />
+        {[...new Set(u.out.map((o) => o.r))].map(
+          (r) =>
+            get(r) && (
+              <Row
+                key={r}
+                l={get(r).name}
+                n="message-square"
+                end={String(u.out.filter((o) => o.r === r).length)}
+                on={() => go(r)}
+              />
+            ),
+        )}
         <h4>{L('工作階段|Session')}</h4>
         <Row
           n="wifi"
@@ -890,7 +1070,7 @@ function Personal({ k, a }) {
   return (
     <>
       <h3>EpoCanvas Web</h3>
-      <Row n="info" l="介面版本|Interface release" end="R2 · 12.19" />
+      <Row n="info" l="介面版本|Interface release" end="R2.1219b" />
       <Row
         n="globe"
         l="顯示語言|Language"
@@ -1124,7 +1304,7 @@ export function Settings() {
           <B n="x" l="關閉設定|Close settings" on={exit} />
         </header>
         <section className="scroll flex" key={k}>
-          <div className="page">
+          <div className="page" data-section={k}>
             <h2>
               {!self && k === 'info'
                 ? L('基本資料|Details')

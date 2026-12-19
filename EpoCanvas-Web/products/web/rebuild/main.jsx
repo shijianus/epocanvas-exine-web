@@ -35,6 +35,7 @@ import {
 } from './ui';
 import { connect } from './port';
 import { Sidebar } from './navigation';
+import { stageFiles } from './ui';
 import { Composer, Flow, media, disclosure } from './messages';
 import { call, Stage, Dock, PrivateBar, resume, stop } from './calls';
 import { Security } from './security';
@@ -57,16 +58,7 @@ function Home() {
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
         e.preventDefault();
-        if (!group && !u.edit && a.canWrite && e.dataTransfer.files.length)
-          set({
-            drop: {
-              r: a.id,
-              files: [
-                ...(u.drop?.r === a.id ? u.drop.files : []),
-                ...e.dataTransfer.files,
-              ],
-            },
-          });
+        if (!u.modal && !u.menu) stageFiles(e.dataTransfer.files, a.id);
       }}
     >
       <header>
@@ -298,6 +290,8 @@ function App({ c }) {
             (prior.canWrite && !x.canWrite && !p['block:' + x.id]) ||
             c.owner.getSnapshot().faults.locked))
       ) {
+        u.visits?.clear();
+        u.queues.clear();
         for (const o of u.out) o.ctrl?.abort();
         Object.assign(u, {
           stage: 'home',

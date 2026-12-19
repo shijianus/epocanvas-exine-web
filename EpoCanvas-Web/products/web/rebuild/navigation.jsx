@@ -33,6 +33,7 @@ import {
   toast,
   error,
 } from './ui';
+import { localClockTime } from '../../../shared/presentation/local-time';
 import { canSee } from './port';
 import { Dock } from './calls';
 const scopes = {
@@ -218,6 +219,7 @@ export function tags() {
   );
 }
 function Scope() {
+  const active = u.search ? u.scope : u.listScope || '';
   return (
     <button
       className="scope"
@@ -226,7 +228,7 @@ function Scope() {
         menu(
           e,
           Object.entries(scopes).map(([k, l]) => [
-            u.scope === k
+            active === k
               ? 'check'
               : {
                   chat: 'user-round',
@@ -237,7 +239,7 @@ function Scope() {
                 }[k] || 'inbox',
             l,
             () => {
-              if (!u.search) search();
+              if (!u.search) return set({ listScope: k, listAt: 0 });
               set({
                 scope: k,
                 source: '',
@@ -255,9 +257,69 @@ function Scope() {
         )
       }
     >
-      {L(scopes[u.scope])}
+      {L(scopes[active])}
       <I n="chevron-down" z={13} />
     </button>
+  );
+}
+function dayLabel(d) {
+  return (
+    d.slice(0, 4) === String(new Date().getFullYear()) ? d.slice(5) : d
+  ).replaceAll('-', '/');
+}
+const hidden = (a) => p['hide:' + a.id] ?? p['hide:' + s.me] ?? false;
+function latest(a, space) {
+  const list =
+    a.kind === 'group'
+      ? s.list.filter((c) => c.group === a.id)
+      : space
+        ? s.list.filter((c) => c.group === a.group && c.space === space)
+        : [a];
+  return list
+    .flatMap((c) =>
+      hidden(c) ? [] : c.messages.filter((m) => canSee(m, s.me)),
+    )
+    .sort((a, b) => b.time - a.time)[0];
+}
+// Only projected history and explicit visits in this unlocked session.
+function recentObjects() {
+  const q = u.scope || get(u.source)?.kind;
+  let rows = objectRows(q).filter(({ a }) => !u.source || a.id === u.source);
+  return rows
+    .map(({ a, space }) => ({
+      resource: a.id,
+      space,
+      at: Math.max(u.visits?.get(a.id) || 0, latest(a, space)?.time || 0),
+    }))
+    .filter((h) => h.at > 0)
+    .sort((a, b) => b.at - a.at)
+    .slice(0, 5);
+}
+function objectRows(q) {
+  const seen = new Set();
+  return s.list.flatMap((a) => {
+    if (q === 'space') {
+      if (!a.space || !get(a.group)) return [];
+      const k = JSON.stringify([a.group, a.space]);
+      if (seen.has(k)) return [];
+      seen.add(k);
+      return [{ a, space: a.space }];
+    }
+    return (q ? a.kind === q : !a.group) ? [{ a }] : [];
+  });
+}
+function Match({ value = '' }) {
+  const needle = u.query.trim(),
+    idx = value.toLocaleLowerCase().indexOf(needle.toLocaleLowerCase());
+  if (!needle || idx < 0) return value;
+  const begin = Math.max(0, idx - 6);
+  return (
+    <>
+      {begin > 0 ? '…' : ''}
+      {value.slice(begin, idx)}
+      <mark>{value.slice(idx, idx + needle.length)}</mark>
+      {value.slice(idx + needle.length)}
+    </>
   );
 }
 function Results() {
@@ -265,9 +327,13 @@ function Results() {
     ref = useRef();
   useEffect(() => {
     const c = new AbortController();
-    show(null);
+    if (u.page === 1) show(null);
+    if (!u.query.trim() && !u.kind) {
+      show(recentObjects());
+      return () => c.abort();
+    }
     client
-      .search(u.query, u.scope, u.kind, u.source, u.day, u.page, c.signal)
+      .search(u.query.trim(), u.scope, u.kind, u.source, '', u.page, c.signal)
       .then((h) => {
         if (!c.signal.aborted) show(h);
       })
@@ -285,6 +351,8 @@ function Results() {
     u.source,
     u.day,
     u.page,
+    s.me,
+    JSON.stringify(Object.entries(p).filter(([k]) => k.startsWith('hide:'))),
     s.list
       .map(
         (a) =>
@@ -303,6 +371,7 @@ function Results() {
     if (hits) ref.current.scrollTop = u.resultsAt || 0;
   }, [hits]);
   const filter = (patch) => set({ resultsAt: 0, page: 1, ...patch });
+  const empty = !u.query.trim() && !u.kind;
   const days = [
     ...new Set(
       (hits || []).flatMap((h) => {
@@ -314,6 +383,19 @@ function Results() {
     ),
   ];
   let prior = '';
+  const [here, activeDay] = useState('');
+  function track() {
+    const el = ref.current;
+    if (!el) return;
+    let found = '';
+    for (const h of el.querySelectorAll('[data-date]')) {
+      if (h.getBoundingClientRect().top > el.getBoundingClientRect().top + 34)
+        break;
+      found = h.dataset.date;
+    }
+    activeDay(found);
+  }
+  useLayoutEffect(track, [hits]);
   return (
     <>
       <div
@@ -350,32 +432,33 @@ function Results() {
           ref={ref}
           className="scroll flex results"
           onScroll={(e) => {
-            if (hits) u.resultsAt = e.currentTarget.scrollTop;
+            if (hits) {
+              u.resultsAt = e.currentTarget.scrollTop;
+              track();
+            }
           }}
         >
-          <div className="line calendars">
-            <I n="calendar-days" z={16} />{' '}
-            <label title={L('日期|Date')}>
-              <input
-                aria-label={L('日期|Date')}
-                type="date"
-                value={u.day}
-                onChange={(e) => filter({ day: e.target.value })}
-              />
-            </label>
-            {u.day && (
-              <B n="x" l="移除日期|Clear date" on={() => filter({ day: '' })} />
-            )}
-          </div>
+          {hits?.length > 0 && (empty || !hits[0].anchor) && (
+            <h4>
+              {empty ? L('最近聯絡|Recent') : L('相符對象|Conversations')}
+            </h4>
+          )}
           {!hits ? (
             '…'
           ) : !hits.length ? (
-            <p>{L('找不到相符項目|No matches')}</p>
+            <p className="noMatch">
+              {L(
+                empty
+                  ? '目前範圍沒有最近聯絡|No recent conversations here'
+                  : '找不到相符項目|No matches',
+              )}
+            </p>
           ) : (
             hits.map(({ resource, anchor, space }) => {
               const a = get(resource),
                 m = a?.messages.find((m) => m.id === anchor);
               if (!a || (anchor && (!m || !canSee(m, s.me)))) return null;
+              const preview = m || latest(a, space);
               const date = m
                 ? new Date(m.time).toLocaleDateString('sv-SE')
                 : '';
@@ -383,7 +466,7 @@ function Results() {
               prior = date;
               return (
                 <React.Fragment key={JSON.stringify([resource, anchor, space])}>
-                  {divider && <h4 data-date={date}>{date}</h4>}
+                  {divider && <h4 data-date={date}>{dayLabel(date)}</h4>}
                   <button
                     className="row"
                     onClick={() => {
@@ -392,33 +475,42 @@ function Results() {
                       if (space) set({ mobile: 'nav', focusSpace: space });
                     }}
                   >
-                    <I
-                      n={
-                        space
-                          ? 'space'
-                          : m
-                            ? m.type === 'file'
-                              ? 'file'
-                              : 'message-square'
-                            : a.kind === 'chat'
-                              ? 'user-round'
-                              : a.kind === 'room'
-                                ? 'room'
-                                : 'blocks'
-                      }
-                    />
+                    <Avatar a={space ? get(a.group) : a} size={36} />
                     <span className="flex">
-                      <small>
-                        {m
-                          ? who(m.sender).name + ' · ' + time(m.time)
-                          : space
-                            ? 'Space'
-                            : L(scopes[a.kind])}
-                      </small>
-                      {m
-                        ? [m.text, m.caption].filter(Boolean).join(' · ')
-                        : space || a.name}
-                      <small>{m || a.group ? path(a) : ''}</small>
+                      <span className="line matchTop">
+                        <b className="cut">
+                          <Match value={space || a.name} />
+                        </b>
+                        {preview && (
+                          <small>
+                            {m
+                              ? localClockTime(preview.time)
+                              : time(preview.time)}
+                          </small>
+                        )}
+                      </span>
+                      <span className="cut resultLine">
+                        {space ? (
+                          get(a.group)?.name
+                        ) : !preview || hidden(a) ? (
+                          L(scopes[a.kind])
+                        ) : (
+                          <>
+                            {(a.kind !== 'chat' || preview.sender === s.me) &&
+                              (preview.sender === s.me
+                                ? L('我|Me')
+                                : who(preview.sender).name) + ' · '}
+                            <Match
+                              value={[preview.text, preview.caption]
+                                .filter(Boolean)
+                                .join(' · ')}
+                            />
+                          </>
+                        )}
+                      </span>
+                      {a.group && !space && (
+                        <small className="cut">{path(a)}</small>
+                      )}
                     </span>
                   </button>
                 </React.Fragment>
@@ -426,57 +518,31 @@ function Results() {
             })
           )}
           {hits?.length === u.page * 30 && (
-            <button onClick={() => filter({ page: u.page + 1 })}>
+            <button onClick={() => set({ page: u.page + 1 })}>
               {L('更多結果|More')}
             </button>
           )}
         </div>
         {days.length > 1 && (
-          <div
-            className="dayRail"
-            onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture(e.pointerId);
-            }}
-            onPointerMove={(e) => {
-              if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-              const rail = e.currentTarget,
-                b = rail.getBoundingClientRect(),
-                index = Math.max(
-                  0,
-                  Math.min(
-                    days.length - 1,
-                    Math.floor(((e.clientY - b.top) / b.height) * days.length),
-                  ),
-                );
-              const item = rail.children[index];
-              for (const btn of rail.children)
-                btn.classList.toggle('selected', btn === item);
-              item.scrollIntoView({ block: 'nearest' });
-              ref.current
-                .querySelector('[data-date="' + days[index] + '"]')
-                ?.scrollIntoView({ block: 'start' });
-            }}
-            onPointerUp={(e) => {
-              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                const item = document
-                  .elementFromPoint(e.clientX, e.clientY)
-                  ?.closest('button');
-                if (item && e.currentTarget.contains(item)) item.click();
-              }
-            }}
-          >
+          <div className="dayRail" aria-label={L('依日期定位|Jump by date')}>
             {days.map((d) => (
               <button
                 key={d}
-                title={d}
+                type="button"
                 aria-label={d}
-                onClick={() =>
-                  ref.current
-                    .querySelector('[data-date="' + d + '"]')
-                    ?.scrollIntoView({ block: 'start' })
-                }
+                aria-current={here === d ? 'date' : undefined}
+                onClick={() => {
+                  const el = ref.current,
+                    h = el.querySelector('[data-date="' + d + '"]');
+                  if (h) {
+                    el.scrollTop +=
+                      h.getBoundingClientRect().top -
+                      el.getBoundingClientRect().top;
+                    activeDay(d);
+                  }
+                }}
               >
-                {d.slice(5).replace('-', '/')}
+                <span>{dayLabel(d)}</span>
               </button>
             ))}
           </div>
@@ -494,12 +560,20 @@ export function listMenu(e, a) {
   menu(e, [
     ...actions.map(([k, n, l, f]) => {
       const ar = p[k] || [],
-        inList = ar.includes(a.id);
+        inList =
+          ar.includes(a.id) ||
+          (k === 'muted' &&
+            (p['notice:' + a.id] ?? p['notice:' + s.me]) === 'none');
       return [
         n,
         inList ? f : l,
         () =>
-          pref({ [k]: inList ? ar.filter((v) => v !== a.id) : [...ar, a.id] }),
+          pref({
+            ...(k === 'muted'
+              ? { ['notice:' + a.id]: inList ? 'all' : 'none' }
+              : {}),
+            [k]: inList ? ar.filter((v) => v !== a.id) : [...ar, a.id],
+          }),
       ];
     }),
     ['settings', '設定|Settings', () => settings(a.id)],
@@ -508,9 +582,11 @@ export function listMenu(e, a) {
 function Conversations({ group }) {
   const compact = !!group,
     tag = p.tags?.find((a) => a.name === u.tag);
+  const scope = u.listScope || '';
   const list = s.list.filter(
     (a) =>
       !a.group &&
+      (!scope || a.kind === scope) &&
       (p.archived || []).includes(a.id) === !!u.archived &&
       (!tag || tagged(tag, a)) &&
       (!u.unread || a.unread),
@@ -518,8 +594,60 @@ function Conversations({ group }) {
   const ref = useRef();
   useLayoutEffect(() => {
     ref.current.scrollTop = u.listAt || 0;
-  }, [compact, u.tag, u.archived]);
-  const arch = s.list.filter((a) => !a.group && p.archived?.includes(a.id));
+  }, [compact, u.tag, u.archived, scope, u.unread]);
+  const arch = s.list.filter(
+    (a) =>
+      !a.group && (!scope || a.kind === scope) && p.archived?.includes(a.id),
+  );
+  if (scope === 'space' || scope === 'channel') {
+    const items = objectRows(scope).filter(
+      ({ a }) =>
+        (!u.unread || a.unread) && (!tag || tagged(tag, get(a.group) || a)),
+    );
+    return (
+      <div
+        className={'scroll flex ' + (compact ? 'rail' : 'normal')}
+        ref={ref}
+        onScroll={(e) => (u.listAt = e.currentTarget.scrollTop)}
+      >
+        {items.map(({ a, space }) => {
+          const g = get(a.group);
+          if (!g) return null;
+          const name = space || a.name,
+            info = space
+              ? g.name
+              : [g.name, a.space].filter(Boolean).join(' / ');
+          return (
+            <button
+              className={
+                'thread ' + (!space && a.id === u.current ? 'selected' : '')
+              }
+              title={info + ' / ' + name}
+              key={a.id}
+              onClick={() => {
+                if (space) {
+                  u.fold[a.group + space] = false;
+                  go(a.group);
+                  set({ mobile: 'nav', focusSpace: space });
+                } else go(a.id);
+              }}
+            >
+              <span className="avatar group">
+                <I n={space ? 'space' : 'channel'} />
+              </span>
+              {!compact && (
+                <span className="flex">
+                  <b className="cut">{name}</b>
+                  <small className="cut">{info}</small>
+                </span>
+              )}
+            </button>
+          );
+        })}
+        {!items.length && <p>{L('沒有項目|No items')}</p>}
+      </div>
+    );
+  }
   const rows = list
     .sort(
       (a, b) => Number(p.pins?.includes(b.id)) - Number(p.pins?.includes(a.id)),
@@ -527,7 +655,9 @@ function Conversations({ group }) {
     .map((a) => {
       const active = (compact ? group.id : u.current) === a.id,
         pinned = p.pins?.includes(a.id),
-        muted = p['notice:' + a.id] === 'none' || p.muted?.includes(a.id);
+        muted =
+          (p['notice:' + a.id] ?? p['notice:' + s.me]) === 'none' ||
+          p.muted?.includes(a.id);
       const recent =
         a.kind === 'group'
           ? s.list
@@ -536,7 +666,7 @@ function Conversations({ group }) {
                 (a, b) => b.messages.at(-1).time - a.messages.at(-1).time,
               )[0]
           : a;
-      const m = recent?.messages.at(-1),
+      const m = recent?.messages.findLast((m) => canSee(m, s.me)),
         draft = p['draft:' + a.id],
         failed = u.out.some((o) => o.r === a.id && o.state === 'failed');
       return (
@@ -572,7 +702,7 @@ function Conversations({ group }) {
                   </span>
                 )}
                 <small className={'cut ' + (draft ? 'accent' : '')}>
-                  {p['hide:' + a.id]
+                  {hidden(a) || (recent && hidden(recent))
                     ? L('已隱藏預覽|Preview hidden')
                     : draft
                       ? L('草稿 · |Draft · ') + draft
@@ -730,14 +860,14 @@ export function Channels({ group }) {
   );
 }
 export function Sidebar() {
-  const group = x?.group ? get(x.group) : x?.kind === 'group' ? x : null;
+  const currentGroup = x?.group ? get(x.group) : x?.kind === 'group' ? x : null;
+  const group = u.listScope ? null : currentGroup;
   return (
     <aside className={'side ' + (u.search ? 'finding' : '')}>
       {u.search ? (
         <>
           <div className="find">
             <div>
-              <B n="arrow-left" l="返回|Back" on={clearQuery} />
               <Scope />
               <input
                 autoFocus
@@ -748,11 +878,7 @@ export function Sidebar() {
                   set({ query: e.target.value, page: 1, resultsAt: 0 })
                 }
               />
-              <B
-                n="x"
-                l="清除|Clear"
-                on={() => (u.query ? set({ query: '' }) : clearQuery())}
-              />
+              <B n="x" l="結束搜尋|Close search" on={clearQuery} />
             </div>
           </div>
           <Results />
@@ -812,7 +938,21 @@ export function Sidebar() {
         </>
       )}
       <Dock />
-      <div className="account">
+      <div
+        className="account"
+        onContextMenu={(e) =>
+          menu(e, [
+            ['user-round', '我的主頁|My profile', () => profile(s.me)],
+            ['smile', '個人狀態|Status', () => settings('self', 'info')],
+            ['settings', '個人設定|Personal settings', () => settings()],
+            [
+              'lock-keyhole',
+              '鎖定|Lock',
+              () => client.owner.dispatch({ type: 'session-lock' }),
+            ],
+          ])
+        }
+      >
         <button
           className="line flex"
           onClick={(e) =>

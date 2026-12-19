@@ -30,6 +30,7 @@ export const u = {
   tag: '',
   query: '',
   scope: '',
+  queues: new Map(),
   source: '',
   kind: '',
   day: '',
@@ -47,6 +48,8 @@ export function sync() {
   s = client.snapshot();
   p = s.prefs;
   x = get(u.current);
+  for (const k of u.queues.keys()) if (!get(k)?.canWrite) u.queues.delete(k);
+  u.drop = u.queues.get(u.current);
   me = { id: s.me, kind: 'chat', ...p.profile };
   if (!me.name)
     me.name = client.owner.getSnapshot().session.account.split(' · ')[0];
@@ -224,7 +227,24 @@ export function Select({ l, v, opts, on }) {
     </Row>
   );
 }
+export function stageFiles(files, r) {
+  const list = Array.from(files);
+  if (
+    !list.length ||
+    x?.id !== r ||
+    !x.canWrite ||
+    u.edit ||
+    x.kind === 'group' ||
+    u.stage !== 'home'
+  )
+    return;
+  set({ drop: { r, files: [...(u.queues.get(r)?.files || []), ...list] } });
+}
 export function set(obj) {
+  if ('drop' in obj) {
+    if (obj.drop) u.queues.set(obj.drop.r, obj.drop);
+    else u.queues.delete(u.current);
+  }
   Object.assign(u, obj);
   render();
 }
@@ -270,8 +290,18 @@ export const input = (l, name, value = '', props = {}) => (
 );
 export function menu(e, items, rect) {
   e.preventDefault();
-  const a = rect || e.currentTarget.getBoundingClientRect();
-  set({ menu: { a: rect || a, items: items.filter(Boolean) } });
+  const a =
+    rect ||
+    (e.type === 'contextmenu' && (e.clientX || e.clientY)
+      ? new DOMRect(e.clientX, e.clientY, 1, 1)
+      : e.currentTarget.getBoundingClientRect());
+  set({
+    menu: {
+      a: rect || a,
+      keyboard: e.type === 'keydown' || (e.type === 'click' && e.detail === 0),
+      items: items.filter(Boolean),
+    },
+  });
 }
 export function Pop({ m }) {
   const ref = useRef();
@@ -279,43 +309,84 @@ export function Pop({ m }) {
     const el = ref.current,
       prev = document.activeElement;
     const anchor = { getBoundingClientRect: () => m.a };
+    let active = true;
     const clean = autoUpdate(anchor, el, () => {
+      // Reserve both states at the first placement. Keep the top/left corner when expanding.
+      if (m.head || m.origin) {
+        const rect = m.a,
+          width = Math.min(320, innerWidth - 16),
+          height = Math.min(
+            innerHeight - 16,
+            Math.max(350, el.scrollHeight + 2),
+          );
+        const gap = 8;
+        const clamp = (n, max) => Math.max(gap, Math.min(max - gap, n));
+        const right = rect.right + gap,
+          left = rect.left - width - gap;
+        const beside = right + width <= innerWidth - gap || left >= gap;
+        const top = beside
+          ? rect.top
+          : rect.top - height - gap >= gap
+            ? rect.top - height - gap
+            : rect.bottom + gap;
+        const pos = m.origin || {
+          left: beside
+            ? right + width <= innerWidth - gap
+              ? right
+              : left
+            : rect.left,
+          top,
+        };
+        const start = {
+          left: clamp(pos.left, innerWidth - width),
+          top: clamp(pos.top, innerHeight - height),
+        };
+        m.reserved = start;
+        Object.assign(el.style, {
+          left: start.left + 'px',
+          top: start.top + 'px',
+          maxHeight: innerHeight - start.top - gap + 'px',
+          visibility: 'visible',
+        });
+        return;
+      }
       computePosition(anchor, el, {
         strategy: 'fixed',
-        placement: m.panel
-          ? 'top-end'
-          : m.a.width > 170
-            ? 'right-start'
-            : 'bottom-start',
+        placement: m.panel ? 'top-end' : 'bottom-start',
         middleware: [
-          offset(6),
-          flip({ fallbackAxisSideDirection: 'start' }),
+          offset(5),
+          flip({ padding: 8, fallbackAxisSideDirection: 'start' }),
           shift({ padding: 8, crossAxis: true }),
           size({
             padding: 8,
             apply({ availableHeight }) {
-              el.style.maxHeight =
-                Math.max(100, Math.min(innerHeight - 16, availableHeight)) +
-                'px';
+              if (active)
+                el.style.maxHeight =
+                  Math.min(innerHeight - 16, Math.max(112, availableHeight)) +
+                  'px';
             },
           }),
         ],
-      }).then(({ x, y }) =>
-        Object.assign(el.style, {
-          left: x + 'px',
-          top: y + 'px',
-          visibility: 'visible',
-        }),
-      );
+      }).then(({ x, y }) => {
+        if (active)
+          Object.assign(el.style, {
+            left: x + 'px',
+            top: y + 'px',
+            visibility: 'visible',
+          });
+      });
     });
-    requestAnimationFrame(() =>
+    const id = requestAnimationFrame(() =>
       el
         .querySelector(m.panel ? 'input' : '[role=menuitem]')
         ?.focus({ preventScroll: true }),
     );
     return () => {
+      active = false;
+      cancelAnimationFrame(id);
       clean();
-      prev?.focus?.({ preventScroll: true });
+      if (prev?.isConnected && !prev.matches('.find input'))
+        prev.focus?.({ preventScroll: true });
     };
   }, [m]);
   return (
@@ -333,7 +404,9 @@ export function Pop({ m }) {
         className={'popup' + (m.panel ? ' palettePanel' : '')}
         style={{ visibility: 'hidden' }}
         ref={ref}
-        role="menu"
+        role={m.panel ? 'dialog' : 'menu'}
+        data-pointer={m.keyboard ? 'false' : 'true'}
+        onPointerMove={(e) => (e.currentTarget.dataset.pointer = 'true')}
         onKeyDown={(e) => {
           if (e.key === 'Escape' || e.key === 'Tab') {
             e.preventDefault();
@@ -341,13 +414,19 @@ export function Pop({ m }) {
             set({ menu: null });
             return;
           }
+          e.currentTarget.dataset.pointer = 'false';
           if (m.panel) return;
           if (e.key.startsWith('Arrow')) {
             e.preventDefault();
-            (e.key === 'ArrowDown'
-              ? e.target.nextElementSibling
-              : e.target.previousElementSibling
-            )?.focus();
+            const items = Array.from(
+              e.currentTarget.querySelectorAll('button:not(:disabled)'),
+            );
+            items[
+              (items.indexOf(e.target) +
+                (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1) +
+                items.length) %
+                items.length
+            ]?.focus();
           }
         }}
       >
@@ -386,7 +465,13 @@ export function Modal({ m }) {
   return (
     <dialog
       ref={ref}
-      onKeyDownCapture={(e)=>{if(u.menu&&e.key==="Escape"){e.preventDefault();e.stopPropagation();set({menu:null})}}}
+      onKeyDownCapture={(e) => {
+        if (u.menu && e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          set({ menu: null });
+        }
+      }}
       onCancel={(e) => {
         e.preventDefault();
         if (u.menu) set({ menu: null });
@@ -438,10 +523,13 @@ export function Modal({ m }) {
 export function go(k, anchor, via = false) {
   const a = get(k);
   if (!a) return toast('無法開啟|Unavailable');
+  (u.visits ??= new Map()).set(k, Date.now());
   if (via)
     u.history.push({
       current: u.current,
       search: u.search,
+      listScope: u.listScope,
+      restoreScope: u.restoreScope,
       mobile: u.mobile,
       profile: u.profile,
       anchor: u.anchor,
@@ -449,6 +537,11 @@ export function go(k, anchor, via = false) {
     });
   else u.history = [];
   if (a.group) u.last[a.group] = k;
+  if ((a.group || a.kind === 'group') && u.listScope) {
+    u.restoreScope = u.listScope;
+    u.listScope = '';
+  }
+
   set({
     current: k,
     selected: null,
@@ -493,6 +586,10 @@ export function back() {
   }
   if (x?.group && u.mobile === 'body' && innerWidth <= 760)
     return set({ mobile: 'nav' });
+  if (u.restoreScope) {
+    u.listScope = u.restoreScope;
+    u.restoreScope = '';
+  }
   set({ mobile: 'list', current: get(u.beforeGroup)?.id || s.list[0]?.id });
 }
 export function clearQuery() {
@@ -513,7 +610,7 @@ export function search(local = false) {
     search: true,
     query: '',
     kind: '',
-    scope: '',
+    scope: local ? '' : u.listScope || '',
     day: '',
     source: local ? x.id : '',
     page: 1,

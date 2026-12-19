@@ -3,6 +3,7 @@ import {
   u,
   x,
   client,
+  stageFiles,
   me,
   s,
   p,
@@ -765,18 +766,33 @@ export function Composer() {
     }
   }
   useLayoutEffect(() => {
-    if (ref.current) {
-      ref.current.style.height = 'auto';
-      ref.current.style.height = ref.current.scrollHeight + 'px';
+    const input = ref.current;
+    if (!input) return;
+    // A mounted mobile conversation can start under display:none.
+    // Measure after reveal and on line-wrap changes, never at zero width.
+    let width = 0;
+    function fit() {
+      if (input.clientWidth === width) return;
+      width = input.clientWidth;
+      if (!width) return;
+      input.style.height = 'auto';
+      input.style.height = input.scrollHeight + 'px';
     }
-  }, [text]);
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(input);
+    return () => observer.disconnect();
+  }, [r, text, audio, x.canWrite, u.stage]);
   function change(v) {
     if (u.edit) set({ edited: v });
     else pref({ [key]: v });
   }
   async function deliver() {
     if (!u.edit && u.drop?.r === r) {
-      upload(u.drop.files, r, text.trim(), u.reply);
+      if (x?.id !== r || !x.canWrite || u.queues.get(r) !== u.drop) return;
+      const files = u.drop.files;
+      set({ drop: null });
+      upload(files, r, text.trim(), u.reply);
       set({ drop: null, reply: null });
       change('');
       return;
@@ -897,7 +913,7 @@ export function Composer() {
         type="file"
         multiple
         onChange={(e) => {
-          upload(e.target.files, r);
+          stageFiles(e.target.files, r);
           e.target.value = '';
         }}
       />
@@ -956,6 +972,12 @@ export function Composer() {
             }
           />
           <textarea
+            onPaste={(e) => {
+              if (e.clipboardData.files.length) {
+                e.preventDefault();
+                stageFiles(e.clipboardData.files, r);
+              }
+            }}
             rows="1"
             ref={ref}
             placeholder={L('輸入訊息|Message')}
@@ -970,7 +992,15 @@ export function Composer() {
                 (e.ctrlKey || e.metaKey || !p.newline)
               ) {
                 e.preventDefault();
-                deliver();
+                if (u.drop?.r === r && !u.edit) {
+                  ref.current.setRangeText(
+                    '\n',
+                    ref.current.selectionStart,
+                    ref.current.selectionEnd,
+                    'end',
+                  );
+                  change(ref.current.value);
+                } else deliver();
               }
             }}
           />

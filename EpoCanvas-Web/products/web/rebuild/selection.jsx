@@ -152,6 +152,7 @@ export function Selection({ send }) {
   );
 }
 function Preview({ file }) {
+  const [broken, failed] = useState(false);
   const [url, show] = useState(''),
     [content, read] = useState(null);
   useEffect(() => {
@@ -164,7 +165,11 @@ function Preview({ file }) {
   return (
     <div className="filePreview">
       {/^image\/(jpeg|png|webp|gif)$/.test(file.type) ? (
-        <img src={url} />
+        broken ? (
+          <p>{L('無法解碼這張圖片|Image cannot be decoded')}</p>
+        ) : (
+          url && <img src={url} onError={() => failed(true)} />
+        )
       ) : file.type.startsWith('video/') ? (
         <video controls src={url} />
       ) : file.type.startsWith('audio/') ? (
@@ -179,6 +184,26 @@ function Preview({ file }) {
         {file.type || L('二進位檔案|Binary')} · {file.size.toLocaleString()} B
       </small>
     </div>
+  );
+}
+function Thumb({ file }) {
+  const [url, show] = useState(null);
+  useEffect(() => {
+    if (
+      !/^image\/(png|jpeg|gif|webp)$/.test(file.type) ||
+      file.size > 1500000
+    ) {
+      show(null);
+      return;
+    }
+    const src = URL.createObjectURL(file);
+    show(src);
+    return () => URL.revokeObjectURL(src);
+  }, [file]);
+  return url ? (
+    <img width="48" height="40" alt="" onError={() => show(null)} src={url} />
+  ) : (
+    <I n="file" />
   );
 }
 export function PendingFiles() {
@@ -197,7 +222,7 @@ export function PendingFiles() {
             type="button"
             onClick={() => dialog('檔案預覽|Preview', <Preview file={f} />)}
           >
-            <I n="file" />
+            <Thumb file={f} key={f.name + f.lastModified} />
             <span className="cut">{f.name}</span>
             <small>{Math.ceil(f.size / 1024)} KB</small>
           </button>
