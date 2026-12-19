@@ -7,7 +7,7 @@ def tray():
  btn('移除');btn('移除');assert not t.locator('.fileTray').count();drop('d.txt');btn('傳送');wait(650);assert t.locator('.bubble').filter(has_text='d.txt').count()==1
  drop('很長的檔案名稱'*10+'.txt','b.txt');typebox('一起看看');shot('R-Tray');btn('傳送');wait(650);assert t.locator('.bubble').filter(has_text='一起看看').count()==1
 def scope():
- start();t.locator('.scope').click();shot('R-Filter');click('Room');wait(320);check('週末走讀');btn('返回')
+ start();t.locator('.scope').click();shot('R-Filter');assert 164<=t.locator('.popup').bounding_box()['width']<=268;click('Room');wait(320);check('週末走讀');assert t.locator('.normal .thread').count()==1 and not t.locator('.results').count();t.locator('.scope').click();click('全部')
  find('我');e=t.locator('.fine');e.hover();t.mouse.wheel(0,310);wait(230);assert e.evaluate('e=>e.scrollLeft')>0
  t.locator('.dayRail button').last.click();wait(240);shot('R-Date');assert t.locator('.results').evaluate('e=>e.scrollTop')>0
  t.locator('.results .row:visible').last.click();wait(250);assert t.locator('.hit').count();btn('返回');wait(320);assert t.locator('.results').evaluate('e=>e.scrollTop')>0
@@ -21,7 +21,7 @@ def scrolls():
  start();el=t.locator('.normal');bar=t.locator('.columns .os-scrollbar-vertical').first
  t.mouse.move(900,75);wait(400)
  def info():return bar.evaluate('a=>[getComputedStyle(a).opacity,a.firstElementChild.firstElementChild.getBoundingClientRect().width]')
- print('bar',info());el.hover();wait(350);assert info()[1]>=7 and info()[0]=='1';shot('R-Bar')
+ print('bar',info());el.hover();wait(350);assert info()[1]<5 and info()[0]=='1';bar.locator('.os-scrollbar-handle').hover();wait(300);assert info()[1]>=7;shot('R-Bar')
  t.mouse.move(1200,300);wait(400);print(info());assert info()[1]<5 and info()[0]=='1';wait(5100);print(info());assert info()[0]=='0'
 def prefs():
  start();a=t.locator('[title="Harbor Collective"] .avatar').first;b=a.bounding_box();a.click();wait(360);c=a.bounding_box();print('aligned',b,c);assert all(abs(b[k]-c[k])<1.1 for k in b)

@@ -13,7 +13,7 @@ def filters():
    assert t.locator('.results').inner_text().strip()!='…'
    print('filter',key,t.locator('.results .row').count())
   items.first.click()
- t.locator('.find input').fill('xyz000z');wait(250);check('找不到相符項目');btn('清除');btn('返回');assert t.locator('textarea').input_value()=='待補'
+ t.locator('.find input').fill('xyz000z');wait(250);check('找不到相符項目');btn('結束搜尋');assert not t.locator('.results').count();assert t.locator('textarea').input_value()=='待補'
 def results():
  for query in ['河濱','週末走讀','Harbor Collective','design','專案']:
   start();find(query);

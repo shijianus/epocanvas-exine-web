@@ -1,0 +1,15 @@
+paste PNG staged
+drop PNG staged
+empty caption accepted only after click
+OK pictures
+width 3
+width 3
+width 8
+width 8
+width 3
+OK thumb
+resize 320 {'x': 58, 'y': 644, 'width': 162, 'height': 40}
+resize 390 {'x': 58, 'y': 644, 'width': 232, 'height': 40}
+resize 430 {'x': 58, 'y': 644, 'width': 272, 'height': 40}
+OK folded
+ERRORS [] []

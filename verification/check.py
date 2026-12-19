@@ -19,7 +19,7 @@ def run(name,fn):
   import traceback;traceback.print_exc(limit=2)
   failures.append(name);print('FAIL',name,str(e)[0:320],flush=True);t.screenshot(path='err'+name+'.png')
 def search():
- start();typebox('暫存草稿');find('河濱');t.locator('.results .row').first.click();wait();assert t.locator('.hit').count();t.locator('.hit .file').click();check('檔案詳細資料');shot('18-File');click('返回原訊息');btn('返回');wait(250);assert t.locator('.find input').input_value()=='河濱';btn('返回');assert t.locator('textarea').input_value()=='暫存草稿'
+ start();typebox('暫存草稿');find('河濱');t.locator('.results .row').first.click();wait();assert t.locator('.hit').count();t.locator('.hit .file').click();check('檔案詳細資料');shot('18-File');click('返回原訊息');btn('返回');wait(250);assert t.locator('.find input').input_value()=='河濱';btn('結束搜尋');assert t.locator('textarea').input_value()=='暫存草稿'
  t.locator('.flow').evaluate('(a)=>a.scrollTop=30');wait(100);settings();click('外觀');leave();assert abs(t.locator('.flow').evaluate('(a)=>a.scrollTop')-30)<3
  find('光線很適合');t.locator('.results .row').first.click();wait();check('design');assert t.locator('.hit').count();action('revoke');assert '光線很適合' not in t.locator('body').inner_text()
 def conflict():
