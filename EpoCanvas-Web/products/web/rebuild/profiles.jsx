@@ -1,6 +1,7 @@
 import React, { useState, useLayoutEffect, useRef } from 'react';
 import {
   u,
+  stageFiles,
   set,
   submit,
   error,
@@ -48,6 +49,7 @@ const audiences = {
   nobody: '沒有人|Nobody',
 };
 const fields = [
+  ['ProfileCover', 'image', '個人封面|Profile cover'],
   ['ProfilePhoto', 'image', '個人相片|Profile picture'],
   ['About', 'contact', '個人簡介|Bio'],
   ['StatusTimestamp', 'clock', '上線時間與狀態|Presence & status'],
@@ -59,6 +61,7 @@ const portrait = (a, guest) =>
     : {
         name: a.name,
         kind: 'chat',
+        ...(p.ProfileCover === 'everyone' && { cover: a.cover }),
         ...(p.ProfilePhoto === 'everyone' && { icon: a.icon, photo: a.photo }),
         ...(p.About === 'everyone' && { bio: a.bio }),
         ...(p.StatusTimestamp === 'everyone' && {
@@ -368,6 +371,8 @@ function Library({ a, items, tab, choose }) {
         q,
       ),
   );
+  const group = (kind) =>
+    list.filter((e) => e.kind === kind).map((e) => e.m.id);
   const [limit, extend] = useFilter(a, 'limit', 12);
   const shown = list.slice(0, limit);
   const chooseTab = (i) => {
@@ -380,7 +385,10 @@ function Library({ a, items, tab, choose }) {
   );
   return (
     <section>
-      <Heading l="共享內容|Shared content" n={entries.length} />
+      <Heading
+        l="共享內容|Shared content"
+        n={tab || q ? list.length : entries.length}
+      />
       <div
         className="folioTabs"
         role="group"
@@ -395,7 +403,11 @@ function Library({ a, items, tab, choose }) {
           </button>
         ))}
       </div>
-      {entries.length > 0 && (tab !== 0 || entries.length > 4) && (
+      {!!(
+        q ||
+        entries.length > 4 ||
+        (tab && entries.some((v) => v.kind === tab))
+      ) && (
         <Find
           label="標題、網址或分享者|Title, URL or sender"
           value={q}
@@ -408,7 +420,7 @@ function Library({ a, items, tab, choose }) {
             <button
               key={m.id}
               className="folioPhoto"
-              onClick={() => media(m, a.id)}
+              onClick={() => media(m, a.id, group(1))}
             >
               <img loading="lazy" alt="" src={m.url} />
               <span className="cut">{m.text}</span>
@@ -423,7 +435,9 @@ function Library({ a, items, tab, choose }) {
           <button
             key={m.id + (href || '')}
             className="folioItem"
-            onClick={() => (href ? openLink(a, m, href) : media(m, a.id))}
+            onClick={() =>
+              href ? openLink(a, m, href) : media(m, a.id, group(kind))
+            }
           >
             <span className="folioFile">
               <I
@@ -473,6 +487,9 @@ function Library({ a, items, tab, choose }) {
                   ][tab],
             )}
           </span>
+          {a.canWrite && !q && [1, 2].includes(tab) && (
+            <Attach a={a} tab={tab} />
+          )}
           <button
             className="action"
             onClick={() =>
@@ -493,6 +510,73 @@ function Library({ a, items, tab, choose }) {
           </button>
         </div>
       )}
+    </section>
+  );
+}
+function Attach({ a, tab }) {
+  const input = useRef(null);
+  return (
+    <>
+      <input
+        hidden
+        className="profilePicker"
+        tabIndex={-1}
+        type="file"
+        multiple
+        accept={tab === 1 ? 'image/*,audio/*,video/*' : undefined}
+        ref={input}
+        onChange={(e) => {
+          const files = Array.from(e.target.files);
+          e.target.value = '';
+          if (
+            !files.length ||
+            !get(a.id)?.canWrite ||
+            u.profile !== a.id ||
+            u.edit
+          )
+            return;
+          go(a.id, undefined, true);
+          stageFiles(files, a.id);
+        }}
+      />
+      <button
+        className="action"
+        disabled={!!u.edit}
+        onClick={() => input.current.click()}
+      >
+        <I n="cloud-upload" z={16} />
+        {L(tab === 1 ? '選擇媒體|Choose media' : '選擇檔案|Choose files')}
+      </button>
+    </>
+  );
+}
+function FirstExchange({ a }) {
+  const draft = p['draft:' + a.id] || '';
+  const open = () => {
+    if (a.id === u.current && !u.profileStack?.length) back();
+    else go(a.id, undefined, true);
+    requestAnimationFrame(() =>
+      document.querySelector('.compose textarea')?.focus(),
+    );
+  };
+  return (
+    <section className="firstExchange">
+      <Heading
+        l={
+          draft ? '繼續撰寫|Continue writing' : '開始對話|Start a conversation'
+        }
+      />
+      <button className="firstLine" onClick={open}>
+        <Avatar a={me} size={34} />
+        <span className="cut">
+          {draft || L('寫訊息給 |Write to ') + a.name}
+        </span>
+        <I n="arrow-right" z={18} />
+      </button>
+      <div>
+        <Attach a={a} tab={1} />
+        <Attach a={a} tab={2} />
+      </div>
     </section>
   );
 }
@@ -578,6 +662,9 @@ function Shared({ a }) {
     );
   return (
     <>
+      {a.kind === 'chat' && a.canWrite && items.length <= 1 && !tab && (
+        <FirstExchange a={a} />
+      )}
       <Library a={a} items={items} tab={tab} choose={choose} />
       {!tab && texts.length > 0 && (
         <section>
@@ -647,6 +734,13 @@ export function ProfilePage({ edit, relation }) {
       </main>
     );
   const chat = a.kind === 'chat';
+  const hasSpaces = s.list.some(
+    (v) =>
+      ['room', 'group'].includes(v.kind) &&
+      !v.group &&
+      v.members.includes(s.me) &&
+      v.members.includes(a.id),
+  );
   const relationship = p['block:' + a.id]
     ? '已封鎖|Blocked'
     : {
@@ -715,7 +809,9 @@ export function ProfilePage({ edit, relation }) {
                   self
                     ? '我的空間|My spaces'
                     : chat
-                      ? '共同空間與備註|Spaces & notes'
+                      ? hasSpaces
+                        ? '共同空間與備註|Spaces & notes'
+                        : '聯絡人與備註|Contact & notes'
                       : '查看成員|Members',
                 )}
                 <I n="arrow-down" z={15} />

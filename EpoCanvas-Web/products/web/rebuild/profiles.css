@@ -568,3 +568,61 @@
     max-height: 41px;
   }
 }
+.scopeControl {
+  display: grid;
+  gap: 5px;
+}
+.scopeControl label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.scopeControl select {
+  max-width: 100%;
+  width: auto;
+  font-size: 0.93em;
+}
+.scopeControl small {
+  line-height: 1.45;
+}
+.folioColumns .firstLine {
+  width: 100%;
+  padding: 12px 14px;
+  gap: 12px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 0.98em;
+}
+.firstLine .cut {
+  flex: 1;
+  text-align: left;
+}
+.firstLine:hover {
+  background: var(--sel);
+}
+.firstExchange > div:last-child,
+.mediaSteps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.firstExchange .action {
+  min-height: 38px;
+  font-size: 0.92em;
+  gap: 7px;
+}
+.profilePicker[hidden] {
+  display: none;
+}
+.mediaSteps {
+  justify-content: space-between;
+  margin: 0 0 10px;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+.mediaSteps button {
+  background: var(--field);
+}

@@ -412,6 +412,7 @@ const privacy = [
   'About',
   'Birthday',
   'SavedMusic',
+  'ProfileCover',
 ];
 function Personal({ k, a }) {
   const toggle = (key, l, sub) => (
@@ -473,6 +474,7 @@ function Personal({ k, a }) {
             '個人簡介|Bio',
             '生日|Birthday',
             '個人音樂|Music',
+            '個人封面|Profile cover',
           ][i];
           return (
             <section className="audience" key={key}>

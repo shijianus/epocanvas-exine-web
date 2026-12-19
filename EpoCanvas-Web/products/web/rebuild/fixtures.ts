@@ -1,4 +1,4 @@
-import type { Resource, Item, Kind } from './port';
+import type { Resource, Item, Kind, CoverRecord } from './port';
 import blue from './art/blue.png';
 import haze from './art/haze.png';
 import river from './art/river.png';
@@ -217,7 +217,7 @@ export function fresh() {
       alex: {
         'draft:oliver': '我們先在捷運站碰面',
         pins: ['maya', 'harbor'],
-        archived:['yuna'],
+        archived: ['yuna'],
         muted: ['studio', 'weekend'],
         tags: [
           { name: '工作', items: ['harbor', 'studio', 'noah'] },
@@ -225,6 +225,7 @@ export function fresh() {
         ],
       },
     } as Record<string, Record<string, any>>,
+    covers: {} as Record<string, CoverRecord>,
     done: {} as Record<string, string>,
   };
 }

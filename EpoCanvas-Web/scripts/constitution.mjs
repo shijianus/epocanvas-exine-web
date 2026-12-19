@@ -48,3 +48,6 @@ assert(src('main.jsx').includes("group ? settings(a.id, 'info') : profile(a.id)"
 assert(!src('profiles.css').includes('estuary.svg'));
 for (const marker of ['<Cover', 'useFilter', 'openLink', 'Find a member', 'canSee(m, s.me)']) assert(profiles.includes(marker),marker);
 for (const marker of ['canChange', 'createImageBitmap', 'cover:', 'guest', 'restore default']) assert(src('covers.jsx').includes(marker),marker);
+for(const marker of ['publishCover','coverFields','ProfileCover','publishable']) assert(src('isolated.ts').includes(marker),marker);
+assert(src('settings.jsx').includes('ProfileCover'));
+assert(src('messages.jsx').includes('mediaSteps'));

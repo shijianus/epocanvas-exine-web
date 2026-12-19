@@ -240,3 +240,67 @@ describe('local rules / no external policy inheritance', () => {
     ).rejects.toThrow('expired');
   });
 });
+
+describe('Isolated cover audience projection', () => {
+  const art = { shape: 1, tone: 2, seed: 913571 };
+  const publish = (
+    id: string,
+    scope: string,
+    revision = 0,
+    value: typeof art | null = art,
+  ) => submit('publishCover', { scope, art: value }, id, undefined, revision);
+  const privacy = (diff: Record<string, unknown>) => submit('prefer', { diff });
+  it('removes the payload for strangers, allows specific exceptions, block wins', async () => {
+    await publish('alex', 'contacts');
+    await privacy({ 'friend:maya': 'stranger' });
+    as('maya');
+    expect(get('alex')).not.toHaveProperty('cover');
+    expect(JSON.stringify(c.snapshot())).not.toContain('913571');
+    as();
+    await privacy({ 'exceptions:ProfileCover': { maya: 'yes' } });
+    as('maya');
+    expect(get('alex').cover).toEqual(art);
+    as();
+    await privacy({ 'block:maya': true });
+    as('maya');
+    expect(get('alex')).not.toHaveProperty('cover');
+  });
+  it('privacy updates invalidate stale drafts and deny overrides public', async () => {
+    await publish('alex', 'everyone');
+    await privacy({ 'exceptions:ProfileCover': { grace: 'no' } });
+    await expect(publish('alex', 'everyone', 1)).rejects.toThrow('conflict');
+    as('grace');
+    expect(get('alex')).toBeDefined();
+    expect(get('alex')).not.toHaveProperty('cover');
+    as('maya');
+    expect(get('alex').cover).toEqual(art);
+    await expect(publish('alex', 'everyone', 2)).rejects.toThrow('denied');
+  });
+  it('uses independent room, channel, group and owner scopes', async () => {
+    await publish('walk', 'members');
+    await publish('design', 'members');
+    as('maya');
+    expect(get('walk').cover).toEqual(art);
+    expect(get('design').cover).toEqual(art);
+    await expect(publish('walk', 'members', 1)).rejects.toThrow('denied');
+    as('grace');
+    expect(get('harbor').admin).toBeTruthy();
+    expect(get('design')).toBeUndefined();
+    await expect(publish('design', 'members', 1)).rejects.toThrow('denied');
+    as();
+    await publish('walk', 'owner', 1);
+    await publish('design', 'members', 1, null);
+    as('maya');
+    expect(get('walk')).not.toHaveProperty('cover');
+    expect(get('design')).not.toHaveProperty('cover');
+  });
+  it('does not publish old preferences or allow unauthorized write channels', async () => {
+    await expect(privacy({ 'cover:alex': art })).rejects.toThrow('denied');
+    await expect(publish('intro', 'members')).rejects.toThrow('denied');
+    await expect(publish('walk', 'everyone')).rejects.toThrow('denied');
+    fire('lose');
+    await expect(publish('walk', 'members')).rejects.toThrow('denied');
+    as('maya');
+    expect(get('walk')).not.toHaveProperty('cover');
+  });
+});

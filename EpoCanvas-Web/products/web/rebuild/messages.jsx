@@ -63,7 +63,20 @@ function bottom() {
   const el = document.querySelector('.flow');
   if (el) el.scrollTop = el.scrollHeight;
 }
-export function media(m, origin) {
+export function media(m, origin, sequence = []) {
+  const index = sequence.indexOf(m.id);
+  function step(offset) {
+    const a = get(origin),
+      target = a?.messages.find(
+        (v) => v.id === sequence[index + offset] && canSee(v, s.me) && v.url,
+      );
+    if (!target || a.semi || a.policy.protect) {
+      close();
+      toast('無法檢視此項目|Item unavailable');
+      return;
+    }
+    media(target, origin, sequence);
+  }
   u.viewing = m.id;
   u.viewSource = typeof origin === 'string' ? { id: origin, url: m.url } : null;
   const show =
@@ -79,7 +92,26 @@ export function media(m, origin) {
   dialog(
     '檔案詳細資料|File details',
     <>
-      {show}
+      {index >= 0 && sequence.length > 1 && (
+        <div className="mediaSteps">
+          <B
+            n="chevron-left"
+            l="上一項|Previous"
+            disabled={!index}
+            on={() => step(-1)}
+          />
+          <span>
+            {index + 1} / {sequence.length}
+          </span>
+          <B
+            n="chevron-right"
+            l="下一項|Next"
+            disabled={index === sequence.length - 1}
+            on={() => step(1)}
+          />
+        </div>
+      )}
+      <div key={m.id}>{show}</div>
       <h4>{m.text}</h4>
       {m.caption && <p>{m.caption}</p>}
       <p>

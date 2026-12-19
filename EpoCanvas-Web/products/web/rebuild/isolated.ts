@@ -97,7 +97,9 @@ export function isolated(me: string, scenario: string): ExineClient {
     deviceName: 'Web',
   });
   function load(): ReturnType<typeof fresh> {
-    return JSON.parse(localStorage.getItem(key) || 'null') || fresh();
+    const saved = JSON.parse(localStorage.getItem(key) || 'null') || fresh();
+    saved.covers ??= {};
+    return saved;
   }
   let db = load(),
     revoked = '',
@@ -122,7 +124,14 @@ export function isolated(me: string, scenario: string): ExineClient {
     (!x.group ||
       (x.group !== revoked &&
         db.all.some((a) => a.id === x.group && a.members.includes(me)))) &&
-    x.members.includes(me) &&
+    (x.kind === 'chat' && x.id === 'alex'
+      ? db.all.some(
+          (peer) =>
+            peer.id === me &&
+            peer.kind === 'chat' &&
+            peer.members.includes('alex'),
+        )
+      : x.members.includes(me)) &&
     !x.policy['ban:' + me] &&
     (x.kind !== 'chat' ||
       (x.id !== me && (me === 'alex' || x.id === 'alex'))) &&
@@ -138,13 +147,51 @@ export function isolated(me: string, scenario: string): ExineClient {
         c.disclosure?.effectivePrivacyEpoch === String(epoch))
     );
   };
+  function publishable(x: Resource) {
+    return x.kind === 'chat'
+      ? x.id === me
+      : visible(x) &&
+          admin(x) &&
+          x.admin === me &&
+          (x.kind === 'room' || x.kind === 'channel') &&
+          ack(x);
+  }
+  function coverFields(x: Resource) {
+    const rec = db.covers[x.id],
+      self = x.id === me,
+      personal = x.kind === 'chat';
+    const own = db.prefs[x.id] || {};
+    const allowedToRead = personal
+      ? self ||
+        (!db.prefs[me]?.['block:' + x.id] && audience(own, 'ProfileCover', me))
+      : visible(x) && ack(x) && (rec?.scope === 'members' || publishable(x));
+    return {
+      ...(rec?.art && allowedToRead ? { cover: rec.art } : {}),
+      ...(publishable(x)
+        ? {
+            coverRevision: rec?.revision ?? 0,
+            coverScope: personal
+              ? own.ProfileCover || 'contacts'
+              : rec?.scope || 'members',
+          }
+        : {}),
+    };
+  }
   function snapshot(): Snapshot {
     const { name, photo, bio, emoji, status, icon } = db.all.find(
       (y) => y.id === me,
     )!;
     const prefs = {
-      profile: { name, photo, bio, emoji, status, icon },
       ...db.prefs[me],
+      profile: {
+        name,
+        photo,
+        bio,
+        emoji,
+        status,
+        icon,
+        ...coverFields(db.all.find((y) => y.id === me)!),
+      },
     } as Record<string, any>;
     const list = db.all.filter(visible).map((x) => {
       const source = x.id === 'alex' ? db.all.find((a) => a.id === me)! : x;
@@ -180,6 +227,8 @@ export function isolated(me: string, scenario: string): ExineClient {
         x.kind !== 'chat' || audience(db.prefs[x.id] || {}, field, me);
       return {
         ...x,
+        ...coverFields(x),
+        ...(x.kind === 'chat' && { members: [me, x.id] }),
         ...(!audienceOf('About') && { bio: '' }),
         ...(!audienceOf('StatusTimestamp') && { status: '', emoji: '' }),
         ...(!audienceOf('ProfilePhoto') && {
@@ -218,6 +267,7 @@ export function isolated(me: string, scenario: string): ExineClient {
     );
     return {
       list,
+      coverEditing: true,
       portraits,
       prefs,
       device,
@@ -264,7 +314,7 @@ export function isolated(me: string, scenario: string): ExineClient {
     revision: 'group-semipublic-risk-v2',
   });
   const onStorage = (e: StorageEvent) => {
-    if (e.key === key) {
+    if (e.key === key || e.key === null) {
       db = load();
       notify();
     }
@@ -335,34 +385,38 @@ export function isolated(me: string, scenario: string): ExineClient {
             !snapshot().list.some((x) => x.id === k.slice(6) && x.canWrite)
           )
             fail('denied');
-        for (const [k, v] of Object.entries(a.data.diff)) {
-          if (!k.startsWith('cover:')) continue;
-          const target = k.slice(6);
+        // Legacy local covers are never promoted by preference writes.
+        const patch = a.data.diff;
+        if (Object.keys(patch).some((k) => k.startsWith('cover:')))
+          fail('denied');
+        if (
+          'ProfileCover' in patch &&
+          patch.ProfileCover !== 'everyone' &&
+          patch.ProfileCover !== 'contacts' &&
+          patch.ProfileCover !== 'nobody'
+        )
+          fail('invalid');
+        if (
+          'exceptions:ProfileCover' in patch &&
+          (!patch['exceptions:ProfileCover'] ||
+            Object.values(patch['exceptions:ProfileCover']).some(
+              (v) => !['', 'yes', 'no'].includes(String(v)),
+            ))
+        )
+          fail('invalid');
+        if ('ProfileCover' in patch || 'exceptions:ProfileCover' in patch) {
+          const record = (db.covers[me] ??= {
+            art: null,
+            scope: 'contacts',
+            revision: 0,
+          });
+          record.revision++;
           if (
-            target !== r ||
-            (target !== me &&
-              !snapshot().list.some((x) => x.id === target && x.canIcon))
+            patch.ProfileCover === 'everyone' ||
+            patch.ProfileCover === 'contacts' ||
+            patch.ProfileCover === 'nobody'
           )
-            fail('denied');
-          if (v !== null) {
-            if (typeof v === 'string') {
-              if (
-                v.length > 900000 ||
-                !/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(v)
-              )
-                fail('invalid');
-            } else {
-              const art = v as Record<string, number>;
-              if (
-                ![art?.shape, art?.tone, art?.seed].every(
-                  (n) => Number.isSafeInteger(n) && n >= 0,
-                ) ||
-                art.shape > 5 ||
-                art.tone > 4
-              )
-                fail('invalid');
-            }
-          }
+            record.scope = patch.ProfileCover;
         }
         Object.assign(p, a.data.diff);
         save();
@@ -381,6 +435,50 @@ export function isolated(me: string, scenario: string): ExineClient {
         fail('lost');
       }
       let x = db.all.find((y) => y.id === r);
+      if (a.type === 'publishCover') {
+        if (!x || !publishable(x) || lost === r || revoked === r)
+          throw Error('denied');
+        const current = db.covers[r]?.revision ?? 0;
+        if (a.version !== current || once === 'conflict') {
+          once = '';
+          fail('conflict');
+        }
+        const { art, scope } = a.data;
+        const personal = x.kind === 'chat';
+        if (
+          !(
+            personal ? ['contacts', 'everyone', 'nobody'] : ['members', 'owner']
+          ).includes(scope)
+        )
+          fail('denied');
+        if (art !== null) {
+          if (typeof art === 'string') {
+            if (
+              art.length > 900000 ||
+              !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(art)
+            )
+              fail('invalid');
+          } else if (
+            !art ||
+            ![art.shape, art.tone, art.seed].every(
+              (n) => Number.isSafeInteger(n) && n >= 0,
+            ) ||
+            art.shape > 5 ||
+            art.tone > 4
+          )
+            fail('invalid');
+        }
+        const clean =
+          art && typeof art === 'object'
+            ? { shape: art.shape, tone: art.tone, seed: art.seed }
+            : art;
+        db.covers[r] = { art: clean, scope, revision: current + 1 };
+        if (personal) p.ProfileCover = scope;
+        delete p['cover:' + r];
+        db.done[me + a.op] = r;
+        save();
+        return r;
+      }
       if (a.type === 'join') {
         const room = db.all.find((y) =>
           y.policy.links?.some((l: any) => l.code === a.data.code),

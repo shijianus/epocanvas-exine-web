@@ -168,7 +168,18 @@ export function Print({ art }) {
   );
 }
 const canChange = (id) => id === s.me || get(id)?.canIcon;
+const scopeLabels = {
+  everyone: '所有人|Everyone',
+  contacts: '聯絡人|Contacts',
+  nobody: '僅自己|Only me',
+  members: '有權查看的成員|Authorized members',
+  owner: '僅擁有者|Owner only',
+};
 function Editor({ draft }) {
+  const [scope, change] = useState(draft.scope);
+  const exceptions = Object.values(p['exceptions:ProfileCover'] || {}).filter(
+    Boolean,
+  ).length;
   const [art, set] = useState(draft.initial),
     [error, warn] = useState(''),
     [image, photo] = useState(null),
@@ -257,11 +268,47 @@ function Editor({ draft }) {
           <Print art={art || draft.base} />
         )}
       </div>
-      <small>
-        {L(
-          '僅此瀏覽器的目前帳號可見，不會上傳或傳送。|Visible only to this account in this browser. No upload or message.',
-        )}
-      </small>
+      <div className="scopeControl">
+        <label>
+          {L('誰可以查看封面|Cover visibility')}
+          <select
+            value={scope}
+            onChange={(e) => {
+              draft.scope = e.target.value;
+              change(draft.scope);
+            }}
+          >
+            {(draft.self
+              ? ['contacts', 'everyone', 'nobody']
+              : ['members', 'owner']
+            ).map((v) => (
+              <option value={v} key={v}>
+                {L(scopeLabels[v])}
+              </option>
+            ))}
+          </select>
+        </label>
+        <small>
+          {L(
+            '儲存後套用至本瀏覽器內的合成帳號。|Applies to synthetic accounts in this browser on save.',
+          )}
+          {draft.self &&
+            exceptions > 0 &&
+            ' ' +
+              L('仍套用個人隱私例外|Privacy exceptions still apply') +
+              ' · ' +
+              exceptions}
+        </small>
+      </div>
+      {draft.previous && (
+        <button
+          type="button"
+          className="action"
+          onClick={() => pick(draft.previous)}
+        >
+          {L('載入舊版本機封面|Load previous private cover')}
+        </button>
+      )}
       <label className="pickPrint">
         <I n="cloud-upload" z={18} />
         {L('選擇相片|Select a photo')}
@@ -318,11 +365,19 @@ function Editor({ draft }) {
 }
 export function Cover({ a, guest }) {
   const key = 'cover:' + a.id,
-    custom = !guest && p[key],
+    custom = a.cover,
     base = artFor(a);
   function edit() {
     const actor = s.me,
-      draft = { base, initial: custom || null, value: custom || null };
+      draft = {
+        base,
+        self: a.id === actor,
+        scope: a.coverScope,
+        revision: a.coverRevision,
+        previous: p[key],
+        initial: custom || null,
+        value: custom || null,
+      };
     dialog(
       '自訂封面|Customize cover',
       <Editor draft={draft} />,
@@ -333,7 +388,16 @@ export function Cover({ a, guest }) {
           toast('無法儲存，請檢查圖片及權限。|Check image and permissions.');
           return false;
         }
-        await submit('prefer', { diff: { [key]: draft.value } }, a.id);
+        if (!draft.value && !draft.initial && !draft.previous) {
+          toast('請先選擇圖片或圖案|Choose a photo or design first');
+          return false;
+        }
+        await submit(
+          'publishCover',
+          { art: draft.value, scope: draft.scope },
+          a.id,
+          draft.revision,
+        );
       },
     );
   }
@@ -346,12 +410,15 @@ export function Cover({ a, guest }) {
       ) : (
         <Print art={custom || base} />
       )}
-      {!guest && canChange(a.id) && (
-        <button onClick={edit}>
-          <I n="image" z={16} />
-          {L(custom ? '更換封面|Change cover' : '自訂封面|Customize cover')}
-        </button>
-      )}
+      {!guest &&
+        s.coverEditing &&
+        a.coverRevision != null &&
+        canChange(a.id) && (
+          <button onClick={edit}>
+            <I n="image" z={16} />
+            {L(custom ? '更換封面|Change cover' : '自訂封面|Customize cover')}
+          </button>
+        )}
     </div>
   );
 }

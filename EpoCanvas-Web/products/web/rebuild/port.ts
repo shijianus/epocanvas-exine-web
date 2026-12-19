@@ -31,7 +31,19 @@ export interface Item {
   bytes?: number;
   pin?: boolean;
 }
+// UI-side capability. No change to protocol methods or the production transport.
+export type CoverArt = string | { shape: number; tone: number; seed: number };
+export type CoverAudience =
+  'everyone' | 'contacts' | 'nobody' | 'members' | 'owner';
+export interface CoverRecord {
+  art: CoverArt | null;
+  revision: number;
+  scope: CoverAudience;
+}
 export interface Resource {
+  cover?: CoverArt;
+  coverRevision?: number;
+  coverScope?: CoverAudience;
   defaults?: Record<string, boolean>;
   id: string;
   kind: Kind;
@@ -59,6 +71,7 @@ export interface Resource {
   emoji?: string;
 }
 export interface Snapshot {
+  coverEditing?: boolean;
   portraits?: string;
   me: string;
   device: string;
@@ -98,6 +111,7 @@ type Writes = {
   call: { action: string };
   report: { reason: string };
   profile: { icon?: string; name: string; bio: string; emoji: string };
+  publishCover: { art: CoverArt | null; scope: CoverAudience };
   prefer: { diff: Record<string, unknown> };
 };
 export type Request = {
