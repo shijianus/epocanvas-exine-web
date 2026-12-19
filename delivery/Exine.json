@@ -1,0 +1,72 @@
+{
+  "status": "proposal / test only / no registered wire methods",
+  "source": "products/web/rebuild/port.ts",
+  "owner": "UiOwnerPort",
+  "events": "subscribe -> read snapshot again",
+  "read": [
+    "snapshot",
+    "search",
+    "reconcile"
+  ],
+  "transfer": [
+    "upload"
+  ],
+  "example": {
+    "resource": "walk",
+    "actor": "alex",
+    "device": "demo-win",
+    "op": "example-only",
+    "version": 4,
+    "type": "policy",
+    "data": {
+      "diff": {
+        "level": 50
+      }
+    }
+  },
+  "request": {
+    "move": "{ channel: string; space: string }",
+    "send": "Partial<Item>",
+    "edit": "{ id: string; text: string }",
+    "delete": "{ id: string; notify: boolean }",
+    "recall": "{ id: string }",
+    "react": "{ id: string; emoji: string }",
+    "pin": "{ id: string }",
+    "vote": "{ id: string; option: string }",
+    "end": "{ id: string }",
+    "policy": "{ diff: Record<string, unknown> }",
+    "icon": "{ icon: string }",
+    "rename": "{ name: string; bio: string }",
+    "role": "{ roles: Resource['roles'] }",
+    "member": "{ id: string; action: string }",
+    "create": "{ name: string; kind: Kind; space?: string; layout?: string }",
+    "join": "{ code: string }",
+    "leave": "{}",
+    "accept": "{}",
+    "call": "{ action: string }",
+    "report": "{ reason: string }",
+    "profile": "{ icon?: string; name: string; bio: string; emoji: string }",
+    "prefer": "{ diff: Record<string, unknown> }"
+  },
+  "errors": [
+    "offline",
+    "denied",
+    "conflict",
+    "lost",
+    "uncertain",
+    "expired",
+    "unsupported",
+    "failed",
+    "quota",
+    "blocked",
+    "hierarchy",
+    "cooldown"
+  ],
+  "semantics": {
+    "send": "acceptance is not delivery",
+    "search": "local authorized projection only",
+    "prefer": "self only",
+    "policy": "versioned resource delta only",
+    "accept": "owner verifies context and epoch"
+  }
+}
