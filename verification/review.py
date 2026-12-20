@@ -3,7 +3,7 @@ import os
 os.makedirs('shots', exist_ok=True)
 pw=sync_playwright().start()
 b=pw.chromium.launch(executable_path=os.environ.get('EPO_CHROMIUM'),args=['--no-sandbox','--disable-gpu','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
-t=b.new_page(viewport={'width':1440,'height':900})
+t=b.new_context(viewport={'width':1440,'height':900}).new_page()
 t.set_default_timeout(20000)
 t.set_default_navigation_timeout(25000)
 t.on('pageerror',lambda e:print('ERROR',e))

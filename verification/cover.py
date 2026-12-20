@@ -7,7 +7,7 @@ def selfPage():
 def edit():
  t.locator('.folioPrint button').click();wait(240)
 def save():
- dialog().locator('footer .primary').click();wait(330)
+ dialog().locator('footer .primary').click();wait(650)
 def custom():
  start();selfPage();edit();click('庭園');click('取消');assert txt('自訂封面').count()
  edit();file=dialog().locator('[type=file]')
