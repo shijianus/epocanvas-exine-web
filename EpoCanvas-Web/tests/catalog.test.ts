@@ -241,6 +241,34 @@ describe('local rules / no external policy inheritance', () => {
   });
 });
 
+describe('Reciprocal presence', () => {
+  it('honors both audiences, explicit exceptions and blocking without changing preferences', async () => {
+    const privacy = (diff: Record<string, unknown>) =>
+      submit('prefer', { diff });
+    expect(get('maya').status).toBe('online');
+    await privacy({ StatusTimestamp: 'nobody' });
+    expect(get('maya').status).toBe('');
+    expect(get('maya').emoji).toBe('');
+    as('maya');
+    expect(get('alex').status).toBe('');
+    as();
+    await privacy({ 'exceptions:StatusTimestamp': { maya: 'yes' } });
+    as('maya');
+    expect(get('alex').status).toBe('online');
+    await privacy({ 'exceptions:StatusTimestamp': { alex: 'no' } });
+    expect(get('alex').status).toBe('');
+    as();
+    expect(get('maya').status).toBe('');
+    as('maya');
+    await privacy({
+      'exceptions:StatusTimestamp': { alex: 'yes' },
+      'block:alex': true,
+    });
+    expect(get('alex').status).toBe('');
+    as();
+    expect(get('maya').status).toBe('');
+  });
+});
 describe('Isolated cover audience projection', () => {
   const art = { shape: 1, tone: 2, seed: 913571 };
   const publish = (

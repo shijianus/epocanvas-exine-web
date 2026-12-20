@@ -43,6 +43,7 @@ import { Settings, Profile } from './settings';
 import { SurfaceEffects, contextual } from './controls';
 import './style.css';
 import './refine.css';
+import './interaction.css';
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 const root = createRoot(document.getElementById('root'));
 function Home() {

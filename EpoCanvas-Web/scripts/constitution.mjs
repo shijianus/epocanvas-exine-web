@@ -51,3 +51,9 @@ for (const marker of ['canChange', 'createImageBitmap', 'cover:', 'guest', 'rest
 for(const marker of ['publishCover','coverFields','ProfileCover','publishable']) assert(src('isolated.ts').includes(marker),marker);
 assert(src('settings.jsx').includes('ProfileCover'));
 assert(src('messages.jsx').includes('mediaSteps'));
+assert(src('ui.jsx').includes('new DOMRect(e.clientX, e.clientY'));
+assert(!src('refine.css').includes('50% 75%, 0 100%'));
+assert(chat.includes('hidePresence={own}'));
+assert(src('motion.jsx').includes('IntersectionObserver'));
+assert(src('interaction.css').includes('prefers-reduced-motion'));
+assert(src('governance.jsx').includes('data-grant'));

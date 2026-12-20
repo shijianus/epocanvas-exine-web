@@ -460,6 +460,12 @@ function Personal({ k, a }) {
   if (k === 'privacy')
     return (
       <>
+        <p className="riskNote">
+          <I n="circle-alert" z={18} />
+          {L(
+            '上線狀態為雙向分享。只有彼此允許，雙方才能看到線上標記與最後上線時間。選擇「所有人」會擴大分享範圍，封鎖優先於例外。|Presence is mutual. Both people must allow sharing to see online indicators and last seen. Everyone widens your audience. Blocks override exceptions.',
+          )}
+        </p>
         {privacy.map((key, i) => {
           const l = [
             '最後上線|Last seen',

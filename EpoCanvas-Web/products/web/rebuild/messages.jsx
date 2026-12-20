@@ -35,7 +35,7 @@ import {
   localDayKey,
   localClockTime,
 } from '../../../shared/presentation/local-time';
-import { emoji, Reactions } from './controls';
+import { emoji, Reactions, MotionEmoji, hasGlyph } from './controls';
 import { Selection, PendingFiles, toggleMessage } from './selection';
 function send(data, r = x.id) {
   const job = { data, r, op: id(), state: 'pending' };
@@ -366,9 +366,9 @@ function Message({ m, prev }) {
           true,
         ],
       ],
-      box,
+      e.type === 'click' ? e.currentTarget.getBoundingClientRect() : box,
     );
-    if (x.canWrite) u.menu.head = <Reactions on={respond} a={box} />;
+    if (x.canWrite) u.menu.head = <Reactions on={respond} a={u.menu.a} />;
   };
   const timer = useRef(),
     end = () => clearTimeout(timer.current);
@@ -459,7 +459,7 @@ function Message({ m, prev }) {
                 aria-label={author.name}
                 onClick={() => profile(m.sender)}
               >
-                <Avatar a={author} size={32} />
+                <Avatar a={author} hidePresence={own} size={32} />
               </button>
             ))}
           <div
@@ -508,8 +508,10 @@ function Message({ m, prev }) {
                 </span>
                 <I n="download" />
               </button>
-            ) : /^\p{Extended_Pictographic}\uFE0F?$/u.test(m.text) ? (
-              <span className="soloEmoji">{m.text}</span>
+            ) : hasGlyph(m.text) ? (
+              <span className="soloEmoji">
+                <MotionEmoji value={m.text} />
+              </span>
             ) : (
               m.text
             )}
@@ -522,7 +524,7 @@ function Message({ m, prev }) {
                     title={who(k).name}
                     onClick={() => act('react', { emoji: v })}
                   >
-                    {v}
+                    <MotionEmoji value={v} />
                   </button>
                 ),
             )}
@@ -537,6 +539,7 @@ function Message({ m, prev }) {
             <div className="quick">
               <B n="smile" l="回應|React" on={react} z={17} />
               <B n="reply" l="回覆|Reply" on={reply} z={17} />
+              <B n="ellipsis" l="更多操作|More actions" on={more} z={17} />
             </div>
           )}
         </div>

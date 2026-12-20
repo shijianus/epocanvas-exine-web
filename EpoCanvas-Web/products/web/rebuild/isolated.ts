@@ -230,7 +230,11 @@ export function isolated(me: string, scenario: string): ExineClient {
         ...coverFields(x),
         ...(x.kind === 'chat' && { members: [me, x.id] }),
         ...(!audienceOf('About') && { bio: '' }),
-        ...(!audienceOf('StatusTimestamp') && { status: '', emoji: '' }),
+        ...((!audienceOf('StatusTimestamp') ||
+          (x.kind === 'chat' && !audience(prefs, 'StatusTimestamp', x.id))) && {
+          status: '',
+          emoji: '',
+        }),
         ...(!audienceOf('ProfilePhoto') && {
           photo: undefined,
           icon: undefined,

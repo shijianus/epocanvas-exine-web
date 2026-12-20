@@ -131,7 +131,7 @@ export function B({ n, l, on, z, c = '', ...rest }) {
     </button>
   );
 }
-export function Avatar({ a, size = 44 }) {
+export function Avatar({ a, size = 44, hidePresence = false }) {
   const src = a?.icon,
     photo = a?.photo;
   return (
@@ -162,7 +162,7 @@ export function Avatar({ a, size = 44 }) {
       ) : photo == null ? (
         a?.name?.slice(0, 1)
       ) : null}
-      {a?.status === 'online' && <em />}
+      {!hidePresence && a?.status === 'online' && <em />}
     </span>
   );
 }
@@ -291,14 +291,16 @@ export const input = (l, name, value = '', props = {}) => (
 );
 export function menu(e, items, rect) {
   e.preventDefault();
-  const a =
-    rect ||
-    (e.type === 'contextmenu' && (e.clientX || e.clientY)
-      ? new DOMRect(e.clientX, e.clientY, 1, 1)
-      : e.currentTarget.getBoundingClientRect());
+  const pointer =
+    e.type === 'contextmenu' &&
+    (e.clientX || e.clientY || e.nativeEvent?.button === 2);
+  const a = pointer
+    ? new DOMRect(e.clientX, e.clientY, 0, 0)
+    : rect || e.currentTarget.getBoundingClientRect();
   set({
     menu: {
-      a: rect || a,
+      a,
+      trigger: !pointer && !rect ? e.currentTarget : null,
       keyboard: e.type === 'keydown' || (e.type === 'click' && e.detail === 0),
       items: items.filter(Boolean),
     },
@@ -309,39 +311,34 @@ export function Pop({ m }) {
   useLayoutEffect(() => {
     const el = ref.current,
       prev = document.activeElement;
-    const anchor = { getBoundingClientRect: () => m.a };
+    const anchor = m.trigger || { getBoundingClientRect: () => m.a };
     let active = true;
     const clean = autoUpdate(anchor, el, () => {
       // Reserve both states at the first placement. Keep the top/left corner when expanding.
       if (m.head || m.origin) {
-        const rect = m.a,
-          width = Math.min(320, innerWidth - 16),
+        const r = m.a,
+          gap = 6,
+          width = Math.min(296, innerWidth - gap * 2),
           height = Math.min(
-            innerHeight - 16,
+            innerHeight - 2 * gap,
             Math.max(350, el.scrollHeight + 2),
           );
-        const gap = 8;
         const clamp = (n, max) => Math.max(gap, Math.min(max - gap, n));
-        const right = rect.right + gap,
-          left = rect.left - width - gap;
-        const beside = right + width <= innerWidth - gap || left >= gap;
-        const top = beside
-          ? rect.top
-          : rect.top - height - gap >= gap
-            ? rect.top - height - gap
-            : rect.bottom + gap;
+        const x = r.left + r.width / 2,
+          y = r.top + r.height / 2;
         const pos = m.origin || {
-          left: beside
-            ? right + width <= innerWidth - gap
-              ? right
-              : left
-            : rect.left,
-          top,
+          left: x + width + gap + 3 <= innerWidth ? x + 3 : x - width - 3,
+          top:
+            y + height + gap + 3 <= innerHeight
+              ? y + 3
+              : y - el.offsetHeight - 3,
         };
         const start = {
           left: clamp(pos.left, innerWidth - width),
           top: clamp(pos.top, innerHeight - height),
         };
+        el.style.transformOrigin =
+          x - start.left + 'px ' + (y - start.top) + 'px';
         m.reserved = start;
         Object.assign(el.style, {
           left: start.left + 'px',
@@ -355,7 +352,7 @@ export function Pop({ m }) {
         strategy: 'fixed',
         placement: m.panel ? 'top-end' : 'bottom-start',
         middleware: [
-          offset(5),
+          offset(3),
           flip({ padding: 8, fallbackAxisSideDirection: 'start' }),
           shift({ padding: 8, crossAxis: true }),
           size({
@@ -378,9 +375,10 @@ export function Pop({ m }) {
       });
     });
     const id = requestAnimationFrame(() =>
-      el
-        .querySelector(m.panel ? 'input' : '[role=menuitem]')
-        ?.focus({ preventScroll: true }),
+      (!m.panel && !m.keyboard
+        ? el
+        : el.querySelector(m.panel ? 'input' : '[role=menuitem]')
+      )?.focus({ preventScroll: true }),
     );
     return () => {
       active = false;
@@ -405,6 +403,7 @@ export function Pop({ m }) {
         className={'popup' + (m.panel ? ' palettePanel' : '')}
         style={{ visibility: 'hidden' }}
         ref={ref}
+        tabIndex={-1}
         role={m.panel ? 'dialog' : 'menu'}
         data-pointer={m.keyboard ? 'false' : 'true'}
         onPointerMove={(e) => (e.currentTarget.dataset.pointer = 'true')}
@@ -478,6 +477,7 @@ export function Modal({ m }) {
         if (u.menu) set({ menu: null });
         else if (!busy) m.back();
       }}
+      data-danger={!!m.red}
       aria-label={L(m.title)}
     >
       {u.menu && <Pop m={u.menu} />}
@@ -500,7 +500,10 @@ export function Modal({ m }) {
         }}
       >
         <header>
-          <h3 className="flex">{L(m.title)}</h3>
+          <h3 className="flex">
+            {m.red && <I n="circle-alert" z={19} />}
+            {L(m.title)}
+          </h3>
           <B n="x" l="關閉|Close" on={m.back} disabled={busy} />
         </header>
         <article>

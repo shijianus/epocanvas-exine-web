@@ -318,8 +318,8 @@ footer,
   content: '';
   position: absolute;
   left: 0;
-  top: 28%;
-  height: 44%;
+  top: 0;
+  height: 100%;
   width: 3px;
   border-radius: 3px;
   background: var(--accent);

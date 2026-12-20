@@ -391,7 +391,23 @@ export function Permissions({ a, initial }) {
             : '獨立授權 · 僅適用於此處|Independent grants for this resource',
         )}
       </h4>
+      {full &&
+        !topics.some((t) =>
+          t.label.toLowerCase().includes(filter.toLowerCase()),
+        ) && (
+          <p role="status">{L('找不到相符的權限|No matching permission')}</p>
+        )}
       {groups.map((cat) => {
+        const risk = cat.startsWith('高風險');
+        const warning = (
+          <p className="riskNote">
+            <I n="circle-alert" z={18} />
+            {a.name} · {L(subjects[subject])} —{' '}
+            {L(
+              '允許管理角色可能讓成員更改他人權限。儲存前請核對授權對象。|Role management may let members change others’ permissions. Check the recipient before saving.',
+            )}
+          </p>
+        );
         const items = topics.filter(
           (t) =>
             t.cat === cat &&
@@ -405,6 +421,7 @@ export function Permissions({ a, initial }) {
             <Row
               key={cat}
               l={cat}
+              n={risk ? 'circle-alert' : undefined}
               sub={items
                 .slice(0, 3)
                 .map((t) => L(t.label))
@@ -413,6 +430,7 @@ export function Permissions({ a, initial }) {
                 dialog(
                   cat,
                   <>
+                    {risk && warning}
                     <p>
                       {L(
                         '這項操作會變更下列權限|The following rights will change',
@@ -439,15 +457,21 @@ export function Permissions({ a, initial }) {
                 )
               }
               end={
-                (all
-                  ? L('允許|Allow')
-                  : count
-                    ? L('部分|Mixed')
-                    : L('禁止|Deny')) +
-                ' ' +
-                count +
-                '/' +
-                items.length
+                <span
+                  className="verdict"
+                  data-grant={all ? 'all' : count ? 'some' : 'none'}
+                >
+                  <I n={all ? 'check' : count ? 'circle-alert' : 'x'} z={14} />
+                  {(all
+                    ? L('允許|Allow')
+                    : count
+                      ? L('部分|Mixed')
+                      : L('禁止|Deny')) +
+                    ' ' +
+                    count +
+                    '/' +
+                    items.length}
+                </span>
               }
             />
           );
@@ -460,19 +484,27 @@ export function Permissions({ a, initial }) {
         return (
           <section key={cat}>
             <h4>{L(cat)}</h4>
+            {risk && warning}
             {items.map((i) => (
               <Toggle
                 key={i.key}
                 l={i.label}
                 sub={
-                  i.key.startsWith('send_') &&
-                  i.key !== 'send_messages' &&
-                  !flag('send_messages')
-                    ? '發送總權限已關閉|Sending is disabled'
-                    : store[subject + ':' + i.key] == null
-                      ? source(store, subject, i.key)?.name ||
-                        '使用預設|Default rule'
-                      : '已指定|Explicit rule'
+                  <>
+                    <span className="ruleText" data-on={!!flag(i.key)}>
+                      {L(flag(i.key) ? '允許|Allowed' : '禁止|Denied')}
+                    </span>
+                    {L(
+                      i.key.startsWith('send_') &&
+                        i.key !== 'send_messages' &&
+                        !flag('send_messages')
+                        ? '發送總權限已關閉|Sending is disabled'
+                        : store[subject + ':' + i.key] == null
+                          ? source(store, subject, i.key)?.name ||
+                            '使用預設|Default rule'
+                          : '已指定|Explicit rule',
+                    )}
+                  </>
                 }
                 v={flag(i.key)}
                 on={(v) => patch({ [subject + ':' + i.key]: v })}

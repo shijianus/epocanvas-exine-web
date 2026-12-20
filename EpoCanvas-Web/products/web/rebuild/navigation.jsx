@@ -972,10 +972,10 @@ export function Sidebar() {
             ])
           }
         >
-          <Avatar a={me} size={38} />
+          <Avatar a={me} hidePresence size={38} />
           <span className="cut">
             {me.name} {me.emoji}
-            <small>{L(s.online ? '線上|Online' : '離線|Offline')}</small>
+            {!s.online && <small className="danger">{L('離線|Offline')}</small>}
           </span>
         </button>
         <B n="settings" l="個人設定|Personal settings" on={() => settings()} />

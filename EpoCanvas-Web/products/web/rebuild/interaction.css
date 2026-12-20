@@ -1,0 +1,582 @@
+.app .flow .msg {
+  margin-top: 8px;
+  gap: 5px;
+}
+.app .flow .msg.chain {
+  margin-top: 2px;
+}
+.app[data-tight='true'] .flow .msg:not(.chain) {
+  margin-top: 5px;
+}
+.app .flow .date {
+  margin: 8px auto 2px;
+}
+.app .msg:focus-visible,
+.app .popup:focus-visible {
+  outline: none;
+}
+.app .msg:focus-visible .bubble {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.app .msg .bubble {
+  padding: 8px 12px;
+}
+.app[data-tight='true'] .msg .bubble {
+  padding: 5px 10px;
+}
+.app .quick {
+  gap: 0;
+  align-self: center;
+  flex: none;
+  transition:
+    opacity 120ms ease,
+    translate 140ms ease;
+  translate: -4px 0;
+  pointer-events: none;
+}
+.app .mine .quick {
+  translate: 4px 0;
+  flex-direction: row-reverse;
+}
+.app .msg:is(:hover, :focus-within) .quick {
+  translate: none;
+  pointer-events: auto;
+}
+.app .quick button {
+  width: 28px;
+  height: 30px;
+  padding: 0;
+}
+.app .quick button:hover {
+  background: var(--field);
+  color: var(--accent);
+}
+.app .popup:has(.reactions),
+.app .popup.palettePanel {
+  width: min(296px, calc(100vw - 12px));
+}
+.app .popup .reactions {
+  padding: 1px 0 5px;
+  gap: 1px;
+  margin-bottom: 3px;
+}
+.app .popup .reactions button {
+  flex: 1;
+  min-width: 0;
+}
+.app .popup[role='menu'] > button[role='menuitem'] {
+  min-height: 33px;
+  padding: 6px 10px;
+  gap: 10px;
+}
+.app .popup .emGrid {
+  height: min(218px, 35dvh);
+}
+.app .popup .emGrid button {
+  height: 34px;
+  padding: 0;
+}
+.app .popup .emTabs button {
+  padding: 0;
+}
+.app .glyph {
+  position: relative;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: middle;
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+}
+.glyph .nativeLabel {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.glyph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.glyph [class] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.glyph .palm,
+.glyph .thumb {
+  transform-origin: bottom right;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reduce='false'] .glyph[data-play='true'],
+  [data-reduce='false'] .glyph[data-play='true'] svg [class] {
+    animation: var(--action) var(--period) ease-in-out var(--phase) infinite;
+  }
+  .glyph[data-motion='beat'] {
+    --action: heartBeat;
+  }
+  .glyph[data-motion='laugh'] {
+    --action: laughter;
+  }
+  .glyph[data-motion='sleep'] {
+    --action: breathe;
+  }
+  .glyph[data-motion='gasp'] {
+    --action: surprise;
+  }
+  .glyph[data-motion='wave'] {
+    --action: saluteHand;
+    transform-origin: bottom center;
+  }
+  .glyph[data-motion='shake'] {
+    --action: shiver;
+  }
+  .glyph[data-motion='rise'] {
+    --action: takeoff;
+  }
+  .glyph[data-motion='spin'] {
+    --action: twirl;
+  }
+  .glyph[data-motion='toast'] {
+    --action: cheers;
+  }
+  .glyph[data-motion='play'] {
+    --action: rebound;
+  }
+  .glyph[data-motion='sail'] {
+    --action: drift;
+  }
+  .glyph[data-motion='sigh'] {
+    --action: droop;
+  }
+  .glyph[data-motion='nod'] {
+    --action: nod;
+  }
+  .glyph[data-motion='sway'] {
+    --action: sway;
+  }
+  .glyph[data-motion='taste'] {
+    --action: taste;
+  }
+  .glyph[data-motion='travel'] {
+    --action: ride;
+  }
+  .glyph[data-motion='tilt'] {
+    --action: tilt;
+  }
+  .glyph[data-motion='signal'] {
+    --action: pingSymbol;
+  }
+  .glyph[data-motion='flag'] {
+    --action: flutter;
+  }
+  .glyph .blink {
+    --action: blinkEyes;
+  }
+  .glyph .jaw {
+    --action: jaw;
+  }
+  .glyph .tears {
+    --action: fall;
+  }
+  .glyph .shine {
+    --action: glint;
+  }
+  .glyph .palm {
+    --action: clap;
+  }
+  .glyph .thumb {
+    --action: thumbUp;
+  }
+}
+@keyframes heartBeat {
+  10%,
+  31% {
+    transform: scale(1.15);
+  }
+  22%,
+  40% {
+    transform: scale(0.95);
+  }
+}
+@keyframes laughter {
+  10%,
+  30%,
+  50% {
+    transform: translateY(-8%) rotate(-6deg);
+  }
+  20%,
+  40% {
+    transform: scale(1.07, 0.91);
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: rotate(-7deg) scale(0.95, 1.06);
+  }
+}
+@keyframes surprise {
+  24%,
+  38% {
+    transform: translateY(-9%) scale(1.06);
+  }
+}
+@keyframes saluteHand {
+  15%,
+  42% {
+    transform: rotate(-12deg);
+  }
+  28%,
+  55% {
+    transform: rotate(9deg);
+  }
+}
+@keyframes shiver {
+  10%,
+  22%,
+  34% {
+    transform: translateX(6%);
+  }
+  16%,
+  28%,
+  40% {
+    transform: translateX(-6%);
+  }
+}
+@keyframes takeoff {
+  36% {
+    transform: translate(7%, -10%) rotate(-8deg);
+  }
+  70% {
+    transform: translate(-5%, 1%);
+  }
+}
+@keyframes twirl {
+  55%,
+  100% {
+    transform: rotate(1turn);
+  }
+}
+@keyframes cheers {
+  20% {
+    transform: rotate(16deg) translateY(-9%);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes rebound {
+  24%,
+  53% {
+    transform: translateY(-12%) rotate(13deg);
+  }
+  40%,
+  68% {
+    transform: scale(1.1, 0.88);
+  }
+}
+@keyframes drift {
+  30% {
+    transform: translate(5%, -6%) rotate(7deg);
+  }
+  70% {
+    transform: translate(-6%, 2%) rotate(-5deg);
+  }
+}
+@keyframes droop {
+  50% {
+    transform: translateY(5%) rotate(5deg) scaleY(0.91);
+  }
+}
+@keyframes nod {
+  16%,
+  35% {
+    transform: translateY(4%) scaleY(0.89);
+  }
+  26%,
+  48% {
+    transform: translateY(-4%);
+  }
+}
+@keyframes sway {
+  25% {
+    transform: rotate(8deg);
+  }
+  75% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes taste {
+  18% {
+    transform: scale(1.07) rotate(7deg);
+  }
+  36% {
+    transform: scale(0.95) rotate(-4deg);
+  }
+}
+@keyframes ride {
+  18%,
+  34% {
+    transform: translate(-6%, -5%);
+  }
+  26%,
+  52% {
+    transform: translate(7%, 0);
+  }
+}
+@keyframes tilt {
+  25% {
+    transform: rotate(-10deg);
+  }
+  38% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes pingSymbol {
+  30% {
+    transform: scale(0.87);
+  }
+  43% {
+    transform: scale(1.08);
+  }
+}
+@keyframes flutter {
+  25%,
+  65% {
+    transform: skewY(7deg) scaleX(0.95);
+  }
+  45%,
+  85% {
+    transform: skewY(-6deg);
+  }
+}
+@keyframes blinkEyes {
+  15%,
+  24%,
+  80% {
+    transform: scaleY(1);
+  }
+  20%,
+  83% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes jaw {
+  0%,
+  65%,
+  100% {
+    transform: scale(0.86, 0.62);
+  }
+  25%,
+  43% {
+    transform: scale(1.06, 1.12);
+  }
+}
+@keyframes fall {
+  0%,
+  62%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  32% {
+    opacity: 1;
+  }
+  58% {
+    transform: translateY(80%);
+    opacity: 0;
+  }
+}
+@keyframes glint {
+  0%,
+  50%,
+  100% {
+    transform: scale(0.3);
+    opacity: 0.05;
+  }
+  12%,
+  30% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+}
+@keyframes clap {
+  10%,
+  32%,
+  54% {
+    transform: rotate(-18deg);
+  }
+  20%,
+  42%,
+  64% {
+    transform: rotate(9deg);
+  }
+}
+@keyframes thumbUp {
+  0%,
+  55%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  20%,
+  30% {
+    transform: rotate(9deg) translateY(-8%);
+  }
+}
+@media (min-width: 801px) {
+  .app .settings {
+    width: clamp(238px, 21vw, 285px);
+    border-right: 1px solid var(--line);
+    padding-inline: 12px;
+  }
+  .app .settings .row {
+    min-height: 38px;
+    padding: 7px 12px;
+    gap: 10px;
+  }
+  .app .settings .idbox {
+    padding: 6px 12px 15px;
+  }
+  .app .preferences .page {
+    width: min(834px, 100%);
+    padding: 18px 30px 64px;
+  }
+  .app .preferences header,
+  .app .settings header {
+    min-height: 58px;
+    padding-block: 6px;
+  }
+  .app .preferences header {
+    padding-inline: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .app .preferences .page .row {
+    min-height: 44px;
+    padding: 9px 11px;
+  }
+}
+.app .preferences h2 {
+  margin: 0 0 14px;
+}
+.app .preferences .page h4 {
+  margin: 17px 4px 6px;
+}
+.settings .row.danger {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.app dialog[data-danger='true'] h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--danger);
+}
+.app dialog[data-danger='true'] article {
+  border-left: 3px solid var(--danger);
+  background: color-mix(in srgb, var(--danger) 7%, var(--paper));
+  padding: 12px 16px;
+}
+.app .page .riskNote,
+.app dialog .riskNote {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 8%, var(--paper));
+  border-inline-start: 3px solid var(--warn);
+  border-radius: 3px 7px 7px 3px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+.app .preferences .audience,
+.page[data-section='rights'] > .row,
+.page[data-section='rights'] section > .row {
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.app .preferences select {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 7px 10px;
+  max-width: 55%;
+}
+.app .subject {
+  padding: 3px 6px;
+  margin-bottom: 5px;
+  border-radius: 9px;
+}
+.subject > .row + .row {
+  border-top: 1px solid var(--line);
+}
+.app .verdict {
+  font-size: 0.92em;
+  color: var(--danger);
+  background: color-mix(in srgb, currentColor 9%, var(--paper));
+  padding: 4px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.app .verdict[data-grant='all'] {
+  color: var(--live);
+}
+.app .verdict[data-grant='some'] {
+  color: var(--warn);
+}
+.app .ruleText {
+  display: inline-block;
+  margin-right: 6px;
+  color: var(--danger);
+  font-weight: 600;
+}
+.app .ruleText[data-on='true'] {
+  color: var(--live);
+}
+.app .page[data-section='rights'] section .toggle[aria-checked='true'] {
+  background: var(--live);
+}
+.app .page[data-section='rights'] section .toggle[aria-checked='false'] {
+  background: var(--danger);
+}
+.app .page[data-section='rights'] .save {
+  z-index: 1;
+  box-shadow: 0 -4px 12px #10243d0a;
+}
+@media (max-width: 800px) {
+  .app .page[data-section='rights'] > .row {
+    padding-inline: 3px;
+    gap: 6px;
+  }
+  .app .verdict {
+    padding: 4px;
+    font-size: 0.88em;
+  }
+  .app .preferences .page {
+    padding-top: 12px;
+  }
+  .app .settings {
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app .quick {
+    transition: none;
+  }
+}
+.app[data-reduce='true'] .quick {
+  transition: none;
+  translate: none;
+}
+.app .page[data-section='rights'] > .row:has(.verdict) > i:first-child {
+  color: var(--warn);
+}
+.app .popup[data-pointer='true'] button:focus-visible {
+  outline: none;
+}

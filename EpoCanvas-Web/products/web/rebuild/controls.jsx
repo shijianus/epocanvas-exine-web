@@ -143,9 +143,10 @@ export function SurfaceEffects() {
   }, []);
   return null;
 }
+import { MotionEmoji } from './motion';
+export { MotionEmoji, hasGlyph } from './motion';
 const names = [
-  '笑臉|Smileys',
-  '人物|People',
+  '笑臉與人物|Smileys and people',
   '動物|Nature',
   '飲食|Food',
   '活動|Activity',
@@ -158,8 +159,7 @@ function Palette({ pick }) {
   const [q, query] = useState(''),
     [cat, select] = useState(0);
   const labels = [
-    '笑臉開心表情哭愛心',
-    '手人讚',
+    '笑臉開心表情哭愛心手人讚',
     '自然動物花',
     '食物飲料',
     '球運動',
@@ -199,7 +199,7 @@ function Palette({ pick }) {
               });
             }}
           >
-            {data.emojis[a.emojis[0]].skins[0].native}
+            <MotionEmoji value={data.emojis[a.emojis[0]].skins[0].native} />
           </button>
         ))}
       </div>
@@ -217,21 +217,7 @@ function Palette({ pick }) {
             aria-label={v.name}
             onClick={() => pick(v.skins[0].native)}
           >
-            <span
-              aria-hidden="true"
-              className={
-                'glyph ' +
-                (/heart|love|kiss/.test(v.id)
-                  ? 'pulse'
-                  : /wave|clap|thumb/.test(v.id)
-                    ? 'wave'
-                    : /laugh|joy|grin/.test(v.id)
-                      ? 'giggle'
-                      : 'bounce')
-              }
-            >
-              {v.skins[0].native}
-            </span>
+            <MotionEmoji value={v.skins[0].native} />
           </button>
         ))}
         {!list.length && <small>{L('找不到表情|No match')}</small>}
@@ -270,7 +256,7 @@ export function Reactions({ on, a }) {
             on(v);
           }}
         >
-          <span className="glyph bounce">{v}</span>
+          <MotionEmoji value={v} />
         </button>
       ))}
       <button

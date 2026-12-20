@@ -127,13 +127,18 @@
   width: 36px !important;
   height: 36px !important;
 }
-.columns .thread.selected:before {
-  left: 0;
-  top: 7px;
-  width: 8px;
-  height: 20px;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
-  border-radius: 1px;
+.columns .thread.selected:before,
+.channels .channel.selected:before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.channels .channel.selected {
+  position: relative;
 }
 .rail .thread strong {
   right: 4px;
@@ -836,19 +841,6 @@ dialog {
 .palette button:hover {
   animation: none;
 }
-[data-reduce='false'] button:is(:hover, :focus-visible, :active) > .glyph {
-  animation: var(--play, hop) 0.22s ease-out 2;
-}
-.glyph.wave {
-  --play: salute;
-  transform-origin: 70% 95%;
-}
-.glyph.pulse {
-  --play: pulseBeat;
-}
-.glyph.giggle {
-  --play: chuckle;
-}
 @keyframes hop {
   30% {
     transform: translateY(-3px) rotate(-9deg);
@@ -1116,7 +1108,8 @@ body .popup[data-pointer='true'] input:focus {
 }
 
 /* Keep pointer capture on the control when the SVG subtree is refreshed. */
-button i[aria-hidden="true"], button i[aria-hidden="true"] * {
+button i[aria-hidden='true'],
+button i[aria-hidden='true'] * {
   pointer-events: none;
 }
 
