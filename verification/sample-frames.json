@@ -1,0 +1,82 @@
+[
+  {
+    "seq": 1,
+    "at": 1797757587606,
+    "actor": "alex",
+    "room": "standard:alex/maya",
+    "event": "call",
+    "value": "ok",
+    "previous": "",
+    "hash": "344bb7c5260a57acd2d3dfeaf511076e3d94b0a8154d197eb2f61ff34ba380a5"
+  },
+  {
+    "seq": 2,
+    "at": 1797757587607,
+    "actor": "alex",
+    "room": "standard:alex/maya",
+    "event": "video",
+    "value": "true",
+    "previous": "344bb7c5260a57acd2d3dfeaf511076e3d94b0a8154d197eb2f61ff34ba380a5",
+    "hash": "086e4133ce00fa20aef1ecb589968e1e5e1813635d8351fc0e57e8ec7e77789a"
+  },
+  {
+    "seq": 3,
+    "at": 1797757588493,
+    "actor": "alex",
+    "room": "standard:alex/maya",
+    "event": "focus",
+    "value": "alex",
+    "previous": "086e4133ce00fa20aef1ecb589968e1e5e1813635d8351fc0e57e8ec7e77789a",
+    "hash": "c39531816530591b02b26a082e85c86786bd8ea59e74232b212ed299084deff6"
+  },
+  {
+    "seq": 4,
+    "at": 1797757588522,
+    "actor": "alex",
+    "room": "standard:alex/maya",
+    "event": "width",
+    "value": "36%",
+    "previous": "c39531816530591b02b26a082e85c86786bd8ea59e74232b212ed299084deff6",
+    "hash": "774abe840fc85b6f68d666b869670d3b69ed0047466285453f6fe6dd125d58f1"
+  },
+  {
+    "seq": 5,
+    "at": 1797757588573,
+    "actor": "alex",
+    "room": "standard:alex/maya",
+    "event": "grid",
+    "value": "true",
+    "previous": "774abe840fc85b6f68d666b869670d3b69ed0047466285453f6fe6dd125d58f1",
+    "hash": "7dc94cc911fdd3c65c5269b754bc7174e160ed48bef0dfdbdd965a41ba45b3ca"
+  },
+  {
+    "seq": 6,
+    "at": 1797757589340,
+    "actor": "alex",
+    "room": "standard:alex/maya",
+    "event": "focus",
+    "value": "alex",
+    "previous": "7dc94cc911fdd3c65c5269b754bc7174e160ed48bef0dfdbdd965a41ba45b3ca",
+    "hash": "f1d9ef9f27d66c41de90c15ad7f6827447e5a806345170bad443f925e0d5c437"
+  },
+  {
+    "seq": 7,
+    "at": 1797757589439,
+    "actor": "alex",
+    "room": "standard:alex/maya",
+    "event": "mic",
+    "value": "true",
+    "previous": "f1d9ef9f27d66c41de90c15ad7f6827447e5a806345170bad443f925e0d5c437",
+    "hash": "485deb0497cfcf7e8ca1b84de1dafdf73a7da8bfe9ca92caa69ecdf600150759"
+  },
+  {
+    "seq": 8,
+    "at": 1797757589765,
+    "actor": "alex",
+    "room": "standard:alex/maya",
+    "event": "cam",
+    "value": "true",
+    "previous": "485deb0497cfcf7e8ca1b84de1dafdf73a7da8bfe9ca92caa69ecdf600150759",
+    "hash": "998a8097db9c84bd94272f3b482454c8a98971efb719d9d41e2fc32a81a60e45"
+  }
+]

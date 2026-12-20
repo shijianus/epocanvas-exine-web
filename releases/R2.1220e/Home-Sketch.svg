@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="804" viewBox="0 0 1320 804">
+<title>R2.1220e 對話首頁手工構圖 · 通話焦點與權限</title>
+<defs>
+<g id="person" fill="none" stroke="currentColor" stroke-width="1.6"><circle cy="-4" r="4"/><path d="M-7 7Q0-6 7 7"/></g>
+<g id="dots" fill="currentColor"><circle r="2"/><circle cx="7" r="2"/><circle cx="14" r="2"/></g>
+<g id="search" stroke="currentColor" fill="none" stroke-width="1.8"><circle r="7"/><path d="M5 5l6 6"/></g>
+<g id="mark" fill="#156183"><rect width="5" height="48"/></g>
+<g id="portrait"><circle r="18" fill="#d6e6e8"/><use href="#person" color="#186272"/></g>
+<g id="row"><rect width="170" height="42" rx="6" fill="#f0f5f9"/></g>
+</defs>
+<rect width="1320" height="804" fill="#e9eff3"/>
+<g font-family="Noto Sans TC, sans-serif" font-size="15" fill="#192f42" color="#536777">
+<text x="26" y="34" font-weight="bold" font-size="18">EpoCanvas　/　對話首頁構圖</text>
+<text x="1294" y="32" text-anchor="end" fill="#466078">R2.1220e　 ·　 Web　 /　 DEMO · TEST ONLY</text>
+<rect x="24" y="56" width="1272" height="684" rx="12" fill="#fff"/>
+<path fill="#f5f7fa" d="M36 56H346V740H36Q24 740 24 728V68Q24 56 36 56"/>
+<path stroke="#dbe5eb" fill="none" d="M346 56V740M1050 56V740M346 124H1296M24 680H346M102 151V675"/>
+<rect x="38" y="72" width="252" height="38" rx="8" fill="#e5edf3"/>
+<text x="50" y="97" fill="#175e7d">全部 ﹀</text><use href="#search" x="135" y="90"/><text x="155" y="97" fill="#637888">搜尋</text>
+<path stroke="#263d4e" stroke-width="2" fill="none" d="M314 84h-9v16h17v-9m-11 3 13-14"/>
+<text x="48" y="139" fill="#126180" font-weight="bold">對話</text><text x="114" y="139">工作 3　　 週末 22　　 未讀</text>
+<use href="#portrait" x="66" y="182"/><use href="#portrait" x="66" y="234"/>
+<rect x="35" y="262" width="60" height="48" rx="6" fill="#d6e8f3"/><use href="#mark" x="35" y="262"/>
+<rect x="47" y="268" width="36" height="36" fill="#135973"/><path d="M54 293l11-17 11 17m-17 0 6-9 6 9" fill="none" stroke="white" stroke-width="2"/>
+<use href="#portrait" x="66" y="338"/><use href="#portrait" x="66" y="390"/><use href="#portrait" x="66" y="442"/>
+<text x="119" y="186" font-weight="bold">Harbor Collective</text><use href="#dots" x="307" y="182"/>
+<text x="119" y="231" fill="#607684">⌄　日常交流</text>
+<text x="134" y="271">#　一般討論</text><text x="134" y="313">#　公告</text>
+<text x="119" y="357" fill="#607684">⌄　專案</text>
+<rect x="112" y="372" width="224" height="48" rx="6" fill="#d6e8f3"/><use href="#mark" x="112" y="372"/>
+<text x="134" y="402" fill="#105574" font-weight="bold">#　每週會議</text><text x="134" y="451">#　development</text>
+<text x="119" y="504" fill="#607684">⌄　分享</text><text x="134" y="545">#　攝影與影片</text>
+<use href="#portrait" x="63" y="710"/><text x="98" y="715" font-weight="bold">Alex Lin</text><text x="286" y="715">設定</text>
+<text x="374" y="87" font-weight="bold" font-size="19">#　每週會議</text><text x="375" y="108" fill="#526778" font-size="13">Harbor Collective</text>
+<use href="#person" x="916" y="89"/><use href="#search" x="965" y="89"/><use href="#dots" x="1007" y="89"/>
+<rect x="365" y="142" width="660" height="43" fill="#edf4f8" rx="9"/>
+<rect x="421" y="148" width="102" height="31" rx="6" fill="#155b7e"/>
+<text x="441" y="169" fill="white">主副畫面</text><text x="542" y="169">並排　　 副畫面 28% ﹀　　 操作記錄　　 會議文字</text>
+<rect x="365" y="196" width="467" height="470" rx="11" fill="#152938"/>
+<rect x="840" y="196" width="185" height="153" rx="10" fill="#203848"/>
+<rect x="840" y="355" width="185" height="153" rx="10" fill="#203848"/>
+<rect x="840" y="514" width="185" height="152" rx="10" fill="#203848"/>
+<circle cx="598" cy="410" r="50" fill="none" stroke="#77c3bd" stroke-width="2"/>
+<use href="#portrait" transform="translate(598,410) scale(2.4)"/>
+<use href="#portrait" x="932" y="257"/><use href="#portrait" x="932" y="420"/><use href="#portrait" x="932" y="576"/>
+<g fill="white" text-anchor="middle"><text x="598" y="491" font-size="19">Maya Chen</text><text x="932" y="302">Alex Lin</text><text x="932" y="465">Grace Yu</text><text x="932" y="621">Noah Park</text></g>
+<text x="380" y="709" fill="#08745f">04:28</text><text x="532" y="709">麥克風　　 攝影機　　 分享螢幕　　 音訊</text><text x="951" y="709" fill="#9b2d2d">掛斷</text>
+<text x="1073" y="96" font-weight="bold" font-size="17">頻道成員</text><text x="1258" y="96">×</text>
+<use href="#portrait" x="1092" y="170"/><text x="1125" y="175">Maya Chen</text><use href="#portrait" x="1092" y="222"/><text x="1125" y="227">Noah Park</text><use href="#portrait" x="1092" y="274"/><text x="1125" y="279">Alex Lin</text>
+<path d="M1070 317H1275" stroke="#d8e1e7"/><text x="1073" y="353" fill="#185978" font-weight="bold">我在此頻道的權限</text>
+<text x="1073" y="398">檢視頻道</text><text x="1225" y="398" fill="#08745f">允許</text><text x="1073" y="442">編輯頻道</text><text x="1225" y="442" fill="#a02d30">禁止</text>
+<text x="28" y="780" fill="#425d6e">手繪 SVG　 /　選中標線與整列同高　 ·　點副畫面交換主講者　 ·　右欄為展開構想，實作由成員及權限設定進入</text>
+</g></svg>

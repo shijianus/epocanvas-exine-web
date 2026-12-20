@@ -14,8 +14,7 @@ def allowed(expect=True):
 def visit(actor):
  start(actor=actor);btn('Alex Lin');title();assert not t.locator('.folioPrint button').count()
 def exceptions(allow):
- settings();click('隱私與例外');t.locator('.audience').filter(has_text='個人封面').locator('button').click()
- dialog().locator('[name=maya]').select_option(allow);click('儲存');wait();leave()
+ settings();click('隱私與例外');click('編輯');area=t.locator('.audience').filter(has_text='個人封面');area.locator('summary').click();area.locator('details select[aria-label="Maya Chen"]').select_option(allow);t.locator('.sheetBar .primary').click();wait();leave()
 def personal():
  start();selfPage();publish('everyone');allowed()
  from base64 import b64decode

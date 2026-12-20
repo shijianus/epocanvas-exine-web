@@ -1,7 +1,7 @@
 exec(open('cover.py').read().split('for fn in [categories')[0])
 def mark(selector):
  b=t.locator(selector).first
- assert b.evaluate("""el=>{let css=getComputedStyle(el,'::before');return css.clipPath==='none' && parseFloat(css.top)===0 && Math.abs(parseFloat(css.height)-el.clientHeight)<1}"""),selector
+ assert b.evaluate("""el=>{let css=getComputedStyle(el.querySelector('.selectionStripe'));return css.clipPath==='none' && parseFloat(css.top)===0 && Math.abs(parseFloat(css.height)-el.clientHeight)<1}"""),selector
 def anchor():
  start();mark('.normal .thread.selected');btn('週末走讀');wait(260)
  assert not t.locator('.flow .mine em,.account em').count() and t.locator('.flow .sender em').count()
@@ -50,18 +50,18 @@ def motion():
 def sharing():
  start();obs=t.context.new_page();obs.set_default_timeout(9000)
  obs.goto(os.environ['EPO_TEST_URL']);obs.select_option('[name=actor]','maya');obs.get_by_text('進入工作區',exact=True).click();obs.get_by_title('Alex Lin',exact=True).click()
- dot=obs.locator('main header .avatar em');dot.wait_for();settings();click('隱私與例外');scope=t.locator('.audience').first
- scope.locator('select').select_option('nobody');dot.wait_for(state='detached');shot('X-Privacy')
+ dot=obs.locator('main header .avatar em');dot.wait_for();settings();click('隱私與例外');click('編輯');scope=t.locator('.audience').first
+ scope.locator('select').first.select_option('nobody');t.locator('.sheetBar .primary').click();dot.wait_for(state='detached');shot('X-Privacy')
  leave();assert not t.locator('main header .avatar em').count()
- settings();click('隱私與例外');scope.locator('button').click();dialog().locator('[name=maya]').select_option('yes');click('儲存');dot.wait_for()
+ settings();click('隱私與例外');click('編輯');scope.locator('summary').click();scope.locator('details select').first.select_option('yes');t.locator('.sheetBar .primary').click();dot.wait_for()
  leave();t.locator('main header .avatar em').wait_for()
- obs.get_by_title('個人設定',exact=True).click();obs.get_by_text('隱私與例外',exact=True).first.click();obs.locator('.audience select').first.select_option('nobody')
+ obs.get_by_title('個人設定',exact=True).click();obs.get_by_text('隱私與例外',exact=True).first.click();obs.locator('.sheetBar .action').click();obs.locator('.audience select').first.select_option('nobody');obs.locator('.sheetBar .primary').click()
  t.locator('main header .avatar em').wait_for(state='detached');obs.close()
 def governance():
- start();settings();click('外觀');t.locator('.themes button').nth(1).click();wait(180);leave();go();btn('更多');click('設定');click('權限與例外')
- shot('X-Summary');full();shot('X-Rights');search=t.locator('[placeholder=尋找權限]');search.fill('不存在');check('找不到相符的權限')
+ start();settings();click('外觀');click('編輯');t.locator('.themes button').nth(1).click();t.locator('.sheetBar .primary').click();wait(450);leave();go();btn('更多');click('設定');click('權限與例外')
+ shot('X-Summary');click('編輯');full();shot('X-Rights');search=t.locator('[placeholder=尋找權限]');search.fill('不存在');check('找不到相符的權限')
  search.fill('管理此處角色');t.locator('.page section [role=switch]').first.click();shot('X-Risk')
- btn('關閉設定');t.locator('dialog[data-danger=true]').wait_for();shot('X-Warning');click('取消')
+ t.locator('.sheetBar .primary').click();t.locator('.inlineForm').wait_for();check('變更可能限制');shot('X-Warning');click('取消')
  box(390,844);wait(310)
  if t.locator('.preferences').is_visible():
   assert t.locator('.page').evaluate('e=>e.scrollWidth<=e.clientWidth+1');shot('X-Narrow')
