@@ -12,7 +12,7 @@ def custom():
  start();selfPage();edit();click('庭園');click('取消');assert txt('自訂封面').count()
  edit();file=dialog().locator('[type=file]')
  file.set_input_files({'name':'bad.png','mimeType':'image/png','buffer':b'abc'});wait(250);check('無法讀取');save();assert dialog().count()
- file.set_input_files('../clean/products/web/rebuild/art/blue.png' if Path('../clean').exists() else '../EpoCanvas-Web/products/web/rebuild/art/blue.png')
+ file.set_input_files('../clean/products/web/rebuild/art/blue.png' if Path('../clean').exists() else next(f for f in ['../../sync/repo/EpoCanvas-Web/products/web/rebuild/art/blue.png','../EpoCanvas-Web/products/web/rebuild/art/blue.png'] if Path(f).exists()))
  t.wait_for_selector('canvas')
  dialog().locator('[type=range]').first.press('End');dialog().locator('[type=range]').nth(1).press('Home')
  visible('Crop');save()

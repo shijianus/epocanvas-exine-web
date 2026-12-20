@@ -1,0 +1,12 @@
+pointer 996 190 menu {'x': 999, 'y': 193, 'width': 296, 'height': 360} gap 3
+pointer 1291 190 menu {'x': 992, 'y': 193, 'width': 296, 'height': 360} gap 3
+pointer 509 653 menu {'x': 512, 'y': 356, 'width': 296, 'height': 294} gap 3
+pointer 757 653 menu {'x': 760, 'y': 356, 'width': 296, 'height': 294} gap 3
+pointer 1106 700 menu {'x': 1109, 'y': 337, 'width': 296, 'height': 360} gap 3
+pointer 1291 700 menu {'x': 992, 'y': 337, 'width': 296, 'height': 360} gap 3
+OK anchor
+autonomous recipes 1870
+OK motion
+OK sharing
+OK governance
+ERRORS [] []

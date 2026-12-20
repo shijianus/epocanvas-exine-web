@@ -3,6 +3,7 @@ function c(col){if(col.includes('color(')){let v=col.slice(col.indexOf(' ')+1,-1
 function r(b){return [b.x,b.y,b.width,b.height].map(n=>Math.round(n*10)/10)}
 function walk(el,clip=[0,0,innerWidth,innerHeight],area='Body'){
  let st=getComputedStyle(el),b=el.getBoundingClientRect(),[x,y,w,h]=r(b),tag=el.tagName.toLowerCase(),cl=el.getAttribute('class')||'',fg=c(st.color),bg=c(st.backgroundColor),rd=st.borderTopLeftRadius.endsWith('%')?Math.min(w,h)/2:parseFloat(st.borderTopLeftRadius)||0;
+ if(el.classList?.contains("nativeLabel"))return
  if(st.display==='none'||+st.opacity===0||st.visibility==='hidden')return
  if(tag==='aside'||tag==='main'||tag==='header'||tag==='footer'||tag==='dialog'||el.matches('.side,.dock,.flow,.composer,.settings,.rail,.results,.stage'))area=(cl||tag).slice(0,34)
  let inside=(b)=>b.right>clip[0]&&b.bottom>clip[1]&&b.left<clip[2]&&b.top<clip[3]&&b.width&&b.height
