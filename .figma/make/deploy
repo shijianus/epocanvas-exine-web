@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+npm --prefix EpoCanvas-Web run build
+test -s EpoCanvas-Web/dist/isolated/index.html
+figma make deploy --build-dir EpoCanvas-Web/dist/isolated
