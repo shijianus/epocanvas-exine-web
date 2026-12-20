@@ -37,13 +37,22 @@ import { connect } from './port';
 import { Sidebar } from './navigation';
 import { stageFiles } from './ui';
 import { Composer, Flow, media, disclosure } from './messages';
-import { call, Stage, Dock, PrivateBar, resume, stop } from './calls';
+import {
+  recoverSession,
+  call,
+  Stage,
+  Dock,
+  PrivateBar,
+  resume,
+  stop,
+} from './calls';
 import { Security } from './security';
 import { Settings, Profile } from './settings';
 import { SurfaceEffects, contextual } from './controls';
 import './style.css';
 import './refine.css';
 import './interaction.css';
+import './workspace.css';
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 const root = createRoot(document.getElementById('root'));
 function Home() {
@@ -156,16 +165,18 @@ function Home() {
               <p>{a.bio}</p>
             </div>
           </div>
-          <h4>{L('繼續閱讀|Continue reading')}</h4>
-          {list.map((y) => (
-            <Row
-              key={y.id}
-              n={y.layout === 'voice' ? 'headset' : 'channel'}
-              l={y.name}
-              end={y.space}
-              on={() => go(y.id)}
-            />
-          ))}
+          <h4>{u.focusSpace || L('繼續閱讀|Continue reading')}</h4>
+          {list
+            .filter((y) => !u.focusSpace || y.space === u.focusSpace)
+            .map((y) => (
+              <Row
+                key={y.id}
+                n={y.layout === 'voice' ? 'headset' : 'channel'}
+                l={y.name}
+                end={y.space}
+                on={() => go(y.id)}
+              />
+            ))}
           <h4>{L('組織管理|Organization')}</h4>
           {['members', 'spaces', 'info'].map((v, i) => (
             <Row
@@ -182,8 +193,7 @@ function Home() {
             />
           ))}
         </section>
-      ) : active &&
-        (!privateCall || u.call.video || u.call.screen || u.call.cam) ? (
+      ) : active && (!privateCall || u.call.showStage || u.call.screen) ? (
         <Stage />
       ) : (
         <>
@@ -246,6 +256,7 @@ function App({ c }) {
   init(c, update);
   const owner = c.owner.getSnapshot();
   useEffect(() => {
+    recoverSession();
     const unsub = c.subscribe(() => {
       const prior = x,
         before = s;
@@ -280,7 +291,7 @@ function App({ c }) {
         (!get(u.call.id)?.canWrite ||
           c.owner.getSnapshot().session.status !== 'unlocked')
       )
-        stop();
+        stop('blocked');
       if (
         before.me !== s.me ||
         before.device !== s.device ||
@@ -308,6 +319,9 @@ function App({ c }) {
           search: false,
           profile: null,
           profileStack: [],
+          editor: null,
+          inline: null,
+          directory: undefined,
           guard: null,
           modal: null,
           menu: null,
@@ -334,6 +348,7 @@ function App({ c }) {
     });
     const key = (e) => {
       if (e.key === 'Escape' && !u.modal) {
+        if (u.inline && !u.menu) return set({ inline: null });
         if (
           u.selected ||
           u.menu ||
@@ -430,9 +445,7 @@ function App({ c }) {
           ) : null}
         </>
       )}
-      <small className="boundary">
-        DEMO / TEST ONLY · {L('合成資料|Synthetic')}
-      </small>
+      <small className="boundary">TEST ONLY · R2.1220e</small>
       {u.menu && !u.modal && <Pop m={u.menu} />}
       {u.modal && <Modal m={u.modal} />}
       {u.toast && !u.modal && (
@@ -475,6 +488,7 @@ async function launch() {
             <select name="scenario">
               {Object.entries({
                 normal: '一般',
+                history: '多日期搜尋 · 12 天 / 11 類',
                 slow: '慢速回應',
                 reject: '拒絕一次',
                 failure: '失敗一次',

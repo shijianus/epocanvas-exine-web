@@ -1,3 +1,4 @@
+import { stage, readSheet, stash, sheetKey } from './ui';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   client,
@@ -84,8 +85,13 @@ function detailLine(entry) {
 }
 const memberName = (v) => who(v).name;
 export function Permissions({ a, initial }) {
+  const key = sheetKey() + ':rights:' + a.version,
+    saved = readSheet(key);
+  const [editing, edit] = useState(false);
   const [base, baseSet] = useState(a),
-    [draft, change] = useState({}),
+    [draft, writeDraft] = useState(() =>
+      saved?.version === a.version ? saved.diff : {},
+    ),
     [full, mode] = useState(false),
     [subject, choose] = useState(initial || 'default'),
     [filter, query] = useState(''),
@@ -161,6 +167,7 @@ export function Permissions({ a, initial }) {
     defaultOn(k);
   const flag = (k) => store[subject + ':' + k] ?? fallback(store, subject, k);
   function patch(obj) {
+    if (u.inline) close();
     const next = { ...draft, ...obj };
     for (const [k, v] of Object.entries(next)) {
       if (
@@ -178,31 +185,10 @@ export function Permissions({ a, initial }) {
     }
     change(next);
   }
-  useEffect(() => {
-    if (!dirty) return;
-    const guard = (fn) =>
-      dialog(
-        '尚未儲存|Unsaved changes',
-        <p>
-          {L(
-            '保留在此頁繼續編輯，或放棄變更後離開。|Keep editing or discard your changes.',
-          )}
-        </p>,
-        '放棄變更|Discard',
-        () => {
-          u.guard = null;
-          close();
-          change({});
-          if (typeof fn === 'function') fn();
-          else back();
-        },
-        true,
-      );
-    u.guard = guard;
-    return () => {
-      if (u.guard === guard) u.guard = null;
-    };
-  }, [dirty]);
+  function change(diff) {
+    stash({ key, diff, version: base.version });
+    writeDraft(diff);
+  }
   function review() {
     const edits = Object.entries(draft);
     dialog(
@@ -231,6 +217,7 @@ export function Permissions({ a, initial }) {
         try {
           await submit('policy', { diff: draft }, a.id, base.version);
           change({});
+          edit(false);
           baseSet(get(a.id));
           toast('已儲存|Saved');
         } catch (e) {
@@ -285,237 +272,276 @@ export function Permissions({ a, initial }) {
   const groups = [...new Set(topics.map((t) => t.cat))];
   return (
     <>
-      <div className="subject">
-        <Select l="設定對象|Subject" opts={subjects} v={subject} on={choose} />
-        <Toggle
-          l="完整權限模式|Full permissions"
-          v={full}
-          on={mode}
-          sub="切換顯示方式不會改變設定|Both views share this draft"
-        />
+      <div className="sheetBar" data-edit={editing}>
+        <span>
+          {L(dirty ? '草稿 · 未套用|Draft · not applied' : '授權範圍|Access')}
+        </span>
+        <button
+          onClick={() => {
+            close();
+            edit(!editing);
+          }}
+        >
+          {L(editing ? '暫停編輯|Pause' : '編輯|Edit')}
+        </button>
+        <button
+          className="primary"
+          disabled={!dirty || busy || !editing}
+          onClick={review}
+        >
+          {L('儲存|Save')}
+        </button>
       </div>
-      <Row l="預設成員等級|Default member level" sub="0 – 100">
-        <input
-          aria-label="Level"
-          type="number"
-          min="0"
-          max="100"
-          value={store.level}
-          style={{ width: 88 }}
-          onChange={(e) => patch({ level: +e.target.value })}
-        />
-      </Row>
-      {!group && full && (
-        <Row l="發言門檻|Posting threshold" sub="0 – 100">
+      <fieldset disabled={!editing || busy} className="sheetFields">
+        <div className="subject">
+          <Select
+            l="設定對象|Subject"
+            opts={subjects}
+            v={subject}
+            on={choose}
+          />
+          <Toggle
+            l="完整權限模式|Full permissions"
+            v={full}
+            on={mode}
+            sub="切換顯示方式不會改變設定|Both views share this draft"
+          />
+        </div>
+        <Row l="預設成員等級|Default member level" sub="0 – 100">
           <input
-            aria-label="Posting threshold"
+            aria-label="Level"
             type="number"
             min="0"
             max="100"
-            value={store.postLevel ?? 0}
+            value={store.level}
             style={{ width: 88 }}
-            onChange={(e) => patch({ postLevel: +e.target.value })}
+            onChange={(e) => patch({ level: +e.target.value })}
           />
         </Row>
-      )}
-      {persons[subject] && (
-        <>
-          <Row
-            l="成員等級|Member level"
-            sub={
-              store['power:' + subject] == null
-                ? '使用預設|Default'
-                : '已指定|Override'
-            }
-          >
+        {!group && full && (
+          <Row l="發言門檻|Posting threshold" sub="0 – 100">
             <input
-              aria-label="Member level"
+              aria-label="Posting threshold"
               type="number"
               min="0"
               max="100"
-              value={store['power:' + subject] ?? store.level}
+              value={store.postLevel ?? 0}
               style={{ width: 88 }}
-              onChange={(e) => patch({ ['power:' + subject]: +e.target.value })}
+              onChange={(e) => patch({ postLevel: +e.target.value })}
             />
           </Row>
-          <Row
-            l="重設個別權限|Clear individual overrides"
-            on={() => {
-              const next = { ...draft };
-              for (const k of Object.keys(store))
-                if (
-                  k.startsWith(subject + ':') ||
-                  k === 'power:' + subject ||
-                  k === 'until:' + subject
-                ) {
-                  if (base.policy[k] != null) next[k] = null;
-                  else delete next[k];
-                }
-              change(next);
-            }}
-          />
-        </>
-      )}
-      {persons[subject] && (
-        <Select
-          l="例外期限|Exception duration"
-          opts={{
-            0: '永久|Permanent',
-            1: '1 小時|Hour',
-            24: '1 天|Day',
-            168: '7 天|Week',
-          }}
-          v={Math.max(
-            0,
-            Math.round(
-              ((store['until:' + subject] || 0) - Date.now()) / 3600000,
-            ),
-          )}
-          on={(v) =>
-            patch({ ['until:' + subject]: +v ? Date.now() + 3600000 * v : 0 })
-          }
-        />
-      )}
-      {full && (
-        <input
-          style={{ width: '100%' }}
-          placeholder={L('尋找權限|Find permission')}
-          value={filter}
-          onChange={(e) => query(e.target.value)}
-        />
-      )}
-      <h4>
-        {L(
-          group
-            ? '組織角色 · 不授予頻道存取權|Group only · no channel access'
-            : '獨立授權 · 僅適用於此處|Independent grants for this resource',
         )}
-      </h4>
-      {full &&
-        !topics.some((t) =>
-          t.label.toLowerCase().includes(filter.toLowerCase()),
-        ) && (
-          <p role="status">{L('找不到相符的權限|No matching permission')}</p>
-        )}
-      {groups.map((cat) => {
-        const risk = cat.startsWith('高風險');
-        const warning = (
-          <p className="riskNote">
-            <I n="circle-alert" z={18} />
-            {a.name} · {L(subjects[subject])} —{' '}
-            {L(
-              '允許管理角色可能讓成員更改他人權限。儲存前請核對授權對象。|Role management may let members change others’ permissions. Check the recipient before saving.',
-            )}
-          </p>
-        );
-        const items = topics.filter(
-          (t) =>
-            t.cat === cat &&
-            (!full || t.label.toLowerCase().includes(filter.toLowerCase())),
-        );
-        if (!items.length) return null;
-        const count = items.filter((t) => flag(t.key)).length,
-          all = count === items.length;
-        if (!full)
-          return (
+        {persons[subject] && (
+          <>
             <Row
-              key={cat}
-              l={cat}
-              n={risk ? 'circle-alert' : undefined}
-              sub={items
-                .slice(0, 3)
-                .map((t) => L(t.label))
-                .join(' · ')}
-              on={() =>
-                dialog(
-                  cat,
-                  <>
-                    {risk && warning}
-                    <p>
-                      {L(
-                        '這項操作會變更下列權限|The following rights will change',
-                      )}
-                    </p>
-                    {items.map((i) => (
-                      <Row
-                        l={i.label}
-                        end={flag(i.key) ? '允許|Allowed' : '禁止|Denied'}
-                        key={i.key}
-                      />
-                    ))}
-                    <Row
-                      n="check"
-                      l="全部允許|Allow all"
-                      on={() => batch(true)}
-                    />
-                    <Row
-                      n="circle-x"
-                      l="全部禁止|Deny all"
-                      on={() => batch(false)}
-                    />
-                  </>,
-                )
+              l="成員等級|Member level"
+              sub={
+                store['power:' + subject] == null
+                  ? '使用預設|Default'
+                  : '已指定|Override'
               }
-              end={
-                <span
-                  className="verdict"
-                  data-grant={all ? 'all' : count ? 'some' : 'none'}
-                >
-                  <I n={all ? 'check' : count ? 'circle-alert' : 'x'} z={14} />
-                  {(all
-                    ? L('允許|Allow')
-                    : count
-                      ? L('部分|Mixed')
-                      : L('禁止|Deny')) +
-                    ' ' +
-                    count +
-                    '/' +
-                    items.length}
-                </span>
-              }
-            />
-          );
-        function batch(v) {
-          patch(
-            Object.fromEntries(items.map((i) => [subject + ':' + i.key, v])),
-          );
-          close();
-        }
-        return (
-          <section key={cat}>
-            <h4>{L(cat)}</h4>
-            {risk && warning}
-            {items.map((i) => (
-              <Toggle
-                key={i.key}
-                l={i.label}
-                sub={
-                  <>
-                    <span className="ruleText" data-on={!!flag(i.key)}>
-                      {L(flag(i.key) ? '允許|Allowed' : '禁止|Denied')}
-                    </span>
-                    {L(
-                      i.key.startsWith('send_') &&
-                        i.key !== 'send_messages' &&
-                        !flag('send_messages')
-                        ? '發送總權限已關閉|Sending is disabled'
-                        : store[subject + ':' + i.key] == null
-                          ? source(store, subject, i.key)?.name ||
-                            '使用預設|Default rule'
-                          : '已指定|Explicit rule',
-                    )}
-                  </>
+            >
+              <input
+                aria-label="Member level"
+                type="number"
+                min="0"
+                max="100"
+                value={store['power:' + subject] ?? store.level}
+                style={{ width: 88 }}
+                onChange={(e) =>
+                  patch({ ['power:' + subject]: +e.target.value })
                 }
-                v={flag(i.key)}
-                on={(v) => patch({ [subject + ':' + i.key]: v })}
               />
-            ))}
-          </section>
-        );
-      })}
-      {dirty && (
+            </Row>
+            <Row
+              l="重設個別權限|Clear individual overrides"
+              on={() => {
+                const next = { ...draft };
+                for (const k of Object.keys(store))
+                  if (
+                    k.startsWith(subject + ':') ||
+                    k === 'power:' + subject ||
+                    k === 'until:' + subject
+                  ) {
+                    if (base.policy[k] != null) next[k] = null;
+                    else delete next[k];
+                  }
+                change(next);
+              }}
+            />
+          </>
+        )}
+        {persons[subject] && (
+          <Select
+            l="例外期限|Exception duration"
+            opts={{
+              0: '永久|Permanent',
+              1: '1 小時|Hour',
+              24: '1 天|Day',
+              168: '7 天|Week',
+            }}
+            v={Math.max(
+              0,
+              Math.round(
+                ((store['until:' + subject] || 0) - Date.now()) / 3600000,
+              ),
+            )}
+            on={(v) =>
+              patch({ ['until:' + subject]: +v ? Date.now() + 3600000 * v : 0 })
+            }
+          />
+        )}
+        {full && (
+          <input
+            style={{ width: '100%' }}
+            placeholder={L('尋找權限|Find permission')}
+            value={filter}
+            onChange={(e) => query(e.target.value)}
+          />
+        )}
+        <h4>
+          {L(
+            group
+              ? '組織角色 · 不授予頻道存取權|Group only · no channel access'
+              : '獨立授權 · 僅適用於此處|Independent grants for this resource',
+          )}
+        </h4>
+        {full &&
+          !topics.some((t) =>
+            t.label.toLowerCase().includes(filter.toLowerCase()),
+          ) && (
+            <p role="status">{L('找不到相符的權限|No matching permission')}</p>
+          )}
+        {groups.map((cat) => {
+          const risk = cat.startsWith('高風險');
+          const warning = (
+            <p className="riskNote">
+              <I n="circle-alert" z={18} />
+              {a.name} · {L(subjects[subject])} —{' '}
+              {L(
+                '允許管理角色可能讓成員更改他人權限。儲存前請核對授權對象。|Role management may let members change others’ permissions. Check the recipient before saving.',
+              )}
+            </p>
+          );
+          const items = topics.filter(
+            (t) =>
+              t.cat === cat &&
+              (!full || t.label.toLowerCase().includes(filter.toLowerCase())),
+          );
+          if (!items.length) return null;
+          const count = items.filter((t) => flag(t.key)).length,
+            all = count === items.length;
+          if (!full)
+            return (
+              <Row
+                key={cat}
+                l={cat}
+                n={risk ? 'circle-alert' : undefined}
+                sub={items
+                  .slice(0, 3)
+                  .map((t) => L(t.label))
+                  .join(' · ')}
+                on={() =>
+                  dialog(
+                    cat,
+                    <>
+                      {risk && warning}
+                      <p>
+                        {L(
+                          '這項操作會變更下列權限|The following rights will change',
+                        )}
+                      </p>
+                      {items.map((i) => (
+                        <Row
+                          l={i.label}
+                          end={flag(i.key) ? '允許|Allowed' : '禁止|Denied'}
+                          key={i.key}
+                        />
+                      ))}
+                      <Row
+                        n="check"
+                        l="全部允許|Allow all"
+                        on={() => batch(true)}
+                      />
+                      <Row
+                        n="circle-x"
+                        l="全部禁止|Deny all"
+                        on={() => batch(false)}
+                      />
+                    </>,
+                  )
+                }
+                end={
+                  <span
+                    className="verdict"
+                    data-grant={all ? 'all' : count ? 'some' : 'none'}
+                  >
+                    <I
+                      n={all ? 'check' : count ? 'circle-alert' : 'x'}
+                      z={14}
+                    />
+                    {(all
+                      ? L('允許|Allow')
+                      : count
+                        ? L('部分|Mixed')
+                        : L('禁止|Deny')) +
+                      ' ' +
+                      count +
+                      '/' +
+                      items.length}
+                  </span>
+                }
+              />
+            );
+          function batch(v) {
+            patch(
+              Object.fromEntries(items.map((i) => [subject + ':' + i.key, v])),
+            );
+            close();
+          }
+          return (
+            <section key={cat}>
+              <h4>{L(cat)}</h4>
+              {risk && warning}
+              {items.map((i) => (
+                <Toggle
+                  key={i.key}
+                  l={i.label}
+                  sub={
+                    <>
+                      <span className="ruleText" data-on={!!flag(i.key)}>
+                        {L(flag(i.key) ? '允許|Allowed' : '禁止|Denied')}
+                      </span>
+                      {L(
+                        i.key.startsWith('send_') &&
+                          i.key !== 'send_messages' &&
+                          !flag('send_messages')
+                          ? '發送總權限已關閉|Sending is disabled'
+                          : store[subject + ':' + i.key] == null
+                            ? source(store, subject, i.key)?.name ||
+                              '使用預設|Default rule'
+                            : '已指定|Explicit rule',
+                      )}
+                    </>
+                  }
+                  v={flag(i.key)}
+                  on={(v) => patch({ [subject + ':' + i.key]: v })}
+                />
+              ))}
+            </section>
+          );
+        })}
+      </fieldset>
+      {dirty && editing && (
         <footer className="save">
-          <button onClick={() => change({})}>{L('還原|Revert')}</button>
+          <button
+            onClick={() => {
+              close();
+              change({});
+            }}
+          >
+            {L('還原|Revert')}
+          </button>
           <button className="primary" disabled={busy} onClick={review}>
             {L('檢查變更|Review changes')} · {Object.keys(draft).length}
           </button>
@@ -526,9 +552,19 @@ export function Permissions({ a, initial }) {
 }
 export function Governance({ a, k, nav }) {
   const write = (type, data) => submit(type, data, a.id, a.version);
-  const policy = (diff) => write('policy', { diff });
-  const roles = (roles) => write('role', { roles }),
-    q = a.policy,
+  const policy = async (diff) => {
+    if (u.editor?.type === 'policy') stage(diff, a.policy);
+    else return write('policy', { diff });
+  };
+  const draftRoles = u.editor?.diff?.roles || a.roles;
+  const roles = async (roles, extra = {}) => {
+      if (u.editor?.type === 'role') stage({ roles, ...extra }, a);
+      else return write('role', { roles });
+    },
+    q =
+      u.editor?.type === 'policy'
+        ? { ...a.policy, ...u.editor.diff }
+        : a.policy,
     links = q.links || [],
     members = a.members.filter((m) => m !== s.me);
   const [target, select] = useState('default');
@@ -569,18 +605,12 @@ export function Governance({ a, k, nav }) {
         };
         await roles(
           item && !copy
-            ? a.roles.map((v) => (v === item ? r : v))
-            : [...a.roles, r],
+            ? draftRoles.map((v) => (v === item ? r : v))
+            : [...draftRoles, r],
+          copy
+            ? { copies: { ...u.editor?.diff?.copies, [r.id]: item.id } }
+            : {},
         );
-        if (copy) {
-          const diff = Object.fromEntries(
-            Object.entries(q)
-              .filter(([k]) => k.startsWith(item.id + ':'))
-              .map(([k, v]) => [k.replace(item.id, r.id), v]),
-          );
-          if (Object.keys(diff).length)
-            await submit('policy', { diff }, a.id, get(a.id).version);
-        }
       },
     );
   }
@@ -639,7 +669,7 @@ export function Governance({ a, k, nav }) {
       <>
         {find}
         <Row n="plus" l="新增角色|Create role" on={() => role()} />
-        {a.roles.map(
+        {draftRoles.map(
           (r, i) =>
             r.name.includes(filter) && (
               <Row
@@ -653,7 +683,7 @@ export function Governance({ a, k, nav }) {
                   <B
                     n="arrow-up"
                     l="上移|Move up"
-                    on={() => roles(up(a.roles, i)).catch(error)}
+                    on={() => roles(up(draftRoles, i)).catch(error)}
                   />
                 )}
                 <B n="pencil" l="編輯|Edit" on={() => role(r)} />
@@ -672,7 +702,7 @@ export function Governance({ a, k, nav }) {
                             r.name +
                               ' · ' +
                               r.members.map(memberName).join(', '),
-                            () => roles(a.roles.filter((y) => y !== r)),
+                            () => roles(draftRoles.filter((y) => y !== r)),
                             '刪除|Delete',
                             true,
                           ),

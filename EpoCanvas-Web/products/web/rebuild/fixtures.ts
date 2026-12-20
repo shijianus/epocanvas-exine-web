@@ -1,3 +1,6 @@
+import clip from './art/sample.webm?url';
+import tone from './art/tone.ogg?url';
+import motion from './art/motion.gif?url';
 import type { Resource, Item, Kind, CoverRecord } from './port';
 import blue from './art/blue.png';
 import haze from './art/haze.png';
@@ -29,7 +32,7 @@ export function resource(
     unread: 0,
   };
 }
-export function fresh() {
+export function fresh(history = false) {
   let all: Resource[] = [];
   function add(
     id: string,
@@ -210,6 +213,39 @@ export function fresh() {
         2,
       );
     }
+  }
+  if (history) {
+    const demo: [Item['type'], string, string?][] = [
+      ['text', '河岸集合'],
+      ['file', '河岸步道.zip', archive],
+      ['photo', '河岸夕照.png', river],
+      ['movie', '河岸測試片.webm', clip],
+      ['gif', '河岸動圖.gif', motion],
+      ['audio', '河岸語音測試.ogg', tone],
+      ['music', '河岸試音.ogg', tone],
+      ['link', 'https://example.org/river'],
+      ['location', '河岸入口 · 25.04, 121.51'],
+      ['poll', '河岸出發時段'],
+      ['relay', '河岸報名'],
+    ];
+    for (let day = 0; day < 12; day++)
+      demo.forEach(([type, label, url], i) => {
+        const a = all.find(
+          (x) => x.id === ['maya', 'walk', 'grace'][(day + i) % 3],
+        )!;
+        msg(a, a.kind === 'room' ? 'alex' : a.id, label, 0, 0, {
+          type,
+          url,
+          caption: '河岸 · ' + (12 - day),
+          time: new Date().setHours(17 - day * 24, i, 0, 0),
+          ...(type === 'poll'
+            ? { options: ['早上', '下午'], votes: {} }
+            : type === 'relay'
+              ? { options: [], votes: {} }
+              : {}),
+        });
+      });
+    for (const a of all) a.messages.sort((a, b) => a.time - b.time);
   }
   return {
     all,

@@ -504,7 +504,7 @@ function Message({ m, prev }) {
                 />
                 <span className="flex">
                   <b>{m.text}</b>
-                  <small>{Math.ceil(m.bytes / 1024)} KB</small>
+                  {m.bytes?<small>{Math.ceil(m.bytes / 1024)} KB</small>:null}
                 </span>
                 <I n="download" />
               </button>

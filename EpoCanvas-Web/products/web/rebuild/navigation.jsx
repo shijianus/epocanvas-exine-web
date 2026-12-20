@@ -64,8 +64,13 @@ export function path(a) {
 export function openObject(a) {
   if (a.kind === 'group') {
     if (!x?.group && x?.kind !== 'group') u.beforeGroup = u.current;
-    go(get(u.last[a.id])?.id || a.id);
-    u.mobile = 'nav';
+    set({
+      directory: a.id,
+      mobile: 'nav',
+      search: false,
+      menu: null,
+      listScope: '',
+    });
   } else go(a.id);
 }
 function newItem() {
@@ -264,7 +269,9 @@ function Scope() {
 }
 function dayLabel(d) {
   return (
-    d.slice(0, 4) === String(new Date().getFullYear()) ? d.slice(5) : d
+    d.slice(0, 4) === String(new Date().getFullYear())
+      ? d.slice(5).split('-').map(Number).join('/')
+      : d
   ).replaceAll('-', '/');
 }
 const hidden = (a) => p['hide:' + a.id] ?? p['hide:' + s.me] ?? false;
@@ -372,9 +379,13 @@ function Results() {
   }, [hits]);
   const filter = (patch) => set({ resultsAt: 0, page: 1, ...patch });
   const empty = !u.query.trim() && !u.kind;
+  const token = JSON.stringify([u.query, u.kind, u.source, u.scope]);
+  const [expanded, expand] = useState('');
+  const limit = !u.query.trim() && u.kind && expanded !== token;
+  const rows = limit ? hits?.slice(0, 5) : hits;
   const days = [
     ...new Set(
-      (hits || []).flatMap((h) => {
+      (rows || []).flatMap((h) => {
         const m = get(h.resource)?.messages.find((m) => m.id === h.anchor);
         return m && canSee(m, s.me)
           ? [new Date(m.time).toLocaleDateString('sv-SE')]
@@ -395,7 +406,16 @@ function Results() {
     }
     activeDay(found);
   }
-  useLayoutEffect(track, [hits]);
+  useLayoutEffect(track, [hits, expanded]);
+  function jumpDate(d) {
+    const el = ref.current,
+      h = el.querySelector('[data-date="' + d + '"]');
+    if (h) {
+      el.scrollTop +=
+        h.getBoundingClientRect().top - el.getBoundingClientRect().top;
+      activeDay(d);
+    }
+  }
   return (
     <>
       <div
@@ -427,6 +447,24 @@ function Results() {
           <I n="x" />
         </button>
       )}
+      {days.length > 1 && (
+        <details key={token} className="jumpDays">
+          <summary>
+            {L('日期索引|Date index')} · {days.length}
+          </summary>
+          <div>
+            {days.map((d) => (
+              <button
+                key={d}
+                aria-current={here === d ? 'date' : undefined}
+                onClick={() => jumpDate(d)}
+              >
+                {dayLabel(d)}
+              </button>
+            ))}
+          </div>
+        </details>
+      )}
       <div className="flex trackArea" data-scroller="">
         <div
           ref={ref}
@@ -454,7 +492,7 @@ function Results() {
               )}
             </p>
           ) : (
-            hits.map(({ resource, anchor, space }) => {
+            rows.map(({ resource, anchor, space }) => {
               const a = get(resource),
                 m = a?.messages.find((m) => m.id === anchor);
               if (!a || (anchor && (!m || !canSee(m, s.me)))) return null;
@@ -466,19 +504,41 @@ function Results() {
               prior = date;
               return (
                 <React.Fragment key={JSON.stringify([resource, anchor, space])}>
-                  {divider && <h4 data-date={date}>{dayLabel(date)}</h4>}
+                  {divider && (
+                    <h2 data-date={date}>
+                      <time dateTime={date}>{dayLabel(date)}</time>
+                    </h2>
+                  )}
                   <button
                     className="row"
                     onClick={() => {
+                      if (a.kind === 'group' && !anchor) return openObject(a);
                       if (space) u.fold[a.group + space] = false;
                       go(space ? a.group : resource, anchor, true);
-                      if (space) set({ mobile: 'nav', focusSpace: space });
+                      if (space) set({ mobile: 'body', focusSpace: space });
                     }}
                   >
-                    <Avatar a={space ? get(a.group) : a} size={36} />
+                    <Avatar
+                      a={space ? get(a.group) : a}
+                      size={36}
+                      hidePresence
+                    />
                     <span className="flex">
                       <span className="line matchTop">
                         <b className="cut">
+                          <I
+                            n={
+                              space
+                                ? 'space'
+                                : {
+                                    chat: 'user-round',
+                                    room: 'room',
+                                    group: 'blocks',
+                                    channel: 'channel',
+                                  }[a.kind]
+                            }
+                            z={15}
+                          />
                           <Match value={space || a.name} />
                         </b>
                         {preview && (
@@ -517,7 +577,13 @@ function Results() {
               );
             })
           )}
-          {hits?.length === u.page * 30 && (
+          {limit && hits?.length > 5 && (
+            <button className="moreDays" onClick={() => expand(token)}>
+              {L('展開所有日期|Show all dates')} · {hits.length}
+              {hits.length === u.page * 30 ? '+' : ''}
+            </button>
+          )}
+          {!limit && hits?.length === u.page * 30 && (
             <button onClick={() => set({ page: u.page + 1 })}>
               {L('更多結果|More')}
             </button>
@@ -531,16 +597,7 @@ function Results() {
                 type="button"
                 aria-label={d}
                 aria-current={here === d ? 'date' : undefined}
-                onClick={() => {
-                  const el = ref.current,
-                    h = el.querySelector('[data-date="' + d + '"]');
-                  if (h) {
-                    el.scrollTop +=
-                      h.getBoundingClientRect().top -
-                      el.getBoundingClientRect().top;
-                    activeDay(d);
-                  }
-                }}
+                onClick={() => jumpDate(d)}
               >
                 <span>{dayLabel(d)}</span>
               </button>
@@ -628,7 +685,7 @@ function Conversations({ group }) {
                 if (space) {
                   u.fold[a.group + space] = false;
                   go(a.group);
-                  set({ mobile: 'nav', focusSpace: space });
+                  set({ mobile: 'body', focusSpace: space });
                 } else go(a.id);
               }}
             >
@@ -678,6 +735,7 @@ function Conversations({ group }) {
           title={a.name}
           aria-current={active}
         >
+          {active && <span className="selectionStripe" aria-hidden />}
           <Avatar a={a} />
           {!compact && (
             <span className="flex">
@@ -774,8 +832,12 @@ export function Channels({ group }) {
           n="arrow-left"
           l="回到列表|All chats"
           on={() => {
-            u.mobile = 'nav';
-            back();
+            set({
+              directory: false,
+              mobile: 'nav',
+              listScope: u.restoreScope || '',
+              restoreScope: '',
+            });
           }}
         />
         <button className="cut" onClick={() => go(group.id)}>
@@ -796,13 +858,27 @@ export function Channels({ group }) {
         const key = group.id + name;
         return (
           <section key={name}>
-            <button
-              className={'space ' + (name === u.focusSpace ? 'accent' : '')}
-              onClick={() => set({ fold: { ...u.fold, [key]: !u.fold[key] } })}
-            >
-              <I n={u.fold[key] ? 'chevron-right' : 'chevron-down'} z={14} />
-              {name}
-            </button>
+            <div className="spaceLine">
+              <button
+                aria-expanded={!u.fold[key]}
+                aria-label={L('展開或收合|Toggle') + ' ' + name}
+                onClick={() =>
+                  set({ fold: { ...u.fold, [key]: !u.fold[key] } })
+                }
+              >
+                <I n={u.fold[key] ? 'chevron-right' : 'chevron-down'} z={14} />
+              </button>
+              <button
+                className={'space ' + (name === u.focusSpace ? 'selected' : '')}
+                onClick={() => {
+                  u.fold[key] = false;
+                  go(group.id);
+                  set({ focusSpace: name });
+                }}
+              >
+                {name}
+              </button>
+            </div>
             {!u.fold[key] &&
               list
                 .filter((a) => a.space === name)
@@ -826,6 +902,9 @@ export function Channels({ group }) {
                       ])
                     }
                   >
+                    {x.id === a.id && (
+                      <span className="selectionStripe" aria-hidden />
+                    )}
                     {a.icon?.startsWith('data:') ? (
                       <Avatar a={a} size={22} />
                     ) : (
@@ -860,7 +939,11 @@ export function Channels({ group }) {
   );
 }
 export function Sidebar() {
-  const currentGroup = x?.group ? get(x.group) : x?.kind === 'group' ? x : null;
+  const currentGroup =
+    u.directory === false
+      ? null
+      : get(u.directory) ||
+        (x?.group ? get(x.group) : x?.kind === 'group' ? x : null);
   const group = u.listScope ? null : currentGroup;
   return (
     <aside className={'side ' + (u.search ? 'finding' : '')}>

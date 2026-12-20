@@ -71,6 +71,7 @@ export interface Resource {
   emoji?: string;
 }
 export interface Snapshot {
+  testCase?: string;
   coverEditing?: boolean;
   portraits?: string;
   me: string;

@@ -35,7 +35,7 @@ export const defaults: Record<string, boolean> = Object.fromEntries(
     'STREAM',
   ].map((k) => [k, true]),
 );
-const key = 'epo:rebuild1:isolated:5';
+const baseKey = 'epo:rebuild1:isolated:5';
 const wait = (n: number) => new Promise((r) => setTimeout(r, n));
 const fail = (s: string): never => {
   throw Error(s);
@@ -88,6 +88,7 @@ export const sendKeys: Partial<Record<Media, string>> = {
   relay: 'send_polls',
 };
 export function isolated(me: string, scenario: string): ExineClient {
+  const key = baseKey + (scenario === 'history' ? ':history' : '');
   const owner = new SyntheticOwnerAdapter();
   const device = me === 'alex' ? 'demo-win' : 'browser-' + me;
   owner.setTestPrincipal({
@@ -97,7 +98,9 @@ export function isolated(me: string, scenario: string): ExineClient {
     deviceName: 'Web',
   });
   function load(): ReturnType<typeof fresh> {
-    const saved = JSON.parse(localStorage.getItem(key) || 'null') || fresh();
+    const saved =
+      JSON.parse(localStorage.getItem(key) || 'null') ||
+      fresh(scenario === 'history');
     saved.covers ??= {};
     return saved;
   }
@@ -272,6 +275,7 @@ export function isolated(me: string, scenario: string): ExineClient {
     return {
       list,
       coverEditing: true,
+      testCase: scenario === 'history' ? 'history' : 'standard',
       portraits,
       prefs,
       device,
@@ -853,5 +857,14 @@ export function isolated(me: string, scenario: string): ExineClient {
   return client;
 }
 export function reset() {
-  localStorage.removeItem(key);
+  for (const k of Object.keys(sessionStorage))
+    if (k.startsWith('epo:active-call:')) sessionStorage.removeItem(k);
+  for (const k of Object.keys(localStorage))
+    if (
+      [baseKey, baseKey + ':history'].includes(k) ||
+      ['epo:layout:', 'epo:sheet:', 'epo:frames:e:'].some((p) =>
+        k.startsWith(p),
+      )
+    )
+      localStorage.removeItem(k);
 }

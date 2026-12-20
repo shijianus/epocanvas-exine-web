@@ -1,3 +1,4 @@
+import { append } from './timeline';
 import {
   computePosition,
   autoUpdate,
@@ -47,6 +48,12 @@ export function init(c, update) {
 export function sync() {
   s = client.snapshot();
   p = s.prefs;
+  if (
+    u.stage === 'settings' &&
+    u.editor?.key === sheetKey() &&
+    u.editor.type === 'prefer'
+  )
+    p = { ...p, ...u.editor.diff };
   x = get(u.current);
   for (const k of u.queues.keys()) if (!get(k)?.canWrite) u.queues.delete(k);
   u.drop = u.queues.get(u.current);
@@ -61,7 +68,80 @@ export const L = (v) =>
   typeof v === 'string'
     ? (v.split('|')[p?.lang === 'en' ? 1 : 0] ?? v.split('|')[0])
     : v;
-export const pref = (diff) => submit('prefer', { diff }).catch(error);
+
+export const sheetKey = () =>
+  'epo:sheet:' +
+  JSON.stringify([s.testCase, s.me, s.device, u.scopeKey, u.section]);
+export function readSheet(key = sheetKey()) {
+  try {
+    return s.coverEditing
+      ? JSON.parse(localStorage.getItem(key))
+      : u.sheets?.get(key);
+  } catch {
+    return null;
+  }
+}
+export function stash(doc) {
+  try {
+    if (!s.coverEditing) {
+      (u.sheets ??= new Map()).set(doc.key, doc);
+      return true;
+    }
+    if (Object.keys(doc.diff).length)
+      localStorage.setItem(doc.key, JSON.stringify(doc));
+    else localStorage.removeItem(doc.key);
+    return true;
+  } catch {
+    toast('無法保留草稿，請檢查本機空間|Could not keep draft');
+    return false;
+  }
+}
+export function stage(diff, base = s.prefs) {
+  const current = u.editor;
+  if (!current || current.key !== sheetKey() || current.busy) return;
+  const edit = {
+    ...current,
+    diff: { ...current.diff },
+    before: { ...current.before },
+  };
+  for (const [k, v] of Object.entries(diff)) {
+    if (!(k in edit.before))
+      edit.before[k] = JSON.stringify(base[k]) ?? 'undefined';
+    if (JSON.stringify(v) === edit.before[k]) {
+      delete edit.before[k];
+      delete edit.diff[k];
+    } else edit.diff[k] = v;
+  }
+  edit.failed = !stash(edit);
+  set({ editor: edit });
+}
+export const pref = async (diff) => {
+  if (u.stage === 'settings' && u.editor?.type === 'prefer') {
+    stage(diff);
+    return;
+  }
+  return submit('prefer', { diff }).catch(error);
+};
+
+export function channelKey(a) {
+  return (
+    (s.testCase || 'standard') +
+    ':' +
+    (a?.kind === 'chat' ? [s.me, a.id].sort().join('/') : a?.id)
+  );
+}
+export function record(event, value = '', a = get(u.call?.id)) {
+  if (!s.coverEditing || !a) return;
+  try {
+    append(channelKey(a), s.me, event, String(value)).catch(() =>
+      toast(
+        '記錄未寫入，請檢查完整性與空間|History unavailable. Check integrity and storage',
+      ),
+    );
+  } catch {
+    toast('無法寫入操作記錄|Cannot write history');
+  }
+}
 export const submit = (
   type,
   data = {},
@@ -69,11 +149,39 @@ export const submit = (
   version,
   op = id(),
   signal,
-) =>
-  client.submit(
-    { actor: s.me, device: s.device, type, data, resource, version, op },
-    signal,
-  );
+) => {
+  const a = get(resource),
+    actor = s.me;
+  const trace = (state) => {
+    if (
+      actor === s.me &&
+      a &&
+      type !== 'prefer' &&
+      type !== 'profile' &&
+      type !== 'report'
+    )
+      record(
+        type === 'call' && data.action === 'reject' ? 'reject' : type,
+        state,
+        a,
+      );
+  };
+  return client
+    .submit(
+      { actor: s.me, device: s.device, type, data, resource, version, op },
+      signal,
+    )
+    .then(
+      (result) => {
+        trace('ok');
+        return result;
+      },
+      (e) => {
+        trace('failed');
+        throw e;
+      },
+    );
+};
 export const time = (n) =>
   localDayKey(n) === localDayKey(Date.now())
     ? localClockTime(n)
@@ -245,11 +353,23 @@ export function set(obj) {
     if (obj.drop) u.queues.set(obj.drop.r, obj.drop);
     else u.queues.delete(u.current);
   }
+  if (
+    ['stage', 'scopeKey', 'section'].some((k) => k in obj && obj[k] !== u[k])
+  ) {
+    u.editor = null;
+    u.inline = null;
+  }
   Object.assign(u, obj);
   render();
 }
 export const close = () =>
-  set({ modal: null, menu: null, viewing: null, viewSource: null });
+  set({
+    inline: null,
+    modal: null,
+    menu: null,
+    viewing: null,
+    viewSource: null,
+  });
 export function toast(msg) {
   clearTimeout(u.timer);
   set({ toast: L(msg) });
@@ -264,6 +384,9 @@ export function error(e) {
       failed: '未儲存，請重試|Not saved. Try again',
       quota: '儲存空間不足或檔案太大|Storage full or file too large',
       expired: '內容已失效|Expired',
+      partialIcon: '文字已儲存，圖示未更新|Details saved without icon',
+      partial:
+        '角色已儲存，但權限未複製，請重新檢視|Role saved without copied permissions. Review required',
       conflict: '資料已變更，請重新檢視|Data changed. Review again',
       lost: '權限已變更|Access changed',
       blocked: '這項內容不符合發言規則|Blocked by policy',
@@ -272,6 +395,32 @@ export function error(e) {
   );
 }
 export function dialog(title, body, ok, action, red = false, back = close) {
+  if (
+    u.stage === 'settings' &&
+    !red &&
+    !u.modal &&
+    [
+      '變更內容',
+      '角色設定',
+      '建立邀請碼',
+      '攔截字詞',
+      '移動頻道引用',
+      '指令',
+      '新增規則',
+      '建立邀請',
+      '檢查變更',
+      '版本衝突',
+      '私人備註',
+      '新增頻道',
+      '變更個人頭像',
+      '管理標籤',
+      '編輯標籤',
+      'Webhook',
+    ].includes(title.split('|')[0])
+  ) {
+    set({ inline: { title, body, ok, action, red, back }, menu: null });
+    return;
+  }
   set({ modal: { title, body, ok, action, red, back }, menu: null });
 }
 export function ask(title, body, action, ok = '確認|Confirm', red = false) {
@@ -452,18 +601,21 @@ export function Pop({ m }) {
     </div>
   );
 }
-export function Modal({ m }) {
+export function Modal({ m, inline = false }) {
+  const Panel = inline ? 'section' : 'dialog';
   const ref = useRef(),
     [busy, busySet] = useState(false);
   useLayoutEffect(() => {
     const el = ref.current;
-    el.showModal();
+    if (inline) el.scrollIntoView({ block: 'nearest' });
+    else el.showModal();
     el.querySelector('input')?.focus();
     busySet(false);
-    return () => el.close();
+    return () => el.close?.();
   }, [m]);
   return (
-    <dialog
+    <Panel
+      className={inline ? 'inlineForm' : undefined}
       ref={ref}
       onKeyDownCapture={(e) => {
         if (u.menu && e.key === 'Escape') {
@@ -491,7 +643,7 @@ export function Modal({ m }) {
               Object.fromEntries(new FormData(e.currentTarget)),
               e.currentTarget,
             );
-            if (ans !== false && u.modal === m) close();
+            if (ans !== false && (inline ? u.inline : u.modal) === m) close();
           } catch (e) {
             error(e);
           } finally {
@@ -521,7 +673,7 @@ export function Modal({ m }) {
           </footer>
         )}
       </form>
-    </dialog>
+    </Panel>
   );
 }
 export function go(k, anchor, via = false) {
@@ -531,6 +683,8 @@ export function go(k, anchor, via = false) {
   if (via)
     u.history.push({
       current: u.current,
+      directory: u.directory,
+      focusSpace: u.focusSpace,
       search: u.search,
       listScope: u.listScope,
       restoreScope: u.restoreScope,
@@ -552,6 +706,8 @@ export function go(k, anchor, via = false) {
 
   set({
     current: k,
+    directory: undefined,
+    focusSpace: null,
     selected: null,
     anchor,
     profile: null,

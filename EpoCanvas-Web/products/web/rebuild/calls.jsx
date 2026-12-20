@@ -1,6 +1,9 @@
+import { inspect } from './timeline';
 import React, { useEffect, useState, useRef } from 'react';
 import {
   client,
+  record,
+  channelKey,
   u,
   s,
   x,
@@ -22,7 +25,188 @@ import {
   Row,
 } from './ui';
 import { Flow, Composer } from './messages';
-export function stop() {
+const actions = {
+  stage: '通話畫面|Call view',
+  video: '視訊|Video',
+  audio: '語音|Audio',
+  call: '通話|Call',
+  chat: '聊天|Chat',
+  end: '結束|End',
+  reject: '拒接|Declined',
+  interrupted: '上次通話中斷|Interrupted call',
+  blocked: '無法存取|Access lost',
+  focus: '主畫面|Focus',
+  grid: '並排|Grid',
+  width: '副畫面|Inset',
+  mic: '麥克風|Mic',
+  cam: '攝影機|Camera',
+  screen: '螢幕分享|Share',
+  hidden: '隱藏成員|Hide participants',
+  resume: '返回通話|Resume',
+  output: '音訊輸出|Audio output',
+  policy: '權限與設定|Policy',
+  send: '傳送|Send',
+  recall: '撤回|Recall',
+  edit: '編輯|Edit',
+  delete: '刪除|Delete',
+  vote: '投票|Vote',
+  react: '回應|React',
+};
+export function Timeline({ a }) {
+  const [open, toggle] = useState(false),
+    [frames, show] = useState(null);
+  const room = channelKey(a);
+  useEffect(() => {
+    if (!open) return;
+    let n = 0;
+    function read() {
+      const seq = ++n;
+      inspect(room).then(
+        (data) => {
+          if (n === seq) show(data);
+        },
+        () => {
+          if (n === seq) show(false);
+        },
+      );
+    }
+    read();
+    window.addEventListener('epo-frames', read);
+    window.addEventListener('storage', read);
+    return () => {
+      n++;
+      window.removeEventListener('epo-frames', read);
+      window.removeEventListener('storage', read);
+    };
+  }, [room, open]);
+  if (!s.coverEditing) return null;
+  return (
+    <div className="frameBox">
+      <button
+        className="action"
+        aria-expanded={open}
+        onClick={() => {
+          show(null);
+          toggle(!open);
+        }}
+      >
+        <I n="history" z={16} />
+        {L('操作記錄|Activity')}
+      </button>
+      {open && (
+        <div className="frameRows">
+          <small>
+            {L(
+              '本機測試 · 對話成員可見，未經伺服器簽署。無錄音或影像。|Local demo · visible to participants, unsigned. No recordings.',
+            )}
+          </small>
+          {frames === false ? (
+            <p className="danger" role="alert">
+              {L('記錄不完整，無法驗證|History integrity check failed')}
+            </p>
+          ) : frames === null ? (
+            '…'
+          ) : !frames.length ? (
+            L('尚無操作|No events')
+          ) : (
+            <>
+              <button
+                className="accent"
+                onClick={() => {
+                  const el = document.createElement('a');
+                  el.href = URL.createObjectURL(
+                    new Blob([JSON.stringify(frames, null, 2)], {
+                      type: 'application/json',
+                    }),
+                  );
+                  el.download = 'frames.json';
+                  el.click();
+                  setTimeout(() => URL.revokeObjectURL(el.href), 2000);
+                }}
+              >
+                {L('匯出已核對的摘要|Export verified chain')} · {frames.length}
+              </button>
+              {frames
+                .slice()
+                .reverse()
+                .map((f) => (
+                  <details key={f.seq}>
+                    <summary>
+                      #{f.seq} · {new Date(f.at).toLocaleTimeString()} ·{' '}
+                      {who(f.actor).name} · {L(actions[f.event] || f.event)}{' '}
+                      {L(
+                        {
+                          true: '開|On',
+                          false: '關|Off',
+                          ok: '完成|OK',
+                          failed: '失敗|Failed',
+                        }[f.value] || f.value,
+                      )}
+                    </summary>
+                    <small>
+                      {new Date(f.at).toLocaleDateString()} · SHA-256
+                    </small>
+                    <code>{f.hash}</code>
+                    <code>← {f.previous || '—'}</code>
+                  </details>
+                ))}
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+const layoutKey = (a) => 'epo:layout:' + s.me + ':' + channelKey(a);
+function layout(a) {
+  try {
+    return JSON.parse(localStorage.getItem(layoutKey(a))) || {};
+  } catch {
+    return {};
+  }
+}
+function arrange(c, patch, event, value) {
+  Object.assign(c, patch);
+  record(event, value);
+  set({});
+  try {
+    localStorage.setItem(
+      layoutKey(get(c.id)),
+      JSON.stringify({ grid: c.grid, focus: c.focus, width: c.width }),
+    );
+  } catch {
+    toast('無法記住排列|Layout not persisted');
+  }
+}
+const sessionKey = () =>
+  'epo:active-call:' + s.testCase + ':' + s.me + ':' + s.device;
+function saveSession(id) {
+  if (!s.coverEditing) return;
+  try {
+    if (id) sessionStorage.setItem(sessionKey(), id);
+    else sessionStorage.removeItem(sessionKey());
+  } catch {
+    toast('此分頁無法記錄中斷|Session recovery unavailable');
+  }
+}
+export function recoverSession() {
+  if (!s.coverEditing || u.call) return;
+  try {
+    const a = get(sessionStorage.getItem(sessionKey()));
+    if (a) record('interrupted', '', a);
+    saveSession();
+  } catch {
+    return;
+  }
+}
+export function stop(reason) {
+  saveSession();
+  if (u.call)
+    record(
+      reason === 'blocked' ? 'blocked' : 'end',
+      Math.floor((Date.now() - u.call.start) / 1000) + ' s',
+    );
+
   for (const stream of [u.call?.cam, u.call?.screen, u.call?.mic])
     stream?.getTracks().forEach((t) => t.stop());
   set({ call: null });
@@ -46,11 +230,18 @@ export async function call(a, video = false) {
     await submit('call', { action: 'join' }, a.id);
     if (!get(a.id)) return;
     go(a.id);
+    record(video ? 'video' : 'audio', 'true', a);
+    saveSession(a.id);
+    const prefs = layout(a);
     set({
       call: {
         id: a.id,
         start: Date.now(),
+        grid: !!prefs.grid,
+        focus: prefs.focus,
+        width: [20, 28, 36].includes(prefs.width) ? prefs.width : 28,
         video,
+        showStage: video,
         muted: true,
         chat: false,
         hidden: false,
@@ -65,11 +256,13 @@ export async function call(a, video = false) {
 }
 export function resume() {
   if (u.guard) return u.guard(resume);
+  record('resume');
   go(u.call.id);
 }
 async function toggle(k) {
   const a = u.call;
   if (a[k]) {
+    record(k, false);
     a[k].getTracks().forEach((t) => t.stop());
     a[k] = null;
     if (k === 'mic') a.muted = true;
@@ -90,13 +283,19 @@ async function toggle(k) {
     }
     a[k + 'Error'] = null;
     a[k] = stream;
+    record(k, true);
     if (k === 'mic') a.muted = false;
-    if (k === 'cam') a.video = true;
+    if (k === 'cam') {
+      a.video = true;
+      a.showStage = true;
+    }
     stream.getTracks()[0].onended = () => {
       if (a[k] === stream) toggle(k);
     };
     set({});
   } catch (e) {
+    if (a !== u.call) return;
+    record(k, 'failed');
     a[k + 'Error'] = e.name;
     toast('未取得裝置或共享權限|Device or screen unavailable');
   }
@@ -144,6 +343,7 @@ function Controls() {
         n="volume-2"
         l="音訊|Audio"
         on={() =>
+          record('output') ||
           dialog(
             '音訊|Audio',
             <Row
@@ -178,8 +378,19 @@ export function Dock({ settings = false }) {
 }
 export function PrivateBar() {
   return (
-    <div className="bar">
+    <div className="bar privateControls">
       <Clock />
+      <button
+        className="action"
+        onClick={() => {
+          const c = u.call;
+          c.showStage = !c.showStage;
+          record('stage', c.showStage);
+          set({});
+        }}
+      >
+        {L(u.call.showStage ? '回到聊天|Chat' : '通話畫面|Call view')}
+      </button>
       <Controls />
     </div>
   );
@@ -235,14 +446,55 @@ export function Stage() {
     names = group
       ? [...new Set([...roster.map((a) => a.id), s.me])]
       : [x.id, s.me];
+  const lead = names.includes(c.focus) ? c.focus : names[0];
+  const ordered = c.grid ? names : [lead, ...names.filter((id) => id !== lead)];
+  const mini = c.screen || c.chat;
   return (
     <div className="meeting flex">
+      <div className="layoutBar">
+        <button
+          className="action"
+          aria-pressed={!c.grid}
+          onClick={() => arrange(c, { grid: false }, 'grid', false)}
+        >
+          {L('主副畫面|Spotlight')}
+        </button>
+        <button
+          className="action"
+          aria-pressed={!!c.grid}
+          onClick={() => arrange(c, { grid: true }, 'grid', true)}
+        >
+          {L('並排|Grid')}
+        </button>
+        {!c.grid && !mini && (
+          <select
+            aria-label={L('副畫面大小|Inset size')}
+            value={c.width}
+            onChange={(e) =>
+              arrange(
+                c,
+                { width: +e.target.value },
+                'width',
+                e.target.value + '%',
+              )
+            }
+          >
+            {[20, 28, 36].map((w) => (
+              <option key={w} value={w}>
+                {L('副畫面|Inset')} {w}%
+              </option>
+            ))}
+          </select>
+        )}
+        <Timeline a={x} />
+      </div>
       {group && (
         <div className="bar">
           <button
             className="action"
             onClick={() => {
               c.chat = !c.chat;
+              record('chat', c.chat);
               set({});
             }}
           >
@@ -253,6 +505,7 @@ export function Stage() {
             className="action"
             onClick={() => {
               c.video = !c.video;
+              record('video', c.video);
               set({});
             }}
           >
@@ -267,6 +520,7 @@ export function Stage() {
             className="primary"
             onClick={() => {
               c.hidden = !c.hidden;
+              record('hidden', c.hidden);
               set({});
             }}
           >
@@ -282,10 +536,18 @@ export function Stage() {
         <div
           className={
             'participants scroll ' +
-            (c.screen || c.chat ? 'mini' : c.video ? 'video' : '')
+            (mini
+              ? 'mini'
+              : (c.grid ? 'equal' : 'spotlight') +
+                (c.video ? ' video' : ' voice'))
           }
+          style={{
+            '--n': ordered.length,
+            '--cols': Math.ceil(Math.sqrt(ordered.length)),
+            '--inset': c.width + '%',
+          }}
         >
-          {names.map((k, i) => {
+          {ordered.map((k, i) => {
             const a = who(k),
               self = k === s.me,
               peer = roster.find((y) => y.id === k),
@@ -314,7 +576,15 @@ export function Stage() {
                           ? 'level-' + peer.activity
                           : null;
             return (
-              <div key={k} className="person">
+              <button
+                key={k}
+                className="person"
+                aria-label={L('設為主畫面|Focus') + ' · ' + a.name}
+                aria-pressed={!c.grid && i === 0}
+                onClick={() =>
+                  arrange(c, { grid: false, focus: k }, 'focus', k)
+                }
+              >
                 {self && c.cam ? (
                   <Video stream={c.cam} />
                 ) : (
@@ -325,7 +595,7 @@ export function Stage() {
                   >
                     <Avatar
                       a={{ ...a, status: null }}
-                      size={c.chat || c.screen ? 42 : 76}
+                      size={mini ? 42 : c.grid || i === 0 ? 76 : 48}
                     />
                     {badge && (
                       <span className="badge" aria-label={badge}>
@@ -335,7 +605,7 @@ export function Stage() {
                   </div>
                 )}
                 <b>{a.name}</b>
-              </div>
+              </button>
             );
           })}
         </div>

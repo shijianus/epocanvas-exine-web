@@ -2,6 +2,7 @@ import React, { useState, useLayoutEffect, useRef } from 'react';
 import {
   u,
   stageFiles,
+  search,
   set,
   submit,
   error,
@@ -27,7 +28,7 @@ import {
 } from './ui';
 import { canSee } from './port';
 import { media, disclosure } from './messages';
-import { call } from './calls';
+import { call, Timeline } from './calls';
 import { Cover } from './covers';
 import './profiles.css';
 
@@ -666,7 +667,7 @@ function Shared({ a }) {
         <FirstExchange a={a} />
       )}
       <Library a={a} items={items} tab={tab} choose={choose} />
-      {!tab && texts.length > 0 && (
+      {!tab && pins.length > 0 && (
         <section>
           <Heading
             l={pins.length ? '置頂訊息|Pinned' : '近期對話|Recent conversation'}
@@ -836,7 +837,72 @@ export function ProfilePage({ edit, relation }) {
                       </section>
                     </>
                   ) : (
-                    <Shared a={a} />
+                    <>
+                      <section className="contextInfo">
+                        <Heading
+                          l={
+                            chat
+                              ? '聯絡資料|Contact details'
+                              : a.group
+                                ? '頻道概覽|Channel overview'
+                                : '房間概覽|Room overview'
+                          }
+                        />
+                        {chat ? (
+                          <>
+                            <Row n="user-round" l={relationship} end={a.name} />
+                            <Row
+                              n="search"
+                              l="搜尋對話|Search chat"
+                              on={() => {
+                                go(a.id);
+                                search(true);
+                              }}
+                            />
+                          </>
+                        ) : (
+                          <>
+                            <Row
+                              n={a.group ? 'channel' : 'room'}
+                              l={
+                                a.group
+                                  ? [get(a.group)?.name, a.space]
+                                      .filter(Boolean)
+                                      .join(' / ')
+                                  : a.name
+                              }
+                              end={
+                                a.canWrite
+                                  ? '可發言|Can post'
+                                  : '唯讀|Read only'
+                              }
+                            />
+                            <Row
+                              n="sliders-horizontal"
+                              l="我的權限|My permissions"
+                              on={() => settings(a.id, 'rights')}
+                            />
+                          </>
+                        )}
+                        <Row
+                          n="bell"
+                          l="通知|Notifications"
+                          end={
+                            p.muted?.includes(a.id)
+                              ? '靜音|Muted'
+                              : {
+                                  none: '靜音|Muted',
+                                  all: '所有訊息|All',
+                                  mentions: '只在提及我時|Mentions',
+                                }[p['notice:' + a.id] || p['notice:' + s.me]] ||
+                                '預設|Default'
+                          }
+                          on={() => settings(a.id, 'notice')}
+                        />
+                        <Timeline a={a} />
+                      </section>
+                      <Shared a={a} />
+                    </>
                   )}
                 </div>
                 <div className="folioRelations" tabIndex={-1}>

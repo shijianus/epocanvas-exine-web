@@ -1,3 +1,4 @@
+import { sheetKey, readSheet, stash, stage, Modal } from './ui';
 import { tags } from './navigation';
 import React, { useState, useRef, useEffect } from 'react';
 import {
@@ -104,27 +105,6 @@ function shared(a) {
     <p>{L('尚無共享檔案或連結|No shared files or links')}</p>
   );
 }
-function editSelf() {
-  dialog(
-    '編輯個人資料|Edit profile',
-    <>
-      {input('姓名|Name', 'name', me.name)}
-      {input('簡介|Bio', 'bio', me.bio, { required: false })}
-      {input('狀態 Emoji|Status emoji', 'emoji', me.emoji, {
-        required: false,
-        maxLength: 8,
-      })}
-    </>,
-    '儲存|Save',
-    (d) => {
-      if (!d.name.trim()) {
-        toast('請填寫姓名|Name required');
-        return false;
-      }
-      return submit('profile', d);
-    },
-  );
-}
 function relation(a) {
   const k = 'friend:' + a.id,
     blocked = p['block:' + a.id],
@@ -201,7 +181,9 @@ function relation(a) {
 }
 import { ProfilePage } from './profiles';
 export function Profile() {
-  return <ProfilePage edit={editSelf} relation={relation} />;
+  return (
+    <ProfilePage edit={() => settings('self', 'info')} relation={relation} />
+  );
 }
 function Crop({ a, save }) {
   const [url, src] = useState(''),
@@ -494,37 +476,38 @@ function Personal({ k, a }) {
                 }}
                 on={(v) => pref({ [key]: v })}
               />
-              <button
-                className="accent"
-                onClick={() =>
-                  dialog(
-                    l,
-                    s.list
-                      .filter((x) => x.kind === 'chat')
-                      .map((x) => (
-                        <label key={x.id} className="row">
-                          {x.name}
-                          <select
-                            name={x.id}
-                            defaultValue={p['exceptions:' + key]?.[x.id] || ''}
-                          >
-                            <option value="">{L('預設|Default')}</option>
-                            <option value="yes">{L('一律允許|Allow')}</option>
-                            <option value="no">{L('一律禁止|Deny')}</option>
-                          </select>
-                        </label>
-                      )),
-                    '儲存|Save',
-                    (d) => pref({ ['exceptions:' + key]: d }),
-                  )
-                }
-              >
-                {L('例外名單|Exceptions')} ·{' '}
-                {
-                  Object.values(p['exceptions:' + key] || {}).filter(Boolean)
-                    .length
-                }
-              </button>
+              <details>
+                <summary>
+                  {L('例外名單|Exceptions')} ·{' '}
+                  {
+                    Object.values(p['exceptions:' + key] || {}).filter(Boolean)
+                      .length
+                  }
+                </summary>
+                {s.list
+                  .filter((x) => x.kind === 'chat')
+                  .map((x) => (
+                    <label className="row" key={x.id}>
+                      {x.name}
+                      <select
+                        aria-label={x.name}
+                        value={p['exceptions:' + key]?.[x.id] || ''}
+                        onChange={(e) =>
+                          pref({
+                            ['exceptions:' + key]: {
+                              ...p['exceptions:' + key],
+                              [x.id]: e.target.value,
+                            },
+                          })
+                        }
+                      >
+                        <option value="">{L('預設|Default')}</option>
+                        <option value="yes">{L('一律允許|Allow')}</option>
+                        <option value="no">{L('一律禁止|Deny')}</option>
+                      </select>
+                    </label>
+                  ))}
+              </details>
             </section>
           );
         })}
@@ -542,33 +525,7 @@ function Personal({ k, a }) {
             <p>{me.bio}</p>
           </div>
         </div>
-        <Row
-          n="pencil"
-          l="編輯資料與狀態|Edit profile and status"
-          on={editSelf}
-        />
-        <Row
-          n="image"
-          l="變更個人頭像|Profile photo"
-          on={() =>
-            dialog(
-              '變更個人頭像|Profile photo',
-              <Crop
-                a={me}
-                save={(icon) =>
-                  submit('profile', {
-                    name: me.name,
-                    bio: me.bio,
-                    emoji: me.emoji,
-                    icon: icon || '',
-                  })
-                    .then(close)
-                    .catch(error)
-                }
-              />,
-            )
-          }
-        />
+        <IdentityFields a={me} self />
         <Row
           n="eye"
           l="我的主頁與訪客視角|My profile and visitor view"
@@ -1024,6 +981,174 @@ function Personal({ k, a }) {
 }
 import license from './icons/LICENSE-Lucide.txt?raw';
 
+function IdentityFields({ a, self = false }) {
+  const e = u.editor,
+    current = { ...a, ...e?.diff };
+  return (
+    <fieldset className="sheetFields identityFields" disabled={!e || e.busy}>
+      {['name', 'bio', ...(self ? ['emoji'] : [])].map((key, i) => (
+        <label className="field" key={key}>
+          {L(['名稱|Name', '簡介|Bio', '狀態 Emoji|Status emoji'][i])}
+          <input
+            name={key}
+            maxLength={[80, 240, 8][i]}
+            value={current[key] || ''}
+            onChange={(ev) => stage({ [key]: ev.target.value }, a)}
+          />
+        </label>
+      ))}
+      {(self || a.canIcon) && e && (
+        <details>
+          <summary>
+            {L(self ? '變更個人頭像|Profile photo' : '自訂圖示|Customize icon')}
+          </summary>
+          <Avatar a={current} hidePresence size={50} />
+          <Crop
+            a={a}
+            save={(icon) => {
+              stage({ icon: icon || '' }, a);
+              return Promise.resolve();
+            }}
+          />
+        </details>
+      )}
+    </fieldset>
+  );
+}
+function Toolbar({ type, a }) {
+  const key = sheetKey(),
+    e = u.editor,
+    stored = readSheet(),
+    doc = e || stored,
+    dirty = !!Object.keys(doc?.diff || {}).length;
+  const source = type === 'prefer' ? s.prefs : type === 'policy' ? a.policy : a;
+  const stale =
+    dirty &&
+    (doc.type !== type ||
+      (doc.version !== undefined && doc.version !== a.version) ||
+      Object.keys(doc.diff).some(
+        (k) => (JSON.stringify(source[k]) ?? 'undefined') !== doc.before[k],
+      ));
+  function discard() {
+    if (stash({ key, diff: {} })) set({ editor: null, inline: null });
+  }
+  async function save() {
+    if (!dirty || stale || !e || e.busy) return;
+    if (['profile', 'rename'].includes(type) && !(e.diff.name ?? a.name).trim())
+      return toast('請填寫名稱|Enter a name');
+    const payload =
+      type === 'profile' || type === 'rename'
+        ? {
+            name: a.name,
+            bio: a.bio,
+            ...(type === 'profile' ? { emoji: a.emoji } : {}),
+            ...e.diff,
+          }
+        : { diff: e.diff };
+    const raw = JSON.stringify(readSheet());
+    set({ editor: { ...e, busy: true } });
+    try {
+      if (type === 'role') {
+        await submit('role', { roles: e.diff.roles }, a.id, e.version);
+        const copied = Object.fromEntries(
+          Object.entries(e.diff.copies || {}).flatMap(([dest, src]) =>
+            e.diff.roles.some((r) => r.id === dest)
+              ? Object.entries(a.policy)
+                  .filter(([k]) => k.startsWith(src + ':'))
+                  .map(([k, v]) => [k.replace(src + ':', dest + ':'), v])
+              : [],
+          ),
+        );
+        if (Object.keys(copied).length)
+          try {
+            await submit('policy', { diff: copied }, a.id, get(a.id).version);
+          } catch {
+            throw new Error('partial');
+          }
+      } else if (type === 'rename' && 'icon' in e.diff) {
+        if (!a.canIcon) throw Error('denied');
+        if ('name' in e.diff || 'bio' in e.diff) {
+          await submit(
+            'rename',
+            { name: payload.name, bio: payload.bio },
+            a.id,
+            e.version,
+          );
+          try {
+            await submit(
+              'icon',
+              { icon: e.diff.icon },
+              a.id,
+              get(a.id).version,
+            );
+          } catch {
+            throw Error('partialIcon');
+          }
+        } else await submit('icon', { icon: e.diff.icon }, a.id, e.version);
+      } else await submit(type, payload, a.id, e.version);
+      if (JSON.stringify(readSheet()) === raw) stash({ key, diff: {} });
+      if (u.editor?.key === key) set({ editor: null, inline: null });
+      toast('已儲存|Saved');
+    } catch (err) {
+      if (u.editor?.key === key) set({ editor: e });
+      error(err);
+    }
+  }
+  return (
+    <div className="sheetBar" data-edit={!!e}>
+      <span role="status">
+        <I n={e ? 'pencil' : 'lock-keyhole'} z={15} />
+        {L(
+          stale
+            ? '版本已變更，請捨棄過期草稿|Stale draft. Discard to reload'
+            : e?.failed
+              ? '草稿未寫入|Draft not stored'
+              : dirty
+                ? s.coverEditing
+                  ? '本機草稿 · 未套用|Local draft · not applied'
+                  : '工作階段草稿|Session draft'
+                : e
+                  ? '編輯中|Editing'
+                  : '檢視中|Read only',
+        )}
+      </span>
+      {(e || dirty) && (
+        <button disabled={e?.busy} onClick={discard}>
+          {L(dirty ? '捨棄草稿|Discard' : '取消|Cancel')}
+        </button>
+      )}
+      {!e && !stale && (
+        <button
+          className="action"
+          onClick={() =>
+            set({
+              editor: dirty
+                ? stored
+                : {
+                    key,
+                    type,
+                    diff: {},
+                    before: {},
+                    version: ['rename', 'policy', 'role'].includes(type)
+                      ? a.version
+                      : undefined,
+                  },
+            })
+          }
+        >
+          {L(dirty ? '繼續編輯|Resume editing' : '編輯|Edit')}
+        </button>
+      )}
+      <button
+        className="primary"
+        disabled={!e || e.busy || !dirty || stale}
+        onClick={save}
+      >
+        {L('儲存|Save')}
+      </button>
+    </div>
+  );
+}
 export function Settings() {
   const self = u.scopeKey === 'self',
     a = self ? me : get(u.scopeKey),
@@ -1061,6 +1186,29 @@ export function Settings() {
           'notice',
           'exit',
         ];
+  const form =
+    k === 'info'
+      ? self
+        ? 'profile'
+        : a.admin && kind !== 'chat'
+          ? 'rename'
+          : null
+      : k === 'notice' ||
+          (self &&
+            [
+              'privacy',
+              'appearance',
+              'audio',
+              'chat',
+              'record',
+              'language',
+            ].includes(k))
+        ? 'prefer'
+        : a.admin && k === 'roles'
+          ? 'role'
+          : a.admin && ['policy', 'apps', 'invite', 'spaces'].includes(k)
+            ? 'policy'
+            : null;
   function details() {
     if (k === 'notice' || self) return <Personal k={k} a={a} />;
     if (k === 'shared') return shared(a);
@@ -1105,44 +1253,7 @@ export function Settings() {
             relation(a)
           ) : (
             <>
-              {a.admin && (
-                <Row
-                  n="pencil"
-                  l="修改資料|Edit details"
-                  on={() =>
-                    dialog(
-                      sc,
-                      <>
-                        {input('名稱|Name', 'name', a.name)}
-                        {input('簡介|Description', 'bio', a.bio, {
-                          required: false,
-                        })}
-                      </>,
-                      '儲存|Save',
-                      (d) => submit('rename', d, a.id, a.version),
-                    )
-                  }
-                />
-              )}
-              {a.canIcon && (
-                <Row
-                  n="image"
-                  l="自訂圖示|Customize icon"
-                  on={() =>
-                    dialog(
-                      '自訂圖示|Customize icon',
-                      <Crop
-                        a={a}
-                        save={(icon) =>
-                          submit('icon', { icon }, a.id, a.version)
-                            .then(close)
-                            .catch(error)
-                        }
-                      />,
-                    )
-                  }
-                />
-              )}
+              {a.admin && <IdentityFields a={a} />}
               <Row
                 n="users-round"
                 l="成員|Members"
@@ -1273,7 +1384,18 @@ export function Settings() {
                 )}
               </h4>
             )}
-            {details()}
+            {form && <Toolbar type={form} a={a} />}
+            {form && k !== 'info' ? (
+              <fieldset
+                className="sheetFields"
+                disabled={!u.editor || u.editor.busy}
+              >
+                {details()}
+              </fieldset>
+            ) : (
+              details()
+            )}
+            {u.inline && <Modal inline m={u.inline} />}
           </div>
         </section>
       </main>
