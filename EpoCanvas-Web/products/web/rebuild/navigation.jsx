@@ -539,7 +539,9 @@ function Results() {
                             }
                             z={15}
                           />
-                          <Match value={space || a.name} />
+                          <span className="cut">
+                            <Match value={space || a.name} />
+                          </span>
                         </b>
                         {preview && (
                           <small>

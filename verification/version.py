@@ -30,6 +30,7 @@ def searches():
  for i in range(1,12):
   t.locator('.choices.fine button').nth(i).click();wait(190)
   rows=t.locator('.results .row');assert rows.count()==5,(i,rows.count());assert not t.locator('.results em').count() and t.locator('.matchTop svg').count()==5
+  assert t.locator('.matchTop b').evaluate_all('''rows=>rows.every(e=>{const a=e.querySelector("i").getBoundingClientRect(),b=e.querySelector("span").getBoundingClientRect();return a.right<b.left&&Math.abs(a.top+a.height/2-b.top-b.height/2)<=1})''')
   t.locator('.moreDays').click();wait(120);assert rows.count()>=12
   if i==2:
    t.locator('.jumpDays summary').click();t.locator('.jumpDays button').nth(6).click();wait(150);snap('Dates')

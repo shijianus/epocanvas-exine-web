@@ -1,11 +1,11 @@
 {
   "tally": {
     "FRAME": 1065,
-    "RECTANGLE": 2608,
-    "TEXT": 6613,
-    "SYMBOL": 357,
-    "VECTOR": 1169,
-    "INSTANCE": 3708
+    "RECTANGLE": 2609,
+    "TEXT": 6628,
+    "SYMBOL": 354,
+    "VECTOR": 1155,
+    "INSTANCE": 3710
   },
   "links": [
     [
@@ -3133,7 +3133,7 @@
     "Icon/-1725784558/23.1",
     "Icon/-421733484/25.4",
     "Icon/1060156962/23.5",
-    "Icon/593716949/25.9",
+    "Icon/593716949/26.1",
     "Icon/chevron-down/15",
     "Icon/check-square/18",
     "Icon/reply/18",
@@ -3144,7 +3144,7 @@
     "Icon/info/18",
     "Icon/undo-2/18",
     "Icon/trash-2/18",
-    "Icon/-421733484/26.5",
+    "Icon/-421733484/26.6",
     "Icon/1893610417/28.5",
     "Portrait/people2/32",
     "Icon/smile/17",
@@ -3319,9 +3319,6 @@
     "Icon/2013923887/18",
     "Icon/-669152592/20",
     "Icon/settings/20",
-    "Icon/1893610417/47.6",
-    "Icon/-421733484/25.3",
-    "Icon/1060156962/23.6",
-    "Icon/593716949/25.5"
+    "Icon/1893610417/47.6"
   ]
 }

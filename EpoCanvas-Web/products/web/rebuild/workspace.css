@@ -35,10 +35,14 @@
 .spaceLine button:first-child {
   padding: 8px;
 }
-.results .matchTop b svg {
-  display: inline-block;
-  vertical-align: -2px;
-  margin-right: 5px;
+.results .matchTop b.cut {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.results .matchTop b > i {
+  flex: none;
   color: var(--sub);
 }
 .results h2 {
