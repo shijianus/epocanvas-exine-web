@@ -1,3 +1,8 @@
+import { Relay, retireMail } from './mail';
+import './mail.css';
+import { useRetiredFocus, resetFocus, retireSheets } from './ui';
+import { lab, enter } from './lab';
+import { LabCall } from './calls';
 import React, { useEffect, useReducer, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
@@ -94,13 +99,28 @@ function Home() {
               {a.name} {a.emoji}
             </b>
             <small className={a.status === 'online' ? 'online' : ''}>
-              {a.group
-                ? get(a.group)?.name
-                : a.kind === 'chat'
-                  ? a.status === 'online'
-                    ? L('線上|Online')
-                    : a.status && L('最近上線 |Last seen ') + a.status
-                  : L('成員 |Members · ') + a.members.length}
+              {a.kind === 'channel' && !a.group
+                ? L(
+                    '獨立頻道 · 未公開上層資料|Independent channel · Parent undisclosed',
+                  )
+                : a.group
+                  ? [
+                      get(a.group)?.name,
+                      u.refPath?.id === a.id &&
+                      s.references?.some(
+                        (ref) =>
+                          ref.id === a.id && ref.space === u.refPath.space,
+                      )
+                        ? u.refPath.space
+                        : a.space,
+                    ]
+                      .filter(Boolean)
+                      .join(' / ')
+                  : a.kind === 'chat'
+                    ? a.status === 'online'
+                      ? L('線上|Online')
+                      : a.status && L('最近上線 |Last seen ') + a.status
+                    : L('成員 |Members · ') + a.members.length}
             </small>
           </span>
         </button>
@@ -109,6 +129,9 @@ function Home() {
             <B n="phone" l="語音通話|Call" on={() => call(a)} />
             <B n="video" l="視訊通話|Video" on={() => call(a, true)} />
           </>
+        )}
+        {lab.actor && a.kind === 'room' && a.id === 'walk' && !active && (
+          <B n="video" l="加入視訊|Join video" on={() => call(a, true)} />
         )}
         {a.kind !== 'chat' && (
           <B
@@ -167,14 +190,25 @@ function Home() {
           </div>
           <h4>{u.focusSpace || L('繼續閱讀|Continue reading')}</h4>
           {list
-            .filter((y) => !u.focusSpace || y.space === u.focusSpace)
+            .filter(
+              (y) =>
+                !u.focusSpace ||
+                y.space === u.focusSpace ||
+                s.references?.some(
+                  (ref) => ref.id === y.id && ref.space === u.focusSpace,
+                ),
+            )
             .map((y) => (
               <Row
                 key={y.id}
                 n={y.layout === 'voice' ? 'headset' : 'channel'}
                 l={y.name}
-                end={y.space}
-                on={() => go(y.id)}
+                end={u.focusSpace || y.space}
+                on={() => {
+                  const space = u.focusSpace;
+                  go(y.id);
+                  if (space) set({ refPath: { id: y.id, space } });
+                }}
               />
             ))}
           <h4>{L('組織管理|Organization')}</h4>
@@ -254,6 +288,7 @@ function Home() {
 function App({ c }) {
   const [, update] = useReducer((v) => v + 1, 0);
   init(c, update);
+  useRetiredFocus();
   const owner = c.owner.getSnapshot();
   useEffect(() => {
     recoverSession();
@@ -261,9 +296,20 @@ function App({ c }) {
       const prior = x,
         before = s;
       sync();
-      const lost = before.list.some(
+      const retired = before.list.filter(
         (a) => !get(a.id) || (a.admin && !get(a.id)?.admin),
       );
+      const lost = retired.length > 0;
+      if (
+        lab.actor &&
+        (before.me !== s.me ||
+          lost ||
+          before.device !== s.device ||
+          (prior?.canWrite && !x?.canWrite) ||
+          c.owner.getSnapshot().session.status !== 'unlocked')
+      )
+        retireMail();
+      if (lost) retireSheets(before, new Set(retired.map((a) => a.id)));
       if (
         u.viewing &&
         !s.list.some(
@@ -311,7 +357,9 @@ function App({ c }) {
             (prior.canWrite && !x.canWrite && !p['block:' + x.id]) ||
             c.owner.getSnapshot().faults.locked))
       ) {
+        resetFocus();
         u.visits?.clear();
+        u.overDraft.clear();
         u.queues.clear();
         for (const o of u.out) o.ctrl?.abort();
         Object.assign(u, {
@@ -400,6 +448,25 @@ function App({ c }) {
   for (const k in style) document.body.style.setProperty(k, style[k]);
   document.body.dataset.dark = String(style['--paper'] !== '#FFFFFF');
   document.documentElement.lang = p.lang || 'zh-Hant';
+  if (['runtime-blocked', 'unqualified'].includes(owner.faults.release))
+    return (
+      <main className="welcome">
+        <small>TEST ONLY</small>
+        <h2 role="alert">
+          {owner.faults.release === 'runtime-blocked'
+            ? L('執行環境遭阻擋|Runtime blocked')
+            : L('發行資格不足|Unqualified client')}
+        </h2>
+        <p>
+          {L(
+            '無法顯示對話或存取草稿。|Conversations and drafts are unavailable.',
+          )}
+        </p>
+        <button className="action" onClick={() => location.reload()}>
+          {L('離開工作區|Leave workspace')}
+        </button>
+      </main>
+    );
   if (owner.session.status === 'bootstrap')
     return (
       <main className="page scroll" style={{ height: '100dvh' }}>
@@ -433,6 +500,12 @@ function App({ c }) {
       data-tight={!!p.tight}
     >
       <SurfaceEffects />
+      {lab.actor && (
+        <>
+          <LabCall />
+          <Relay />
+        </>
+      )}
       {u.stage === 'settings' ? (
         <Settings key={u.scopeKey} />
       ) : (
@@ -445,7 +518,9 @@ function App({ c }) {
           ) : null}
         </>
       )}
-      <small className="boundary">TEST ONLY · R2.1220e</small>
+      <small className="boundary">
+        TEST ONLY · {lab.actor ? 'Lab · ' + lab.actor : 'R2.1221b'}
+      </small>
       {u.menu && !u.modal && <Pop m={u.menu} />}
       {u.modal && <Modal m={u.modal} />}
       {u.toast && !u.modal && (
@@ -456,28 +531,126 @@ function App({ c }) {
     </div>
   );
 }
+function GenesisExercise({ owner }) {
+  const [, refresh] = useReducer((n) => n + 1, 0);
+  const act = (type, data = {}) => owner.dispatch({ type, ...data });
+  const finish = async () => {
+    await act('mnemonic-close');
+    location.reload();
+  };
+  useEffect(() => {
+    const sub = owner.subscribe(refresh);
+    const timer = setInterval(() => owner.tick(), 500);
+    const clear = () => {
+      if (document.hidden) void act('mnemonic-close');
+    };
+    document.addEventListener('visibilitychange', clear);
+    return () => {
+      clearInterval(timer);
+      sub();
+      document.removeEventListener('visibilitychange', clear);
+      owner.dispose();
+    };
+  }, [owner]);
+  const m = owner.getSnapshot().mnemonic;
+  const label = (n) => 'DEMO-WORD-' + String(n).padStart(2, '0');
+  const positions = [3, 8, 12, 17, 23],
+    step = positions[m.question];
+  return (
+    <main className="welcome genesis scroll">
+      <small>TEST ONLY · 空白工作階段</small>
+      <h2>建立身分練習</h2>
+      <p>僅使用無效標籤。不接受真實密鑰，也不會建立帳號或登記裝置。</p>
+      {m.stage === 'reading' ? (
+        <>
+          <ol>
+            {Array.from({ length: 24 }, (_, i) => (
+              <li key={i}>{label(i + 1)}</li>
+            ))}
+          </ol>
+          <button className="primary" onClick={() => act('mnemonic-quiz')}>
+            開始核對 · {m.secondsRemaining} s
+          </button>
+        </>
+      ) : m.stage === 'quiz' ? (
+        <>
+          <h3>第 {m.question + 1} / 5 題</h3>
+          <p>請選出第 {step} 個標籤。</p>
+          <div key={step} className="practiceOptions">
+            {[8, 23, 3, 17, 12].map((n) => (
+              <button
+                type="button"
+                key={n}
+                className="action"
+                onClick={() => act('mnemonic-answer', { correct: n === step })}
+              >
+                {label(n)}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : m.stage === 'passed' ? (
+        <p role="status">五題核對完成。未建立身分。</p>
+      ) : (
+        <>
+          {m.stage === 'failed' && (
+            <p className="danger">順序不符，這次練習已結束。</p>
+          )}
+          <button
+            className="primary"
+            onClick={() => act('mnemonic-begin', { mode: 'genesis' })}
+          >
+            開始練習
+          </button>
+        </>
+      )}
+      <button className="action" onClick={finish}>
+        清除並返回
+      </button>
+    </main>
+  );
+}
 async function launch() {
   if (import.meta.env.MODE === 'isolated') {
-    const { isolated, reset } = await import('./isolated');
+    const { isolated, reset, practiceOwner } = await import('./isolated');
+    try {
+      await enter();
+    } catch {
+      root.render(
+        <p role="alert">隔離測試連結已失效，請使用本次啟動的新連結。</p>,
+      );
+      return;
+    }
     root.render(
       <div className="welcome">
         <h2>EpoCanvas Web</h2>
         <p>僅供演示／測試 · TEST ONLY</p>
         <p>
-          合成資料儲存在這台裝置。請勿輸入真實憑證、金鑰或私人內容。只選用公開測試檔。通話、權限與收發由本機演練，不連接其他人。定位與媒體預覽需瀏覽器授權。
+          {lab.actor
+            ? '隔離連線 · 僅限合成測試。裝置預設關閉，開啟後會向已入會的測試帳號傳送聲音或畫面。伺服器留存操作摘要，不錄製影音。'
+            : '合成資料儲存在這台裝置。請勿輸入真實憑證、金鑰或私人內容。只選用公開測試檔。通話、權限與收發由本機演練，不連接其他人。定位與媒體預覽需瀏覽器授權。'}
         </p>
         <form
           onSubmit={(e) => {
             e.preventDefault();
             const d = new FormData(e.currentTarget);
             root.render(
-              <App c={isolated(d.get('actor'), d.get('scenario'))} />,
+              <App
+                c={isolated(
+                  lab.actor || d.get('actor'),
+                  lab.actor ? 'normal' : d.get('scenario'),
+                )}
+              />,
             );
           }}
         >
           <label className="field">
             帳號
-            <select name="actor">
+            <select
+              name="actor"
+              disabled={!!lab.actor}
+              defaultValue={lab.actor || 'alex'}
+            >
               <option value="alex">Alex Lin</option>
               <option value="maya">Maya Chen</option>
               <option value="grace">Grace Yu · 組織管理</option>
@@ -485,16 +658,25 @@ async function launch() {
           </label>
           <label className="field">
             情境
-            <select name="scenario">
+            <select name="scenario" disabled={!!lab.actor}>
               {Object.entries({
                 normal: '一般',
+                directory: '獨立頻道與目錄 · 引用測試',
                 history: '多日期搜尋 · 12 天 / 11 類',
                 slow: '慢速回應',
                 reject: '拒絕一次',
                 failure: '失敗一次',
                 conflict: '版本衝突',
+                delayed: '等候送出回應 · 32 秒',
                 uncertain: '送出結果未知',
                 offline: '離線',
+                'runtime-blocked': '執行環境遭阻擋',
+                unqualified: '發行資格不足',
+                'update-required': '需要更新',
+                'update-rejected': '更新遭拒',
+                stale: '政策過期',
+                recovery: '復原凍結',
+                hardened: '等候獨立檢查點',
                 weak: '網路波動',
                 poor: '網路不佳',
                 incoming: '來電',
@@ -516,6 +698,17 @@ async function launch() {
           >
             重設資料
           </button>
+          {!lab.actor && (
+            <button
+              type="button"
+              className="action"
+              onClick={() =>
+                root.render(<GenesisExercise owner={practiceOwner()} />)
+              }
+            >
+              建立身分練習
+            </button>
+          )}
         </form>
       </div>,
     );

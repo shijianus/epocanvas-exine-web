@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { gesture } from './gesture';
 import data from '@emoji-mart/data';
 
 // Match the complete native sequence (including ZWJ and regional indicators).
@@ -33,7 +34,8 @@ for (const c of data.categories)
       c.id === 'flags'
         ? 'flag'
         : motions.find(([r]) => r.test(id))?.[1] || family[c.id];
-    for (const skin of data.emojis[id].skins) recipes.set(skin.native, motion);
+    const recipe = { id, motion, ...gesture(c.id, id) };
+    for (const skin of data.emojis[id].skins) recipes.set(skin.native, recipe);
   }
 export const hasGlyph = (v) => recipes.has(v);
 let observer;
@@ -144,9 +146,9 @@ function Detail({ value: v }) {
 }
 export function MotionEmoji({ value }) {
   const ref = useRef(null),
-    motion = recipes.get(value);
-  useEffect(() => (ref.current ? track(ref.current) : undefined), [motion]);
-  if (!motion) return value;
+    recipe = recipes.get(value);
+  useEffect(() => (ref.current ? track(ref.current) : undefined), [recipe]);
+  if (!recipe) return value;
   const seed = Array.from(value).reduce(
     (a, b) => (a * 31 + b.codePointAt(0)) >>> 0,
     0,
@@ -155,8 +157,13 @@ export function MotionEmoji({ value }) {
     <span
       ref={ref}
       className="glyph"
-      data-motion={motion}
+      role="img"
+      aria-label={value}
+      data-motion={recipe.motion}
+      data-part={recipe.part}
+      data-symbol={recipe.id}
       style={{
+        ...recipe.style,
         '--period': 2.45 + (seed % 17) / 13 + 's',
         '--phase': -(seed % 137) / 39 + 's',
       }}
@@ -167,7 +174,9 @@ export function MotionEmoji({ value }) {
           <Detail value={value} />
         </>
       ) : (
-        value
+        <span className="articulation" data-ink={value} aria-hidden="true">
+          <span>{value}</span>
+        </span>
       )}
     </span>
   );

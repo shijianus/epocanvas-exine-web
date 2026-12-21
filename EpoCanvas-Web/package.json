@@ -30,7 +30,8 @@
     "baseline:build": "npm run build:web && npm run build:runtime",
     "baseline:start": "node scripts/start-web.mjs",
     "check:constitution": "node scripts/constitution.mjs",
-    "prebuild": "npm run check:constitution"
+    "prebuild": "npm run check:constitution",
+    "lab": "node scripts/lab.mjs"
   },
   "dependencies": {
     "@emoji-mart/data": "^1.2.1",

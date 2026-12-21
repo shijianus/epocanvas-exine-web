@@ -1,4 +1,5 @@
-import { append } from './timeline';
+import { lab } from './lab';
+import { append, waiting } from './timeline';
 import {
   computePosition,
   autoUpdate,
@@ -32,6 +33,7 @@ export const u = {
   query: '',
   scope: '',
   queues: new Map(),
+  overDraft: new Map(),
   source: '',
   kind: '',
   day: '',
@@ -56,6 +58,8 @@ export function sync() {
     p = { ...p, ...u.editor.diff };
   x = get(u.current);
   for (const k of u.queues.keys()) if (!get(k)?.canWrite) u.queues.delete(k);
+  for (const k of u.overDraft.keys())
+    if (!get(k)?.canWrite) u.overDraft.delete(k);
   u.drop = u.queues.get(u.current);
   me = { id: s.me, kind: 'chat', ...p.profile };
   if (!me.name)
@@ -96,11 +100,48 @@ export function stash(doc) {
     return false;
   }
 }
+// Retire only the affected account, device and resource, including legacy versioned keys.
+export function retireSheets(before, ids) {
+  const prefix = 'epo:sheet:';
+  const keys = [...(u.sheets?.keys() || [])];
+  try {
+    keys.push(...Object.keys(localStorage));
+  } catch {}
+  for (const k of keys) {
+    if (!k.startsWith(prefix)) continue;
+    try {
+      const [scene, me, device, scope] = JSON.parse(
+        k.slice(prefix.length, k.lastIndexOf(']') + 1),
+      );
+      if (
+        scene !== before.testCase ||
+        me !== before.me ||
+        device !== before.device ||
+        !ids.has(scope)
+      )
+        continue;
+      u.sheets?.delete(k);
+      localStorage.removeItem(k);
+    } catch {}
+  }
+}
+export function matchesSheet(edit) {
+  if (!edit) return false;
+  const { failed, busy, ...stored } = edit;
+  const current = readSheet(edit.key);
+  if (failed) return false;
+  return Object.keys(edit.diff).length
+    ? JSON.stringify(stored) === JSON.stringify(current)
+    : !current || !Object.keys(current.diff).length;
+}
 export function stage(diff, base = s.prefs) {
   const current = u.editor;
   if (!current || current.key !== sheetKey() || current.busy) return;
+  if (!matchesSheet(current))
+    return toast('草稿已變更，請重新開啟|Draft changed. Reopen settings');
+  const { failed, ...fields } = current;
   const edit = {
-    ...current,
+    ...fields,
     diff: { ...current.diff },
     before: { ...current.before },
   };
@@ -130,12 +171,14 @@ export function channelKey(a) {
     (a?.kind === 'chat' ? [s.me, a.id].sort().join('/') : a?.id)
   );
 }
-export function record(event, value = '', a = get(u.call?.id)) {
+export function record(event, value = '', a = get(u.call?.id), callId) {
   if (!s.coverEditing || !a) return;
   try {
-    append(channelKey(a), s.me, event, String(value)).catch(() =>
+    append(channelKey(a), s.me, event, String(value), callId).catch(() =>
       toast(
-        '記錄未寫入，請檢查完整性與空間|History unavailable. Check integrity and storage',
+        lab.actor && waiting(channelKey(a))
+          ? '記錄待補送，暫停匯出|Reports pending. Export paused'
+          : '記錄未寫入，請檢查完整性與空間|History unavailable. Check integrity and storage',
       ),
     );
   } catch {
@@ -150,9 +193,13 @@ export const submit = (
   op = id(),
   signal,
 ) => {
+  const originClient = client;
   const a = get(resource),
-    actor = s.me;
+    actor = s.me,
+    callId = a && lab.room === channelKey(a) ? lab.callId : '';
   const trace = (state) => {
+    // The lab server emits the actual invitation or join only after admission.
+    if (lab.actor && type === 'call' && state === 'ok') return;
     if (
       actor === s.me &&
       a &&
@@ -161,9 +208,18 @@ export const submit = (
       type !== 'report'
     )
       record(
-        type === 'call' && data.action === 'reject' ? 'reject' : type,
+        type === 'call' && data.action === 'reject'
+          ? 'reject'
+          : type === 'end'
+            ? 'poll-closed'
+            : {
+                join: 'resource-join',
+                leave: 'resource-leave',
+                accept: 'consent',
+              }[type] || type,
         state,
         a,
+        callId,
       );
   };
   return client
@@ -176,7 +232,30 @@ export const submit = (
         trace('ok');
         return result;
       },
-      (e) => {
+      async (e) => {
+        if (e.message === 'uncertain') {
+          if (type === 'member' && client === originClient) {
+            toast('結果不明，正在核對原操作|Checking original operation');
+            const result = await originClient
+              .reconcile(op)
+              .catch(() => 'unknown');
+            if (
+              originClient !== client ||
+              actor !== s.me ||
+              !get(resource)?.admin
+            )
+              throw Error('lost');
+            if (result === 'accepted') {
+              trace('ok');
+              toast(
+                '已核對原操作 · 本機已接納|Original operation accepted locally',
+              );
+              return resource;
+            }
+          }
+          trace('');
+          throw e;
+        }
         trace('failed');
         throw e;
       },
@@ -348,7 +427,75 @@ export function stageFiles(files, r) {
     return;
   set({ drop: { r, files: [...(u.queues.get(r)?.files || []), ...list] } });
 }
+// Only keep navigation descriptors when replacing an entire view.
+// A detached element may contain private history and must not be retained.
+const routes = new Map();
+let retiredFocus = false;
+export function resetFocus() {
+  routes.clear();
+  retiredFocus = true;
+}
+export function useRetiredFocus() {
+  useLayoutEffect(() => {
+    if (!retiredFocus) return;
+    retiredFocus = false;
+    restoreFocus();
+  });
+}
+function restoreFocus(origin) {
+  requestAnimationFrame(() => {
+    if (document.querySelector('dialog[open],.popup')) return;
+    const candidates = [
+      ...document.querySelectorAll(
+        'button:enabled, .find input, main h2[tabindex]',
+      ),
+    ].filter((el) => el.getClientRects().length);
+    const target =
+      candidates.find(
+        (el) =>
+          origin &&
+          (origin.title
+            ? el.title === origin.title
+            : origin.line && el.matches('main header .line.flex')),
+      ) ||
+      candidates.find((el) =>
+        el.matches(
+          '.welcome .primary, main header .line.flex, .settings .selected, .thread.selected',
+        ),
+      ) ||
+      candidates[0];
+    target?.focus({ preventScroll: true });
+  });
+}
 export function set(obj) {
+  for (const key of ['stage', 'profile']) {
+    if (!(key in obj)) continue;
+    const entering = key === 'stage' ? obj.stage === 'settings' : !!obj.profile;
+    const inside = key === 'stage' ? u.stage === 'settings' : !!u.profile;
+    if (entering === inside) continue;
+    if (entering) {
+      const origin = u.menu?.returnTo || document.activeElement;
+      routes.set(key, {
+        title: origin?.title,
+        line: origin?.matches('main header .line.flex'),
+      });
+      requestAnimationFrame(() => {
+        if (u.menu || u.modal || u.inline) return;
+        const buttons = [
+          ...document.querySelectorAll(
+            'aside.settings .selected,main header button',
+          ),
+        ];
+        buttons
+          .find((el) => el.getClientRects().length)
+          ?.focus({ preventScroll: true });
+      });
+    } else {
+      restoreFocus(routes.get(key));
+      routes.delete(key);
+    }
+  }
+
   if ('drop' in obj) {
     if (obj.drop) u.queues.set(obj.drop.r, obj.drop);
     else u.queues.delete(u.current);
@@ -387,12 +534,19 @@ export function error(e) {
       partialIcon: '文字已儲存，圖示未更新|Details saved without icon',
       partial:
         '角色已儲存，但權限未複製，請重新檢視|Role saved without copied permissions. Review required',
+      uncertain:
+        '結果未確認，請核對操作記錄，勿重複執行|Unconfirmed. Check the log before taking any action',
       conflict: '資料已變更，請重新檢視|Data changed. Review again',
       lost: '權限已變更|Access changed',
       blocked: '這項內容不符合發言規則|Blocked by policy',
       cooldown: '仍在慢速模式冷卻期間|Slow mode is active',
     }[e.message] || '操作未完成，請重試|Could not finish. Try again',
   );
+}
+// Explicit placement for permission groups and member names, independent of translations.
+export function showInline(title, body) {
+  if (u.stage !== 'settings' || u.modal) return dialog(title, body);
+  set({ inline: { title, body, red: false, back: close }, menu: null });
 }
 export function dialog(title, body, ok, action, red = false, back = close) {
   if (
@@ -416,6 +570,8 @@ export function dialog(title, body, ok, action, red = false, back = close) {
       '管理標籤',
       '編輯標籤',
       'Webhook',
+      '選擇對話',
+      'Lucide',
     ].includes(title.split('|')[0])
   ) {
     set({ inline: { title, body, ok, action, red, back }, menu: null });
@@ -449,6 +605,7 @@ export function menu(e, items, rect) {
   set({
     menu: {
       a,
+      returnTo: u.menu?.returnTo || e.currentTarget,
       trigger: !pointer && !rect ? e.currentTarget : null,
       keyboard: e.type === 'keydown' || (e.type === 'click' && e.detail === 0),
       items: items.filter(Boolean),
@@ -459,7 +616,7 @@ export function Pop({ m }) {
   const ref = useRef();
   useLayoutEffect(() => {
     const el = ref.current,
-      prev = document.activeElement;
+      prev = m.returnTo || document.activeElement;
     const anchor = m.trigger || { getBoundingClientRect: () => m.a };
     let active = true;
     const clean = autoUpdate(anchor, el, () => {
@@ -488,6 +645,19 @@ export function Pop({ m }) {
         };
         el.style.transformOrigin =
           x - start.left + 'px ' + (y - start.top) + 'px';
+        // When the menu opens upward a short palette must still reach the
+        // pointer. Extend the scrollable grid instead of moving the anchor.
+        if (m.origin) {
+          const extent = Math.min(
+            innerHeight - start.top - gap,
+            Math.ceil(y - start.top - 3),
+          );
+          const grid = el.querySelector('.emGrid');
+          if (grid) {
+            const chrome = el.offsetHeight - grid.offsetHeight;
+            grid.style.minHeight = Math.max(0, extent - chrome) + 'px';
+          }
+        }
         m.reserved = start;
         Object.assign(el.style, {
           left: start.left + 'px',
@@ -606,12 +776,29 @@ export function Modal({ m, inline = false }) {
   const ref = useRef(),
     [busy, busySet] = useState(false);
   useLayoutEffect(() => {
-    const el = ref.current;
-    if (inline) el.scrollIntoView({ block: 'nearest' });
+    const el = ref.current,
+      opener = document.activeElement;
+    if (inline)
+      el.scrollIntoView({
+        block: el.offsetHeight > innerHeight * 0.72 ? 'start' : 'nearest',
+      });
     else el.showModal();
-    el.querySelector('input')?.focus();
+    el.querySelector(
+      inline
+        ? 'input:enabled,select:enabled,textarea:enabled,button:enabled'
+        : 'input',
+    )?.focus();
     busySet(false);
-    return () => el.close?.();
+    return () => {
+      el.close?.();
+      if (inline)
+        requestAnimationFrame(() => {
+          if (u.inline || u.modal || u.menu || u.stage !== 'settings') return;
+          if (opener?.isConnected && opener.getClientRects().length)
+            opener.focus({ preventScroll: true });
+          else restoreFocus();
+        });
+    };
   }, [m]);
   return (
     <Panel
@@ -685,6 +872,7 @@ export function go(k, anchor, via = false) {
       current: u.current,
       directory: u.directory,
       focusSpace: u.focusSpace,
+      refPath: u.refPath,
       search: u.search,
       listScope: u.listScope,
       restoreScope: u.restoreScope,
@@ -706,6 +894,7 @@ export function go(k, anchor, via = false) {
 
   set({
     current: k,
+    refPath: null,
     directory: undefined,
     focusSpace: null,
     selected: null,

@@ -1,17 +1,6 @@
+import { lab } from './lab';
 import React, { useState, useEffect } from 'react';
-import {
-  client,
-  L,
-  Row,
-  I,
-  Toggle,
-  ask,
-  dialog,
-  toast,
-  close,
-  me,
-  Avatar,
-} from './ui';
+import { client, L, Row, I, Toggle, ask, toast, close, me, Avatar } from './ui';
 const axes = [
   [
     'badge-check',
@@ -40,6 +29,7 @@ const axes = [
 ];
 export function Security({ pairing = false }) {
   const [page, to] = useState(pairing ? 'pair' : '');
+  const [expanded, expand] = useState({});
   const o = client.owner,
     s = o.getSnapshot(),
     b = s.backup,
@@ -49,13 +39,34 @@ export function Security({ pairing = false }) {
   function act(type, data = {}) {
     return o.dispatch({ type, ...data });
   }
+  const source = s.devices.find((d) => d.id === 'demo-android-02');
+  const verified =
+    s.faults.uv &&
+    (pairing || s.devices.some((d) => d.current && d.status === 'mature'));
+  const maturity = (d) =>
+    d.status === 'retired'
+      ? '已撤銷|Retired'
+      : d.status === 'mature'
+        ? '已成熟|Mature'
+        : '觀察期還有 ' +
+          d.daysRemaining +
+          ' 天|Observation · ' +
+          d.daysRemaining +
+          ' days left';
   const dev = s.devices.find((d) => d.id === page);
-  useEffect(
-    () => () => {
-      o.dispatch({ type: 'mnemonic-close' });
-    },
-    [],
-  );
+  useEffect(() => {
+    const clear = () => o.dispatch({ type: 'mnemonic-close' });
+    const onHide = () => {
+      if (document.hidden) clear();
+    };
+    document.addEventListener('visibilitychange', onHide);
+    window.addEventListener('pagehide', clear);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('pagehide', clear);
+      clear();
+    };
+  }, [o]);
   function home() {
     act('mnemonic-close');
     to('');
@@ -72,6 +83,15 @@ export function Security({ pairing = false }) {
           <I n="arrow-left" /> {L('安全總覽|Overview')}
         </button>
       )}
+      {!verified && (
+        <p className="danger" role="alert">
+          {L(
+            !s.faults.uv
+              ? '無法獨立驗證使用者，敏感操作已鎖定。|User verification unavailable. Sensitive actions locked.'
+              : '目前裝置尚在觀察期，無法撤銷裝置、還原、檢視密鑰或切換遷移。|During observation, revoke, restore, key review and cutover are locked.',
+          )}
+        </p>
+      )}
       {!page ? (
         <>
           <div className="identity">
@@ -87,11 +107,31 @@ export function Security({ pairing = false }) {
           </div>
           <h4>{L('可以核實的資訊|Verification')}</h4>
           {axes.map(([n, l, sub, d]) => (
-            <Row
-              key={n}
-              {...{ n, l, sub }}
-              on={() => dialog(l, <p>{L(d)}</p>)}
-            />
+            <div key={n} className="trustDetail">
+              <button
+                type="button"
+                className="row"
+                aria-expanded={!!expanded[n]}
+                aria-controls={'trust-' + n}
+                onClick={() => expand((v) => ({ ...v, [n]: !v[n] }))}
+              >
+                <I n={n} />
+                <span className="flex">
+                  {L(l)}
+                  <small>
+                    {L(
+                      n === 'link-2' && lab.actor
+                        ? '隔離測試僅使用本機 HTTP，沒有 TLS。|Loopback HTTP only. No TLS.'
+                        : sub,
+                    )}
+                  </small>
+                </span>
+                <I n="chevron-down" z={16} />
+              </button>
+              <p id={'trust-' + n} hidden={!expanded[n]}>
+                {L(d)}
+              </p>
+            </div>
           ))}
           <h4>{L('裝置|Devices')}</h4>
           {s.devices.map((d) => (
@@ -99,13 +139,8 @@ export function Security({ pairing = false }) {
               key={d.id}
               n={d.current ? 'monitor' : 'smartphone'}
               l={d.name}
-              end={
-                d.status === 'retired'
-                  ? '已撤銷|Revoked'
-                  : d.current
-                    ? '此裝置|Current'
-                    : '觀察中|In observation'
-              }
+              sub={d.current ? '此裝置|Current device' : ''}
+              end={maturity(d)}
               on={() => to(d.id)}
             />
           ))}
@@ -122,24 +157,23 @@ export function Security({ pairing = false }) {
       ) : dev ? (
         <>
           <h3>{dev.name}</h3>
-          <Row
-            l="裝置狀態|Status"
-            end={
-              dev.status === 'retired'
-                ? '已撤銷|Retired'
-                : dev.current
-                  ? '此工作階段|This session'
-                  : dev.daysRemaining + ' d'
-            }
-          />
+          <Row l="裝置狀態|Status" end={maturity(dev)} />
           {dev.wipe !== 'none' && (
-            <p>
+            <p className="danger" role="status">
               {L(
-                '已要求清除，無法保證實體抹除。|Wipe requested. Physical erasure cannot be guaranteed.',
+                {
+                  wipe_requested:
+                    '已要求清除，等待送達。|Wipe requested. Awaiting delivery.',
+                  wipe_command_delivered:
+                    '清除指令已送達，尚未證實清除。|Command delivered. Erasure not verified.',
+                  wipe_outcome_unknown:
+                    '清除結果未知，請勿假設資料已刪除。|Wipe outcome unknown. Data may remain.',
+                }[dev.wipe],
               )}
             </p>
           )}
           {!dev.current &&
+            verified &&
             dev.status !== 'retired' &&
             [
               ['device-revoke', '撤銷裝置|Revoke'],
@@ -172,13 +206,28 @@ export function Security({ pairing = false }) {
               '僅使用隔離比對碼，不要輸入金鑰。|Use the isolated comparison code only.',
             )}
           </p>
-          {z.stage === 'active' ? (
+          {z.stage === 'expired' && (
+            <p role="alert" className="danger">
+              {L(
+                '比對碼已過期，請重新配對。|Comparison expired. Start a new pairing.',
+              )}
+            </p>
+          )}
+          {z.stage === 'result-lost' ? (
+            <Row
+              l="查詢原配對結果|Retrieve original result"
+              sub={z.ceremony + ' · ' + z.remaining + ' s'}
+              on={() => act('pair-reconcile')}
+            />
+          ) : z.stage === 'active' ? (
             <p>{L('本機配對流程已完成|Local pairing complete')}</p>
           ) : z.stage === 'import' ? (
-            <Row
-              l="匯入合成裝置資料|Import synthetic device"
-              on={() => act('pair-import')}
-            />
+            verified && (
+              <Row
+                l="匯入合成裝置資料|Import synthetic device"
+                on={() => act('pair-import')}
+              />
+            )
           ) : z.stage === 'ready' ? (
             <Row l="確認配對|Confirm pairing" on={() => act('pair-finish')} />
           ) : z.stage === 'provision' ? (
@@ -205,7 +254,7 @@ export function Security({ pairing = false }) {
               on={() => act('backup-restore')}
             />
           )}
-          {b.stage === 'restore-confirm' && (
+          {b.stage === 'restore-confirm' && verified && (
             <Row
               danger
               l="還原並鎖定|Restore and lock"
@@ -214,6 +263,8 @@ export function Security({ pairing = false }) {
                   '還原|Restore',
                   '目前工作階段將鎖定。|This session will lock.',
                   () => act('backup-confirm-restore'),
+                  '還原並鎖定|Restore and lock',
+                  true,
                 )
               }
             />
@@ -238,7 +289,7 @@ export function Security({ pairing = false }) {
               '僅練習復原順序。不可輸入或匯出真實密鑰。|Practice only. Real keys cannot be entered or exported.',
             )}
           </p>
-          {m.stage === 'reading' ? (
+          {!verified ? null : m.stage === 'reading' ? (
             <>
               <h2>✳　◆　◉　▲　▣</h2>
               <Row
@@ -300,11 +351,28 @@ export function Security({ pairing = false }) {
               '不會連接或更改舊版裝置。|No legacy device is contacted or changed.',
             )}
           </p>
+          {g.step > 0 &&
+            (g.outbox === 'reconciled' ? (
+              <p role="status">
+                {L(
+                  '來源已接納 1 筆，2 筆結果未知。未重新傳送。|One admitted at source. Two unresolved. Nothing resent.',
+                )}
+              </p>
+            ) : (
+              <Row
+                l="核對原寄件匣|Reconcile original outbox"
+                sub="3 筆結果未知，不會重送。|3 unresolved. No resend."
+                on={() => act('migration-reconcile')}
+              />
+            ))}
           {g.step === 3 ? (
-            <p>{g.importProgress}%</p>
+            <p role="status">
+              {L('已切換 · 匯入歷史記錄|Switched · Importing history')}{' '}
+              {g.importProgress}%
+            </p>
           ) : (
             <>
-              {g.step === 2 && (
+              {g.step === 2 && source && source.status !== 'retired' && (
                 <Toggle
                   l="取代原裝置|Replace device"
                   v={g.choice === 'replace'}
@@ -313,24 +381,37 @@ export function Security({ pairing = false }) {
                   }
                 />
               )}
-              <Row
-                l={
-                  [
-                    '檢查來源|Inspect source',
-                    '準備新裝置|Prepare device',
-                    '確認切換|Confirm cutover',
-                  ][g.step]
-                }
-                on={() =>
-                  g.step === 2
-                    ? ask(
-                        '遷移|Migrate',
-                        '這會更改本次工作階段。|This changes this session.',
-                        () => act('migration-cutover'),
-                      )
-                    : act(g.step ? 'migration-new-device' : 'migration-inspect')
-                }
-              />
+              {(g.step !== 2 || verified) && (
+                <Row
+                  l={
+                    [
+                      '檢查來源|Inspect source',
+                      '準備新裝置|Prepare device',
+                      '確認切換|Confirm cutover',
+                    ][g.step]
+                  }
+                  on={() =>
+                    g.step === 2
+                      ? ask(
+                          '遷移|Migrate',
+                          g.choice === 'replace'
+                            ? source.name +
+                                L(
+                                  ' 將被撤銷。切換後將在背景匯入歷史記錄。| will be retired. History will import in the background.',
+                                )
+                            : L(
+                                '保留原裝置，切換後將在背景匯入歷史記錄。|Keep the source device and import history in the background.',
+                              ),
+                          () => act('migration-cutover'),
+                          '確認切換|Confirm cutover',
+                          g.choice === 'replace',
+                        )
+                      : act(
+                          g.step ? 'migration-new-device' : 'migration-inspect',
+                        )
+                  }
+                />
+              )}
             </>
           )}
         </>

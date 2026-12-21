@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="810" viewBox="0 0 1320 810" role="img">
+<title>Maya Chen｜私聊與回執時間線的手工向量草圖</title>
+<defs>
+<style>text{font:16px 'Noto Sans CJK TC',sans-serif;fill:#182d3c}.name{font-size:18px;font-weight:bold}.s{font-size:14px;fill:#506376}.main{font-size:22px;font-weight:700}.a{fill:#12627b}.w{fill:#fff}.line{stroke:#d1dce2;fill:none}.icon{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}</style>
+<g id="person" class="icon"><circle cx="10" cy="6" r="4"/><path d="M3 18q0-6 7-6t7 6"/></g>
+<g id="lens" class="icon"><circle cx="8" cy="8" r="7"/><path d="M14 14l6 6"/></g>
+<g id="room" class="icon"><path d="M3 2h14v10H9l-4 4v-4H3Z M10 16h4l4 3v-3h3V7"/></g>
+<g id="vid" class="icon"><rect x="0" y="3" width="15" height="14" rx="3"/><path d="M15 8l7-4v12l-7-4"/></g>
+<g id="mic" class="icon"><rect x="7" y="0" width="6" height="13" rx="3"/><path d="M3 9a7 7 0 0 0 14 0M10 16v4"/></g>
+</defs>
+<rect width="1320" height="810" fill="#fcfdff"/><path fill="#f1f5f9" d="M0 0h342v810H0z"/>
+<rect x="16" y="14" width="270" height="42" rx="10" fill="#e2ebf1"/><text x="30" y="41" class="a">全部 ﹀</text><use href="#lens" x="110" y="25"/><text x="144" y="41" class="s">搜尋</text><path class="icon" d="M303 36h20m-10-10v20"/>
+<text x="26" y="90" class="name a">對話</text><text x="84" y="90">工作 3</text><text x="155" y="90">週末 22</text><text x="241" y="90" class="s">未讀</text><text x="299" y="90" class="s">草稿</text>
+<path stroke="#16627d" stroke-width="3" d="M19 101h50"/><text x="80" y="138" class="s">封存的對話</text><path class="icon" d="M32 126h25v6H32zM34 132v11h21v-11m-14 5h7"/>
+<rect x="12" y="160" width="318" height="72" rx="8" fill="#d4e8f1"/><rect x="12" y="160" width="4" height="72" rx="2" fill="#12627b"/><circle cx="48" cy="196" r="23" fill="#82bac0"/><use href="#person" x="89" y="172"/><text x="116" y="189" class="name">Maya Chen</text><text class="s" x="89" y="214">我會帶地圖。</text>
+<rect x="25" y="246" width="46" height="46" rx="4" fill="#23667d"/><path d="M32 279l16-23 16 23m-24 0 8-11 8 11" class="icon" color="white"/><text x="89" y="264" class="name">Harbor Collective</text><text x="89" y="287" class="s">design · 對，就是這張！</text>
+<circle cx="48" cy="341" r="23" fill="#667653"/><use href="#room" x="36" y="331" color="white"/><use href="#room" x="89" y="317"/><text x="118" y="334" class="name">週末走讀</text><text x="89" y="358" class="s">河濱集合地點確認了。</text>
+<circle cx="48" cy="414" r="23" fill="#eac2ad"/><use href="#person" x="89" y="391"/><text x="116" y="408" class="name">Grace Yu</text><text x="89" y="432" class="s">週末要帶哪顆鏡頭？</text>
+<path class="line" d="M342 0V810M342 73H1320M1010 73V810M0 741H342"/>
+<circle cx="47" cy="775" r="20" fill="#849cb4"/><text x="86" y="781" class="name">Alex Lin</text><text x="225" y="781" class="s">TEST ONLY</text>
+<circle cx="390" cy="36" r="22" fill="#82bac0"/><text x="427" y="44" class="main">Maya Chen</text><use href="#mic" x="854" y="24"/><use href="#vid" x="904" y="24"/><use href="#lens" x="953" y="24"/>
+<text class="s" x="645" y="122">12 月 21 日</text>
+<rect x="390" y="165" width="250" height="66" rx="15" fill="#eaf1f5"/>
+<text x="411" y="204">下午去河邊散步嗎？</text><text x="573" y="205" class="s">14:02</text>
+<rect x="632" y="264" width="326" height="85" rx="15" fill="#d4e8f1"/>
+<text x="651" y="299">好，我們三點在北門集合。</text><text class="s" x="891" y="299">14:03</text>
+<text x="651" y="329" class="a s">已讀 · 對方主動確認　 ›</text>
+<rect x="390" y="382" width="219" height="65" rx="15" fill="#eaf1f5"/>
+<text x="411" y="421">我會帶地圖。</text><text x="538" y="421" class="s">14:05</text>
+<text x="395" y="481" class="a s">向對方確認已讀</text>
+<text x="374" y="692" class="s">同源隔離服務 · 僅同步純文字</text>
+<rect x="368" y="708" width="615" height="72" rx="14" fill="#eef4f7"/>
+<path class="icon" d="M390 744h18m-9-9v18"/><text class="s" x="429" y="749">輸入訊息</text><use href="#mic" x="939" y="732"/>
+<circle class="icon" cx="905" cy="744" r="11"/><path class="icon" d="M901 747q4 5 8 0m-7-6v1m6-1v1"/>
+<text x="1037" y="44" class="name">訊息詳情</text><path class="icon" d="M1270 28l16 16m0-16-16 16"/>
+<text class="s" x="1037" y="119">Alex Lin → Maya Chen</text>
+<text x="1037" y="156">好，我們三點在北門集合。</text>
+<path d="M1037 192H1291" class="line"/>
+<text x="1037" y="239" class="a name">回執時間線</text>
+<path d="M1045 285V557" stroke="#a5cbd6" stroke-width="2"/>
+<circle cx="1045" cy="285" r="6" fill="#156782"/><text x="1068" y="290">原操作</text><text class="s" x="1226" y="290">14:03:08</text>
+<circle cx="1045" cy="353" r="6" fill="#156782"/><text x="1068" y="358">獨立見證</text><text class="s" x="1226" y="358">14:03:09</text>
+<circle cx="1045" cy="421" r="6" fill="#156782"/><text x="1068" y="426">來源接納</text><text class="s" x="1226" y="426">14:03:09</text>
+<circle cx="1045" cy="489" r="6" fill="#156782"/><text x="1068" y="494">接收端送達</text><text class="s" x="1226" y="494">14:03:22</text>
+<circle cx="1045" cy="557" r="6" fill="#156782"/><text x="1068" y="562">主動確認閱讀</text><text class="s" x="1226" y="562">14:04:51</text>
+<text x="1037" y="762" class="s">TEST ONLY · 合成示意</text></svg>

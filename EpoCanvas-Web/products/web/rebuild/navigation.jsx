@@ -648,12 +648,13 @@ function Conversations({ group }) {
       (!scope || a.kind === scope) &&
       (p.archived || []).includes(a.id) === !!u.archived &&
       (!tag || tagged(tag, a)) &&
+      (!u.onlyDrafts || !!p['draft:' + a.id]?.trim()) &&
       (!u.unread || a.unread),
   );
   const ref = useRef();
   useLayoutEffect(() => {
     ref.current.scrollTop = u.listAt || 0;
-  }, [compact, u.tag, u.archived, scope, u.unread]);
+  }, [compact, u.tag, u.archived, scope, u.unread, u.onlyDrafts]);
   const arch = s.list.filter(
     (a) =>
       !a.group && (!scope || a.kind === scope) && p.archived?.includes(a.id),
@@ -661,7 +662,9 @@ function Conversations({ group }) {
   if (scope === 'space' || scope === 'channel') {
     const items = objectRows(scope).filter(
       ({ a }) =>
-        (!u.unread || a.unread) && (!tag || tagged(tag, get(a.group) || a)),
+        (!u.onlyDrafts || !!p['draft:' + a.id]?.trim()) &&
+        (!u.unread || a.unread) &&
+        (!tag || tagged(tag, get(a.group) || a)),
     );
     return (
       <div
@@ -671,11 +674,13 @@ function Conversations({ group }) {
       >
         {items.map(({ a, space }) => {
           const g = get(a.group);
-          if (!g) return null;
+          if (!g && space) return null;
           const name = space || a.name,
             info = space
               ? g.name
-              : [g.name, a.space].filter(Boolean).join(' / ');
+              : g
+                ? [g.name, a.space].filter(Boolean).join(' / ')
+                : L('獨立頻道|Independent channel');
           return (
             <button
               className={
@@ -789,14 +794,21 @@ function Conversations({ group }) {
         if (!u.search) u.listAt = e.currentTarget.scrollTop;
       }}
     >
-      {(u.archived || (!u.tag && !u.unread && arch.length > 0)) && (
+      {(u.archived ||
+        (!u.tag && !u.unread && !u.onlyDrafts && arch.length > 0)) && (
         <button
           className="thread archiveItem"
           title={L(
             u.archived ? '回到對話|Back to chats' : '封存的對話|Archived chats',
           )}
           onClick={() =>
-            set({ archived: !u.archived, listAt: 0, tag: '', unread: false })
+            set({
+              archived: !u.archived,
+              listAt: 0,
+              tag: '',
+              unread: false,
+              onlyDrafts: false,
+            })
           }
         >
           <span className="avatar">
@@ -856,6 +868,21 @@ export function Channels({ group }) {
           }
         />
       </div>
+      {s.directory
+        ?.filter((entry) => entry.group === group.id)
+        .map((entry) => (
+          <details className="listedChannel" key={entry.name}>
+            <summary>
+              <I n="lock-keyhole" z={15} /> {entry.name}{' '}
+              <small>{L('未加入|Not joined')}</small>
+            </summary>
+            <p>
+              {L(
+                '需另取得頻道成員資格。成員與訊息不公開。|Separate membership required. Members and messages are private.',
+              )}
+            </p>
+          </details>
+        ))}
       {[...new Set(list.map((a) => a.space))].map((name) => {
         const key = group.id + name;
         return (
@@ -883,12 +910,28 @@ export function Channels({ group }) {
             </div>
             {!u.fold[key] &&
               list
-                .filter((a) => a.space === name)
+                .filter(
+                  (a) =>
+                    a.space === name ||
+                    s.references?.some(
+                      (ref) => ref.id === a.id && ref.space === name,
+                    ),
+                )
                 .map((a) => (
                   <button
-                    className={'channel ' + (x.id === a.id ? 'selected' : '')}
+                    className={
+                      'channel ' +
+                      (x.id === a.id &&
+                      (u.refPath?.id === a.id ? u.refPath.space : a.space) ===
+                        name
+                        ? 'selected'
+                        : '')
+                    }
                     key={a.id}
-                    onClick={() => go(a.id)}
+                    onClick={() => {
+                      go(a.id);
+                      set({ refPath: { id: a.id, space: name } });
+                    }}
                     onContextMenu={(e) =>
                       menu(e, [
                         [
@@ -904,9 +947,11 @@ export function Channels({ group }) {
                       ])
                     }
                   >
-                    {x.id === a.id && (
-                      <span className="selectionStripe" aria-hidden />
-                    )}
+                    {x.id === a.id &&
+                      (u.refPath?.id === a.id ? u.refPath.space : a.space) ===
+                        name && (
+                        <span className="selectionStripe" aria-hidden />
+                      )}
                     {a.icon?.startsWith('data:') ? (
                       <Avatar a={a} size={22} />
                     ) : (
@@ -925,7 +970,9 @@ export function Channels({ group }) {
                       />
                     )}
                     <span className="cut">{a.name}</span>
-                    {a.readOnly ? (
+                    {a.space !== name ? (
+                      <I n="link" z={14} />
+                    ) : a.readOnly ? (
                       <I n="lock-keyhole" z={14} />
                     ) : u.call?.id === a.id ? (
                       <I n="audio-lines" />
@@ -984,8 +1031,15 @@ export function Sidebar() {
           </div>
           <div className="tags">
             <button
-              className={!u.tag && !u.unread ? 'tab' : ''}
-              onClick={() => set({ tag: '', unread: false, archived: false })}
+              className={!u.tag && !u.unread && !u.onlyDrafts ? 'tab' : ''}
+              onClick={() =>
+                set({
+                  tag: '',
+                  unread: false,
+                  archived: false,
+                  onlyDrafts: false,
+                })
+              }
             >
               {L('對話|Chats')}
             </button>
@@ -994,7 +1048,12 @@ export function Sidebar() {
                 key={t.name}
                 className={u.tag === t.name ? 'tab' : ''}
                 onClick={() =>
-                  set({ tag: t.name, archived: false, unread: false })
+                  set({
+                    tag: t.name,
+                    archived: false,
+                    unread: false,
+                    onlyDrafts: false,
+                  })
                 }
               >
                 {t.name}{' '}
@@ -1005,9 +1064,25 @@ export function Sidebar() {
             ))}
             <button
               className={u.unread ? 'tab' : ''}
-              onClick={() => set({ unread: !u.unread, tag: '' })}
+              onClick={() =>
+                set({ unread: !u.unread, tag: '', onlyDrafts: false })
+              }
             >
               {L('未讀|Unread')}
+            </button>
+            <button
+              className={u.onlyDrafts ? 'tab' : ''}
+              aria-pressed={!!u.onlyDrafts}
+              onClick={() =>
+                set({
+                  onlyDrafts: !u.onlyDrafts,
+                  tag: '',
+                  unread: false,
+                  listAt: 0,
+                })
+              }
+            >
+              {L('草稿|Drafts')}
             </button>
           </div>
           <div className="flex line columns">

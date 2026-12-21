@@ -1,4 +1,6 @@
-import { inspect } from './timeline';
+import { lab, ordered, supports } from './lab';
+import * as mesh from './mesh';
+import { inspect, waiting, retryPending } from './timeline';
 import React, { useEffect, useState, useRef } from 'react';
 import {
   client,
@@ -26,6 +28,25 @@ import {
 } from './ui';
 import { Flow, Composer } from './messages';
 const actions = {
+  busy: '通話中|Busy',
+  'expired-invite': '邀請已失效|Invite expired',
+  accept: '接聽|Accepted',
+  invite: '呼叫|Invite',
+  join: '加入|Join',
+  leave: '離開|Leave',
+  declined: '對方拒接|Declined',
+  'peer-left': '對方離開|Peer left',
+  network: '媒體連線|Media',
+  timeout: '逾時|Timeout',
+  'media-state': '媒體狀態|Media',
+  'server-stop': '伺服器中斷|Server interrupted',
+  pin: '置頂|Pin',
+  role: '角色|Roles',
+  rename: '名稱與簡介|Profile',
+  member: '成員|Membership',
+  icon: '圖示|Icon',
+  publishCover: '封面|Cover',
+  'poll-closed': '投票結束|Poll ended',
   stage: '通話畫面|Call view',
   video: '視訊|Video',
   audio: '語音|Audio',
@@ -56,11 +77,17 @@ export function Timeline({ a }) {
   const [open, toggle] = useState(false),
     [frames, show] = useState(null);
   const room = channelKey(a);
+  const [, redraw] = useState(0);
   useEffect(() => {
     if (!open) return;
     let n = 0;
     function read() {
       const seq = ++n;
+      if (lab.actor && waiting(room)) {
+        show(false);
+        redraw((v) => v + 1);
+        return;
+      }
       inspect(room).then(
         (data) => {
           if (n === seq) show(data);
@@ -71,15 +98,17 @@ export function Timeline({ a }) {
       );
     }
     read();
+    const refresh = lab.actor ? setInterval(read, 2500) : null;
     window.addEventListener('epo-frames', read);
     window.addEventListener('storage', read);
     return () => {
+      clearInterval(refresh);
       n++;
       window.removeEventListener('epo-frames', read);
       window.removeEventListener('storage', read);
     };
   }, [room, open]);
-  if (!s.coverEditing) return null;
+  if (!s.coverEditing || (lab.actor && !supports(room))) return null;
   return (
     <div className="frameBox">
       <button
@@ -97,10 +126,20 @@ export function Timeline({ a }) {
         <div className="frameRows">
           <small>
             {L(
-              '本機測試 · 對話成員可見，未經伺服器簽署。無錄音或影像。|Local demo · visible to participants, unsigned. No recordings.',
+              lab.actor
+                ? '隔離通話 · 僅成員可見，未錄製影音|Lab · members only, no recordings'
+                : '本機測試 · 對話成員可見，未經伺服器簽署。無錄音或影像。|Local demo · visible to participants, unsigned. No recordings.',
             )}
           </small>
-          {frames === false ? (
+          {lab.actor && waiting(room) ? (
+            <div className="riskNote" role="status">
+              {L('操作記錄待補送，暫停匯出|Pending reports. Export paused')} ·{' '}
+              {waiting(room)}
+              <button className="action" onClick={() => retryPending()}>
+                {L('立即重試|Retry now')}
+              </button>
+            </div>
+          ) : frames === false ? (
             <p className="danger" role="alert">
               {L('記錄不完整，無法驗證|History integrity check failed')}
             </p>
@@ -113,6 +152,11 @@ export function Timeline({ a }) {
               <button
                 className="accent"
                 onClick={() => {
+                  if (
+                    lab.actor &&
+                    (waiting(room) || frames.some((f) => f.room !== room))
+                  )
+                    return;
                   const el = document.createElement('a');
                   el.href = URL.createObjectURL(
                     new Blob([JSON.stringify(frames, null, 2)], {
@@ -136,6 +180,10 @@ export function Timeline({ a }) {
                       {who(f.actor).name} · {L(actions[f.event] || f.event)}{' '}
                       {L(
                         {
+                          connected: '已連線|Connected',
+                          disconnected: '中斷|Disconnected',
+                          video: '視訊|Video',
+                          audio: '語音|Audio',
                           true: '開|On',
                           false: '關|Off',
                           ok: '完成|OK',
@@ -145,7 +193,25 @@ export function Timeline({ a }) {
                     </summary>
                     <small>
                       {new Date(f.at).toLocaleDateString()} · SHA-256
+                      {f.signature && (
+                        <>
+                          {' '}
+                          · {L('簽章通過|Signature verified')} ·{' '}
+                          {L(
+                            f.origin === 'recovered'
+                              ? '補送 · 依接收順序|Recovered · receipt order'
+                              : f.origin === 'client'
+                                ? '用戶端回報|Client report'
+                                : '伺服器觀察|Server event',
+                          )}
+                        </>
+                      )}
                     </small>
+                    {f.callId && (
+                      <code>
+                        {L('通話|Call')} {f.callId}
+                      </code>
+                    )}
                     <code>{f.hash}</code>
                     <code>← {f.previous || '—'}</code>
                   </details>
@@ -183,7 +249,13 @@ const sessionKey = () =>
 function saveSession(id) {
   if (!s.coverEditing) return;
   try {
-    if (id) sessionStorage.setItem(sessionKey(), id);
+    if (id)
+      sessionStorage.setItem(
+        sessionKey(),
+        lab.actor
+          ? JSON.stringify({ id, callId: lab.callId, issuer: lab.publicKey })
+          : id,
+      );
     else sessionStorage.removeItem(sessionKey());
   } catch {
     toast('此分頁無法記錄中斷|Session recovery unavailable');
@@ -192,8 +264,12 @@ function saveSession(id) {
 export function recoverSession() {
   if (!s.coverEditing || u.call) return;
   try {
-    const a = get(sessionStorage.getItem(sessionKey()));
-    if (a) record('interrupted', '', a);
+    const raw = sessionStorage.getItem(sessionKey());
+    if (lab.actor && raw?.startsWith('{')) {
+      const old = JSON.parse(raw);
+      if (old.issuer === lab.publicKey && get(old.id))
+        record('interrupted', '', get(old.id), old.callId);
+    } else if (!lab.actor && get(raw)) record('interrupted', '', get(raw));
     saveSession();
   } catch {
     return;
@@ -201,17 +277,20 @@ export function recoverSession() {
 }
 export function stop(reason) {
   saveSession();
-  if (u.call)
+  if (u.call && reason !== 'remote')
     record(
       reason === 'blocked' ? 'blocked' : 'end',
       Math.floor((Date.now() - u.call.start) / 1000) + ' s',
     );
 
+  if (lab.actor) mesh.leave(reason === 'remote');
   for (const stream of [u.call?.cam, u.call?.screen, u.call?.mic])
     stream?.getTracks().forEach((t) => t.stop());
   set({ call: null });
 }
-export async function call(a, video = false) {
+export async function call(a, video = false, invite = '') {
+  if (lab.actor && !supports(channelKey(a)))
+    return toast('此對象未加入隔離測試|No connected lab account');
   if (u.call?.id === a.id) return resume();
   if (u.call)
     return ask(
@@ -219,7 +298,7 @@ export async function call(a, video = false) {
       get(u.call.id)?.name + ' → ' + a.name,
       () => {
         stop();
-        return call(a, video);
+        return call(a, video, invite);
       },
       '掛斷並切換|End and switch',
       true,
@@ -229,6 +308,16 @@ export async function call(a, video = false) {
   try {
     await submit('call', { action: 'join' }, a.id);
     if (!get(a.id)) return;
+    if (lab.actor) {
+      await mesh.join(channelKey(a), video, invite);
+      if (
+        !get(a.id)?.canWrite ||
+        client.owner.getSnapshot().session.status !== 'unlocked'
+      ) {
+        mesh.leave();
+        return;
+      }
+    }
     go(a.id);
     record(video ? 'video' : 'audio', 'true', a);
     saveSession(a.id);
@@ -249,7 +338,9 @@ export async function call(a, video = false) {
       },
     });
   } catch (e) {
-    error(e);
+    if (lab.actor && String(e.message).startsWith('lab '))
+      toast('連線失敗或邀請已過期|Connection failed or invitation expired');
+    else error(e);
   } finally {
     set({ dial: false });
   }
@@ -259,23 +350,37 @@ export function resume() {
   record('resume');
   go(u.call.id);
 }
+function inputConstraint(id) {
+  return id ? { deviceId: { exact: id } } : true;
+}
 async function toggle(k) {
   const a = u.call;
+  if (!a || a[k + 'Busy']) return;
   if (a[k]) {
     record(k, false);
     a[k].getTracks().forEach((t) => t.stop());
     a[k] = null;
     if (k === 'mic') a.muted = true;
+    if (lab.actor)
+      mesh.publish().catch(() => {
+        if (u.call === a) {
+          record('network', 'failed');
+          stop('blocked');
+          toast('媒體功能無法使用|Media unavailable');
+        }
+      });
     if (k === 'cam') a.video = false;
     set({});
     return;
   }
   try {
+    a[k + 'Busy'] = true;
     const stream = await (k === 'screen'
       ? navigator.mediaDevices.getDisplayMedia({ video: true })
       : navigator.mediaDevices.getUserMedia({
-          audio: k === 'mic',
-          video: k === 'cam',
+          // An unsaved device preview must never change the call input.
+          audio: k === 'mic' && inputConstraint(s.prefs.audioinput),
+          video: k === 'cam' && inputConstraint(s.prefs.videoinput),
         }));
     if (a !== u.call) {
       stream.getTracks().forEach((t) => t.stop());
@@ -283,6 +388,14 @@ async function toggle(k) {
     }
     a[k + 'Error'] = null;
     a[k] = stream;
+    if (lab.actor)
+      mesh.publish().catch(() => {
+        if (u.call === a) {
+          record('network', 'failed');
+          stop('blocked');
+          toast('媒體功能無法使用|Media unavailable');
+        }
+      });
     record(k, true);
     if (k === 'mic') a.muted = false;
     if (k === 'cam') {
@@ -298,6 +411,8 @@ async function toggle(k) {
     record(k, 'failed');
     a[k + 'Error'] = e.name;
     toast('未取得裝置或共享權限|Device or screen unavailable');
+  } finally {
+    a[k + 'Busy'] = false;
   }
 }
 function Clock() {
@@ -340,18 +455,26 @@ function Controls() {
         on={() => toggle('screen')}
       />
       <B
-        n="volume-2"
-        l="音訊|Audio"
+        n={u.speakerMuted ? 'volume-x' : 'volume-2'}
+        l={
+          lab.actor
+            ? u.speakerMuted
+              ? '開啟聲音|Sound on'
+              : '關閉聲音|Sound off'
+            : '音訊|Audio'
+        }
         on={() =>
-          record('output') ||
-          dialog(
-            '音訊|Audio',
-            <Row
-              n="headphones"
-              l="瀏覽器預設輸出|Browser default"
-              sub="本機預覽，沒有遠端音訊|Local preview without remote audio"
-            />,
-          )
+          lab.actor
+            ? mesh.output()
+            : record('output') ||
+              dialog(
+                '音訊|Audio',
+                <Row
+                  n="headphones"
+                  l="瀏覽器預設輸出|Browser default"
+                  sub="本機預覽，沒有遠端音訊|Local preview without remote audio"
+                />,
+              )
         }
       />
       <B n="hang" c="danger" l="掛斷|End call" on={stop} />
@@ -443,15 +566,24 @@ export function Stage() {
     group = c.group;
   const voice = useVoiceLevel(c.mic),
     roster = s.roster?.[x.id] || [],
-    names = group
-      ? [...new Set([...roster.map((a) => a.id), s.me])]
-      : [x.id, s.me];
+    names = lab.actor
+      ? [...mesh.remotes().map((p) => p.id), s.me]
+      : group
+        ? [...new Set([...roster.map((a) => a.id), s.me])]
+        : [x.id, s.me];
   const lead = names.includes(c.focus) ? c.focus : names[0];
   const ordered = c.grid ? names : [lead, ...names.filter((id) => id !== lead)];
   const mini = c.screen || c.chat;
   return (
     <div className="meeting flex">
       <div className="layoutBar">
+        {lab.actor && (
+          <small role="status">
+            {ordered.length === 1
+              ? L('等待加入|Waiting')
+              : ordered.length + L(' 人參與| joined')}
+          </small>
+        )}
         <button
           className="action"
           aria-pressed={!c.grid}
@@ -550,7 +682,8 @@ export function Stage() {
           {ordered.map((k, i) => {
             const a = who(k),
               self = k === s.me,
-              peer = roster.find((y) => y.id === k),
+              live = mesh.remote(k),
+              peer = lab.actor ? null : roster.find((y) => y.id === k),
               network = self ? s.network : peer?.network,
               active = self
                 ? voice !== 'silent'
@@ -585,7 +718,11 @@ export function Stage() {
                   arrange(c, { grid: false, focus: k }, 'focus', k)
                 }
               >
-                {self && c.cam ? (
+                {live &&
+                (live.media.video || live.media.screen) &&
+                live.stream.getVideoTracks().length ? (
+                  <Video stream={live.stream} />
+                ) : self && c.cam ? (
                   <Video stream={c.cam} />
                 ) : (
                   <div
@@ -604,7 +741,25 @@ export function Stage() {
                     )}
                   </div>
                 )}
-                <b>{a.name}</b>
+                <b>
+                  {lab.actor
+                    ? {
+                        alex: 'Alex Lin',
+                        maya: 'Maya Chen',
+                        grace: 'Grace Yu',
+                      }[k] || a.name
+                    : a.name}
+                  {live?.media.screen && ' · ' + L('分享畫面|Sharing')}
+                  {live &&
+                    ' · ' +
+                      (live.state === 'connected'
+                        ? live.media.audio
+                          ? L('麥克風開啟|Mic on')
+                          : L('靜音|Muted')
+                        : live.state === 'failed'
+                          ? L('連線失敗|Failed')
+                          : L('連線中|Connecting'))}
+                </b>
               </button>
             );
           })}
@@ -616,6 +771,72 @@ export function Stage() {
           <Composer />
         </>
       )}
+    </div>
+  );
+}
+
+export function LabCall() {
+  useEffect(() => {
+    const off = mesh.watch(stop);
+    retryPending();
+    const timer = setInterval(retryPending, 2500);
+    window.addEventListener('online', retryPending);
+    return () => {
+      off();
+      clearInterval(timer);
+      window.removeEventListener('online', retryPending);
+    };
+  }, []);
+  const invite = u.ringing,
+    peer = get(invite?.id);
+  if (u.call && u.audioBlocked)
+    return (
+      <div className="labRing">
+        <button className="primary" onClick={mesh.unlockAudio}>
+          {L('播放通話聲音|Play call audio')}
+        </button>
+      </div>
+    );
+  if (!invite || !peer?.canWrite || u.call || u.modal || u.stage === 'settings')
+    return null;
+  return (
+    <div className="labRing" role="status">
+      <Avatar a={peer} size={36} />
+      <div>
+        <b>{peer.name}</b>
+        <small>
+          {L(
+            invite.video
+              ? '視訊邀請|Video invitation'
+              : '語音邀請|Audio invitation',
+          )}
+        </small>
+      </div>
+      <button
+        className="action danger"
+        disabled={u.dial}
+        onClick={async () => {
+          try {
+            await ordered({
+              op: 'decline',
+              room: invite.room,
+              invite: invite.nonce,
+            });
+            set({ ringing: null });
+          } catch {
+            toast('邀請已失效|Expired');
+          }
+        }}
+      >
+        {L('拒接|Decline')}
+      </button>
+      <button
+        disabled={u.dial}
+        className="primary"
+        onClick={() => call(peer, invite.video, invite.nonce)}
+      >
+        {L('接聽|Answer')}
+      </button>
     </div>
   );
 }

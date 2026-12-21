@@ -1,3 +1,9 @@
+# R2.1221c · 隔離複核
+
+- [CLI 驗證](../X03/README.md) 包含可重建程式、終端解碼及原生互動測試。實測 43 個 Go 測試、94 個整合案例與 20 個獨立輸出檢查。Ubuntu Base Bash 在 Linux PTY 中執行，非正式本機席位。
+- [Web](../EpoCanvas-Web/README.md) 複驗 453 項測試、48 頁設定及 277 次下級操作。[清單](../EpoCanvas-Web/checklist.md) 記錄發佈前快照，未代填雲端回讀。
+- [審計畫面及校驗值](../releases/R2.1221c/) 與 [回退方式](../EpoCanvas-Web/R2-1221c.md)。
+
 # R2.1220e · 瀏覽器驗收
 
 在 EpoCanvas-Web 完成建置並執行 npm start，另開終端機，從本目錄以 Python 3、Playwright 和 Chromium 執行。

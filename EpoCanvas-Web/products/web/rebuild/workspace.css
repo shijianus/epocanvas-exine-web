@@ -366,3 +366,95 @@
     justify-content: flex-start;
   }
 }
+
+.labRing {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  max-width: calc(100vw - 16px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 5px 24px #081e3030;
+}
+.labRing small {
+  display: block;
+  white-space: nowrap;
+}
+.labRing button {
+  flex: none;
+}
+
+/* Keep three equally sized streams in one row or stack them on narrow screens. */
+.meeting .participants.equal:has(> .person:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.meeting .participants:has(> .person:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+@media (max-width: 900px) {
+  .meeting .participants.equal:has(> .person:nth-child(3):last-child) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, minmax(100px, 1fr));
+  }
+}
+/* Secondary ticks share the same day hit area. */
+@media (pointer: fine) {
+  .dayRail button {
+    flex-basis: 24px;
+    padding-right: 0;
+  }
+  .dayRail button::after {
+    height: 1px;
+    width: 16px;
+  }
+  .dayRail button:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 11px;
+    height: 1px;
+    background: var(--sub);
+    opacity: 0.23;
+  }
+  .dayRail button[aria-current='date']::after {
+    width: 23px;
+    height: 2px;
+  }
+}
+.trustDetail .row[aria-expanded='true'] {
+  color: var(--accent);
+  background: var(--field);
+}
+.trustDetail .row[aria-expanded='true'] > svg:last-child {
+  transform: rotate(180deg);
+}
+.trustDetail p {
+  margin: 2px 8px 6px 21px;
+  border-inline-start: 2px solid var(--accent);
+  padding: 8px 16px;
+  line-height: 1.5;
+}
+.preferences .inlineForm {
+  scroll-margin-block: 70px 16px;
+}
+
+.preferences p.danger[role],.welcome p.danger[role] {
+  padding: 10px 14px;
+  color: var(--danger);
+  border-inline-start: 3px solid var(--danger);
+  background: color-mix(in srgb, var(--danger) 7%, transparent);
+  line-height: 1.55;
+}
+.transfer { margin: .5em 0; border-block: 1px solid color-mix(in srgb,currentColor 14%, transparent); padding-block: .65em; }
+.transferActions { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.transfer pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75em; border-inline-start: 3px solid var(--accent); }
+.transfer progress { width: 100%; height: .5em; }

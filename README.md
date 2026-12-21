@@ -1,10 +1,12 @@
 # EpoCanvas Web
 
-瀏覽器版通訊工作區，支援私聊、Room、Group 與獨立授權的 Channel。**R2.1220e** 為隔離測試版，僅使用合成帳號與公開測試檔。
+瀏覽器版通訊工作區，支援私聊、Room、Group 與獨立授權的 Channel。**R2.1221c** 為隔離測試版，僅使用合成帳號與公開測試檔。
 
-[線上試用](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/) · [版本下載](releases/R2.1220e/) · [操作指南](EpoCanvas-Web/R2-1220e.md) · [視覺驗收](releases/R2.1220e/EpoCanvas-Review.pdf) · [設計副本](releases/R2.1220e/EpoCanvas-R2.1220e.fig)
+[線上試用](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/) · [下載](releases/R2.1221c/) · [驗收清單](EpoCanvas-Web/checklist.md) · [原生終端](X03/) · [驗證與回退](EpoCanvas-Web/R2-1221c.md)
 
-![雙人通話的主副畫面](releases/R2.1220e/E-Private.png)
+[Figma 設計副本](https://www.figma.com/design/qwaZTKHzwUz3If74uFjFKY?node-id=1-2) · [程式展示](https://www.figma.com/design/p8FVH54HkRkvqffd1ewFWv?node-id=1-3)
+
+![隔離版對話](releases/R2.1221c/Chat.png)
 
 ## 本機執行
 
@@ -23,8 +25,12 @@ npm start
 
 - [Web 原始碼](EpoCanvas-Web/products/web/rebuild/) 包含畫面、樣本和隔離配接器。根目錄的 HTML 與 assets 由隔離建置產生。
 - 在 EpoCanvas-Web 執行 `npm run check` 和 `npm run check:design`。另見 [瀏覽器回歸](verification/) 與 [變更記錄](EpoCanvas-Web/CHANGELOG.md)。
-- [下載校驗碼](releases/R2.1220e/SHA256SUMS.txt) 與各版本分開保存。回退可在獨立工作樹簽出 `8694c77`。delivery 與 restore.mjs 僅供歷史版本使用。
+- [下載校驗碼](releases/R2.1221c/SHA256SUMS.txt) 與各版本分開保存。回退可在獨立工作樹簽出 `be0cb97`。delivery 與 restore.mjs 僅供歷史版本使用。
+
+## 隔離服務
+
+完成建置後可執行 `npm run lab`，以不同 Chromium 設定檔開啟各自的一次性入口。可測試通話、私聊送達、主動已讀與中斷重連。詳見[隔離測試邊界](EpoCanvas-Web/R2-1221b.md)。請勿公開一次性網址。
 
 ## 資料範圍
 
-同源測試帳號共用本機資料。通話使用本機預覽，沒有遠端音視訊服務。活動摘要可核對雜湊鏈，沒有伺服器簽署或不可覆寫保證。整合建置需要既有 Exine 宿主。[接線說明](delivery/Exine.md) · [交付憲法](EpoCanvas-Web/CONSTITUTION.md)
+靜態入口的同源測試帳號共用本機資料。靜態版通話只提供本機預覽。活動摘要可核對雜湊鏈，沒有伺服器簽署或不可覆寫保證。整合建置需要既有 Exine 宿主。[接線說明](delivery/Exine.md) · [交付憲法](EpoCanvas-Web/CONSTITUTION.md)

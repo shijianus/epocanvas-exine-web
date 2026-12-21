@@ -1,0 +1,80 @@
+.mailSettings {
+  border-block: 1px solid var(--line);
+  padding: 0 10px 16px;
+  margin: 8px 0 14px;
+}
+.mailSettings p {
+  font-size: 0.93em;
+  line-height: 1.6;
+}
+.choiceLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.choiceLine select {
+  flex: 1;
+  min-width: 8em;
+  padding: 9px 12px;
+}
+.netReview {
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--warn);
+  margin-top: 16px;
+}
+.netReview .choiceLine {
+  justify-content: end;
+}
+.mailBar {
+  display: block;
+  color: var(--sub);
+  margin: 0 6px 6px;
+}
+.letter {
+  display: flex;
+  margin: 8px 0 0 43px;
+}
+.letter > div {
+  border-radius: 13px;
+  background: var(--in);
+  padding: 9px 15px;
+  max-width: min(90%, 570px);
+  overflow-wrap: anywhere;
+}
+.letter span {
+  white-space: pre-wrap;
+}
+.letter.outgoing {
+  justify-content: flex-end;
+  margin: 8px 43px 0 0;
+}
+.letter.outgoing > div {
+  background: var(--out);
+}
+.letter details {
+  font-size: 0.82em;
+  color: var(--sub);
+  margin-top: 5px;
+  line-height: 1.55;
+}
+.letter summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+.letter[data-state='send.witness-pending'] summary {
+  color: var(--warn);
+}
+.letter button {
+  display: block;
+  color: var(--accent);
+  border: 1px solid currentColor;
+  padding: 5px 10px;
+  font-size: 0.88em;
+  border-radius: 7px;
+  margin-top: 8px;
+}
+.letter button:hover {
+  background: var(--paper);
+}

@@ -230,6 +230,7 @@ export function emoji(e, on, anchor) {
   set({
     menu: {
       a,
+      returnTo: u.menu?.returnTo || e.currentTarget,
       origin: anchor ? u.menu?.reserved : undefined,
       items: [],
       panel: (

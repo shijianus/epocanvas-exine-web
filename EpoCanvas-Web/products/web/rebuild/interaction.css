@@ -580,3 +580,127 @@
 .app .popup[data-pointer='true'] button:focus-visible {
   outline: none;
 }
+
+.accessRule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  align-items: center;
+  column-gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.accessRule .ruleDefault {
+  color: var(--accent);
+  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+.accessRule .ruleDefault:disabled {
+  color: var(--sub);
+  opacity: 0.5;
+}
+.app
+  .page[data-section='rights']
+  .accessRule[data-explicit='false']
+  .toggle[aria-checked] {
+  background: var(--sub);
+}
+
+.listedChannel {
+  padding: 8px 12px;
+  color: var(--sub);
+  font-size: 0.93em;
+}
+.listedChannel summary {
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.listedChannel small {
+  margin-left: auto;
+}
+
+.genesis {
+  max-height: 100dvh;
+  max-width: 570px;
+}
+.genesis ol,
+.practiceOptions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+  gap: 6px;
+  padding: 0;
+  margin: 0 0 16px;
+}
+.genesis li {
+  list-style-position: inside;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.genesis > button {
+  margin: 4px;
+}
+
+/* Keep a single selectable native character. Its second painted section
+   moves around an internal joint. Render only static ink off screen. */
+.articulation,
+.articulation > span {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reduce='false'] .glyph[data-play='true'] .articulation {
+    --cut-a: inset(-20% -20% calc(100% - var(--hinge) - 0.5px) -20%);
+    --cut-b: inset(var(--hinge) -20% -20% -20%);
+  }
+  [data-reduce='false']
+    .glyph[data-play='true']:is(
+      [data-part='cloth'],
+      [data-part='tail'],
+      [data-part='flap']
+    )
+    .articulation {
+    --cut-a: inset(-20% calc(100% - var(--hinge) - 0.5px) -20% -20%);
+    --cut-b: inset(-20% -20% -20% var(--hinge));
+  }
+  [data-reduce='false'] .glyph[data-play='true'] .articulation > span {
+    clip-path: var(--cut-a);
+  }
+  [data-reduce='false'] .glyph[data-play='true'] .articulation::after {
+    content: attr(data-ink);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    user-select: none;
+    clip-path: var(--cut-b);
+    transform-origin: var(--origin);
+    animation: articulate var(--period) ease-in-out var(--phase) infinite;
+  }
+  [data-reduce='false'] .glyph[data-play='true'] > svg {
+    animation: articulate var(--period) ease-in-out var(--phase) infinite;
+    transform-origin: var(--origin);
+  }
+}
+@keyframes articulate {
+  0%,
+  62%,
+  100% {
+    transform: none;
+  }
+  14% {
+    transform: var(--first);
+  }
+  28% {
+    transform: var(--return);
+  }
+  42% {
+    transform: var(--finish);
+  }
+}

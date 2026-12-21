@@ -1,3 +1,4 @@
+import { Letter, useLetters, activeMail, sendMail, MailBar } from './mail';
 import React, { useRef, useState, useLayoutEffect, useEffect } from 'react';
 import {
   u,
@@ -30,6 +31,7 @@ import {
   Avatar,
   Row,
 } from './ui';
+import { assertDraft } from '../../../shared/ecipc-client/codec';
 import { id, canSee } from './port';
 import {
   localDayKey,
@@ -45,6 +47,12 @@ function send(data, r = x.id) {
 async function run(o) {
   const c = (o.ctrl = new AbortController());
   o.state = 'pending';
+  const timer = setTimeout(() => {
+    if (!c.signal.aborted && u.out.includes(o) && o.state === 'pending') {
+      o.state = 'uncertain';
+      set({});
+    }
+  }, 30000);
   set({});
   try {
     await submit('send', o.data, o.r, undefined, o.op, c.signal);
@@ -57,6 +65,8 @@ async function run(o) {
     o.reason = e.message;
     if (o.state === 'failed') error(e);
     set({});
+  } finally {
+    clearTimeout(timer);
   }
 }
 function bottom() {
@@ -315,6 +325,12 @@ function Message({ m, prev }) {
               <>
                 <h4>{author.name}</h4>
                 <p>{stamp(m.time)}</p>
+                {m.acceptedLocally && s.coverEditing && (
+                  <p>
+                    {L('本機隔離服務已接納|Accepted by local test service')} ·{' '}
+                    {x.name}
+                  </p>
+                )}
                 <p>
                   {L(
                     '未取得對方送達或閱讀記錄。|No delivery or read receipt available.',
@@ -432,8 +448,18 @@ function Message({ m, prev }) {
           onPointerDown={(e) => {
             if (e.pointerType === 'touch') {
               end();
+              const { clientX, clientY, currentTarget } = e;
               timer.current = setTimeout(() => {
-                toggleMessage(m.id);
+                if (!currentTarget.isConnected || u.modal || u.menu) return;
+                if (u.selected) toggleMessage(m.id);
+                else
+                  more({
+                    type: 'contextmenu',
+                    clientX,
+                    clientY,
+                    currentTarget,
+                    preventDefault() {},
+                  });
                 u.skipTap = Date.now() + 350;
               }, 510);
             }
@@ -504,7 +530,9 @@ function Message({ m, prev }) {
                 />
                 <span className="flex">
                   <b>{m.text}</b>
-                  {m.bytes?<small>{Math.ceil(m.bytes / 1024)} KB</small>:null}
+                  {m.bytes ? (
+                    <small>{Math.ceil(m.bytes / 1024)} KB</small>
+                  ) : null}
                 </span>
                 <I n="download" />
               </button>
@@ -549,6 +577,10 @@ function Message({ m, prev }) {
   );
 }
 export function Flow() {
+  const letters = useLetters();
+  useLayoutEffect(() => {
+    if (letters.length && !down) bottom();
+  }, [letters.length]);
   const ref = useRef(),
     [limit, expand] = useState(u.anchor ? Infinity : u['limit' + x.id] || 8),
     [down, show] = useState(false);
@@ -633,6 +665,9 @@ export function Flow() {
               <Message m={m} prev={list[i - 1]} />
             </React.Fragment>
           ))}
+          {letters.map((m) => (
+            <Letter key={m.id} m={m} />
+          ))}
         </div>
       </div>
       {down && (
@@ -647,33 +682,66 @@ export function Flow() {
 export function disclosure() {
   const r = x.id,
     ack = x.canWrite;
-  const show = () =>
-    r === x?.id &&
-    dialog(
-      '半公開大群|Semi-public group',
-      <>
-        <p>
-          因群成員規模或已公佈的管理員政策，本群已轉為【不可被公開搜尋的半公開模式】。外部使用者仍無法透過公開搜尋找到本群；未獲邀請或批准者不得加入。但伺服器將接管新訊息的加密與路由管理，可存取轉換後的訊息內容。畫面同時顯示已簽轉換事件的確切原因（member_cap_exceeded
-          或 admin_policy）。你是否知情並接受在此模式下繼續參與？
-        </p>
-        <p lang="en">
-          This group has changed from multi-party end-to-end encryption to
-          unlisted semi-public operation because of group size or published
-          administrator policy. It is not publicly searchable and remains
-          invitation/approval-only. The server manages encryption and routing
-          and can read new message content. The signed transition reason is
-          displayed as member_cap_exceeded or admin_policy. Do you knowingly
-          accept continued participation?
-        </p>
-        <div className="notice">
-          admin_policy · {x.name} · {me.name} · {s.device} ·{' '}
-          {client.owner.getSnapshot().consent.disclosure?.effectivePrivacyEpoch}
-        </div>
-        {!ack && <Row l="維持唯讀|Stay read-only" on={close} />}
-      </>,
-      ack ? null : '我已知情並接受，繼續參與',
-      ack ? null : () => submit('accept', {}, r),
+  let shown;
+  const show = () => {
+    shown = client.owner.getSnapshot().consent.disclosure;
+    return (
+      r === x?.id &&
+      dialog(
+        '半公開大群|Semi-public group',
+        <>
+          <p>
+            因群成員規模或已公佈的管理員政策，本群已轉為【不可被公開搜尋的半公開模式】。外部使用者仍無法透過公開搜尋找到本群；未獲邀請或批准者不得加入。但伺服器將接管新訊息的加密與路由管理，可存取轉換後的訊息內容。畫面同時顯示已簽轉換事件的確切原因（member_cap_exceeded
+            或 admin_policy）。你是否知情並接受在此模式下繼續參與？
+          </p>
+          <p lang="en">
+            This group has changed from multi-party end-to-end encryption to
+            unlisted semi-public operation because of group size or published
+            administrator policy. It is not publicly searchable and remains
+            invitation/approval-only. The server manages encryption and routing
+            and can read new message content. The signed transition reason is
+            displayed as member_cap_exceeded or admin_policy. Do you knowingly
+            accept continued participation?
+          </p>
+          <div className="notice">
+            admin_policy · {x.name} · {me.name} · {s.device} ·{' '}
+            {
+              client.owner.getSnapshot().consent.disclosure
+                ?.effectivePrivacyEpoch
+            }
+          </div>
+          {!ack && (
+            <>
+              <label className="row">
+                <input name="readRisk" type="checkbox" required />
+                <span>
+                  {L(
+                    '我已了解伺服器能讀取之後的新訊息。|I understand the server can read new messages.',
+                  )}
+                </span>
+              </label>
+              <Row l="維持唯讀|Stay read-only" on={close} />
+            </>
+          )}
+        </>,
+        ack ? null : '我已知情並接受，繼續參與',
+        ack
+          ? null
+          : (data) => {
+              const current = client.owner.getSnapshot().consent;
+              if (
+                !data.readRisk ||
+                r !== x?.id ||
+                !current.requested ||
+                current.channel !== r ||
+                current.disclosure !== shown
+              )
+                throw Error('expired');
+              return submit('accept', {}, r);
+            },
+      )
     );
+  };
   if (ack) show();
   else
     client.owner.dispatch({ type: 'consent-request', channel: r }).then(show);
@@ -768,9 +836,25 @@ function locate() {
   );
 }
 export function Composer() {
+  const f = client.owner.getSnapshot().faults;
+  const reason =
+    f.release === 'update-required'
+      ? '需要更新|Update required'
+      : f.release === 'update-rejected'
+        ? '更新遭拒|Update rejected'
+        : f.policy === 'stale'
+          ? '政策過期|Policy expired'
+          : f.ssr === 'recovery'
+            ? '復原凍結|Recovery freeze'
+            : f.ssr === 'hardened'
+              ? '等候獨立檢查點|Awaiting independent checkpoint'
+              : !s.online
+                ? '離線|Offline'
+                : '';
+
   const r = x.id,
     key = 'draft:' + r,
-    text = u.edit ? u.edited : p[key] || '',
+    text = u.edit ? u.edited : (u.overDraft.get(r) ?? p[key] ?? ''),
     ref = useRef(),
     file = useRef(),
     rec = useRef(),
@@ -822,9 +906,25 @@ export function Composer() {
   }, [r, text, audio, x.canWrite, u.stage]);
   function change(v) {
     if (u.edit) set({ edited: v });
-    else pref({ [key]: v });
+    else {
+      try {
+        assertDraft(v);
+      } catch {
+        u.overDraft.set(r, v);
+        set({});
+        return;
+      }
+      u.overDraft.delete(r);
+      pref({ [key]: v }).catch(error);
+    }
   }
   async function deliver() {
+    if (reason) return toast(L(reason));
+    try {
+      assertDraft(text);
+    } catch {
+      return toast('草稿過長，請先縮短內容|Shorten the draft first');
+    }
     if (!u.edit && u.drop?.r === r) {
       if (x?.id !== r || !x.canWrite || u.queues.get(r) !== u.drop) return;
       const files = u.drop.files;
@@ -842,6 +942,18 @@ export function Composer() {
       } catch (e) {
         error(e);
       }
+      return;
+    }
+    if (activeMail(x) && !u.reply) {
+      const original = client;
+      if (
+        (await sendMail(text)) &&
+        client === original &&
+        x?.id === r &&
+        p[key] === text &&
+        !u.edit
+      )
+        change('');
       return;
     }
     send({
@@ -874,6 +986,22 @@ export function Composer() {
   };
   return (
     <div className="composer">
+      <MailBar />
+      {reason && (
+        <div className="riskNote" role="status">
+          {L(reason)} ·{' '}
+          {L(
+            '可編輯本機草稿，已暫停傳送。|Local drafts available. Sending paused.',
+          )}
+        </div>
+      )}
+      {!u.edit && u.overDraft.has(r) && (
+        <div className="riskNote" role="alert">
+          {L(
+            '超過 8,192 位元組。僅暫留於此分頁，未覆寫原草稿。|Over 8,192 bytes. Kept in this tab only. Saved draft unchanged.',
+          )}
+        </div>
+      )}
       <div className="scroll" style={{ maxHeight: '18dvh' }}>
         {u.out
           .filter((o) => o.r === r)
@@ -883,7 +1011,17 @@ export function Composer() {
               {o.state === 'uncertain' ? (
                 <button
                   onClick={async () => {
-                    const v = await client.reconcile(o.op);
+                    if (!o.op || o.checking) return;
+                    o.checking = true;
+                    let v;
+                    try {
+                      v = await client.reconcile(o.op);
+                    } catch {
+                      v = 'unknown';
+                    } finally {
+                      o.checking = false;
+                    }
+                    if (!u.out.includes(o) || o.ctrl?.signal.aborted) return;
                     if (v === 'accepted')
                       set({ out: u.out.filter((a) => a !== o) });
                     else toast('仍待確認|Still unknown');
@@ -894,6 +1032,7 @@ export function Composer() {
               ) : o.state === 'failed' ? (
                 <button
                   className="danger"
+                  disabled={!!reason}
                   onClick={() => {
                     if (o.file) {
                       u.out = u.out.filter((a) => a !== o);
@@ -978,6 +1117,7 @@ export function Composer() {
         </div>
       ) : (
         <div className="line compose">
+          {x.semi && <B n="circle-alert" l="查看風險|Review" on={disclosure} />}
           <B
             n="plus"
             l="附件|Attach"
@@ -1060,9 +1200,15 @@ export function Composer() {
             }}
           />
           {text || u.drop?.r === r ? (
-            <B n="ec-send" c="primary" l="傳送|Send" on={deliver} />
+            <B
+              n="ec-send"
+              c="primary"
+              l="傳送|Send"
+              disabled={!!reason || (!u.edit && u.overDraft.has(r))}
+              on={deliver}
+            />
           ) : (
-            <B n="mic" l="錄音|Record" on={start} />
+            <B n="mic" l="錄音|Record" disabled={!!reason} on={start} />
           )}
         </div>
       )}

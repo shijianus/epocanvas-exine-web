@@ -19,6 +19,7 @@ import {
   Toggle,
   menu,
   dialog,
+  showInline,
   input,
   ask,
   pref,
@@ -47,6 +48,8 @@ function detailLine(entry) {
   const labels = {
     space: '移動頻道引用|Channel reference moved',
     order: '調整排序|Reordered',
+    privacyProposal:
+      '已記錄本機保密提案 · 模式未變更|Local privacy proposal recorded · mode unchanged',
     links: '調整邀請連結|Invitations changed',
     rules: '調整指令|Commands',
     hook: 'Webhook',
@@ -85,13 +88,39 @@ function detailLine(entry) {
 }
 const memberName = (v) => who(v).name;
 export function Permissions({ a, initial }) {
-  const key = sheetKey() + ':rights:' + a.version,
-    saved = readSheet(key);
+  const key = sheetKey() + ':rights';
+  const legacy = key + ':' + a.version;
+  const saved = a.admin && (readSheet(key) || readSheet(legacy));
+  const active = () =>
+    u.stage === 'settings' &&
+    key === sheetKey() + ':rights' &&
+    get(a.id)?.admin;
+  const revision = useRef(JSON.stringify(readSheet(key)));
+  const unchanged = () => revision.current === JSON.stringify(readSheet(key));
+  function persist(diff, source) {
+    if (!active() || !unchanged()) {
+      toast('草稿已變更，請重新開啟|Draft changed. Reopen settings');
+      return false;
+    }
+    const before = Object.fromEntries(
+      Object.keys(diff).map((k) => [k, source.policy[k] ?? null]),
+    );
+    if (!stash({ key, diff, before, version: source.version })) return false;
+    revision.current = JSON.stringify(readSheet(key));
+    if (readSheet(legacy)) stash({ key: legacy, diff: {} });
+    return true;
+  }
   const [editing, edit] = useState(false);
-  const [base, baseSet] = useState(a),
-    [draft, writeDraft] = useState(() =>
-      saved?.version === a.version ? saved.diff : {},
+  const [base, baseSet] = useState(() =>
+      saved?.diff
+        ? {
+            ...a,
+            version: saved.version,
+            policy: { ...a.policy, ...saved.before },
+          }
+        : a,
     ),
+    [draft, writeDraft] = useState(() => saved?.diff || {}),
     [full, mode] = useState(false),
     [subject, choose] = useState(initial || 'default'),
     [filter, query] = useState(''),
@@ -148,7 +177,7 @@ export function Permissions({ a, initial }) {
     ...persons,
   };
   const dirty = Object.keys(draft).length > 0;
-  const store = { ...base.policy, ...draft },
+  const store = editing ? { ...base.policy, ...draft } : a.policy,
     label = (k) =>
       L(
         k === 'postLevel'
@@ -179,17 +208,20 @@ export function Permissions({ a, initial }) {
         if (v === base.policy[k]) delete next[k];
         continue;
       }
-      const key = k.slice(k.indexOf(':') + 1);
-      if ((base.policy[k] ?? fallback(base.policy, k.split(':')[0], key)) === v)
-        delete next[k];
+      // An explicit grant can currently equal the inherited rule.
+      if ((base.policy[k] ?? null) === v) delete next[k];
     }
     change(next);
   }
   function change(diff) {
-    stash({ key, diff, version: base.version });
-    writeDraft(diff);
+    if (persist(diff, base)) {
+      writeDraft(diff);
+      if (!Object.keys(diff).length) baseSet(a);
+    }
   }
   function review() {
+    if (!active() || !unchanged())
+      return toast('草稿已變更，請重新開啟|Draft changed. Reopen settings');
     const edits = Object.entries(draft);
     dialog(
       '檢查變更|Review changes',
@@ -205,6 +237,19 @@ export function Permissions({ a, initial }) {
             end={wording(base.policy[k]) + ' → ' + wording(v)}
           />
         ))}
+        {edits.some(([k]) =>
+          topics.some(
+            (t) => k.endsWith(':' + t.key) && t.cat.startsWith('高風險'),
+          ),
+        ) && (
+          <p role="alert" className="riskNote">
+            <I n="circle-alert" />
+            {a.name} ·{' '}
+            {L(
+              '高風險權限可能讓成員更改他人權限。請核對以上每個對象與變更。|High risk. Members may change others’ access. Check each recipient and change.',
+            )}
+          </p>
+        )}
         <div className="notice">
           {L(
             '變更可能限制成員發言或管理能力。不會授予其他頻道的閱讀權。|Changes affect this resource only. No access to other channels is granted.',
@@ -215,12 +260,20 @@ export function Permissions({ a, initial }) {
       async () => {
         spin(true);
         try {
+          if (!active() || !unchanged()) throw Error('expired');
           await submit('policy', { diff: draft }, a.id, base.version);
-          change({});
+          if (unchanged() && get(a.id)?.admin) {
+            stash({ key, diff: {} });
+            stash({ key: legacy, diff: {} });
+            revision.current = undefined;
+          }
+          if (!active()) return;
+          writeDraft({});
           edit(false);
           baseSet(get(a.id));
           toast('已儲存|Saved');
         } catch (e) {
+          if (!active()) return;
           if (e.message !== 'conflict') throw e;
           const fresh = get(a.id);
           dialog(
@@ -247,7 +300,10 @@ export function Permissions({ a, initial }) {
               />
             </>,
             '保留草稿並重核|Rebase draft',
-            () => baseSet(fresh),
+            () => {
+              if (!persist(draft, fresh)) return false;
+              baseSet(fresh);
+            },
           );
         } finally {
           spin(false);
@@ -255,15 +311,50 @@ export function Permissions({ a, initial }) {
       },
     );
   }
+  const access = (
+    <details open={!a.admin}>
+      <summary>
+        {L('我在此處的權限|My access here')} · {a.name}
+      </summary>
+      <Row
+        l="目前身分|My status"
+        end={a.admin ? '管理員|Administrator' : '成員|Member'}
+      />
+      <Row l="成員等級|Member level" end={String(a.power)} />
+      <Row
+        l="檢視與閱讀|View and read"
+        end={
+          a.kind === 'group' ? '僅限組織目錄|Directory only' : '允許|Allowed'
+        }
+      />
+      <Row
+        l="發送訊息|Post messages"
+        end={
+          a.kind === 'group'
+            ? '不適用|Not applicable'
+            : a.canWrite
+              ? '允許|Allowed'
+              : '不允許|Denied'
+        }
+      />
+      <Row
+        l="檢視成員名單|View roster"
+        end={a.members.length ? '允許|Allowed' : '未披露|Not disclosed'}
+      />
+      <Row
+        l="成員管理|Manage members"
+        end={a.admin ? '允許|Allowed' : '不允許|Denied'}
+      />
+      <Row
+        l="政策管理|Manage policy"
+        end={a.admin ? '允許|Allowed' : '不允許|Denied'}
+      />
+    </details>
+  );
   if (!a.admin)
     return (
       <>
-        <Row l="成員等級|Member level" end={String(a.power)} />
-        <Row n="user-round" l="目前身分|My status" end="成員|Member" />
-        <Row
-          l="發送訊息|Post messages"
-          end={a.canWrite ? '允許|Allowed' : '不允許|Denied'}
-        />
+        {access}
         <p>
           {L('你沒有管理這個資源的權限。|You cannot manage this resource.')}
         </p>
@@ -272,11 +363,19 @@ export function Permissions({ a, initial }) {
   const groups = [...new Set(topics.map((t) => t.cat))];
   return (
     <>
+      {access}
       <div className="sheetBar" data-edit={editing}>
         <span>
-          {L(dirty ? '草稿 · 未套用|Draft · not applied' : '授權範圍|Access')}
+          {L(
+            dirty && base.version !== a.version
+              ? '版本衝突 · 儲存前需重核|Conflict · review required'
+              : dirty
+                ? '草稿 · 未套用|Draft · not applied'
+                : '授權範圍|Access',
+          )}
         </span>
         <button
+          disabled={busy}
           onClick={() => {
             close();
             edit(!editing);
@@ -442,7 +541,7 @@ export function Permissions({ a, initial }) {
                   .map((t) => L(t.label))
                   .join(' · ')}
                 on={() =>
-                  dialog(
+                  showInline(
                     cat,
                     <>
                       {risk && warning}
@@ -504,29 +603,47 @@ export function Permissions({ a, initial }) {
               <h4>{L(cat)}</h4>
               {risk && warning}
               {items.map((i) => (
-                <Toggle
+                <div
                   key={i.key}
-                  l={i.label}
-                  sub={
-                    <>
-                      <span className="ruleText" data-on={!!flag(i.key)}>
-                        {L(flag(i.key) ? '允許|Allowed' : '禁止|Denied')}
-                      </span>
-                      {L(
-                        i.key.startsWith('send_') &&
-                          i.key !== 'send_messages' &&
-                          !flag('send_messages')
-                          ? '發送總權限已關閉|Sending is disabled'
-                          : store[subject + ':' + i.key] == null
-                            ? source(store, subject, i.key)?.name ||
-                              '使用預設|Default rule'
-                            : '已指定|Explicit rule',
-                      )}
-                    </>
-                  }
-                  v={flag(i.key)}
-                  on={(v) => patch({ [subject + ':' + i.key]: v })}
-                />
+                  className="accessRule"
+                  data-explicit={store[subject + ':' + i.key] != null}
+                >
+                  <Toggle
+                    l={i.label}
+                    sub={
+                      <>
+                        <span className="ruleText" data-on={!!flag(i.key)}>
+                          {L(flag(i.key) ? '允許|Allowed' : '禁止|Denied')}
+                        </span>
+                        {L(
+                          i.key.startsWith('send_') &&
+                            i.key !== 'send_messages' &&
+                            !flag('send_messages')
+                            ? '發送總權限已關閉|Sending is disabled'
+                            : store[subject + ':' + i.key] == null
+                              ? source(store, subject, i.key)
+                                ? L('未指定 · |Unset · ') +
+                                  source(store, subject, i.key).name
+                                : '未指定 · 使用預設|Unset · Default rule'
+                              : '已指定|Explicit rule',
+                        )}
+                      </>
+                    }
+                    v={flag(i.key)}
+                    on={(v) => patch({ [subject + ':' + i.key]: v })}
+                  />
+                  <button
+                    className="ruleDefault"
+                    title={L(i.label) + ' · ' + L('取消指定|Clear override')}
+                    aria-label={
+                      L(i.label) + ' · ' + L('取消指定|Clear override')
+                    }
+                    disabled={store[subject + ':' + i.key] == null}
+                    onClick={() => patch({ [subject + ':' + i.key]: null })}
+                  >
+                    <I n="rotate-ccw" z={16} />
+                  </button>
+                </div>
               ))}
             </section>
           );
@@ -535,6 +652,7 @@ export function Permissions({ a, initial }) {
       {dirty && editing && (
         <footer className="save">
           <button
+            disabled={busy}
             onClick={() => {
               close();
               change({});
@@ -623,7 +741,7 @@ export function Governance({ a, k, nav }) {
         l,
         true,
       );
-    dialog(
+    showInline(
       memberName(m),
       <>
         <Row
@@ -932,6 +1050,12 @@ export function Governance({ a, k, nav }) {
             )
           }
         />
+        {u.editor?.diff?.order && (
+          <p className="sub" role="status">
+            {L('待儲存的順序|Proposed order')} ·{' '}
+            {list.map((ch) => ch.name).join(' → ')}
+          </p>
+        )}
         {list.map((y, i) => (
           <Row key={y.id} n="channel" l={y.name} sub={y.space}>
             {i > 0 && (
@@ -1058,8 +1182,87 @@ export function Governance({ a, k, nav }) {
       <Row
         n="lock-keyhole"
         l="內容模式|Content"
-        end={a.semi ? '伺服器可讀|Server readable' : '限成員|Members only'}
+        end={
+          a.semi
+            ? '伺服器可讀|Server readable'
+            : a.kind === 'channel' && import.meta.env.MODE === 'isolated'
+              ? '群組加密模式 · 模擬|Group E2EE mode · simulated'
+              : '限成員|Members only'
+        }
       />
+      {a.kind === 'channel' &&
+        a.admin &&
+        import.meta.env.MODE === 'isolated' && (
+          <Proposal a={a} stageChange={policy} />
+        )}
     </>
+  );
+}
+
+// Local review only. No confidentiality transition, epoch update or ACK.
+function Proposal({ a, stageChange }) {
+  const [reason, change] = useState('');
+  const next = a.semi ? 'group-e2ee' : 'semi-public';
+  const staged = u.editor?.diff?.privacyProposal,
+    entry = staged || a.policy.privacyProposal;
+  const valid =
+    reason.trim() && !/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/u.test(reason);
+  return (
+    <section style={{ padding: '8px 12px' }}>
+      <h4>{L('保密模式提案|Privacy proposal')}</h4>
+      <b>
+        {a.name} · {a.semi ? 'semi-public' : 'group-e2ee'} → {next}
+      </b>
+      <p>
+        {a.semi
+          ? L(
+              '僅記錄提案。歷史內容不會因此加密。|A proposal will not encrypt existing history.',
+            )
+          : L(
+              '半公開模式下伺服器可讀取內容。此提案不會切換模式或代替成員確認。|The server can read semi-public content. A proposal does not change the mode or acknowledge risk for members.',
+            )}
+      </p>
+      {entry ? (
+        <p role="status">
+          {staged
+            ? L('待儲存 · 本機提案|Pending local proposal')
+            : L(
+                '已記錄本機提案 · 模式未變更|Local proposal recorded · mode unchanged',
+              )}{' '}
+          · {entry.reason}
+        </p>
+      ) : (
+        <>
+          <label>
+            {L('提案原因|Reason')}
+            <input
+              style={{ width: '100%', marginBlock: 8 }}
+              name="proposalReason"
+              maxLength={256}
+              value={reason}
+              onChange={(e) => change(e.target.value)}
+            />
+          </label>
+          <button
+            className="action"
+            disabled={!valid}
+            onClick={() =>
+              stageChange({
+                privacyProposal: {
+                  kind: 'privacy-proposal',
+                  target: next,
+                  channelId: a.id,
+                  reason: reason.trim(),
+                },
+              })
+                .then(() => change(''))
+                .catch(error)
+            }
+          >
+            {L('加入草稿並審閱|Stage and review')}
+          </button>
+        </>
+      )}
+    </section>
   );
 }

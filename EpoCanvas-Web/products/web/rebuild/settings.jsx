@@ -1,4 +1,6 @@
-import { sheetKey, readSheet, stash, stage, Modal } from './ui';
+import { Connection } from './mail';
+import { Transfer } from './transfer';
+import { matchesSheet, sheetKey, readSheet, stash, stage, Modal } from './ui';
 import { tags } from './navigation';
 import React, { useState, useRef, useEffect } from 'react';
 import {
@@ -403,7 +405,7 @@ function Personal({ k, a }) {
   const size = (
     <Row l="文字大小|Text size">
       <input
-        aria-label="文字大小"
+        aria-label={L('文字大小|Text size')}
         style={{ maxWidth: '46%' }}
         type="range"
         min="90"
@@ -572,6 +574,8 @@ function Personal({ k, a }) {
               '離開工作區|Exit',
               '通話將結束，保留已儲存的本機資料。|Calls end. Local data stays.',
               () => location.reload(),
+              '離開工作區|Exit workspace',
+              true,
             )
           }
         />
@@ -586,7 +590,16 @@ function Personal({ k, a }) {
             <button
               key={name}
               aria-pressed={(p.theme || 'Sound') === name}
-              onClick={() => pref({ theme: name })}
+              onClick={() => {
+                if (name !== 'Contrast') return pref({ theme: name });
+                if (p.theme === 'Contrast')
+                  return pref({
+                    theme: ['Dusk', 'System'].includes(p.priorTheme)
+                      ? p.priorTheme
+                      : 'Sound',
+                  });
+                return pref({ priorTheme: p.theme || 'Sound', theme: name });
+              }}
             >
               <Preview name={name} />
               {L(
@@ -857,7 +870,9 @@ function Personal({ k, a }) {
   if (k === 'storage')
     return (
       <>
-        {toggle('hidePictures', '只顯示圖片名稱|Only show image names')}
+        <fieldset className="sheetFields" disabled={!u.editor || u.editor.busy}>
+          {toggle('hidePictures', '只顯示圖片名稱|Only show image names')}
+        </fieldset>
         <Row
           l="本機文字草稿|Local drafts"
           end={String(s.list.filter((v) => p['draft:' + v.id]).length)}
@@ -887,6 +902,7 @@ function Personal({ k, a }) {
             ),
         )}
         <h4>{L('下載與清理|Downloads & cleanup')}</h4>
+        {import.meta.env.MODE === 'isolated' && <Transfer />}
         <Row l="檔案下載|Downloads" end="手動確認|Manual" />
         <Row
           l="清除本機草稿|Clear local drafts"
@@ -896,13 +912,15 @@ function Personal({ k, a }) {
               '清除草稿|Clear drafts',
               '清除這個帳號所有對話的文字草稿。|Remove drafts from all your conversations.',
               () =>
-                pref(
-                  Object.fromEntries(
-                    Object.keys(p)
+                submit('prefer', {
+                  diff: Object.fromEntries(
+                    Object.keys(s.prefs)
                       .filter((k) => k.startsWith('draft:'))
                       .map((k) => [k, '']),
                   ),
-                ),
+                }),
+              '清除草稿|Clear drafts',
+              true,
             )
           }
         />
@@ -911,6 +929,7 @@ function Personal({ k, a }) {
   if (k === 'connection')
     return (
       <>
+        <Connection />
         <Row n="clock" l="待處理訊息|Pending" end={String(u.out.length)} />
         <Row
           n="circle-alert"
@@ -941,9 +960,26 @@ function Personal({ k, a }) {
         <h4>{L('工作階段|Session')}</h4>
         <Row
           n="wifi"
-          l="目前連線|Connection"
+          l="工作階段連線|Workspace connection"
           end={s.online ? '本機工作階段|Local session' : '離線|Offline'}
         />
+        {import.meta.env.MODE === 'isolated' && (
+          <Row
+            n="server-cog"
+            l="隔離儲存狀態|Isolated storage"
+            end={
+              s.online
+                ? {
+                    standard: '標準 · 本機儲存|Standard · local storage',
+                    hardened:
+                      '等候獨立檢查點|Waiting for independent checkpoint',
+                    recovery: '復原凍結|Recovery freeze',
+                  }[client.owner.getSnapshot().faults.ssr] ||
+                  '無法核對|Unverified'
+                : '離線 · 無法核對|Offline · unverified'
+            }
+          />
+        )}
         <Row
           n="refresh-cw"
           l="重新檢查|Check again"
@@ -960,7 +996,7 @@ function Personal({ k, a }) {
   return (
     <>
       <h3>EpoCanvas Web</h3>
-      <Row n="info" l="介面版本|Interface release" end="R2.1219b" />
+      <Row n="info" l="介面版本|Interface release" end="R2.1221b" />
       <Row
         n="globe"
         l="顯示語言|Language"
@@ -1029,7 +1065,25 @@ function Toolbar({ type, a }) {
       Object.keys(doc.diff).some(
         (k) => (JSON.stringify(source[k]) ?? 'undefined') !== doc.before[k],
       ));
+  // Never silently replay an old policy. Re-open only if all touched fields still match.
+  const safeReview =
+    stale &&
+    type === doc.type &&
+    ['rename', 'policy'].includes(type) &&
+    a.admin &&
+    Object.keys(doc.diff).every(
+      (k) => (JSON.stringify(source[k]) ?? 'undefined') === doc.before[k],
+    );
+  function reviewDraft() {
+    if (!safeReview || !matchesSheet(doc) || !get(a.id)?.admin) return;
+    const next = { ...readSheet(key), version: a.version };
+    if (stash(next)) set({ editor: next, inline: null });
+  }
   function discard() {
+    if (e && !e.failed && !matchesSheet(e)) {
+      set({ editor: null, inline: null });
+      return toast('已保留其他分頁的草稿|Other tab’s draft preserved');
+    }
     if (stash({ key, diff: {} })) set({ editor: null, inline: null });
   }
   async function save() {
@@ -1045,7 +1099,9 @@ function Toolbar({ type, a }) {
             ...e.diff,
           }
         : { diff: e.diff };
-    const raw = JSON.stringify(readSheet());
+    const raw = JSON.stringify(readSheet(key));
+    if (!matchesSheet(e))
+      return toast('草稿已變更，請重新開啟|Draft changed. Reopen settings');
     set({ editor: { ...e, busy: true } });
     try {
       if (type === 'role') {
@@ -1086,7 +1142,7 @@ function Toolbar({ type, a }) {
           }
         } else await submit('icon', { icon: e.diff.icon }, a.id, e.version);
       } else await submit(type, payload, a.id, e.version);
-      if (JSON.stringify(readSheet()) === raw) stash({ key, diff: {} });
+      if (JSON.stringify(readSheet(key)) === raw) stash({ key, diff: {} });
       if (u.editor?.key === key) set({ editor: null, inline: null });
       toast('已儲存|Saved');
     } catch (err) {
@@ -1100,7 +1156,9 @@ function Toolbar({ type, a }) {
         <I n={e ? 'pencil' : 'lock-keyhole'} z={15} />
         {L(
           stale
-            ? '版本已變更，請捨棄過期草稿|Stale draft. Discard to reload'
+            ? safeReview
+              ? '版本變更 · 已編輯欄位無衝突|New version · edited fields unchanged'
+              : '版本已變更，請捨棄過期草稿|Stale draft. Discard to reload'
             : e?.failed
               ? '草稿未寫入|Draft not stored'
               : dirty
@@ -1115,6 +1173,11 @@ function Toolbar({ type, a }) {
       {(e || dirty) && (
         <button disabled={e?.busy} onClick={discard}>
           {L(dirty ? '捨棄草稿|Discard' : '取消|Cancel')}
+        </button>
+      )}
+      {safeReview && (
+        <button disabled={e?.busy} className="action" onClick={reviewDraft}>
+          {L('重新核對草稿|Review draft')}
         </button>
       )}
       {!e && !stale && (
@@ -1202,6 +1265,7 @@ export function Settings() {
               'chat',
               'record',
               'language',
+              'storage',
             ].includes(k))
         ? 'prefer'
         : a.admin && k === 'roles'
@@ -1276,7 +1340,14 @@ export function Settings() {
                 <Row
                   n="lock-keyhole"
                   l="內容模式|Content mode"
-                  end={a.semi ? '伺服器可讀|Server readable' : '限成員|Members'}
+                  end={
+                    a.semi
+                      ? '伺服器可讀|Server readable'
+                      : a.kind === 'channel' &&
+                          import.meta.env.MODE === 'isolated'
+                        ? '群組加密模式 · 模擬|Group E2EE mode · simulated'
+                        : '限成員|Members'
+                  }
                 />
               )}
             </>
@@ -1347,7 +1418,7 @@ export function Settings() {
           )}
           <B n="x" l="關閉設定|Close settings" on={exit} />
         </header>
-        <section className="scroll flex" key={k}>
+        <section className="scroll flex" key={sheetKey()}>
           <div className="page" data-section={k}>
             <h2>
               {!self && k === 'info'
@@ -1385,7 +1456,7 @@ export function Settings() {
               </h4>
             )}
             {form && <Toolbar type={form} a={a} />}
-            {form && k !== 'info' ? (
+            {form && !['info', 'storage'].includes(k) ? (
               <fieldset
                 className="sheetFields"
                 disabled={!u.editor || u.editor.busy}

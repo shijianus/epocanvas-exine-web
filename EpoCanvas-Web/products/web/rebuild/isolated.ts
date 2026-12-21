@@ -1,3 +1,4 @@
+import type { OrganizationChange } from '../../../shared/core-ports/organization-management';
 import portraits from './art/people.webp';
 import { SyntheticOwnerAdapter } from '../../../adapters/testing/synthetic-owner';
 import { fresh, resource } from './fixtures';
@@ -88,8 +89,27 @@ export const sendKeys: Partial<Record<Media, string>> = {
   relay: 'send_polls',
 };
 export function isolated(me: string, scenario: string): ExineClient {
-  const key = baseKey + (scenario === 'history' ? ':history' : '');
+  const key =
+    baseKey +
+    (['history', 'directory'].includes(scenario) ? ':' + scenario : '');
   const owner = new SyntheticOwnerAdapter();
+  const dispatch = owner.dispatch.bind(owner);
+  // Only the fixed synthetic text sample is eligible. Never read local user files.
+  owner.dispatch = async (action) => {
+    const before = owner.getSnapshot();
+    await dispatch(action);
+    if (
+      action.type === 'attachment-preview' &&
+      before.attachment.stage === 'ready' &&
+      before.attachment.format === 'text'
+    ) {
+      owner.publishPreviewText(
+        'DEMO / TEST ONLY · <河濱> · 16:00',
+        before.fence.disclosureGeneration,
+        before.attachment.generation,
+      );
+    }
+  };
   const device = me === 'alex' ? 'demo-win' : 'browser-' + me;
   owner.setTestPrincipal({
     accountId: me,
@@ -101,6 +121,17 @@ export function isolated(me: string, scenario: string): ExineClient {
     const saved =
       JSON.parse(localStorage.getItem(key) || 'null') ||
       fresh(scenario === 'history');
+    if (
+      scenario === 'directory' &&
+      !saved.all.some((a: Resource) => a.id === 'independent-garden')
+    ) {
+      // Use the existing community test case. No parent identifiers enter this device.
+      saved.all.push({
+        ...resource('independent-garden', 'herb-table', 'channel', 'maya'),
+        members: ['alex', 'maya'],
+        layout: 'text',
+      });
+    }
     saved.covers ??= {};
     return saved;
   }
@@ -228,6 +259,9 @@ export function isolated(me: string, scenario: string): ExineClient {
       );
       const audienceOf = (field: string) =>
         x.kind !== 'chat' || audience(db.prefs[x.id] || {}, field, me);
+      for (const m of messages)
+        if (m.sender === me && db.done[me + m.id] === x.id && canSee(m, me))
+          Object.assign(m, { acceptedLocally: true });
       return {
         ...x,
         ...coverFields(x),
@@ -275,7 +309,22 @@ export function isolated(me: string, scenario: string): ExineClient {
     return {
       list,
       coverEditing: true,
-      testCase: scenario === 'history' ? 'history' : 'standard',
+      testCase: ['history', 'directory'].includes(scenario)
+        ? scenario
+        : 'standard',
+      ...(scenario === 'directory' && list.some((x) => x.id === 'harbor')
+        ? {
+            directory: [{ group: 'harbor', name: 'open-call' }],
+            references: list.some(
+              (x) =>
+                x.id === 'design' &&
+                x.group === 'harbor' &&
+                x.space !== '日常交流',
+            )
+              ? [{ id: 'design', space: '日常交流' }]
+              : [],
+          }
+        : {}),
       portraits,
       prefs,
       device,
@@ -293,6 +342,25 @@ export function isolated(me: string, scenario: string): ExineClient {
     };
   }
   function fault(s: string, r = 'design') {
+    // Fault injection stays inside the isolated adapter and cannot grant authority.
+    const state = owner.getSnapshot();
+    if (
+      s === 'runtime-blocked' ||
+      s === 'unqualified' ||
+      s === 'update-required' ||
+      s === 'update-rejected'
+    )
+      void owner.dispatch({ type: 'fault', name: 'release', value: s });
+    if (s === 'stale')
+      void owner.dispatch({ type: 'fault', name: 'policy', value: 'stale' });
+    if (s === 'hardened' || s === 'recovery')
+      void owner.dispatch({ type: 'fault', name: 'ssr', value: s });
+    if (s === 'pair-drop-result' && state.pairing.stage === 'ready')
+      void owner.dispatch({ type: 'pair-drop-result' });
+    if (s === 'pair-expire' && state.session.status === 'bootstrap')
+      void owner.dispatch({ type: 'pair-expire' });
+    if (s === 'no-uv' || s === 'uv')
+      void owner.dispatch({ type: 'fault', name: 'uv', value: s === 'uv' });
     if (s === 'revoke') {
       revoked = r;
       delete db.prefs[me]?.['draft:' + r];
@@ -308,7 +376,10 @@ export function isolated(me: string, scenario: string): ExineClient {
       });
       delete db.prefs[me]?.['draft:intro'];
     }
-    if (s === 'online' || s === 'offline') offline = s === 'offline';
+    if (s === 'online' || s === 'offline') {
+      offline = s === 'offline';
+      void owner.dispatch({ type: 'fault', name: 'offline', value: offline });
+    }
     if (s === 'revoke' || s === 'epoch') {
       save();
     }
@@ -349,7 +420,11 @@ export function isolated(me: string, scenario: string): ExineClient {
     },
     async upload(file, r, signal) {
       if (file.size > 1500000) fail('quota');
-      if (!snapshot().list.find((x) => x.id === r)?.canWrite) fail('denied');
+      if (
+        !owner.authorizesBusiness() ||
+        !snapshot().list.find((x) => x.id === r)?.canWrite
+      )
+        fail('denied');
       const type: Media =
         file.name === 'voice.webm'
           ? 'audio'
@@ -383,6 +458,11 @@ export function isolated(me: string, scenario: string): ExineClient {
       signal?.throwIfAborted();
       if (fence !== epoch || owner.getSnapshot().session.status !== 'unlocked')
         fail('expired');
+      const { faults } = owner.getSnapshot();
+      if (['runtime-blocked', 'unqualified'].includes(faults.release))
+        fail('blocked');
+      if (a.type !== 'prefer' && !owner.authorizesBusiness())
+        fail(offline ? 'offline' : 'blocked');
       db = load();
       const p = (db.prefs[me] ??= {});
       if (a.type === 'prefer') {
@@ -637,29 +717,69 @@ export function isolated(me: string, scenario: string): ExineClient {
                   me !== x.admin)
               )
                 fail('hierarchy');
-              if (
-                k === 'order' &&
-                (!Array.isArray(v) ||
-                  v.some(
-                    (id) =>
-                      !db.all.some(
-                        (ch) =>
-                          ch.group === x!.id && ch.id === id && visible(ch),
-                      ),
-                  ))
-              )
-                fail('denied');
+              if (k === 'privacyProposal') {
+                const proposal = v as Extract<
+                  OrganizationChange,
+                  { kind: 'privacy-proposal' }
+                >;
+                if (
+                  x.kind !== 'channel' ||
+                  x.admin !== me ||
+                  x.policy.privacyProposal ||
+                  proposal?.kind !== 'privacy-proposal' ||
+                  proposal.channelId !== x.id ||
+                  proposal.target !== (x.semi ? 'group-e2ee' : 'semi-public') ||
+                  typeof proposal.reason !== 'string' ||
+                  !proposal.reason.trim() ||
+                  proposal.reason.length > 256 ||
+                  /[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/u.test(
+                    proposal.reason,
+                  )
+                )
+                  fail('denied');
+                x.policy.privacyProposal = {
+                  kind: proposal.kind,
+                  target: proposal.target,
+                  channelId: x.id,
+                  reason: proposal.reason.trim(),
+                };
+                changes.push(k);
+                continue;
+              }
+              if (k === 'order') {
+                // Match the visible projection exactly. A partial projection may
+                // permute its own slots but may never erase an undisclosed slot.
+                if (x.kind !== 'group' || !Array.isArray(v))
+                  throw Error('denied');
+                const old: string[] = x.policy.order || [];
+                const children = db.all
+                  .filter((ch) => ch.group === x!.id)
+                  .sort((a, b) => old.indexOf(a.id) - old.indexOf(b.id));
+                const allowed = new Set(
+                  children.filter(visible).map((ch) => ch.id),
+                );
+                if (
+                  v.length !== allowed.size ||
+                  new Set(v).size !== v.length ||
+                  v.some((id) => !allowed.has(id))
+                )
+                  fail('conflict');
+                let index = 0;
+                x.policy.order = children.map((ch) =>
+                  allowed.has(ch.id) ? v[index++] : ch.id,
+                );
+                changes.push('order');
+                continue;
+              }
               if (k === 'power:' + me || k === 'power:' + x.admin)
                 fail('hierarchy');
-              if (k === 'order') changes.push('order');
-              else
-                changes.push(
-                  k +
-                    ' · ' +
-                    JSON.stringify(x.policy[k] ?? null) +
-                    ' → ' +
-                    JSON.stringify(v),
-                );
+              changes.push(
+                k +
+                  ' · ' +
+                  JSON.stringify(x.policy[k] ?? null) +
+                  ' → ' +
+                  JSON.stringify(v),
+              );
               if (v === null) delete x.policy[k];
               else x.policy[k] = v;
             }
@@ -840,7 +960,17 @@ export function isolated(me: string, scenario: string): ExineClient {
       }
       db.done[me + a.op] = r;
       save();
-      if (once === 'uncertain' && a.type === 'send') {
+      // Acceptance and receipt availability are separate in this isolated exercise.
+      if (once === 'delayed' && a.type === 'send') {
+        once = '';
+        await wait(32000);
+        if (
+          fence !== epoch ||
+          owner.getSnapshot().session.status !== 'unlocked'
+        )
+          fail('expired');
+      }
+      if (once === 'uncertain' && (a.type === 'send' || a.type === 'member')) {
         once = '';
         fail('uncertain');
       }
@@ -856,12 +986,14 @@ export function isolated(me: string, scenario: string): ExineClient {
   };
   return client;
 }
+// Blank synthetic exercise. Never hydrate the application database or an existing session.
+export const practiceOwner = () => new SyntheticOwnerAdapter();
 export function reset() {
   for (const k of Object.keys(sessionStorage))
     if (k.startsWith('epo:active-call:')) sessionStorage.removeItem(k);
   for (const k of Object.keys(localStorage))
     if (
-      [baseKey, baseKey + ':history'].includes(k) ||
+      [baseKey, baseKey + ':history', baseKey + ':directory'].includes(k) ||
       ['epo:layout:', 'epo:sheet:', 'epo:frames:e:'].some((p) =>
         k.startsWith(p),
       )

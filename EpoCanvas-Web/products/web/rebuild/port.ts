@@ -72,6 +72,9 @@ export interface Resource {
 }
 export interface Snapshot {
   testCase?: string;
+  // Optional disclosed navigation metadata. Neither array conveys membership.
+  references?: { id: string; space: string }[];
+  directory?: { group: string; name: string }[];
   coverEditing?: boolean;
   portraits?: string;
   me: string;
