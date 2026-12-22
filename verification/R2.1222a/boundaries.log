@@ -1,0 +1,4 @@
+PASS Room cancel, last admin refusal
+PASS Channel cancel, last admin refusal
+PASS Group cancel, last admin refusal
+PASS lock, unlock, exit cancelled and confirmed

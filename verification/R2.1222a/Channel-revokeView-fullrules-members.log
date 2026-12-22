@@ -1,0 +1,5 @@
+PASS loss of channel view clears editor and persists after reload
+PASS both batch actions persisted
+PASS override plus clear for 67 individual rules
+PASS member actions for 7
+PASS member scope routing

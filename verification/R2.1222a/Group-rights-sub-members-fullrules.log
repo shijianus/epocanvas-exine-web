@@ -1,0 +1,16 @@
+PASS category 0 5
+PASS category 1 7
+PASS category 2 10
+PASS category 3 16
+PASS category 4 34
+PASS category 5 46
+PASS category 6 49
+PASS full, filters, subjects, expiry
+PASS roles add, edit, copy, all member choices, save and reopen
+PASS remove role then discard
+PASS webhook, add and remove command
+PASS move and create
+PASS member actions for 7
+PASS member scope routing
+PASS both batch actions persisted
+PASS override plus clear for 49 individual rules

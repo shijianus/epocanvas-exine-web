@@ -1,0 +1,4 @@
+PASS icons, image, crop, reset
+PASS 5 source variants and denial
+PASS pause, resume, cancel, preview, both export warnings, cancel
+PASS reconnect gate, cancel and confirm local, license

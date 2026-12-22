@@ -1,0 +1,1 @@
+export EPO_TEST_URL=http://127.0.0.1:4481/ EPO_CHROMIUM=/tmp/chromium

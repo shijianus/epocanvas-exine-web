@@ -1,0 +1,5 @@
+PASS invite in place, draft restore, save and reload
+PASS role loss clears input and exits editor
+PASS permissions within group, conflict review, rebase and persisted audit
+PASS 13 inline exceptions persisted
+PASS English alternate language and responsive settings
