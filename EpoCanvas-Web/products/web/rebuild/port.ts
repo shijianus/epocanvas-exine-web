@@ -13,6 +13,8 @@ export type Media =
   | 'relay'
   | 'link';
 export interface Item {
+  readByPeer?: boolean;
+  unreadHere?: boolean;
   id: string;
   sender: string;
   time: number;
@@ -141,6 +143,7 @@ export type Failure =
   | 'hierarchy'
   | 'cooldown';
 export interface ExineClient {
+  markViewed?(resource: string, ids: string[]): void;
   owner: UiOwnerPort;
   snapshot(): Snapshot;
   subscribe(fn: () => void): () => void;

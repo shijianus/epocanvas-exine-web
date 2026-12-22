@@ -38,13 +38,35 @@ try {
     (e) => e === 409,
   );
   b('receive', proof);
+  for (const [shareA, shareB] of [
+    [false, false],
+    [true, false],
+    [false, true],
+  ]) {
+    a('list', { shareRead: shareA });
+    b('list', { shareRead: shareB });
+    assert.throws(
+      () => b('read', proof),
+      (e) => e === 403,
+    );
+    assert.equal('seen' in a('list', { shareRead: shareA }).rows[0], false);
+  }
+  b('list', { shareRead: true });
+  a('list', { shareRead: true });
   b('read', proof);
-  const seen = a('list').rows[0].seen;
+  const seen = a('list', { shareRead: true }).rows[0].seen;
   assert.ok(seen);
   a('send', original);
   b('read', proof);
-  assert.equal(a('list').rows[0].seen, seen);
+  assert.equal(a('list', { shareRead: true }).rows[0].seen, seen);
   assert.equal(a('list').rows.length, 1);
+  assert.equal('seen' in b('list', { shareRead: true }).rows[0], false);
+  assert.equal('seen' in a('list').rows[0], false);
+  assert.throws(
+    () => b('read', proof),
+    (e) => e === 403,
+  );
+  console.log('PASS consent matrix and revocation');
   open();
   console.log(
     'PASS directed delivery, explicit receipt, duplicate, clean reopen',

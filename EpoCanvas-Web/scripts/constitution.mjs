@@ -57,3 +57,11 @@ assert(chat.includes('hidePresence={own}'));
 assert(src('motion.jsx').includes('IntersectionObserver'));
 assert(src('interaction.css').includes('prefers-reduced-motion'));
 assert(src('governance.jsx').includes('data-grant'));
+
+// This preflight cannot replace the source review and interactive audit.
+const review = read('R2-1222.md', 'utf8');
+for (const marker of ['primer.style/', 'github.com/figma/sds/blob/', 'SwitchField.figma.ts', '驗收與重現']) {
+  assert(review.includes(marker), marker);
+}
+assert(src('settings.jsx').includes('readReceipts'));
+assert(chat.includes('markViewed'));

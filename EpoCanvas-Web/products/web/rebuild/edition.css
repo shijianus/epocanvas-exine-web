@@ -1,0 +1,484 @@
+/* The same surface roles drive live appearance previews and workspace chrome. */
+.app .columns .thread.selected,
+.app .channels .channel.selected,
+.app .settings button.row.selected {
+  background: var(--sel);
+  color: var(--ink);
+  font-weight: 700;
+}
+.app .thread.selected .cut b,
+.app .thread.selected .previewLine b,
+.app .settings button.row.selected i {
+  color: var(--accent);
+}
+.app .tags button.tab {
+  color: var(--accent);
+  background: var(--sel);
+  box-shadow: inset 0 -2px var(--accent);
+}
+.app .side .find {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.app .body > header,
+.app .composer {
+  border-color: var(--line);
+}
+.app .compose {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.app .compose:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.app .account {
+  background: var(--rail);
+  border-color: var(--line);
+}
+.readMark {
+  font-size: 0.8em;
+  color: var(--accent);
+  font-weight: 650;
+  margin-inline-start: 6px;
+}
+.app .settings {
+  border-inline-end: 1px solid var(--line);
+}
+.app .settings .navSection {
+  margin: 12px 12px 4px;
+  font-size: 0.8em;
+  color: var(--sub);
+  letter-spacing: 0.03em;
+}
+.app .settings .navSection:first-child {
+  margin-top: 4px;
+}
+.app .settings button.row {
+  margin: 1px 0;
+  min-height: 37px;
+  padding: 6px 12px;
+  gap: 10px;
+  color: var(--sub);
+}
+.app .settings button.row.danger {
+  color: var(--danger);
+  margin-top: 8px;
+  border-radius: 0;
+}
+.app .settings button.row.selected {
+  box-shadow: inset 3px 0 var(--accent);
+  color: var(--accent);
+}
+.app .settings .idbox {
+  padding: 7px 12px 12px;
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 6px;
+}
+.app .preferences {
+  --inset: clamp(22px, 3vw, 50px);
+  --measure: 1340px;
+  background: var(--paper);
+}
+.app .preferences > header {
+  padding-inline: max(
+    var(--inset),
+    calc((100% - var(--measure)) / 2 + var(--inset))
+  );
+  font-size: 0.93em;
+  color: var(--sub);
+}
+.app .preferences .page {
+  width: min(100%, var(--measure));
+  padding: 0 var(--inset) 30px;
+}
+.app .preferences .sheetHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  padding-block: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--paper);
+}
+.app .preferences .sheetHeading h2 {
+  margin: 0;
+  font-size: 1.48em;
+  line-height: 1.3;
+  flex: 1 0 auto;
+  max-width: 100%;
+}
+.app .preferences .sheetHeading .sheetBar {
+  position: static;
+  margin: 0;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+.app .preferences .sheetHeading .sheetBar > span {
+  flex: auto;
+  margin-inline-end: 4px;
+}
+.app .preferences .sheetBar:not([data-edit='true']) .action {
+  background: var(--accent);
+  color: var(--inverse);
+}
+.app .preferences .sheetBar button:disabled {
+  background: var(--rail);
+  color: var(--sub);
+  opacity: 1;
+}
+.app .preferences .page h4 {
+  margin: 16px 0 5px;
+  color: var(--accent);
+  font-size: 0.93em;
+  font-weight: 700;
+}
+.app .preferences .page h4:after {
+  display: none;
+}
+.app .preferences .page h4.sectionName {
+  margin-top: 12px;
+}
+.app .preferences .page .row {
+  padding: 8px 12px;
+  min-height: 42px;
+  gap: 10px;
+  line-height: 1.38;
+}
+.app .preferences .page .row small {
+  font-size: 0.87em;
+  line-height: 1.42;
+  color: var(--sub);
+}
+.app
+  .preferences
+  .page
+  :is(
+    .row,
+    .subject,
+    .audience,
+    .identity,
+    .identityFields,
+    .riskNote,
+    .policyNote
+  ) {
+  margin-inline: 0;
+}
+.app .preferences .page > .row,
+.app .preferences .sheetFields > .row,
+.app .preferences .sheetFields > .audience {
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+.app .preferences .sheetFields > .audience {
+  padding: 0;
+}
+.app .preferences .sheetFields > .audience summary {
+  padding-inline: 12px;
+}
+.app .preferences .sheetFields > .audience > .row {
+  padding-inline-end: 0;
+}
+.app .preferences .sheetFields:disabled {
+  filter: none;
+  color: var(--sub);
+}
+.app .preferences .sheetFields:disabled :disabled {
+  opacity: 1;
+}
+.app
+  .preferences
+  .sheetFields:disabled
+  :is(
+    select,
+    input,
+    textarea,
+    button:not(.themes button),
+    .verdict,
+    .ruleText
+  ) {
+  filter: grayscale(1);
+  color: var(--sub);
+}
+.app .preferences .sheetFields:disabled .toggle[aria-checked='true'] {
+  background: var(--sub);
+}
+.app .preferences .page select,
+.app .preferences .field input {
+  border: 1px solid var(--line);
+  background: var(--field);
+  border-radius: 7px;
+  min-height: 35px;
+  color: var(--ink);
+  padding: 6px 10px;
+}
+.app
+  .preferences
+  .sheetFields:enabled
+  :is(select, input:not([type='range']), textarea) {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  background: var(--paper);
+}
+.app .preferences .page .identity {
+  padding: 12px 14px;
+  background: var(--field);
+  border-radius: 9px;
+  gap: 14px;
+  margin-block: 8px 10px;
+}
+.app .preferences .page .identityFields {
+  padding: 0;
+  gap: 10px;
+}
+.app .preferences .identityFields label.field {
+  margin: 0;
+}
+.app .preferences .page .subject {
+  padding: 0;
+  background: var(--field);
+  border: 1px solid var(--line);
+}
+.app .preferences .page .policyNote {
+  display: flex;
+  gap: 9px;
+  font-size: 0.9em;
+  background: var(--field);
+  padding: 9px 12px;
+  color: var(--sub);
+  border-inline-start: 3px solid var(--accent);
+  margin-block: 8px;
+  border-radius: 3px 7px 7px 3px;
+}
+.app .preferences .page .policyNote i {
+  flex: none;
+  color: var(--accent);
+}
+.app .preferences .page .toggle {
+  border: 1px solid transparent;
+  flex: none;
+}
+.app .preferences .page .toggle[aria-checked='false'] {
+  background: var(--faint);
+}
+.app .preferences .page .toggle[aria-checked='true']:enabled {
+  background: var(--accent);
+}
+.app .preferences .page .toggle span {
+  background: var(--inverse);
+}
+.app .preferences .page .toggle:disabled {
+  border-color: var(--sub);
+}
+.app .preferences .page .toggle:disabled[aria-checked='false'] {
+  background: var(--rail);
+}
+.app .preferences .page .toggle:disabled[aria-checked='false'] span {
+  background: var(--sub);
+}
+.app .preferences .page .row.danger {
+  color: var(--danger);
+}
+@media (min-width: 801px) {
+  .app .settings {
+    width: clamp(236px, 20vw, 282px);
+  }
+  .app .preferences .page .row select {
+    min-width: min(178px, 40%);
+    max-width: 50%;
+  }
+  .app .preferences .page .audience summary {
+    min-width: 112px;
+    text-align: end;
+  }
+  .app .preferences .page .sheetFields > .audience > .row {
+    padding-block: 5px;
+  }
+}
+@media (max-width: 800px) {
+  .app .preferences {
+    --inset: 14px;
+  }
+  .app .preferences .sheetHeading {
+    padding-block: 10px;
+  }
+  .app .preferences .sheetHeading h2 {
+    font-size: 1.25em;
+  }
+  .app .preferences .sheetHeading .sheetBar {
+    width: 100%;
+    font-size: 0.88em;
+    gap: 5px;
+  }
+  .app .preferences .sheetHeading .sheetBar > span {
+    flex: 1;
+  }
+  .app .preferences .page .row {
+    padding: 8px 4px;
+    gap: 6px;
+    min-height: 44px;
+  }
+  .app .preferences .sheetFields > .audience summary {
+    padding-inline: 4px;
+  }
+  .app .preferences .page select {
+    padding-inline: 5px;
+  }
+}
+@media (max-height: 520px) {
+  .app .preferences .sheetHeading {
+    position: static;
+  }
+}
+.app .settings .navSection + button {
+  margin-top: 0;
+}
+#accessTools {
+  max-width: 100%;
+}
+.app .preferences .page .accessCategory > .row {
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.app .preferences .page .accessList {
+  background: var(--field);
+  padding: 8px 12px;
+  border-inline-start: 3px solid var(--accent);
+}
+.app .preferences .accessList > .line {
+  justify-content: flex-end;
+}
+.app .preferences .noticeEntry {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.app .preferences .noticeEntry select {
+  width: 178px;
+  max-width: 30%;
+}
+.app .preferences .noticeEntry small {
+  display: block;
+  color: var(--sub);
+}
+.app .preferences .settingMedia img {
+  object-fit: cover;
+  width: 100px;
+  height: 66px;
+  border-radius: 6px;
+}
+.app .preferences .settingMedia .row {
+  background: var(--field);
+  margin-block: 4px;
+}
+.app .preferences .sheetFields:disabled .row.danger,
+.app .preferences .sheetFields:disabled .riskNote {
+  filter: none;
+}
+.app .preferences .page .sheetFields:disabled .themes button {
+  color: var(--sub);
+}
+.app
+  .preferences
+  .page
+  .sheetFields:disabled
+  .themes
+  button[aria-pressed='true'] {
+  border-color: var(--sub);
+}
+.app .preferences .page .sheetFields .row input[type='range'] {
+  accent-color: var(--accent);
+}
+.app .preferences [data-section='rights'] details summary {
+  cursor: pointer;
+  color: var(--sub);
+  padding: 8px 12px;
+  background: var(--field);
+  border-radius: 7px;
+  margin-bottom: 8px;
+}
+.app .preferences :is(.row, button, select, input, summary) {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 800px) {
+  #accessTools {
+    width: 100%;
+  }
+  .app .preferences .noticeEntry {
+    flex-wrap: wrap;
+    padding: 9px 2px;
+    gap: 6px;
+  }
+  .app .preferences .noticeEntry > .flex {
+    min-width: calc(100% - 44px);
+  }
+  .app .preferences .noticeEntry select {
+    flex: 1;
+    max-width: 50%;
+    min-width: 0;
+  }
+  .app .preferences .settingMedia img {
+    width: 52px;
+    height: 45px;
+  }
+}
+.app .preferences .page .inviteFields fieldset {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 14px;
+  align-items: end;
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-width: 0;
+}
+.inviteFields .field {
+  margin: 0;
+  min-width: 0;
+}
+.inviteFields .field input {
+  width: 100%;
+  min-width: 0;
+}
+.inviteFields .action {
+  grid-column: -2/-1;
+  justify-self: end;
+}
+.app .preferences .page .inviteFields .line {
+  min-height: 36px;
+  align-self: center;
+}
+.app .preferences .inviteFields fieldset:disabled {
+  color: var(--sub);
+}
+.app .preferences .page .accessList .row {
+  border-bottom: 1px solid var(--line);
+}
+.app .preferences .page .accessList .line {
+  margin-top: 10px;
+}
+.app .preferences .page[data-section='exit'] .riskNote {
+  margin: 16px 0;
+}
+@media (max-width: 900px) {
+  .app .preferences .page .inviteFields fieldset {
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+    gap: 9px;
+  }
+  .inviteFields label:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 460px) {
+  .app .preferences .page .inviteFields fieldset {
+    grid-template-columns: 1fr;
+  }
+}

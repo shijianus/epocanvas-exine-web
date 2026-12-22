@@ -278,6 +278,45 @@ export const status = (a) =>
     : a.status
       ? L('最近上線 |Last seen ') + a.status
       : '';
+// Web semantic aliases. Keep the imported foundation and safety tokens intact.
+const surfaces = {
+  Sound: {
+    paper: 'FFFFFF',
+    sidebar: 'F0F3FA',
+    rail: 'E6EBF6',
+    ink: '17213B',
+    sub: '475676',
+    faint: '546281',
+    line: 'CCD5E6',
+    accent: '344CC6',
+    sel: 'DCE4FF',
+    hover: 'E6EBFA',
+    in: 'EFF2F9',
+    out: 'DAE5FF',
+    inverse: 'FFFFFF',
+    field: 'F4F6FB',
+    live: '08735F',
+    stage: '152041',
+  },
+  Dusk: {
+    paper: '161A27',
+    sidebar: '101420',
+    rail: '232A40',
+    ink: 'F3F5FF',
+    sub: 'B8C4DF',
+    faint: 'A6B4D1',
+    line: '3C465F',
+    accent: 'ABBCFF',
+    sel: '303F72',
+    hover: '262F49',
+    in: '242D43',
+    out: '2D4077',
+    inverse: '101937',
+    field: '1E2538',
+    live: '71DFC0',
+    stage: '0C1222',
+  },
+};
 export function colors(name) {
   const c =
     name === 'System'
@@ -286,7 +325,10 @@ export function colors(name) {
         : 'Sound'
       : name || 'Sound';
   return Object.fromEntries(
-    theme.words.map((k, i) => ['--' + k, '#' + theme.palette[c][i]]),
+    theme.words.map((k, i) => [
+      '--' + k,
+      '#' + (surfaces[c]?.[k] || theme.palette[c][i]),
+    ]),
   );
 }
 export function I({ n, z = 20 }) {
@@ -571,6 +613,10 @@ export function dialog(title, body, ok, action, red = false, back = close) {
       '編輯標籤',
       'Webhook',
       '選擇對話',
+      '還原外觀',
+      '還原個人偏好？',
+      '聯絡人',
+      '檢舉',
       'Lucide',
     ].includes(title.split('|')[0])
   ) {

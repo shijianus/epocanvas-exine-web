@@ -90,47 +90,99 @@ function shared(a) {
     a?.messages.filter(
       (m) => !m.deleted?.[s.me] && !m.recalled && (m.url || m.type === 'link'),
     ) || [];
+  const groups = [
+    ['images', '相片與影片|Photos & video', ['photo', 'gif', 'movie']],
+    ['link', '連結|Links', ['link']],
+    ['file', '檔案與音訊|Files & audio', []],
+  ];
   return list.length ? (
-    list.map((m) => (
-      <Row
-        l={m.text}
-        n={m.type === 'photo' ? 'image' : m.url ? 'file' : 'link'}
-        key={m.id}
-        end={time(m.time)}
-        on={() => {
-          go(a.id, m.id, true);
-          if (m.url) media(m);
-        }}
-      />
-    ))
+    groups.map(([icon, title, types]) => {
+      const items = list.filter((m) =>
+        types.length
+          ? types.includes(m.type)
+          : !groups.some(([, , entries]) => entries.includes(m.type)),
+      );
+      if (!items.length) return null;
+      return (
+        <section key={icon} className="settingMedia">
+          <h4>
+            {L(title)} · {items.length}
+          </h4>
+          {items
+            .slice()
+            .reverse()
+            .map((m) => (
+              <button
+                key={m.id}
+                className="row"
+                onClick={() => {
+                  go(a.id, m.id, true);
+                  if (m.url && m.type !== 'link') media(m);
+                }}
+              >
+                {['photo', 'gif'].includes(m.type) && !p.hidePictures ? (
+                  <img src={m.url} alt="" />
+                ) : (
+                  <I n={icon} />
+                )}
+                <span className="flex">
+                  {m.text}
+                  <small>
+                    {who(m.sender).name}
+                    {m.bytes ? ' · ' + Math.ceil(m.bytes / 1024) + ' KB' : ''}
+                  </small>
+                </span>
+                <small>{stamp(m.time)}</small>
+                <I n="chevron-right" z={16} />
+              </button>
+            ))}
+        </section>
+      );
+    })
   ) : (
     <p>{L('尚無共享檔案或連結|No shared files or links')}</p>
   );
 }
-function relation(a) {
+function relation(a, embedded = false) {
   const k = 'friend:' + a.id,
     blocked = p['block:' + a.id],
     friend = p[k] ?? (a.id === 'yuna' ? 'stranger' : 'yes');
   return (
     <>
-      <Row
-        l="私人備註|Private note"
-        n="sticky-note"
-        sub={p['note:' + a.id] && <>{p['note:' + a.id]}</>}
-        on={() =>
-          dialog(
-            '私人備註|Private note',
-            input(
-              '只有你看得見|Only visible to you',
-              'note',
-              p['note:' + a.id],
-              { required: false },
-            ),
-            '儲存|Save',
-            (d) => pref({ ['note:' + a.id]: d.note }),
-          )
-        }
-      />
+      {embedded ? (
+        <fieldset className="sheetFields" disabled={!u.editor || u.editor.busy}>
+          <label className="field">
+            {L('私人備註|Private note')}
+            <input
+              maxLength={90}
+              value={p['note:' + a.id] || ''}
+              placeholder={L('只有你看得見|Only visible to you')}
+              onChange={(e) => pref({ ['note:' + a.id]: e.target.value })}
+            />
+          </label>
+          <Personal k="notice" a={a} />
+        </fieldset>
+      ) : (
+        <Row
+          l="私人備註|Private note"
+          n="sticky-note"
+          sub={p['note:' + a.id] && <>{p['note:' + a.id]}</>}
+          on={() =>
+            dialog(
+              '私人備註|Private note',
+              input(
+                '只有你看得見|Only visible to you',
+                'note',
+                p['note:' + a.id],
+                { required: false },
+              ),
+              '儲存|Save',
+              (d) => pref({ ['note:' + a.id]: d.note }),
+            )
+          }
+        />
+      )}
+      {embedded && <h4>{L('聯絡關係|Relationship')}</h4>}
       {!blocked && (
         <Row
           n="contact"
@@ -148,11 +200,13 @@ function relation(a) {
           }
         />
       )}
-      <Row
-        n="bell"
-        l="私聊設定|Chat settings"
-        on={() => settings(a.id, 'notice')}
-      />
+      {!embedded && (
+        <Row
+          n="bell"
+          l="私聊設定|Chat settings"
+          on={() => settings(a.id, 'notice')}
+        />
+      )}
       <Row
         n="user-round-minus"
         danger
@@ -444,12 +498,18 @@ function Personal({ k, a }) {
   if (k === 'privacy')
     return (
       <>
-        <p className="riskNote">
-          <I n="circle-alert" z={18} />
+        <p className="policyNote">
+          <I n="eye" z={18} />
           {L(
             '上線狀態為雙向分享。只有彼此允許，雙方才能看到線上標記與最後上線時間。選擇「所有人」會擴大分享範圍，封鎖優先於例外。|Presence is mutual. Both people must allow sharing to see online indicators and last seen. Everyone widens your audience. Blocks override exceptions.',
           )}
         </p>
+        {toggle(
+          'readReceipts',
+          '分享已讀狀態|Share read receipts',
+          '預設關閉。雙方都開啟才互相顯示私聊已讀。關閉不影響自己的未讀標記。|Off by default. Both people must opt in for private chats. Your own unread counts work independently.',
+        )}
+        <h4>{L('誰可以查看或聯絡我|Visibility and contact')}</h4>
         {privacy.map((key, i) => {
           const l = [
             '最後上線|Last seen',
@@ -700,6 +760,10 @@ function Personal({ k, a }) {
           {p.record === 'icon' && <I n="undo-2" />}14:20 {me.name}{' '}
           {L('撤回了一條訊息|recalled a message')}
         </div>
+        <div className="bar">
+          {p.record === 'icon' && <I n="trash-2" />}14:24 {me.name}{' '}
+          {L('刪除了一條訊息|deleted a message')}
+        </div>
         <h4>{L('移除本機副本|Remove local copies')}</h4>
         <p>
           {L(
@@ -754,12 +818,6 @@ function Personal({ k, a }) {
       mentions: '只在提及我時|Mentions only',
       none: '靜音|Muted',
     };
-    const overrides = s.list.filter(
-      (v) =>
-        p.muted?.includes(v.id) ||
-        p['notice:' + v.id] != null ||
-        p['hide:' + v.id] != null,
-    );
     return (
       <>
         <Select
@@ -806,42 +864,71 @@ function Personal({ k, a }) {
         </h4>
         {self ? (
           <>
-            <Row
-              l="選擇對話|Choose conversation"
-              n="plus"
-              end={String(overrides.length)}
-              on={() =>
-                dialog(
-                  '選擇對話|Choose conversation',
-                  s.list.map((v) => (
-                    <Row
-                      key={v.id}
-                      l={v.name}
-                      sub={get(v.group)?.name}
-                      on={() => {
-                        close();
-                        settings(v.id, 'notice');
-                      }}
-                    />
-                  )),
-                )
-              }
-            />
-            {overrides.map((v) => (
-              <Row
-                key={v.id}
-                l={v.name}
-                sub={get(v.group)?.name}
-                end={L(
-                  labels[
-                    p.muted?.includes(v.id)
-                      ? 'none'
-                      : p['notice:' + v.id] || mode
-                  ],
-                )}
-                on={() => settings(v.id, 'notice')}
-              />
-            ))}
+            <div className="noticeTable">
+              {s.list.map((v) => {
+                const level = 'notice:' + v.id,
+                  hidden = 'hide:' + v.id;
+                const inherited = { inherit: '沿用個人設定|Inherit' };
+                return (
+                  <div className="noticeEntry" key={v.id}>
+                    <Avatar a={v} hidePresence size={32} />
+                    <span className="flex cut">
+                      {v.name}
+                      {v.group && (
+                        <small className="cut">{get(v.group)?.name}</small>
+                      )}
+                    </span>
+                    <select
+                      aria-label={v.name + ' · ' + L('接收通知|Notifications')}
+                      value={
+                        p.muted?.includes(v.id) ? 'none' : p[level] || 'inherit'
+                      }
+                      onChange={(e) =>
+                        pref({
+                          [level]:
+                            e.target.value === 'inherit'
+                              ? null
+                              : e.target.value,
+                          muted: (p.muted || []).filter((id) => id !== v.id),
+                        })
+                      }
+                    >
+                      {Object.entries({ ...inherited, ...labels }).map(
+                        ([id, label]) => (
+                          <option key={id} value={id}>
+                            {L(label)}
+                          </option>
+                        ),
+                      )}
+                    </select>
+                    <select
+                      aria-label={v.name + ' · ' + L('清單預覽|Preview')}
+                      value={
+                        p[hidden] == null
+                          ? 'inherit'
+                          : p[hidden]
+                            ? 'hide'
+                            : 'show'
+                      }
+                      onChange={(e) =>
+                        pref({
+                          [hidden]:
+                            e.target.value === 'inherit'
+                              ? null
+                              : e.target.value === 'hide',
+                        })
+                      }
+                    >
+                      <option value="inherit">
+                        {L('預覽沿用設定|Inherit preview')}
+                      </option>
+                      <option value="show">{L('顯示預覽|Show preview')}</option>
+                      <option value="hide">{L('隱藏預覽|Hide preview')}</option>
+                    </select>
+                  </div>
+                );
+              })}
+            </div>
           </>
         ) : (
           <>
@@ -996,7 +1083,7 @@ function Personal({ k, a }) {
   return (
     <>
       <h3>EpoCanvas Web</h3>
-      <Row n="info" l="介面版本|Interface release" end="R2.1221b" />
+      <Row n="info" l="介面版本|Interface release" end="R2.1222" />
       <Row
         n="globe"
         l="顯示語言|Language"
@@ -1255,7 +1342,9 @@ export function Settings() {
         ? 'profile'
         : a.admin && kind !== 'chat'
           ? 'rename'
-          : null
+          : kind === 'chat'
+            ? 'prefer'
+            : null
       : k === 'notice' ||
           (self &&
             [
@@ -1279,7 +1368,28 @@ export function Settings() {
     if (k === 'exit')
       return (
         <>
-          <p>
+          <div className="identity">
+            <Avatar a={a} size={56} />
+            <div>
+              <h3>{a.name}</h3>
+              <small>{L(types[a.kind])}</small>
+            </div>
+          </div>
+          <Row n="user-round" l="目前帳號|Current account" end={me.name} />
+          <Row
+            n="contact"
+            l="目前身分|Current role"
+            end={a.admin ? '管理員|Administrator' : '成員|Member'}
+          />
+          {a.kind === 'group' && (
+            <Row
+              n="channel"
+              l="可見頻道|Visible channels"
+              end={String(s.list.filter((v) => v.group === a.id).length)}
+            />
+          )}
+          <p className="riskNote">
+            <I n="circle-alert" z={18} />
             {L(
               '離開後將無法存取此處的內容。唯一管理員需先移交管理權。|Access will end. Sole owners must transfer authority first.',
             )}
@@ -1314,10 +1424,19 @@ export function Settings() {
             </div>
           </div>
           {a.kind === 'chat' ? (
-            relation(a)
+            relation(a, true)
           ) : (
             <>
               {a.admin && <IdentityFields a={a} />}
+              <h4>{L('存取範圍|Access')}</h4>
+              {a.group && (
+                <Row
+                  n="blocks"
+                  l="所屬組織|Organization"
+                  end={get(a.group)?.name}
+                />
+              )}
+              {a.space && <Row n="space" l="空間|Space" end={a.space} />}
               <Row
                 n="users-round"
                 l="成員|Members"
@@ -1371,22 +1490,41 @@ export function Settings() {
           </div>
         </div>
         <div className="scroll flex">
-          {cats.map((v) => (
-            <button
-              key={v}
-              className={
-                'row ' +
-                (v === k ? 'selected' : '') +
-                (v === 'exit' ? ' danger' : '')
-              }
-              onClick={() => nav(v)}
-            >
-              <I n={sections[v][0]} z={18} />
-              {v === 'info' && !self
-                ? L('基本資料|Details')
-                : L(sections[v][1])}
-            </button>
-          ))}
+          {cats.map((v) => {
+            const groupTitle = (
+              self
+                ? {
+                    info: '個人與安全|Identity & security',
+                    chat: '通訊|Communication',
+                    appearance: '介面與系統|Interface & system',
+                  }
+                : {
+                    info: '基本設定|Overview',
+                    roles: '存取與管理|Access & management',
+                    shared: '內容與偏好|Content & preferences',
+                  }
+            )[v];
+            return (
+              <React.Fragment key={v}>
+                {groupTitle && <h4 className="navSection">{L(groupTitle)}</h4>}
+                <button
+                  aria-current={v === k ? 'page' : undefined}
+                  key={v}
+                  className={
+                    'row ' +
+                    (v === k ? 'selected' : '') +
+                    (v === 'exit' ? ' danger' : '')
+                  }
+                  onClick={() => nav(v)}
+                >
+                  <I n={sections[v][0]} z={18} />
+                  {v === 'info' && !self
+                    ? L('基本資料|Details')
+                    : L(sections[v][1])}
+                </button>
+              </React.Fragment>
+            );
+          })}
         </div>
         <Dock settings />
       </aside>
@@ -1419,12 +1557,16 @@ export function Settings() {
           <B n="x" l="關閉設定|Close settings" on={exit} />
         </header>
         <section className="scroll flex" key={sheetKey()}>
-          <div className="page" data-section={k}>
-            <h2>
-              {!self && k === 'info'
-                ? L('基本資料|Details')
-                : L(sections[k][1])}
-            </h2>
+          <div className="page" data-section={k} data-scope={kind}>
+            <div className="sheetHeading">
+              <h2>
+                {!self && k === 'info'
+                  ? L('基本資料|Details')
+                  : L(sections[k][1])}
+              </h2>
+              {k === 'rights' && <div id="accessTools" />}
+              {form && <Toolbar type={form} a={a} />}
+            </div>
             {k !== 'appearance' && (
               <h4 className="sectionName">
                 {L(
@@ -1455,7 +1597,6 @@ export function Settings() {
                 )}
               </h4>
             )}
-            {form && <Toolbar type={form} a={a} />}
             {form && !['info', 'storage'].includes(k) ? (
               <fieldset
                 className="sheetFields"

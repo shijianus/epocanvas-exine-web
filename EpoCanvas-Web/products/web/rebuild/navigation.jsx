@@ -1,3 +1,4 @@
+import { useInbox } from './mail';
 import React, { useEffect, useState, useRef, useLayoutEffect } from 'react';
 import {
   client,
@@ -639,10 +640,11 @@ export function listMenu(e, a) {
   ]);
 }
 function Conversations({ group }) {
+  const inbox = useInbox();
   const compact = !!group,
     tag = p.tags?.find((a) => a.name === u.tag);
   const scope = u.listScope || '';
-  const list = s.list.filter(
+  const list = inbox.filter(
     (a) =>
       !a.group &&
       (!scope || a.kind === scope) &&
@@ -655,7 +657,7 @@ function Conversations({ group }) {
   useLayoutEffect(() => {
     ref.current.scrollTop = u.listAt || 0;
   }, [compact, u.tag, u.archived, scope, u.unread, u.onlyDrafts]);
-  const arch = s.list.filter(
+  const arch = inbox.filter(
     (a) =>
       !a.group && (!scope || a.kind === scope) && p.archived?.includes(a.id),
   );
@@ -826,7 +828,11 @@ function Conversations({ group }) {
               </small>
             </span>
           )}
-          {!u.archived && <strong className="muted">{arch.length}</strong>}
+          {!u.archived && arch.some((a) => a.unread > 0) && (
+            <strong className="muted">
+              {arch.reduce((sum, a) => sum + a.unread, 0)}
+            </strong>
+          )}
         </button>
       )}
       {rows}
@@ -988,6 +994,7 @@ export function Channels({ group }) {
   );
 }
 export function Sidebar() {
+  const inbox = useInbox();
   const currentGroup =
     u.directory === false
       ? null
@@ -1057,8 +1064,8 @@ export function Sidebar() {
                 }
               >
                 {t.name}{' '}
-                {s.list
-                  .filter((a) => tagged(t, a))
+                {inbox
+                  .filter((a) => !a.group && tagged(t, a))
                   .reduce((n, a) => n + a.unread, 0) || ''}
               </button>
             ))}

@@ -14,6 +14,15 @@ export function mailbox(root, witness, rooms) {
  )`);
   const conn = new Map(),
     inflight = new Map();
+  // The mailbox is session-scoped. A disconnected client cannot keep granting reads.
+  const consents = new Map();
+  const mutual = (room) =>
+    rooms
+      .get(room)
+      .every(
+        (person) =>
+          conn.has(person) && (consents.get(person) || 0) > Date.now(),
+      );
   const secret = () => randomBytes(24).toString('hex');
   const row = db.prepare('SELECT * FROM mail WHERE id=?');
   const pending = db.prepare(
@@ -98,6 +107,7 @@ export function mailbox(root, witness, rooms) {
     if (action === 'connect') {
       if (!rooms.get('standard:alex/maya')?.includes(actor)) throw 403;
       const session = secret();
+      consents.delete(actor);
       conn.set(actor, session);
       return { actor, session, mode: 'isolated' };
     }
@@ -108,6 +118,9 @@ export function mailbox(root, witness, rooms) {
     }
     if (!authorized(actor, room)) throw 403;
     if (action === 'list') {
+      if (b.shareRead === true) consents.set(actor, Date.now() + 3500);
+      else consents.delete(actor);
+      const share = mutual(room);
       const rows = db
         .prepare(
           'SELECT * FROM mail WHERE room=? AND (sender=? OR (target=? AND admitted IS NOT NULL)) ORDER BY rowid',
@@ -116,9 +129,11 @@ export function mailbox(root, witness, rooms) {
       return {
         room,
         actor,
-        rows: rows.map(({ proof, ...m }) =>
-          m.target === actor ? { ...m, proof } : m,
-        ),
+        rows: rows.map(({ proof, seen, ...m }) => ({
+          ...m,
+          ...(m.target === actor ? { proof } : {}),
+          ...(share ? { seen, canConfirm: true } : {}),
+        })),
       };
     }
     if (typeof id !== 'string' || !/^[0-9a-f]{32}$/.test(id)) throw 400;
@@ -166,6 +181,7 @@ export function mailbox(root, witness, rooms) {
       db.prepare(
         'UPDATE mail SET delivered=COALESCE(delivered,?) WHERE id=?',
       ).run(Date.now(), id);
+    else if (action === 'read' && found.delivered && !mutual(room)) throw 403;
     else if (action === 'read' && found.delivered && b.explicit === true)
       db.prepare('UPDATE mail SET seen=COALESCE(seen,?) WHERE id=?').run(
         Date.now(),

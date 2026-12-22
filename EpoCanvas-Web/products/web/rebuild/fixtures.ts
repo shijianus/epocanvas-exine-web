@@ -179,7 +179,7 @@ export function fresh(history = false) {
       layout,
       semi: id === 'intro',
       readOnly: id === 'announce',
-      unread: id === 'general' ? 2 : id === 'design' ? 1 : 0,
+      unread: id === 'general' ? 2 : id === 'design' || id === 'hike' ? 1 : 0,
     });
     if (id === 'design') {
       msg(c, 'maya', '新版首頁整理好了，大家幫忙看看。', 10, 38);
@@ -213,6 +213,71 @@ export function fresh(history = false) {
         2,
       );
     }
+  }
+  // Stable sample ids keep existing bookmarks and replies intact.
+  const scenes: Record<string, string[][]> = {
+    grace: [
+      ['底片沖好了。下班後去拿？', '我六點到暗房。', '幫你留一張接觸印樣。'],
+      ['咖啡店的窗邊很適合拍人像。', '下雨的話就在裡面拍吧。', '我帶反光板。'],
+      ['早上的光線比較柔和。', '那就約在八點半。', '我會帶兩台相機。'],
+    ],
+    walk: [
+      [
+        '下週讀哪本書？',
+        '我想讀城市散文。',
+        '帶一本交換好嗎？',
+        '好，我有兩本。',
+      ],
+      ['渡船頭在整修。', '改在老街入口等。', '我來更新路線。', '記得帶水！'],
+      [
+        '昨天走完了北段。',
+        '坡度如何？',
+        '平緩，最後一段有階梯。',
+        '那我帶登山杖。',
+      ],
+      [
+        '有誰想先吃早餐？',
+        '市場七點就開了。',
+        '一起去吧。',
+        '我從捷運站走過去。',
+      ],
+    ],
+    general: [
+      ['星期五討論展場動線。', '需要印圖嗎？', '我會帶平面圖。'],
+      ['海報打樣到了。', '紙張的顏色有偏嗎？', '自然光下看起來很接近。'],
+      ['有人要一起佈展嗎？', '午餐後我可以。', '我帶工具箱。'],
+    ],
+    hike: [
+      ['山徑上的落葉清完了。', '這次走環線嗎？', '好，在涼亭休息。'],
+      ['山上風大，帶件外套。', '我多帶幾件雨衣。', '謝謝，明早見。'],
+    ],
+    oliver: [
+      ['下次去看海吧。', '想搭火車還是開車？', '搭火車，可以在小站下車。'],
+      ['查到早班車了。', '我去買早餐。', '一杯黑咖啡就好。'],
+    ],
+  };
+  for (const [key, days] of Object.entries(scenes)) {
+    const thread = all.find((a) => a.id === key)!;
+    days.forEach((lines, d) =>
+      lines.forEach((line, i) => {
+        const sender =
+          thread.kind === 'chat'
+            ? i % 2
+              ? 'alex'
+              : key
+            : ['grace', 'alex', 'maya', 'nina'][i];
+        msg(thread, sender, line, 0, 0, {
+          id: 'sample-' + key + '-' + d + '-' + i,
+          time: new Date().setHours(
+            8 + d * 2 - 24 * (days.length - d),
+            12 + i * 4,
+            0,
+            0,
+          ),
+        });
+      }),
+    );
+    thread.messages.sort((a, b) => a.time - b.time);
   }
   if (history) {
     const demo: [Item['type'], string, string?][] = [
@@ -261,6 +326,7 @@ export function fresh(history = false) {
         ],
       },
     } as Record<string, Record<string, any>>,
+    views: {} as Record<string, Record<string, Record<string, 1 | 2>>>,
     covers: {} as Record<string, CoverRecord>,
     done: {} as Record<string, string>,
   };

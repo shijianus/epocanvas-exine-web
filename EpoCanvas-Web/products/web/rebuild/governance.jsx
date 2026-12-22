@@ -1,5 +1,6 @@
 import { stage, readSheet, stash, sheetKey } from './ui';
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import {
   client,
   s,
@@ -88,6 +89,11 @@ function detailLine(entry) {
 }
 const memberName = (v) => who(v).name;
 export function Permissions({ a, initial }) {
+  const [anchor, mount] = useState(null);
+  React.useLayoutEffect(() => {
+    mount(document.getElementById('accessTools'));
+  }, []);
+  const [expanded, setExpanded] = useState('');
   const key = sheetKey() + ':rights';
   const legacy = key + ':' + a.version;
   const saved = a.admin && (readSheet(key) || readSheet(legacy));
@@ -364,33 +370,41 @@ export function Permissions({ a, initial }) {
   return (
     <>
       {access}
-      <div className="sheetBar" data-edit={editing}>
-        <span>
-          {L(
-            dirty && base.version !== a.version
-              ? '版本衝突 · 儲存前需重核|Conflict · review required'
-              : dirty
-                ? '草稿 · 未套用|Draft · not applied'
-                : '授權範圍|Access',
-          )}
-        </span>
-        <button
-          disabled={busy}
-          onClick={() => {
-            close();
-            edit(!editing);
-          }}
-        >
-          {L(editing ? '暫停編輯|Pause' : '編輯|Edit')}
-        </button>
-        <button
-          className="primary"
-          disabled={!dirty || busy || !editing}
-          onClick={review}
-        >
-          {L('儲存|Save')}
-        </button>
-      </div>
+      {anchor &&
+        createPortal(
+          <div className="sheetBar" data-edit={editing}>
+            <span role="status">
+              <I n={editing ? 'pencil' : 'lock-keyhole'} z={15} />
+              {L(
+                dirty && base.version !== a.version
+                  ? '版本衝突 · 儲存前需重核|Conflict · review required'
+                  : dirty
+                    ? '草稿 · 未套用|Draft · not applied'
+                    : editing
+                      ? '編輯中|Editing'
+                      : '檢視中|Read only',
+              )}
+            </span>
+            <button
+              className="action"
+              disabled={busy}
+              onClick={() => {
+                close();
+                edit(!editing);
+              }}
+            >
+              {L(editing ? '暫停編輯|Pause' : '編輯|Edit')}
+            </button>
+            <button
+              className="primary"
+              disabled={!dirty || busy || !editing}
+              onClick={review}
+            >
+              {L('儲存|Save')}
+            </button>
+          </div>,
+          anchor,
+        )}
       <fieldset disabled={!editing || busy} className="sheetFields">
         <div className="subject">
           <Select
@@ -532,65 +546,68 @@ export function Permissions({ a, initial }) {
             all = count === items.length;
           if (!full)
             return (
-              <Row
-                key={cat}
-                l={cat}
-                n={risk ? 'circle-alert' : undefined}
-                sub={items
-                  .slice(0, 3)
-                  .map((t) => L(t.label))
-                  .join(' · ')}
-                on={() =>
-                  showInline(
-                    cat,
-                    <>
-                      {risk && warning}
-                      <p>
-                        {L(
-                          '這項操作會變更下列權限|The following rights will change',
-                        )}
-                      </p>
-                      {items.map((i) => (
-                        <Row
-                          l={i.label}
-                          end={flag(i.key) ? '允許|Allowed' : '禁止|Denied'}
-                          key={i.key}
-                        />
-                      ))}
-                      <Row
-                        n="check"
-                        l="全部允許|Allow all"
+              <section key={cat} className="accessCategory">
+                <Row
+                  key={cat}
+                  l={cat}
+                  n={risk ? 'circle-alert' : undefined}
+                  sub={items
+                    .slice(0, 3)
+                    .map((t) => L(t.label))
+                    .join(' · ')}
+                  on={() => setExpanded(expanded === cat ? '' : cat)}
+                  end={
+                    <span
+                      className="verdict"
+                      data-grant={all ? 'all' : count ? 'some' : 'none'}
+                    >
+                      <I
+                        n={all ? 'check' : count ? 'circle-alert' : 'x'}
+                        z={14}
+                      />
+                      {(all
+                        ? L('允許|Allow')
+                        : count
+                          ? L('部分|Mixed')
+                          : L('禁止|Deny')) +
+                        ' ' +
+                        count +
+                        '/' +
+                        items.length}
+                    </span>
+                  }
+                />
+                {expanded === cat && (
+                  <div className="accessList">
+                    {risk && warning}
+                    {items.map((i) => (
+                      <Toggle
+                        key={i.key}
+                        l={i.label}
+                        sub={flag(i.key) ? '允許|Allowed' : '禁止|Denied'}
+                        v={!!flag(i.key)}
+                        on={(v) => patch({ [subject + ':' + i.key]: v })}
+                      />
+                    ))}
+                    <div className="line">
+                      <button
+                        type="button"
+                        className="action"
                         on={() => batch(true)}
-                      />
-                      <Row
-                        n="circle-x"
-                        l="全部禁止|Deny all"
+                      >
+                        {L('全部允許|Allow all')}
+                      </button>
+                      <button
+                        type="button"
+                        className="action"
                         on={() => batch(false)}
-                      />
-                    </>,
-                  )
-                }
-                end={
-                  <span
-                    className="verdict"
-                    data-grant={all ? 'all' : count ? 'some' : 'none'}
-                  >
-                    <I
-                      n={all ? 'check' : count ? 'circle-alert' : 'x'}
-                      z={14}
-                    />
-                    {(all
-                      ? L('允許|Allow')
-                      : count
-                        ? L('部分|Mixed')
-                        : L('禁止|Deny')) +
-                      ' ' +
-                      count +
-                      '/' +
-                      items.length}
-                  </span>
-                }
-              />
+                      >
+                        {L('全部禁止|Deny all')}
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </section>
             );
           function batch(v) {
             patch(
@@ -878,6 +895,9 @@ export function Governance({ a, k, nav }) {
           ))}
       </>
     );
+  const inviteKey = sheetKey() + ':inviteInput';
+  const fields =
+    k === 'invite' && u.editor ? readSheet(inviteKey)?.diff || {} : {};
   if (k === 'invite')
     return (
       <>
@@ -886,48 +906,77 @@ export function Governance({ a, k, nav }) {
           v={q.pause}
           on={(pause) => policy({ pause }).catch(error)}
         />
-        <Row
-          n="plus"
-          l="建立邀請碼|New invite"
-          disabled={q.pause}
-          on={() =>
-            dialog(
-              '建立邀請碼|New invite',
-              <>
-                {input('名稱|Name', 'name')}
-                {input('有效天數|Days', 'days', 7, {
-                  type: 'number',
-                  min: 1,
-                  max: 365,
-                })}
-                {input('次數上限|Limit', 'count', 10, {
-                  type: 'number',
-                  min: 1,
-                  max: 9999,
-                })}
-                <label className="row">
-                  <input name="approval" type="checkbox" />{' '}
-                  {L('需要審核|Require approval')}
-                </label>
-              </>,
-              '建立|Create',
-              (d) =>
-                policy({
-                  links: [
-                    ...links,
-                    {
-                      name: d.name,
-                      code: id().slice(0, 8),
-                      expiry: Date.now() + d.days * 86400000,
-                      limit: +d.count,
-                      used: 0,
-                      approval: !!d.approval,
-                    },
-                  ],
-                }),
-            )
+        <h4>{L('建立邀請碼|New invite')}</h4>
+        <form
+          className="inviteFields"
+          key={sheetKey() + String(!!u.editor)}
+          onChange={(e) =>
+            stash({
+              key: inviteKey,
+              diff: Object.fromEntries(new FormData(e.currentTarget)),
+            })
           }
-        />
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!u.editor || u.editor.busy || q.pause) return;
+            const form = e.currentTarget;
+            const d = Object.fromEntries(new FormData(form));
+            if (!d.name?.trim()) return toast('請填寫名稱|Enter a name');
+            policy({
+              links: [
+                ...links,
+                {
+                  name: d.name.trim(),
+                  code: id().slice(0, 8),
+                  expiry: Date.now() + Number(d.days) * 86400000,
+                  limit: Number(d.count),
+                  used: 0,
+                  approval: !!d.approval,
+                },
+              ],
+            })
+              .then(() => {
+                stash({ key: inviteKey, diff: {} });
+                form.reset();
+                for (const [key, val] of Object.entries({
+                  name: '',
+                  days: 7,
+                  count: 10,
+                }))
+                  form.elements.namedItem(key).value = val;
+                form.elements.namedItem('approval').checked = false;
+              })
+              .catch(error);
+          }}
+        >
+          <fieldset disabled={!!q.pause}>
+            {input('名稱|Name', 'name', fields.name || '')}
+            {input('有效天數|Days', 'days', fields.days ?? 7, {
+              type: 'number',
+              min: 1,
+              max: 365,
+            })}
+            {input('次數上限|Limit', 'count', fields.count ?? 10, {
+              type: 'number',
+              min: 1,
+              max: 9999,
+            })}
+            <label className="line">
+              <input
+                name="approval"
+                type="checkbox"
+                defaultChecked={!!fields.approval}
+              />
+              {L('需要審核|Require approval')}
+            </label>
+            <button className="action" type="submit">
+              {L('加入草稿|Add to draft')}
+            </button>
+          </fieldset>
+        </form>
+        <h4>
+          {L('邀請碼|Invites')} · {links.length}
+        </h4>
         {links.map((v) => (
           <Row
             key={v.code}
@@ -937,6 +986,7 @@ export function Governance({ a, k, nav }) {
             <B
               n="copy"
               l="複製|Copy"
+              disabled={!a.policy.links?.some((link) => link.code === v.code)}
               on={() =>
                 navigator.clipboard
                   .writeText(v.code)
@@ -978,7 +1028,37 @@ export function Governance({ a, k, nav }) {
     return (
       <>
         {find}
-        {!a.audit.length && <p>{L('暫無變更記錄|No changes recorded')}</p>}
+        <Row
+          n="history"
+          l="已記錄變更|Recorded changes"
+          end={String(a.audit.length)}
+        />
+        {!a.audit.length && (
+          <>
+            <p>{L('暫無變更記錄|No changes recorded')}</p>
+            <h4>{L('目前資料|Current state')}</h4>
+            <Row
+              n="info"
+              l="資源版本|Resource version"
+              end={String(a.version)}
+            />
+            <Row
+              n="users-round"
+              l="成員|Members"
+              end={String(a.members.length)}
+            />
+            <Row
+              n="contact-round"
+              l="角色|Roles"
+              end={String(a.roles.length)}
+            />
+            <Row
+              n="link"
+              l="邀請狀態|Invitations"
+              end={a.policy.pause ? '已暫停|Paused' : '未暫停|Not paused'}
+            />
+          </>
+        )}
         {a.audit
           .filter((v) => JSON.stringify(v).includes(filter))
           .map((v, i) => (

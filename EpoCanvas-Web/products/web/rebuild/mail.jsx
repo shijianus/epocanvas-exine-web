@@ -5,7 +5,18 @@ import React, {
   useSyncExternalStore,
 } from 'react';
 import { lab, request } from './lab';
-import { client, s, x, channelKey, L, stamp, who, toast, record } from './ui';
+import {
+  client,
+  s,
+  x,
+  u,
+  channelKey,
+  L,
+  stamp,
+  who,
+  toast,
+  record,
+} from './ui';
 
 // Remains independent of call transport, preferences and the integration adapter.
 const listeners = new Set();
@@ -229,14 +240,17 @@ export function Connection() {
 }
 export function Relay() {
   useMail();
-  const room = currentRoom();
+  const room = store.session ? 'standard:alex/maya' : null;
+  const shareRead =
+    s.prefs.readReceipts === true &&
+    !s.prefs['block:' + (s.me === 'alex' ? 'maya' : 'alex')];
   useEffect(() => {
     if (!room || !store.session || !permitted(room)) return;
     let stopped = false,
       timer;
     async function poll() {
       try {
-        const { rows } = await exchange('list', room);
+        const { rows } = await exchange('list', room, undefined, { shareRead });
         if (stopped) return;
         if (
           !Array.isArray(rows) ||
@@ -271,7 +285,7 @@ export function Relay() {
       stopped = true;
       clearTimeout(timer);
     };
-  }, [room, store.session, x?.canWrite, s.online]);
+  }, [room, store.session, x?.canWrite, s.online, shareRead]);
   return null;
 }
 export async function sendMail(text) {
@@ -332,16 +346,74 @@ export function MailBar() {
     </small>
   );
 }
+function privateKey(m) {
+  return 'epo:opened:' + s.me + ':' + m.id;
+}
+const opened = new Set();
+function wasOpened(m) {
+  try {
+    return opened.has(privateKey(m)) || !!localStorage.getItem(privateKey(m));
+  } catch {
+    return opened.has(privateKey(m));
+  }
+}
+export function useInbox() {
+  useMail();
+  if (!store.session || store.trouble) return s.list;
+  return s.list.map((a) => {
+    if (!activeMail(a) || !permitted(channelKey(a))) return a;
+    const pending = (store.rows.get(channelKey(a)) || []).filter(
+      (m) => m.target === s.me && !wasOpened(m),
+    );
+    return { ...a, unread: a.unread + pending.length };
+  });
+}
 export function useLetters() {
   useMail();
   const room = currentRoom();
-  return room && permitted(room) ? store.rows.get(room) || [] : [];
+  if (!room || !permitted(room)) return [];
+  const rows = store.rows.get(room) || [];
+  return !store.trouble && s.prefs.readReceipts === true
+    ? rows
+    : rows.map(({ seen, canConfirm, ...rest }) => rest);
 }
 export function Letter({ m }) {
   const own = m.sender === s.me,
     waiting = !m.admitted;
   const [busy, work] = useState(false);
   const [canCheck, enableCheck] = useState(false);
+  const ref = useRef();
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || own || wasOpened(m)) return;
+    const check = () => {
+      if (
+        document.hidden ||
+        !document.hasFocus() ||
+        u.modal ||
+        wasOpened(m) ||
+        !node.isConnected ||
+        !node.clientHeight
+      )
+        return;
+      const rect = node.getBoundingClientRect(),
+        pane = node.closest('.flow')?.getBoundingClientRect();
+      if (!pane || rect.bottom <= pane.top || rect.top >= pane.bottom) return;
+      opened.add(privateKey(m));
+      try {
+        localStorage.setItem(privateKey(m), '1');
+      } catch {}
+      publish();
+    };
+    const observer = new IntersectionObserver(check);
+    observer.observe(node);
+    window.addEventListener('focus', check);
+    return () => {
+      window.removeEventListener('focus', check);
+      observer.disconnect();
+    };
+  }, [m.id, own]);
+
   useEffect(() => {
     if (!waiting || !own) return;
     const delay = Math.max(0, 30000 - (Date.now() - m.queued));
@@ -378,7 +450,11 @@ export function Letter({ m }) {
     }
   }
   return (
-    <div className={'letter ' + (own ? 'outgoing' : '')} data-state={state}>
+    <div
+      ref={ref}
+      className={'letter ' + (own ? 'outgoing' : '')}
+      data-state={state}
+    >
       <div>
         <span>{m.text}</span>
         <details
@@ -423,7 +499,7 @@ export function Letter({ m }) {
             {L('核對原操作|Check original operation')}
           </button>
         )}
-        {!own && m.delivered && !m.seen && (
+        {!own && m.canConfirm && m.delivered && !m.seen && (
           <button disabled={busy} onClick={() => act('read')}>
             {L('向對方確認已讀|Send read receipt')}
           </button>

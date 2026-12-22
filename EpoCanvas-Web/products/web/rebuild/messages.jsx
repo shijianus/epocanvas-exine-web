@@ -236,6 +236,21 @@ function Vote({ m }) {
     </div>
   );
 }
+function ReceiptNote({ room, id }) {
+  const read = React.useSyncExternalStore(
+    client.subscribe,
+    () => !!get(room)?.messages.find((item) => item.id === id)?.readByPeer,
+  );
+  return (
+    <p>
+      {L(
+        read
+          ? '已讀|Read'
+          : '未取得對方送達或閱讀記錄。|No delivery or read receipt available.',
+      )}
+    </p>
+  );
+}
 function Message({ m, prev }) {
   const own = m.sender === s.me,
     author = who(m.sender),
@@ -331,11 +346,7 @@ function Message({ m, prev }) {
                     {x.name}
                   </p>
                 )}
-                <p>
-                  {L(
-                    '未取得對方送達或閱讀記錄。|No delivery or read receipt available.',
-                  )}
-                </p>
+                <ReceiptNote room={x.id} id={m.id} />
               </>,
             ),
         ],
@@ -556,6 +567,9 @@ function Message({ m, prev }) {
                   </button>
                 ),
             )}
+            {m.readByPeer && (
+              <small className="readMark">{L('已讀|Read')}</small>
+            )}
             {!isPic && (
               <time title={stamp(m.time)}>
                 {m.edited ? L('已編輯 · |Edited · ') : ''}
@@ -576,13 +590,66 @@ function Message({ m, prev }) {
     </>
   );
 }
+export function useViewed(ref, list) {
+  const unreadIds = list.filter((m) => m.unreadHere).map((m) => m.id);
+  const pendingViews = JSON.stringify(unreadIds);
+  useEffect(() => {
+    const el = ref.current,
+      room = x.id;
+    if (!client.markViewed || !unreadIds.length || !el) return;
+    let timer;
+    function check() {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (
+          document.hidden ||
+          !document.hasFocus() ||
+          u.modal ||
+          u.profile ||
+          u.stage !== 'home' ||
+          x?.id !== room ||
+          !el.isConnected ||
+          !el.clientHeight
+        )
+          return;
+        const bounds = el.getBoundingClientRect();
+        const visible = unreadIds.filter((id) => {
+          const node = document.getElementById(id);
+          if (!node || !el.contains(node)) return false;
+          const r = node.getBoundingClientRect();
+          return r.bottom > bounds.top && r.top < bounds.bottom && r.height > 0;
+        });
+        if (visible.length) {
+          try {
+            client.markViewed(room, visible);
+          } catch (e) {
+            error(e);
+          }
+        }
+      }, 180);
+    }
+    const events = [
+      [el, 'scroll'],
+      [window, 'focus'],
+      [window, 'resize'],
+      [document, 'visibilitychange'],
+    ];
+    events.forEach(([n, k]) => n.addEventListener(k, check));
+    check();
+    return () => {
+      clearTimeout(timer);
+      events.forEach(([n, k]) => n.removeEventListener(k, check));
+    };
+  }, [pendingViews, x.id, u.modal, u.mobile]);
+  return unreadIds;
+}
 export function Flow() {
   const letters = useLetters();
   useLayoutEffect(() => {
     if (letters.length && !down) bottom();
   }, [letters.length]);
   const ref = useRef(),
-    [limit, expand] = useState(u.anchor ? Infinity : u['limit' + x.id] || 8),
+    [limit, expand] = useState(u.anchor ? Infinity : u['limit' + x.id] || 24),
     [down, show] = useState(false);
   const list = x.messages.slice(-limit),
     pin = x.messages.find((m) => m.pin);
@@ -603,6 +670,14 @@ export function Flow() {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  const unreadIds = useViewed(ref, list);
+  const receiptLayout = list
+    .filter((m) => m.readByPeer)
+    .map((m) => m.id)
+    .join(',');
+  useLayoutEffect(() => {
+    if (!u.anchor && (u.bottom?.[x.id] ?? true)) bottom();
+  }, [receiptLayout]);
   const last = useRef(list.at(-1)?.id);
   useLayoutEffect(() => {
     if (last.current !== list.at(-1)?.id && !down) bottom();
@@ -659,7 +734,7 @@ export function Flow() {
           )}
           {list.map((m, i) => (
             <React.Fragment key={m.id}>
-              {x.unread && list.length - i === x.unread ? (
+              {m.unreadHere && unreadIds[0] === m.id ? (
                 <small className="accent date">{L('未讀訊息|Unread')}</small>
               ) : null}
               <Message m={m} prev={list[i - 1]} />

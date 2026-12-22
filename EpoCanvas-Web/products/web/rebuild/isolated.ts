@@ -133,6 +133,29 @@ export function isolated(me: string, scenario: string): ExineClient {
       });
     }
     saved.covers ??= {};
+    // Upgrade existing test stores once, retaining user edits, ids and per-device state.
+    if (!saved.views) {
+      const samples = fresh().all;
+      for (const t of saved.all as Resource[]) {
+        const extra = samples
+          .find((a) => a.id === t.id)
+          ?.messages.filter((m) => m.id.startsWith('sample-'));
+        if (
+          !extra?.length ||
+          !t.messages.length ||
+          t.messages.some((m) => m.id.startsWith('sample-'))
+        )
+          continue;
+        const offset = Math.min(
+          0,
+          t.messages[0].time - extra[extra.length - 1].time - 86400000,
+        );
+        t.messages.unshift(
+          ...extra.map((m) => ({ ...m, time: m.time + offset })),
+        );
+      }
+      saved.views = {};
+    }
     return saved;
   }
   let db = load(),
@@ -211,6 +234,11 @@ export function isolated(me: string, scenario: string): ExineClient {
         : {}),
     };
   }
+  const reciprocal = (peer: string) =>
+    db.prefs[me]?.readReceipts === true &&
+    db.prefs[peer]?.readReceipts === true &&
+    !db.prefs[me]?.['block:' + peer] &&
+    !db.prefs[peer]?.['block:' + me];
   function snapshot(): Snapshot {
     const { name, photo, bio, emoji, status, icon } = db.all.find(
       (y) => y.id === me,
@@ -237,33 +265,60 @@ export function isolated(me: string, scenario: string): ExineClient {
         policy.order = x.policy.order.filter((k: string) =>
           db.all.some((a) => a.group === x.id && a.id === k && visible(a)),
         );
-      const messages = source.messages.map((m) =>
-        canSee(m, me)
-          ? {
-              ...m,
-              deleted: Object.fromEntries(
-                Object.entries(m.deleted || {}).filter(
-                  ([k, v]) => k === me || v > 0,
+      const messages = source.messages.map(
+        ({ readByPeer: _read, unreadHere: _unread, ...m }) =>
+          canSee(m, me)
+            ? {
+                ...m,
+                deleted: Object.fromEntries(
+                  Object.entries(m.deleted || {}).filter(
+                    ([k, v]) => k === me || v > 0,
+                  ),
                 ),
-              ),
-            }
-          : {
-              id: m.id,
-              time: m.time,
-              sender: m.sender,
-              deleted: m.deleted,
-              recalled: m.recalled,
-              type: 'text' as const,
-              text: '',
-            },
+              }
+            : {
+                id: m.id,
+                time: m.time,
+                sender: m.sender,
+                deleted: m.deleted,
+                recalled: m.recalled,
+                type: 'text' as const,
+                text: '',
+              },
       );
       const audienceOf = (field: string) =>
         x.kind !== 'chat' || audience(db.prefs[x.id] || {}, field, me);
       for (const m of messages)
         if (m.sender === me && db.done[me + m.id] === x.id && canSee(m, me))
           Object.assign(m, { acceptedLocally: true });
+      // Views stay private. Only authenticated local sends can acquire a shared mark.
+      const views = db.views[me]?.[source.id] || {};
+      const incoming = messages.filter((m) => m.sender !== me && canSee(m, me));
+      const seeded = new Set(
+        incoming
+          .filter((m) => !db.done[m.sender + m.id])
+          .slice(-x.unread || Infinity)
+          .map((m) => m.id),
+      );
+      let unread = 0;
+      for (const m of incoming) {
+        if (!views[m.id] && (seeded.has(m.id) || db.done[m.sender + m.id])) {
+          Object.assign(m, { unreadHere: true });
+          unread++;
+        }
+      }
+      if (x.kind === 'chat' && reciprocal(x.id))
+        for (const m of messages)
+          if (
+            m.sender === me &&
+            db.done[me + m.id] === x.id &&
+            canSee(m, me) &&
+            db.views[x.id]?.[source.id]?.[m.id] === 2
+          )
+            Object.assign(m, { readByPeer: true });
       return {
         ...x,
+        unread,
         ...coverFields(x),
         ...(x.kind === 'chat' && { members: [me, x.id] }),
         ...(!audienceOf('About') && { bio: '' }),
@@ -292,6 +347,11 @@ export function isolated(me: string, scenario: string): ExineClient {
           !db.prefs[x.id]?.['block:' + me],
       };
     });
+    for (const parent of list.filter((a) => a.kind === 'group'))
+      parent.unread = list.reduce(
+        (n, c) => n + (c.group === parent.id ? c.unread : 0),
+        0,
+      );
     const roster = Object.fromEntries(
       list
         .filter((a) => a.canWrite)
@@ -409,6 +469,22 @@ export function isolated(me: string, scenario: string): ExineClient {
   const client: ExineClient = {
     owner,
     snapshot,
+    markViewed(resource, ids) {
+      if (owner.getSnapshot().session.status !== 'unlocked') return;
+      db = load();
+      const target = snapshot().list.find((a) => a.id === resource);
+      if (!target || target.kind === 'group' || !ack(target)) return;
+      const source = resource === 'alex' ? me : resource;
+      const views = ((db.views[me] ??= {})[source] ??= {});
+      let changed = false;
+      for (const m of target.messages) {
+        if (!m.unreadHere || !ids.includes(m.id) || views[m.id]) continue;
+        views[m.id] =
+          target.kind === 'chat' && !offline && reciprocal(resource) ? 2 : 1;
+        changed = true;
+      }
+      if (changed) save();
+    },
     subscribe(f) {
       listeners.add(f);
       return () => listeners.delete(f);
@@ -505,6 +581,18 @@ export function isolated(me: string, scenario: string): ExineClient {
             patch.ProfileCover === 'nobody'
           )
             record.scope = patch.ProfileCover;
+        }
+        if ('readReceipts' in patch) {
+          if (typeof patch.readReceipts !== 'boolean') fail('invalid');
+          if (!patch.readReceipts) {
+            for (const [actor, threads] of Object.entries(db.views))
+              for (const [peer, views] of Object.entries(threads))
+                if (
+                  actor === me ||
+                  (me === 'alex' ? actor === peer : peer === me)
+                )
+                  for (const id of Object.keys(views)) views[id] = 1;
+          }
         }
         Object.assign(p, a.data.diff);
         save();

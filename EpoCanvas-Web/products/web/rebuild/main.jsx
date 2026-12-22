@@ -41,7 +41,7 @@ import {
 import { connect } from './port';
 import { Sidebar } from './navigation';
 import { stageFiles } from './ui';
-import { Composer, Flow, media, disclosure } from './messages';
+import { Composer, Flow, useViewed, media, disclosure } from './messages';
 import {
   recoverSession,
   call,
@@ -58,6 +58,7 @@ import './style.css';
 import './refine.css';
 import './interaction.css';
 import './workspace.css';
+import './edition.css';
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 const root = createRoot(document.getElementById('root'));
 function Home() {
@@ -67,6 +68,8 @@ function Home() {
     active = u.call?.id === a.id,
     privateCall = active && !u.call.group;
   const list = s.list.filter((c) => c.group === a.id);
+  const gallery = React.useRef();
+  useViewed(gallery, ['media', 'show'].includes(a.layout) ? a.messages : []);
   return (
     <main
       className="body"
@@ -242,7 +245,7 @@ function Home() {
             </div>
           )}
           {['media', 'show'].includes(a.layout) ? (
-            <div className={'scroll page flex ' + a.layout}>
+            <div ref={gallery} className={'scroll page flex ' + a.layout}>
               <div className="albumTitle">
                 <h2>
                   {a.layout === 'show'
@@ -519,7 +522,7 @@ function App({ c }) {
         </>
       )}
       <small className="boundary">
-        TEST ONLY · {lab.actor ? 'Lab · ' + lab.actor : 'R2.1221b'}
+        TEST ONLY · {lab.actor ? 'Lab · ' + lab.actor : 'R2.1222'}
       </small>
       {u.menu && !u.modal && <Pop m={u.menu} />}
       {u.modal && <Modal m={u.modal} />}
