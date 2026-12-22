@@ -59,9 +59,10 @@ assert(src('interaction.css').includes('prefers-reduced-motion'));
 assert(src('governance.jsx').includes('data-grant'));
 
 // This preflight cannot replace the source review and interactive audit.
-const review = read('R2-1222.md', 'utf8');
-for (const marker of ['primer.style/', 'github.com/figma/sds/blob/', 'SwitchField.figma.ts', '驗收與重現']) {
+const review = read('R2-1222a.md', 'utf8');
+for (const marker of ['primer.style/', 'github.com/figma/sds/blob/', 'primitives/Switch/switch.css', 'primitives/Input/input.css', 'FormControl.tsx', 'Walkthrough.mp4', '驗收與重現']) {
   assert(review.includes(marker), marker);
 }
 assert(src('settings.jsx').includes('readReceipts'));
 assert(chat.includes('markViewed'));
+assert(!/<button\b[^<>]*\bon=\{/.test(src('governance.jsx')), 'Native permission controls must use onClick');

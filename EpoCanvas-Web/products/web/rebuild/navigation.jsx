@@ -128,7 +128,7 @@ function newItem() {
     </>,
   );
 }
-function tagged(t, a) {
+export function tagged(t, a) {
   return (
     !a.group && (t.auto ? !t.excluded?.includes(a.id) : t.items.includes(a.id))
   );

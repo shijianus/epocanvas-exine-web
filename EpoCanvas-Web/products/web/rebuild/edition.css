@@ -482,3 +482,139 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Settings share one content plane. Keep the sticky heading and its actions on
+   the same grid while descriptions, drafts and disclosure rows reflow. */
+.app .preferences {
+  --inset:clamp(18px,2.6vw,42px);
+  --measure:1180px;
+  --pad:14px;
+  --stripe:color-mix(in srgb,var(--sel) 44%,var(--paper));
+}
+.app .preferences > section {
+  background:var(--field);
+  scroll-padding-block-start:var(--heading-height,80px);
+}
+.app .preferences .page {
+  padding-bottom:22px;
+  margin:0 auto 24px;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+.app .preferences .page .sheetHeading {
+  padding-block:12px;
+  gap:6px 14px;
+  box-shadow:0 3px 5px -5px var(--sub);
+}
+.app .preferences .sheetHeading:has([data-edit=true]){
+  border-color:var(--accent);
+}
+.app .preferences .sheetHeading [data-dirty=true] > span {color:var(--accent);font-weight:650}
+.app .preferences .page h4:not(.navSection) {
+  background:var(--field);
+  border-radius:6px;
+  margin:16px 0 3px;
+  padding:9px var(--pad);
+  font-size:0.94em;
+  color:var(--ink);
+  line-height:1.35;
+  font-weight:700;
+}
+.app .preferences .page :is(h4.sectionName,.sheetFields > h4:first-child){
+  margin-top:12px;
+}
+.app .preferences .page h4.sectionName,
+.app .preferences .page:has(.sheetBar[data-edit=true]) h4 {
+  color:var(--accent);
+  background:var(--stripe);
+}
+.app .preferences .page .row,
+.app .preferences .noticeEntry {padding-inline:var(--pad);min-height:46px}
+.app .preferences .page .row:focus-within:not(:disabled),
+.app .preferences .noticeEntry:focus-within {background:var(--stripe)}
+.app .preferences .page :is(button,select,input,summary,textarea,a,.inlineForm) {
+  scroll-margin-block:8px;
+}
+.app .preferences .page :is(button,select,input,summary,textarea,a):focus-visible {
+  outline:2px solid var(--accent);outline-offset:1px;
+}
+.app .preferences .page :is(select,input,textarea):disabled {
+  filter:none;color:var(--sub);background:var(--field);
+}
+.app .preferences .page .sheetFields:disabled :is(.themes button,.toggle){filter:none}
+.app .preferences .page .sheetFields:disabled .toggle[aria-checked=true] {background:var(--sub)}
+.app .preferences .page .toggle:enabled[aria-checked=false] {background:var(--sub)}
+.app .preferences .page .toggle:enabled[aria-checked=false] span {background:var(--paper)}
+.app .preferences .page .toggle:enabled[aria-checked=true]{background:var(--accent)}
+.app .preferences .page .toggle:disabled[aria-checked=true] span {background:var(--paper)}
+.app .preferences .page .toggle span {transition:none}
+.app .preferences .page .row select:enabled,
+.app .preferences .page input:enabled:not([type=range],[type=checkbox],[type=radio]) {
+  border:1px solid var(--faint);
+}
+.app .preferences .page .row select:enabled {background:var(--paper)}
+.app .preferences :is(select,input[type=checkbox]){accent-color:var(--accent)}
+.app .preferences .sheetFields > .audience {
+  --action:clamp(106px,10vw,142px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--action);
+  gap:0;
+}
+.app .preferences .sheetFields > .audience > .row{grid-column:1;grid-row:1;padding-inline-end:0}
+.app .preferences .sheetFields > .audience details {display:contents}
+.app .preferences .sheetFields > .audience details::details-content {grid-column:1/-1;grid-row:2}
+.app .preferences .sheetFields > .audience summary {
+  grid-column:2;grid-row:1;min-width:0;padding:10px var(--pad) 10px 3px;text-align:right;
+  color:var(--accent);cursor:pointer;font-size:.875em;
+}
+.app .preferences .sheetFields > .audience:has([open]) {background:var(--stripe)}
+.app .preferences .page .audience details .row {
+  grid-column:1/-1;
+  background:var(--field);
+  padding:5px var(--action) 5px calc(var(--pad) + 12px);
+  border-bottom:1px solid var(--line);
+}
+.app .preferences .page .audience .row select {width:min(178px,48%);min-width:0}
+.app .preferences .page .tagEditor {border-bottom:1px solid var(--line);padding-inline:var(--pad)}
+.app .preferences .page .tagEditor summary{
+  padding-block:12px;cursor:pointer;overflow-wrap:anywhere;
+}
+.tagEditor summary small {float:right;color:var(--sub)}
+.tagEditor[open] {background:var(--field);padding-bottom:10px}
+.tagEditor[open] summary {color:var(--accent)}
+.tagChoices {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:5px 12px;padding:12px 0}
+.tagChoices label {min-height:36px;display:flex;gap:8px;align-items:center;overflow-wrap:anywhere}
+.tagChoices input {width:18px;height:18px;flex:none}
+.tagEditor .field input[aria-invalid=true]:enabled {border-color:var(--danger)!important}
+.shortcutSample {display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:12px var(--pad);color:var(--sub);background:var(--field)}
+.shortcutSample kbd {text-align:center;font:inherit;font-size:.9em;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:3px 8px;background:var(--paper);color:var(--ink)}
+.app .preferences .deviceFeed video {width:min(100%,540px);max-height:36vh;background:var(--field);border-radius:10px;display:block;margin:10px auto}
+.app .preferences meter {height:18px;width:min(50%,350px)}
+.app .preferences .page .inlineForm {background:var(--field);padding:12px var(--pad)}
+.app .preferences .inlineForm form header{height:auto;min-height:40px;margin:0;padding:0;border:0}
+.app .preferences .page[data-section="record"] .bar {justify-content:flex-start;margin:0;padding:14px var(--pad);border-bottom:1px solid var(--line)}
+.app .preferences .page[data-section="record"] p {padding-inline:var(--pad)}
+.app .preferences .page .noticeEntry select:enabled {border-color:var(--faint)}
+@media(max-width:800px){
+ .app .preferences{--inset:12px;--pad:8px}
+ .app .preferences .page .sheetHeading {padding-block:8px}
+ .app .preferences .page .row {gap:6px}
+ .app .preferences .sheetFields > .audience {display:block}
+ .app .preferences .sheetFields > .audience > .row {padding-inline-end:var(--pad)}
+ .app .preferences .sheetFields > .audience summary {padding:4px var(--pad) 10px;text-align:start}
+ .app .preferences .page .audience details .row {padding-inline:var(--pad)}
+ .app .preferences .page .audience .row select{width:48%}
+}
+@media(max-width:560px){
+ .app .preferences .sheetHeading:has(.sheetBar) {position:static}
+ .app .preferences > section:has(.sheetBar) {scroll-padding-block-start:0}
+}
+.app .preferences .attribution summary {cursor:pointer;color:var(--accent);padding:10px var(--pad)}
+.app .preferences .attribution p {white-space:pre-line;overflow-wrap:anywhere;line-height:1.6;color:var(--sub);padding:0 var(--pad)}
+.app .preferences .page .sheetHeading {padding-inline:var(--pad)}
+.app .preferences .page .sheetHeading .sheetBar button {padding-inline:12px}
+.app .preferences .page .sheetHeading .sheetBar {max-width:100%;flex-wrap:wrap}
+@media(max-width:800px){
+ .app .preferences .page .sheetHeading .sheetBar button {padding-inline:8px}
+ .app .preferences .page .sheetHeading .sheetBar {min-width:0}
+}

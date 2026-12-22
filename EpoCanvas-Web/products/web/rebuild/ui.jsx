@@ -831,9 +831,11 @@ export function Modal({ m, inline = false }) {
     else el.showModal();
     el.querySelector(
       inline
-        ? 'input:enabled,select:enabled,textarea:enabled,button:enabled'
+        ? 'article input:enabled,article select:enabled,article textarea:enabled,article button:enabled'
         : 'input',
     )?.focus();
+    if(inline && !el.contains(document.activeElement))
+      el.querySelector('header button')?.focus({preventScroll:true})
     busySet(false);
     return () => {
       el.close?.();
@@ -841,7 +843,7 @@ export function Modal({ m, inline = false }) {
         requestAnimationFrame(() => {
           if (u.inline || u.modal || u.menu || u.stage !== 'settings') return;
           if (opener?.isConnected && opener.getClientRects().length)
-            opener.focus({ preventScroll: true });
+            opener.focus();
           else restoreFocus();
         });
     };

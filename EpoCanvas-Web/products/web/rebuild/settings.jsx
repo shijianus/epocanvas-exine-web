@@ -1,7 +1,7 @@
 import { Connection } from './mail';
 import { Transfer } from './transfer';
 import { matchesSheet, sheetKey, readSheet, stash, stage, Modal } from './ui';
-import { tags } from './navigation';
+import { tagged } from './navigation';
 import React, { useState, useRef, useEffect } from 'react';
 import {
   u,
@@ -378,26 +378,56 @@ function Preview({ name }) {
     </div>
   );
 }
-function Devices() {
-  const [stream, S] = useState(null),
-    [list, D] = useState([]);
+function InputLevel({ stream }) {
+  const meter = useRef(null);
   useEffect(() => {
-    navigator.mediaDevices?.enumerateDevices().then(D).catch(error);
-    return () => stream?.getTracks().forEach((t) => t.stop());
+    if (!window.AudioContext) return;
+    const audio = new AudioContext(), analyser = audio.createAnalyser();
+    audio.createMediaStreamSource(stream).connect(analyser);
+    const data = new Uint8Array(analyser.fftSize);
+    let frame;
+    const sample = () => {
+      analyser.getByteTimeDomainData(data);
+      let peak = 0;
+      for (const n of data) peak = Math.max(peak, Math.abs(n - 128));
+      meter.current.value = peak;
+      frame = requestAnimationFrame(sample);
+    };
+    sample();
+    return () => {cancelAnimationFrame(frame); audio.close()};
   }, [stream]);
+  return <label className="row"><span className="flex">{L('輸入音量|Input level')}</span><meter ref={meter} max="128" /></label>;
+}
+
+function Devices() {
+  const [stream, S] = useState(null), [list, D] = useState([]), [waiting, W] = useState(false);
+  const request = useRef(0);
+  const edit = !!u.editor && !u.editor.busy;
+  useEffect(() => {
+    let active = true;
+    const refresh = () => navigator.mediaDevices?.enumerateDevices().then(rows => { if (active) D(rows) }).catch(error);
+    refresh();
+    navigator.mediaDevices?.addEventListener('devicechange',refresh);
+    return () => {active = false; navigator.mediaDevices?.removeEventListener('devicechange',refresh)};
+  }, [stream]);
+  useEffect(() => {
+    if (!edit) {S(null); W(false)}
+    return () => {request.current++; stream?.getTracks().forEach(t => t.stop())};
+  }, [stream, edit,p.audioinput,p.videoinput]);
   async function test(audio) {
+    const token = ++request.current;
+    W(true);
     try {
       const k = audio ? 'audioinput' : 'videoinput';
-      S(
-        await navigator.mediaDevices.getUserMedia({
-          [audio ? 'audio' : 'video']: p[k]
-            ? { deviceId: { exact: p[k] } }
-            : true,
-        }),
-      );
+      const input = await navigator.mediaDevices.getUserMedia({
+        [audio ? 'audio' : 'video']: p[k] ? {deviceId:{exact:p[k]}} : true
+      });
+      if (request.current !== token || u.stage !== 'settings' || !u.editor || u.section !== 'audio') {input.getTracks().forEach(t=>t.stop());return}
+      input.getTracks().forEach(t=>t.onended=()=>S(null));
+      S(input);
     } catch {
-      toast('未能取得裝置權限|Device access unavailable');
-    }
+      if (request.current === token) toast('未能取得裝置權限|Device access unavailable');
+    } finally {if(request.current===token) W(false)}
   }
   return (
     <>
@@ -414,15 +444,17 @@ function Devices() {
                 .map((a) => [a.deviceId, a.label]),
             ),
           }}
-          on={(v) => pref({ [k]: v })}
+          on={(v) => {if(k!=='audiooutput'){request.current++;W(false);S(null)}pref({ [k]: v })}}
         />
       ))}
-      {stream ? (
+      <h4>{L('本機測試|Device check')}</h4>
+      <p className="policyNote">{L('預覽只在本機執行。切換輸入裝置或離開編輯時，預覽會停止。|Preview stays on this device and stops when you switch inputs or leave the editor.')}</p>
+      {waiting ? <button className="action" onClick={()=>{request.current++;W(false)}}>{L('取消等待|Cancel request')}</button> : stream ? (
         <>
           {stream.getVideoTracks().length ? (
-            <Video stream={stream} />
+            <div className="deviceFeed"><Video stream={stream} /></div>
           ) : (
-            <p>{stream.getAudioTracks()[0]?.label}</p>
+            <InputLevel stream={stream} />
           )}
           <button className="action" onClick={() => S(null)}>
             {L('停止預覽|Stop preview')}
@@ -452,6 +484,38 @@ const privacy = [
   'SavedMusic',
   'ProfileCover',
 ];
+function invalidTag(tags,i) {
+  const name = tags[i].name.trim()
+  return !name || tags.some((t,j)=>i!==j && t.name.trim()===name)
+}
+function TagRows() {
+ const tags=p.tags||[], available=s.list.filter(x=>!x.group);
+ const update=(i,patch)=>pref({tags:tags.map((t,j)=>i===j?{...t,...patch}:t)});
+ const move=i=>{const reordered=[...tags];[reordered[i-1],reordered[i]]=[reordered[i],reordered[i-1]];pref({tags:reordered})}
+ const add=()=>{
+  pref({tags:[...tags,{name:'',auto:false,items:[]}]})
+  requestAnimationFrame(()=>{const d=document.querySelector('.tagEditor:last-of-type');if(!d)return;d.open=true;d.querySelector('input').focus()})
+ }
+ return <>
+ {tags.map((tag,i)=>{
+  const checked=available.filter(x=>tagged(tag,x)).map(x=>x.id)
+  const invalid=invalidTag(tags,i)
+  return <details key={i} className="tagEditor">
+   <summary><b>{tag.name||L('未命名|Untitled')}</b><small>{checked.length} {L('個對話|chats')}</small></summary>
+   <label className="field">{L('標籤名稱|Tag name')}<input value={tag.name} aria-invalid={invalid} aria-describedby={invalid?'tagProblem'+i:undefined} onChange={e=>update(i,{name:e.target.value})}/></label>
+   {invalid && <p className="danger" role="alert" id={'tagProblem'+i}>{L('請填寫不重複的標籤名稱。|Enter a unique tag name.')}</p>}
+   <Toggle l="自動加入新對話|Include new conversations" v={tag.auto} on={auto=>update(i,{auto,items:checked,excluded:available.filter(x=>!checked.includes(x.id)).map(x=>x.id)})}/>
+   <div className="tagChoices">{available.map(x=><label key={x.id}><input type="checkbox" checked={checked.includes(x.id)} onChange={e=>{
+    const items=e.target.checked?[...checked,x.id]:checked.filter(id=>id!==x.id)
+    update(i,{items,excluded:available.filter(x=>!items.includes(x.id)).map(x=>x.id)})
+   }}/>{x.name}</label>)}</div>
+   <div className="line">{i>0&&<button onClick={()=>move(i)}>{L('上移|Move up')}</button>}
+   <button className="danger" onClick={()=>pref({tags:tags.filter((_,j)=>i!==j)})}>{L('移除標籤，保留對話|Remove tag, keep chats')}</button></div>
+  </details>
+ })}
+ <Row n="plus" l="新增標籤|New tag" on={add}/>
+ </>
+}
 function Personal({ k, a }) {
   const toggle = (key, l, sub) => (
     <Toggle {...{ l, sub }} v={p[key]} on={(v) => pref({ [key]: v })} />
@@ -550,7 +614,7 @@ function Personal({ k, a }) {
                   .filter((x) => x.kind === 'chat')
                   .map((x) => (
                     <label className="row" key={x.id}>
-                      {x.name}
+                      <span className="flex">{x.name}</span>
                       <select
                         aria-label={x.name}
                         value={p['exceptions:' + key]?.[x.id] || ''}
@@ -779,12 +843,7 @@ function Personal({ k, a }) {
   if (k === 'chat')
     return (
       <>
-        <Row
-          n="tag"
-          l="管理標籤|Manage tags"
-          end={String(p.tags?.length || 0)}
-          on={tags}
-        />
+        <TagRows />
         <h4>{L('輸入與快捷鍵|Input & shortcuts')}</h4>
         {toggle(
           'newline',
@@ -792,6 +851,11 @@ function Personal({ k, a }) {
           'Ctrl / ⌘ + Enter 送出|Ctrl / ⌘ + Enter to send',
         )}
         {toggle('hidePictures', '收合圖片|Collapse pictures')}
+        <div className="shortcutSample" aria-live="polite">
+          <span>{L('送出訊息|Send message')}</span><kbd>{p.newline?'Ctrl / ⌘ + Enter':'Enter'}</kbd>
+          <span>{L('插入換行|Insert line break')}</span><kbd>{p.newline?'Enter':'Shift + Enter'}</kbd>
+        </div>
+        <h4>{L('其他快捷鍵|More shortcuts')}</h4>
         <Row l="搜尋|Search" end="Ctrl / ⌘ + K" />
         <Row
           l="選取多則訊息|Select messages"
@@ -1082,23 +1146,23 @@ function Personal({ k, a }) {
     );
   return (
     <>
-      <h3>EpoCanvas Web</h3>
-      <Row n="info" l="介面版本|Interface release" end="R2.1222" />
+      <div className="identity">
+        <I n="monitor" z={28}/><div><h3>EpoCanvas Web</h3>
+        <small>{L(import.meta.env.MODE==='isolated'?'隔離測試版 · 合成資料|Isolated test build · Synthetic data':'整合測試版|Integration test build')}</small></div>
+      </div>
+      <Row n="info" l="介面版本|Interface release" end="R2.1222a" />
       <Row
         n="globe"
         l="顯示語言|Language"
         end={p.lang === 'en' ? 'English' : '繁體中文'}
       />
-      <p>
-        {L(
-          '本機隔離環境 · 無正式發行資格|Isolated local session · Not qualified for release',
-        )}
-      </p>
-      <Row
-        n="info"
-        l="圖示授權|Icon licenses"
-        on={() => dialog('Lucide', <p>{license}</p>)}
-      />
+      <h4>{L('目前顯示設定|Current display settings')}</h4>
+      <Row l="色彩主題|Theme" end={({Sound:'淺色|Light',Dusk:'深色|Dark',System:'跟隨系統|System',Contrast:'高對比|High contrast'})[p.theme||'Sound']} />
+      <Row l="文字大小|Text size" end={(p.size||100)+'%'} />
+      <Row l="減少動態效果|Reduce motion" end={p.reduce?'開啟|On':'關閉|Off'} />
+      <h4>{L('使用範圍與授權|Scope and licensing')}</h4>
+      <p className="policyNote">{L('測試環境 · 無正式發行資格|Test environment · Not qualified for release')}</p>
+      <details className="attribution"><summary>{L('圖示授權|Icon licenses')} · Lucide</summary><p>{license}</p></details>
     </>
   );
 }
@@ -1177,6 +1241,14 @@ function Toolbar({ type, a }) {
     if (!dirty || stale || !e || e.busy) return;
     if (['profile', 'rename'].includes(type) && !(e.diff.name ?? a.name).trim())
       return toast('請填寫名稱|Enter a name');
+    if(e.diff.tags){
+      const tags=e.diff.tags, invalid=tags.findIndex((_,i)=>invalidTag(tags,i));
+      if(invalid>=0){
+        const row=document.querySelectorAll('.tagEditor')[invalid]
+        if(row){row.open=true;row.querySelector('input').focus()}
+        return;
+      }
+    }
     const payload =
       type === 'profile' || type === 'rename'
         ? {
@@ -1185,7 +1257,7 @@ function Toolbar({ type, a }) {
             ...(type === 'profile' ? { emoji: a.emoji } : {}),
             ...e.diff,
           }
-        : { diff: e.diff };
+        : { diff: e.diff.tags ? {...e.diff,tags:e.diff.tags.map(t=>({...t,name:t.name.trim()}))} : e.diff };
     const raw = JSON.stringify(readSheet(key));
     if (!matchesSheet(e))
       return toast('草稿已變更，請重新開啟|Draft changed. Reopen settings');
@@ -1229,6 +1301,7 @@ function Toolbar({ type, a }) {
           }
         } else await submit('icon', { icon: e.diff.icon }, a.id, e.version);
       } else await submit(type, payload, a.id, e.version);
+      if(type==='prefer' && e.diff.tags && !payload.diff.tags.some(t=>t.name===u.tag)) u.tag='';
       if (JSON.stringify(readSheet(key)) === raw) stash({ key, diff: {} });
       if (u.editor?.key === key) set({ editor: null, inline: null });
       toast('已儲存|Saved');
@@ -1238,7 +1311,7 @@ function Toolbar({ type, a }) {
     }
   }
   return (
-    <div className="sheetBar" data-edit={!!e}>
+    <div className="sheetBar" role="group" aria-label={L("頁面編輯|Page editing")} data-edit={!!e} data-dirty={dirty}>
       <span role="status">
         <I n={e ? 'pencil' : 'lock-keyhole'} z={15} />
         {L(
@@ -1299,14 +1372,27 @@ function Toolbar({ type, a }) {
     </div>
   );
 }
+function measureHeading(el) {
+  if (!el) return;
+  const measure=()=>el.closest('.scroll').style.setProperty('--heading-height',el.offsetHeight+'px')
+  measure()
+  const observer=new ResizeObserver(measure)
+  observer.observe(el)
+  return ()=>observer.disconnect()
+}
 export function Settings() {
   const self = u.scopeKey === 'self',
     a = self ? me : get(u.scopeKey),
     kind = self ? 'self' : a?.kind,
     k = u.section,
     sc = L(types[kind]);
-  const nav = (section) => {
-    const fn = () => set({ section, mobile: 'body' });
+  // The keyed sheet unmounts when switching from Members to Permissions.
+  const permissionTarget = useRef(null);
+  const nav = (section, member) => {
+    const fn = () => {
+      permissionTarget.current = section === 'rights' && member ? {id:a.id, member} : null;
+      set({ section, mobile: 'body' });
+    };
     if (u.guard) u.guard(fn);
     else fn();
   };
@@ -1473,7 +1559,8 @@ export function Settings() {
           )}
         </>
       );
-    return <Governance k={k} nav={nav} a={a} />;
+    const target=permissionTarget.current;
+    return <Governance k={k} nav={nav} a={a} initial={target?.id===a.id ? target.member : 'default'} />;
   }
   return (
     <>
@@ -1558,7 +1645,7 @@ export function Settings() {
         </header>
         <section className="scroll flex" key={sheetKey()}>
           <div className="page" data-section={k} data-scope={kind}>
-            <div className="sheetHeading">
+            <div className="sheetHeading" ref={measureHeading}>
               <h2>
                 {!self && k === 'info'
                   ? L('基本資料|Details')
@@ -1575,7 +1662,7 @@ export function Settings() {
                     contacts: '聯絡關係|Your connections',
                     privacy: '可見範圍與個別規則|Audience & exceptions',
                     security: '目前工作階段|Current session',
-                    chat: '對話整理|Organization',
+                    chat: '管理標籤|Manage tags',
                     record: '時間線顯示|Timeline',
                     notice: '接收範圍|Delivery',
                     audio: '輸入與輸出|Input & output',

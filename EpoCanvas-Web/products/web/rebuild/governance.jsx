@@ -243,6 +243,8 @@ export function Permissions({ a, initial }) {
             end={wording(base.policy[k]) + ' → ' + wording(v)}
           />
         ))}
+        {a.kind === 'channel' && edits.some(([key,value]) => key.endsWith(':VIEW_CHANNEL') && value !== true) &&
+          <p role="alert" className="riskNote"><I n="circle-alert" z={18}/>{L('變更檢視頻道權限後，受影響的成員可能會失去存取權，包括你自己。請先核對設定對象。|Changing channel visibility may remove access for affected members, including you. Check the selected subject before saving.')}</p>}
         {edits.some(([k]) =>
           topics.some(
             (t) => k.endsWith(':' + t.key) && t.cat.startsWith('高風險'),
@@ -366,13 +368,16 @@ export function Permissions({ a, initial }) {
         </p>
       </>
     );
+  if (!Object.hasOwn(subjects, subject)) return (
+    <p role="alert" className="riskNote">{L('此設定對象已不可用。請重新選擇成員或角色。|This subject is no longer available. Choose a member or role again.')}</p>
+  )
   const groups = [...new Set(topics.map((t) => t.cat))];
   return (
     <>
       {access}
       {anchor &&
         createPortal(
-          <div className="sheetBar" data-edit={editing}>
+          <div className="sheetBar" data-edit={editing} data-dirty={dirty}>
             <span role="status">
               <I n={editing ? 'pencil' : 'lock-keyhole'} z={15} />
               {L(
@@ -593,14 +598,14 @@ export function Permissions({ a, initial }) {
                       <button
                         type="button"
                         className="action"
-                        on={() => batch(true)}
+                        onClick={() => batch(true)}
                       >
                         {L('全部允許|Allow all')}
                       </button>
                       <button
                         type="button"
                         className="action"
-                        on={() => batch(false)}
+                        onClick={() => batch(false)}
                       >
                         {L('全部禁止|Deny all')}
                       </button>
@@ -685,7 +690,7 @@ export function Permissions({ a, initial }) {
     </>
   );
 }
-export function Governance({ a, k, nav }) {
+export function Governance({ a, k, nav, initial }) {
   const write = (type, data) => submit(type, data, a.id, a.version);
   const policy = async (diff) => {
     if (u.editor?.type === 'policy') stage(diff, a.policy);
@@ -702,7 +707,6 @@ export function Governance({ a, k, nav }) {
         : a.policy,
     links = q.links || [],
     members = a.members.filter((m) => m !== s.me);
-  const [target, select] = useState('default');
   const [filter, F] = useState('');
   useEffect(() => F(''), [k]);
   const find = (
@@ -777,8 +781,7 @@ export function Governance({ a, k, nav }) {
               l="權限與例外|Permissions"
               on={() => {
                 close();
-                select(m);
-                nav('rights');
+                nav('rights',m);
               }}
             />
             {[
@@ -798,7 +801,7 @@ export function Governance({ a, k, nav }) {
       </>,
     );
   }
-  if (k === 'rights') return <Permissions a={a} initial={target} />;
+  if (k === 'rights') return <Permissions a={a} initial={initial} />;
   if (k === 'roles')
     return (
       <>
