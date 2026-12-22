@@ -618,3 +618,44 @@
  .app .preferences .page .sheetHeading .sheetBar button {padding-inline:8px}
  .app .preferences .page .sheetHeading .sheetBar {min-width:0}
 }
+
+/* Use the same text and control edges across nested preference rows. */
+.app .preferences {
+  --measure:1260px;
+  --inset:clamp(14px,2vw,34px);
+  --stripe:color-mix(in srgb,var(--sel) 54%,var(--paper));
+}
+.app .preferences > header {padding-inline:calc(max(var(--inset), (100% - var(--measure)) / 2 + var(--inset)) + var(--pad))}
+.app .preferences .page {margin-bottom:0;padding-bottom:16px}
+.app .preferences .page .tagEditor > .row,
+.app .preferences .page .accessList > .row {padding-inline:0}
+.app .preferences .page .accessList {
+  padding:4px var(--pad) 10px;border:0;box-shadow:inset 3px 0 var(--accent)
+}
+.app .preferences .page .accessCategory > button[aria-expanded=true] {
+  background:var(--stripe);color:var(--accent);box-shadow:inset 3px 0 var(--accent)
+}
+.app .preferences .page .subject {border:0;box-shadow:inset 0 0 0 1px var(--line)}
+.app .preferences .page :is(.tagEditor,.audience)[open] summary {font-weight:650}
+.app .preferences .page .mediaFacts,
+.app .preferences .page .settingsFilter {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  padding:10px var(--pad);gap:6px 16px;color:var(--sub);
+  border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums
+}
+.app .preferences .mediaFacts b {color:var(--ink);margin-inline-start:6px;font-weight:600}
+.app .preferences .settingsFilter input {flex:1 1 12em;min-width:0;max-width:100%;min-height:40px}
+.app .preferences .settingsFilter span {font-size:.88em}
+.app .preferences .page .row:focus-within:not(:disabled) {box-shadow:inset 3px 0 var(--accent)}
+.app .preferences .page .tagChoices label {padding:4px 6px;min-height:44px;border-radius:6px}
+.app .preferences .tagChoices label:has(:checked) {background:var(--stripe);color:var(--accent)}
+.app .preferences .sheetFields:disabled .tagChoices label:has(:checked){background:var(--paper);color:var(--sub)}
+.app .preferences .page .settingMedia img {width:56px;height:44px;object-fit:cover;border-radius:6px}
+.app .preferences .page .settingMedia .row {min-height:60px;border-bottom:1px solid var(--line)}
+.app .preferences .page .sheetBar[data-edit=true] .primary:disabled {color:var(--sub);background:var(--field);opacity:1}
+@media(max-width:800px){
+  .app .preferences {--inset:12px;--pad:10px}
+  .app .preferences > header {padding-inline:var(--inset)}
+  .app .preferences .page .settingsFilter {flex-wrap:nowrap}
+  .app .preferences .page .settingsFilter span {flex:none}
+}

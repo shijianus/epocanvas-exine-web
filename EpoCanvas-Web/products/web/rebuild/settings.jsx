@@ -96,7 +96,12 @@ function shared(a) {
     ['file', '檔案與音訊|Files & audio', []],
   ];
   return list.length ? (
-    groups.map(([icon, title, types]) => {
+    <>
+    <div className="mediaFacts">
+      <span>{L('可用項目|Available items')} <b>{list.length}</b></span>
+      <span>{L('最近分享|Last shared')} <b>{stamp(list.reduce((max,m)=>Math.max(max,m.time),0))}</b></span>
+    </div>
+    {groups.map(([icon, title, types]) => {
       const items = list.filter((m) =>
         types.length
           ? types.includes(m.type)
@@ -138,7 +143,7 @@ function shared(a) {
             ))}
         </section>
       );
-    })
+    })}</>
   ) : (
     <p>{L('尚無共享檔案或連結|No shared files or links')}</p>
   );
@@ -400,12 +405,21 @@ function InputLevel({ stream }) {
 }
 
 function Devices() {
-  const [stream, S] = useState(null), [list, D] = useState([]), [waiting, W] = useState(false);
+  const [stream, S] = useState(null), [devices, D] = useState(null), [waiting, W] = useState(false);
+  const list = devices || [];
+  const missing = (kind) => !!p[kind] && !list.some((d) => d.kind === kind && d.deviceId === p[kind]);
   const request = useRef(0);
   const edit = !!u.editor && !u.editor.busy;
   useEffect(() => {
     let active = true;
-    const refresh = () => navigator.mediaDevices?.enumerateDevices().then(rows => { if (active) D(rows) }).catch(error);
+    const refresh = async () => {
+      try {
+        const rows = await navigator.mediaDevices?.enumerateDevices();
+        if (active) D(rows || []);
+      } catch (e) {
+        if (active) {D([]);error(e)}
+      }
+    };
     refresh();
     navigator.mediaDevices?.addEventListener('devicechange',refresh);
     return () => {active = false; navigator.mediaDevices?.removeEventListener('devicechange',refresh)};
@@ -425,29 +439,41 @@ function Devices() {
       if (request.current !== token || u.stage !== 'settings' || !u.editor || u.section !== 'audio') {input.getTracks().forEach(t=>t.stop());return}
       input.getTracks().forEach(t=>t.onended=()=>S(null));
       S(input);
-    } catch {
-      if (request.current === token) toast('未能取得裝置權限|Device access unavailable');
+    } catch (e) {
+      if (request.current === token) toast(['NotFoundError','OverconstrainedError'].includes(e.name)
+        ? '找不到所選裝置，請重新選擇。|Device unavailable. Choose another device.'
+        : '未能取得裝置權限|Device access unavailable');
     } finally {if(request.current===token) W(false)}
   }
   return (
     <>
-      {['audioinput', 'videoinput', 'audiooutput'].map((k, i) => (
-        <Select
-          key={k}
-          l={['麥克風|Microphone', '攝影機|Camera', '喇叭|Speaker'][i]}
-          v={p[k] || ''}
-          opts={{
-            '': '系統預設|System default',
-            ...Object.fromEntries(
-              list
-                .filter((a) => a.kind === k && a.deviceId)
-                .map((a) => [a.deviceId, a.label]),
-            ),
-          }}
-          on={(v) => {if(k!=='audiooutput'){request.current++;W(false);S(null)}pref({ [k]: v })}}
-        />
-      ))}
+      {['audioinput', 'videoinput', 'audiooutput'].map((k, i) => {
+        const unavailable = missing(k);
+        const label = ['麥克風|Microphone', '攝影機|Camera', '喇叭|Speaker'][i];
+        return (
+          <Row key={k} l={label} sub={devices && unavailable
+            ? '請重新選擇裝置或改用系統預設，再儲存。|Choose a listed device or the system default and save.'
+            : undefined}>
+            <select aria-label={L(label)} value={p[k] || ''}
+              onChange={(e) => {
+                if (k !== 'audiooutput') {request.current++;W(false);S(null)}
+                pref({ [k]: e.target.value });
+              }}>
+              <option value="">{L('系統預設|System default')}</option>
+              {unavailable && <option value={p[k]} disabled>
+                {L(devices ? '原裝置無法使用|Saved device unavailable' : '正在檢查裝置|Checking device')}
+              </option>}
+              {list.filter(d => d.kind === k && d.deviceId).map((d,n) =>
+                <option key={d.deviceId} value={d.deviceId}>{d.label || L(label)+' '+(n+1)}</option>)}
+            </select>
+          </Row>
+        );
+      })}
       <h4>{L('本機測試|Device check')}</h4>
+      <div className="mediaFacts" role="status">
+        <span>{L('瀏覽器可見裝置|Devices listed by browser')} <b>{list.length}</b></span>
+        <span>{L('預覽|Preview')} <b>{L(waiting?'等待授權|Waiting for permission':stream?.getVideoTracks().length?'攝影機使用中|Camera active':stream?'麥克風使用中|Microphone active':'已停止|Stopped')}</b></span>
+      </div>
       <p className="policyNote">{L('預覽只在本機執行。切換輸入裝置或離開編輯時，預覽會停止。|Preview stays on this device and stops when you switch inputs or leave the editor.')}</p>
       {waiting ? <button className="action" onClick={()=>{request.current++;W(false)}}>{L('取消等待|Cancel request')}</button> : stream ? (
         <>
@@ -462,8 +488,8 @@ function Devices() {
         </>
       ) : (
         <>
-          <Row l="測試麥克風|Check microphone" n="mic" on={() => test(true)} />
-          <Row l="預覽攝影機|Preview camera" n="video" on={() => test(false)} />
+          <Row l="測試麥克風|Check microphone" n="mic" disabled={missing("audioinput")} on={() => test(true)} />
+          <Row l="預覽攝影機|Preview camera" n="video" disabled={missing("videoinput")} on={() => test(false)} />
         </>
       )}
     </>
@@ -1150,7 +1176,7 @@ function Personal({ k, a }) {
         <I n="monitor" z={28}/><div><h3>EpoCanvas Web</h3>
         <small>{L(import.meta.env.MODE==='isolated'?'隔離測試版 · 合成資料|Isolated test build · Synthetic data':'整合測試版|Integration test build')}</small></div>
       </div>
-      <Row n="info" l="介面版本|Interface release" end="R2.1222a" />
+      <Row n="info" l="介面版本|Interface release" end="R2.1222b" />
       <Row
         n="globe"
         l="顯示語言|Language"

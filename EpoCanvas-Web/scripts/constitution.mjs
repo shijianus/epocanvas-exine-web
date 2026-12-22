@@ -66,3 +66,9 @@ for (const marker of ['primer.style/', 'github.com/figma/sds/blob/', 'primitives
 assert(src('settings.jsx').includes('readReceipts'));
 assert(chat.includes('markViewed'));
 assert(!/<button\b[^<>]*\bon=\{/.test(src('governance.jsx')), 'Native permission controls must use onClick');
+
+const audit = read('R2-1222b.md', 'utf8');
+for (const marker of ['ActionList/Item.tsx', 'primitives/Checkbox/checkbox.css', 'primitives/Select/select.css', 'verified.json', 'Walkthrough.mp4']) {
+  assert(audit.includes(marker), marker);
+}
+assert(src('governance.jsx').includes('settingsFilter'));

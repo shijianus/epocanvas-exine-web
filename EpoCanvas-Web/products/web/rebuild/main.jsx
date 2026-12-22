@@ -522,7 +522,7 @@ function App({ c }) {
         </>
       )}
       <small className="boundary">
-        TEST ONLY · {lab.actor ? 'Lab · ' + lab.actor : 'R2.1222a'}
+        TEST ONLY · {lab.actor ? 'Lab · ' + lab.actor : 'R2.1222b'}
       </small>
       {u.menu && !u.modal && <Pop m={u.menu} />}
       {u.modal && <Modal m={u.modal} />}

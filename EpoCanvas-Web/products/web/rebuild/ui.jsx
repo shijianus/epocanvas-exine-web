@@ -282,14 +282,14 @@ export const status = (a) =>
 const surfaces = {
   Sound: {
     paper: 'FFFFFF',
-    sidebar: 'F0F3FA',
+    sidebar: 'EAF0F8',
     rail: 'E6EBF6',
     ink: '17213B',
-    sub: '475676',
+    sub: '435372',
     faint: '546281',
-    line: 'CCD5E6',
-    accent: '344CC6',
-    sel: 'DCE4FF',
+    line: 'BECBE0',
+    accent: '3047BA',
+    sel: 'D7E4FF',
     hover: 'E6EBFA',
     in: 'EFF2F9',
     out: 'DAE5FF',
@@ -306,8 +306,8 @@ const surfaces = {
     sub: 'B8C4DF',
     faint: 'A6B4D1',
     line: '3C465F',
-    accent: 'ABBCFF',
-    sel: '303F72',
+    accent: 'B4C7FF',
+    sel: '294270',
     hover: '262F49',
     in: '242D43',
     out: '2D4077',
@@ -402,6 +402,7 @@ export function Row({
   sub,
   end,
   active,
+  expanded,
   children,
   danger = false,
   disabled,
@@ -410,6 +411,7 @@ export function Row({
   return (
     <El
       type={on ? 'button' : undefined}
+      aria-expanded={expanded}
       className={
         'row ' + (active ? 'selected ' : '') + (danger ? 'danger' : '')
       }

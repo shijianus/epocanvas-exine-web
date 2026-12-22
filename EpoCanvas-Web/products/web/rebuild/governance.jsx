@@ -560,6 +560,7 @@ export function Permissions({ a, initial }) {
                     .slice(0, 3)
                     .map((t) => L(t.label))
                     .join(' · ')}
+                  expanded={expanded === cat}
                   on={() => setExpanded(expanded === cat ? '' : cat)}
                   end={
                     <span
@@ -709,13 +710,29 @@ export function Governance({ a, k, nav, initial }) {
     members = a.members.filter((m) => m !== s.me);
   const [filter, F] = useState('');
   useEffect(() => F(''), [k]);
+  const matches = (s) => s.toLowerCase().includes(filter.trim().toLowerCase());
+  const logTitle = (v) => who(v.actor).name + ' · ' + L({
+    policy:'權限與策略|Policies', member:'成員|Member', role:'角色|Role',
+    rename:'資料|Profile', icon:'圖示|Icon', move:'移動引用|Move reference',
+  }[v.type] || v.type);
+  const filteredLog = k === 'audit' ? a.audit.filter(v =>
+    matches([logTitle(v), stamp(v.time), ...v.changes.map(detailLine)].join(' '))) : [];
+  const results = k === 'audit' ? filteredLog.length : k === 'roles'
+    ? draftRoles.filter(r => matches(r.name)).length
+    : a.members.filter(m => matches(memberName(m))).length;
+  const filterLabel = L(({members:'篩選成員|Filter members',roles:'篩選角色|Filter roles',
+    audit:'搜尋操作者或變更項目|Find an actor or change'})[k] || '篩選|Filter');
   const find = (
-    <input
+    <div className="settingsFilter">
+    <input aria-label={filterLabel}
       style={{ width: '100%' }}
-      placeholder={L('篩選|Filter')}
+      placeholder={filterLabel}
       value={filter}
       onChange={(e) => F(e.target.value)}
+      onKeyDown={e=>{ if(e.key==='Escape' && filter){ e.preventDefault();e.stopPropagation();F(''); } }}
     />
+    <span role="status">{results ? results+' / '+(k==='audit'?a.audit.length:k==='roles'?draftRoles.length:a.members.length) : L(filter?'無符合結果|No matches':'尚無項目|No entries')}</span>
+    </div>
   );
   function role(item, copy = false) {
     dialog(
@@ -809,7 +826,7 @@ export function Governance({ a, k, nav, initial }) {
         <Row n="plus" l="新增角色|Create role" on={() => role()} />
         {draftRoles.map(
           (r, i) =>
-            r.name.includes(filter) && (
+            matches(r.name) && (
               <Row
                 key={r.id}
                 l={r.name}
@@ -865,7 +882,7 @@ export function Governance({ a, k, nav, initial }) {
         {find}
         {a.members.map(
           (m) =>
-            memberName(m).toLowerCase().includes(filter.toLowerCase()) && (
+            matches(memberName(m)) && (
               <button className="row" key={m} onClick={() => manage(m)}>
                 <Avatar a={who(m)} size={38} />
                 <span className="flex">
@@ -984,7 +1001,7 @@ export function Governance({ a, k, nav, initial }) {
           <Row
             key={v.code}
             l={v.name + ' · ' + v.code}
-            sub={stamp(v.expiry) + ' · ' + v.used + '/' + v.limit}
+            sub={stamp(v.expiry) + ' · ' + v.used + '/' + v.limit + ' · ' + L(v.approval || q.approval ? '需審核|Approval required' : '可直接加入|Direct join')}
           >
             <B
               n="copy"
@@ -1062,25 +1079,11 @@ export function Governance({ a, k, nav, initial }) {
             />
           </>
         )}
-        {a.audit
-          .filter((v) => JSON.stringify(v).includes(filter))
+        {filteredLog
           .map((v, i) => (
             <Row
               key={i}
-              l={
-                who(v.actor).name +
-                ' · ' +
-                L(
-                  {
-                    policy: '權限與策略|Policies',
-                    member: '成員|Member',
-                    role: '角色|Role',
-                    rename: '資料|Profile',
-                    icon: '圖示|Icon',
-                    move: '移動引用|Move reference',
-                  }[v.type],
-                )
-              }
+              l={logTitle(v)}
               sub={stamp(v.time)}
               on={() =>
                 dialog(
@@ -1222,6 +1225,8 @@ export function Governance({ a, k, nav, initial }) {
             )
           }
         />
+        <h4>{L('指令規則|Command rules')} · {q.rules?.length || 0}</h4>
+        {!q.rules?.length && <p className="policyNote">{L('尚未指定角色可用的指令。|No role-specific commands configured.')}</p>}
         {q.rules?.map((r, i) => (
           <Row
             key={i}
