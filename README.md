@@ -1,12 +1,12 @@
 # EpoCanvas Web
 
-瀏覽器版通訊工作區，支援私聊、Room、Group 與獨立授權的 Channel。**R2.1221c** 為隔離測試版，僅使用合成帳號與公開測試檔。
+瀏覽器版通訊工作區，支援私聊、Room、Group 與獨立授權的 Channel。**R2.1222** 為隔離測試版，僅使用合成帳號與公開測試檔。
 
-[線上試用](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/) · [下載](releases/R2.1221c/) · [驗收清單](EpoCanvas-Web/checklist.md) · [原生終端](X03/) · [驗證與回退](EpoCanvas-Web/R2-1221c.md)
+[線上試用](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/) · [下載](releases/R2.1222/) · [驗收清單](EpoCanvas-Web/checklist.md) · [原生終端](X03/) · [版本說明](EpoCanvas-Web/R2-1222.md)
 
-[Figma 設計副本](https://www.figma.com/design/qwaZTKHzwUz3If74uFjFKY?node-id=1-2) · [程式展示](https://www.figma.com/design/p8FVH54HkRkvqffd1ewFWv?node-id=1-3)
+[本輪視覺複核](releases/R2.1222/EpoCanvas-Review.pdf) · [主頁草圖](releases/R2.1222/Home-Sketch.svg) · [研究與驗收](EpoCanvas-Web/R2-1222.md)
 
-![隔離版對話](releases/R2.1221c/Chat.png)
+![隔離版對話](releases/R2.1222/Chat.png)
 
 ## 本機執行
 
@@ -21,11 +21,13 @@ npm start
 
 開啟 [本機工作區](http://127.0.0.1:4186/)，選 Alex Lin。一般情境可交換通話主畫面、展開組織目錄和編輯設定。選「多日期搜尋」可用「河岸」檢查日期索引與 11 類內容。
 
+私聊分享已讀預設關閉。請在兩個同源分頁分別選用 Alex 和 Maya，於「個人設定 → 隱私與例外」開啟並儲存「分享已讀狀態」。再互傳並查看新訊息。查看會消除本機未讀提示，分享則需要雙方同意。
+
 ## 開發與驗證
 
 - [Web 原始碼](EpoCanvas-Web/products/web/rebuild/) 包含畫面、樣本和隔離配接器。根目錄的 HTML 與 assets 由隔離建置產生。
 - 在 EpoCanvas-Web 執行 `npm run check` 和 `npm run check:design`。另見 [瀏覽器回歸](verification/) 與 [變更記錄](EpoCanvas-Web/CHANGELOG.md)。
-- [下載校驗碼](releases/R2.1221c/SHA256SUMS.txt) 與各版本分開保存。回退可在獨立工作樹簽出 `be0cb97`。delivery 與 restore.mjs 僅供歷史版本使用。
+- [下載校驗碼](releases/R2.1222/SHA256SUMS.txt) 與各版本分開保存。回退可在獨立工作樹簽出 `7808450`。delivery 與 restore.mjs 僅供歷史版本使用。
 
 ## 隔離服務
 

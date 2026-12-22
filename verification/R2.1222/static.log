@@ -1,0 +1,9 @@
+incoming 0 1
+PASS static False False visible 0
+incoming 1 1
+PASS static True False visible 0
+incoming 2 1
+PASS static False True visible 0
+incoming 3 1
+PASS static True True visible 1
+PASS revoked, bubble and timeline

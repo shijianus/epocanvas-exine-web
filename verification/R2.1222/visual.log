@@ -1,0 +1,18 @@
+PASS room, directory and channels
+PASS persistence, dates and located sample
+date count 12
+privacy {'width': 1920, 'heading': [481, 1721], 'body': [481, 1721], 'overflow': 0, 'controls': ['1427,1605'], 'elements': 0, 'colors': ['#FFFFFF', '#17213B', '#475676', '#DCE4FF', '#344CC6', '#F0F3FA', '#FFFFFF', '#F4F6FB', '#EFF2F9', '#DAE5FF']}
+privacy {'width': 1440, 'heading': [325, 1397], 'body': [325, 1397], 'overflow': 0, 'controls': ['1103,1281'], 'elements': 0, 'colors': ['#FFFFFF', '#17213B', '#475676', '#DCE4FF', '#344CC6', '#F0F3FA', '#FFFFFF', '#F4F6FB', '#EFF2F9', '#DAE5FF']}
+privacy {'width': 1366, 'heading': [314, 1325], 'body': [314, 1325], 'overflow': 0, 'controls': ['1031,1209'], 'elements': 0, 'colors': ['#FFFFFF', '#17213B', '#475676', '#DCE4FF', '#344CC6', '#F0F3FA', '#FFFFFF', '#F4F6FB', '#EFF2F9', '#DAE5FF']}
+privacy {'width': 1024, 'heading': [267, 993], 'body': [267, 993], 'overflow': 0, 'controls': ['699,877'], 'elements': 0, 'colors': ['#FFFFFF', '#17213B', '#475676', '#DCE4FF', '#344CC6', '#F0F3FA', '#FFFFFF', '#F4F6FB', '#EFF2F9', '#DAE5FF']}
+privacy {'width': 768, 'heading': [274, 754], 'body': [274, 754], 'overflow': 0, 'controls': ['585,660'], 'elements': 0, 'colors': ['#FFFFFF', '#17213B', '#475676', '#DCE4FF', '#344CC6', '#F0F3FA', '#FFFFFF', '#F4F6FB', '#EFF2F9', '#DAE5FF']}
+privacy {'width': 430, 'heading': [14, 416], 'body': [14, 416], 'overflow': 0, 'controls': ['341,416'], 'elements': 0, 'colors': ['#FFFFFF', '#17213B', '#475676', '#DCE4FF', '#344CC6', '#F0F3FA', '#FFFFFF', '#F4F6FB', '#EFF2F9', '#DAE5FF']}
+privacy {'width': 390, 'heading': [14, 376], 'body': [14, 376], 'overflow': 0, 'controls': ['301,376'], 'elements': 0, 'colors': ['#FFFFFF', '#17213B', '#475676', '#DCE4FF', '#344CC6', '#F0F3FA', '#FFFFFF', '#F4F6FB', '#EFF2F9', '#DAE5FF']}
+privacy {'width': 360, 'heading': [14, 346], 'body': [14, 346], 'overflow': 0, 'controls': ['271,346'], 'elements': 0, 'colors': ['#FFFFFF', '#17213B', '#475676', '#DCE4FF', '#344CC6', '#F0F3FA', '#FFFFFF', '#F4F6FB', '#EFF2F9', '#DAE5FF']}
+PASS draft isolation and discard
+PASS inline notification overrides
+theme 1 {'width': 1440, 'heading': [325, 1397], 'body': [325, 1397], 'overflow': 0, 'controls': [], 'elements': 0, 'colors': ['#161A27', '#F3F5FF', '#B8C4DF', '#303F72', '#ABBCFF', '#101420', '#101937', '#1E2538', '#242D43', '#2D4077']}
+theme 2 {'width': 1440, 'heading': [325, 1397], 'body': [325, 1397], 'overflow': 0, 'controls': [], 'elements': 0, 'colors': ['#000000', '#FFFFFF', '#F3F3F3', '#13396A', '#FFE572', '#090909', '#000000', '#191919', '#272727', '#063672']}
+theme 0 {'width': 1440, 'heading': [325, 1397], 'body': [325, 1397], 'overflow': 0, 'controls': [], 'elements': 0, 'colors': ['#FFFFFF', '#17213B', '#475676', '#DCE4FF', '#344CC6', '#F0F3FA', '#FFFFFF', '#F4F6FB', '#EFF2F9', '#DAE5FF']}
+large {'width': 390, 'heading': [14, 376], 'body': [14, 376], 'overflow': 0, 'controls': [], 'elements': 0, 'colors': ['#FFFFFF', '#17213B', '#475676', '#DCE4FF', '#344CC6', '#F0F3FA', '#FFFFFF', '#F4F6FB', '#EFF2F9', '#DAE5FF']}
+large {'width': 1366, 'heading': [314, 1325], 'body': [314, 1325], 'overflow': 0, 'controls': [], 'elements': 0, 'colors': ['#FFFFFF', '#17213B', '#475676', '#DCE4FF', '#344CC6', '#F0F3FA', '#FFFFFF', '#F4F6FB', '#EFF2F9', '#DAE5FF']}
