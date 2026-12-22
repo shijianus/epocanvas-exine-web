@@ -1,0 +1,45 @@
+RUN 帳號與個人資料 2 name
+PASS ["Account", "帳號與個人資料", 2, "河岸"]
+RUN 隱私與例外 3 最後上線
+PASS ["Account", "隱私與例外", 3, "everyone"]
+RUN 隱私與例外 11 轉寄來源
+PASS ["Account", "隱私與例外", 11, "everyone"]
+RUN 隱私與例外 19 語音訊息
+PASS ["Account", "隱私與例外", 19, "everyone"]
+RUN 隱私與例外 27 個人封面
+PASS ["Account", "隱私與例外", 27, "everyone"]
+RUN 訊息操作與記錄 3 刪除時預選同
+PASS ["Account", "訊息操作與記錄", 3, "true"]
+RUN 通知 5 Maya C
+PASS ["Account", "通知", 5, "show"]
+RUN 通知 9 週末走讀 ·
+PASS ["Account", "通知", 9, "show"]
+RUN 通知 13 Design
+PASS ["Account", "通知", 13, "show"]
+RUN 通知 17 Weeken
+PASS ["Account", "通知", 17, "show"]
+RUN 通知 21 Daniel
+PASS ["Account", "通知", 21, "show"]
+RUN 通知 25 Iris C
+PASS ["Account", "通知", 25, "show"]
+RUN 通知 29 一般討論 ·
+PASS ["Account", "通知", 29, "show"]
+RUN 通知 33 design
+PASS ["Account", "通知", 33, "show"]
+RUN 通知 37 攝影與影片 
+PASS ["Account", "通知", 37, "show"]
+RUN 通知 41 每週會議 ·
+PASS ["Account", "通知", 41, "show"]
+RUN 通知 45 作品集 · 
+PASS ["Account", "通知", 45, "show"]
+RUN 音訊與視訊 3 攝影機
+PASS unavailable retained, reset saved and reopened
+PASS ["Account", "音訊與視訊", 3, "fa4ca322a72dc03badbe79fd347c9d4f031e4dbe52cb9ab86b59cc25838b69d4"]
+RUN 外觀 4 Alex L
+PASS ["Account", "外觀", 4, "true"]
+RUN 外觀 8 對話頭像
+PASS ["Account", "外觀", 8, "reserve"]
+RUN 語言與無障礙 2 語言
+PASS ["Account", "語言與無障礙", 2, "en"]
+PASS tags duplicate, add, members, reorder, remove and save
+PASS browser test tracks stopped on stop, cancel and exit

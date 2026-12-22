@@ -1,0 +1,336 @@
+﻿範圍,設定頁,原索引,控件,補驗編號,核對方式,結果,證據
+Account,儲存與下載,2,只顯示圖片名稱,,儲存與重新登入,true,persist-Account*.log
+Account,儲存與下載,3,Oliver Su,46,下級互動,由草稿進入 Oliver Su，輸入區有原草稿,verified.json
+Account,儲存與下載,4,下載範例,47,下級互動,暫停、繼續、取消、預覽、兩種匯出警告並取消,verified.json
+Account,儲存與下載,5,檢查 PDF 預覽,48,下級互動,不支援的 PDF 顯示拒絕，沒有外部檢視器,verified.json
+Account,儲存與下載,6,來源詳情,49,下級互動,5 種來源資訊，無生成資格被拒,verified.json
+Account,儲存與下載,7,清除本機草稿,50,下級互動,取消仍有草稿，確認清除後重載核對全帳號文字草稿已空,verified.json
+Account,外觀,2,Alex Lin,,儲存與重新登入,true,persist-Account*.log
+Account,外觀,3,Alex Lin,,儲存與重新登入,true,persist-Account*.log
+Account,外觀,4,Alex Lin,,儲存與重新登入,true,persist-Account*.log
+Account,外觀,5,Alex Lin,,儲存與重新登入,true,persist-Account*.log
+Account,外觀,6,舒適,,儲存與重新登入,true,persist-Account*.log
+Account,外觀,7,緊湊,,儲存與重新登入,true,persist-Account*.log
+Account,外觀,8,對話頭像,,儲存與重新登入,reserve,persist-Account*.log
+Account,外觀,9,捲軸顯示,,儲存與重新登入,1000,persist-Account*.log
+Account,外觀,10,文字大小,,儲存與重新登入,130,persist-Account*.log
+Account,外觀,11,減少動態效果,,儲存與重新登入,true,persist-Account*.log
+Account,外觀,12,還原外觀,45,下級互動,"先儲存深色再還原，重載背景恢復 rgb(255, 255, 255)",verified.json
+Account,安全與裝置,0,鎖定,29,下級互動,鎖定後設定不可見，解鎖後重新進入,verified.json
+Account,安全與裝置,1,客戶端發行,30,下級互動,客戶端發行 · 展開對應 aria-controls 內容再收起,verified.json
+Account,安全與裝置,2,傳輸連線 · TLS,31,下級互動,TLS · 展開對應 aria-controls 內容再收起,verified.json
+Account,安全與裝置,3,裝置基礎信任 · Layer-0,32,下級互動,Layer 0 · 展開對應 aria-controls 內容再收起,verified.json
+Account,安全與裝置,4,裝置與回滾保護,33,下級互動,裝置與回滾 · 展開對應 aria-controls 內容再收起,verified.json
+Account,安全與裝置,5,Web,34,下級互動,逐裝置進入詳情，核對防護及返回，危險操作取消,verified.json
+Account,安全與裝置,6,Pixel · companion device,35,下級互動,逐裝置進入詳情，核對防護及返回，危險操作取消,verified.json
+Account,安全與裝置,7,配對裝置,36,下級互動,合成配對核對、匯入、確認並返回對話輸入區,verified.json
+Account,安全與裝置,8,備份與還原,37,下級互動,合成 SHBF 資格、備份檢查與還原確認取消,verified.json
+Account,安全與裝置,9,復原密鑰,38,下級互動,合成圖形次序核對正確,verified.json
+Account,安全與裝置,10,託管復原,39,下級互動,託管復原資格回覆未啟用,verified.json
+Account,安全與裝置,11,從舊版遷移,40,下級互動,合成切換並核對舊寄件匣未重新傳送,verified.json
+Account,帳號與個人資料,2,name,,儲存與重新登入,河岸,persist-Account*.log
+Account,帳號與個人資料,3,bio,,儲存與重新登入,河岸,persist-Account*.log
+Account,帳號與個人資料,4,emoji,,儲存與重新登入,河岸,persist-Account*.log
+Account,帳號與個人資料,5,變更個人頭像,1,下級互動,逐選預設圖示、調裁切，上傳存檔，重載確認解碼並重設後核對,verified.json
+Account,帳號與個人資料,6,我的主頁與訪客視角,2,下級互動,本人首頁 → 訪客 → 本人，隱藏及復原私人操作,verified.json
+Account,帳號與個人資料,7,管理聯絡人,3,下級互動,管理聯絡人 → contacts → Maya Chen,verified.json
+Account,帳號與個人資料,8,個人資料可見範圍,4,下級互動,個人資料可見範圍 → privacy → 例外名單,verified.json
+Account,帳號與個人資料,9,檢視裝置與安全狀態,5,下級互動,檢視裝置與安全狀態 → security → 客戶端發行,verified.json
+Account,帳號與個人資料,10,鎖定工作階段,6,下級互動,鎖定後設定不可見，解鎖後重新進入,verified.json
+Account,帳號與個人資料,11,離開工作區,7,下級互動,取消留在原頁，確認後返回入口再登入,verified.json
+Account,聊天與輸入,2,工作,41,下級互動,選集0 · 已重新命名及改選對話，重載後主清單只顯示指定對話,verified.json
+Account,聊天與輸入,3,週末,42,下級互動,選集1 · 已重新命名及改選對話，重載後主清單只顯示指定對話,verified.json
+Account,聊天與輸入,4,新增標籤,,標籤,重名阻擋，合法名稱新增、對話勾選、重開、上移與移除,persist-Account-0.log
+Account,聊天與輸入,5,Enter 換行,,儲存與重新登入,true,persist-Account*.log
+Account,聊天與輸入,6,收合圖片,,儲存與重新登入,true,persist-Account*.log
+Account,聯絡人與申請,0,Maya Chen,8,下級互動,Maya Chen · 個人頁私人備註儲存，重載後對應姓名與備註一致,verified.json
+Account,聯絡人與申請,1,Grace Yu,9,下級互動,Grace Yu · 個人頁私人備註儲存，重載後對應姓名與備註一致,verified.json
+Account,聯絡人與申請,2,Oliver Su,10,下級互動,Oliver Su · 個人頁私人備註儲存，重載後對應姓名與備註一致,verified.json
+Account,聯絡人與申請,3,Nina Huang,11,下級互動,Nina Huang · 個人頁私人備註儲存，重載後對應姓名與備註一致,verified.json
+Account,聯絡人與申請,4,Daniel Lee,12,下級互動,Daniel Lee · 個人頁私人備註儲存，重載後對應姓名與備註一致,verified.json
+Account,聯絡人與申請,5,Noah Park,13,下級互動,Noah Park · 個人頁私人備註儲存，重載後對應姓名與備註一致,verified.json
+Account,聯絡人與申請,6,Iris Chang,14,下級互動,Iris Chang · 個人頁私人備註儲存，重載後對應姓名與備註一致,verified.json
+Account,聯絡人與申請,7,Yuna Wu,15,下級互動,Yuna Wu · 個人頁私人備註儲存，重載後對應姓名與備註一致,verified.json
+Account,訊息操作與記錄,2,操作記錄,,儲存與重新登入,icon,persist-Account*.log
+Account,訊息操作與記錄,3,刪除時預選同步記錄,,儲存與重新登入,true,persist-Account*.log
+Account,語言與無障礙,2,語言,,儲存與重新登入,en,persist-Account*.log
+Account,語言與無障礙,3,文字大小,,儲存與重新登入,130,persist-Account*.log
+Account,語言與無障礙,4,減少動態效果,,儲存與重新登入,true,persist-Account*.log
+Account,通知,2,接收通知,,儲存與重新登入,mentions,persist-Account*.log
+Account,通知,3,隱藏預覽,,儲存與重新登入,true,persist-Account*.log
+Account,通知,4,Maya Chen · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,5,Maya Chen · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,6,Harbor Collective · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,7,Harbor Collective · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,8,週末走讀 · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,9,週末走讀 · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,10,Grace Yu · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,11,Grace Yu · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,12,Design Studio · 接收通知,,儲存與重新登入,inherit,persist-Account*.log
+Account,通知,13,Design Studio · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,14,Oliver Su · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,15,Oliver Su · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,16,Weekend Club · 接收通知,,儲存與重新登入,inherit,persist-Account*.log
+Account,通知,17,Weekend Club · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,18,Nina Huang · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,19,Nina Huang · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,20,Daniel Lee · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,21,Daniel Lee · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,22,Noah Park · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,23,Noah Park · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,24,Iris Chang · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,25,Iris Chang · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,26,Yuna Wu · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,27,Yuna Wu · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,28,一般討論 · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,29,一般討論 · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,30,公告 · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,31,公告 · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,32,design · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,33,design · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,34,development · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,35,development · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,36,攝影與影片 · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,37,攝影與影片 · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,38,作品展示 · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,39,作品展示 · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,40,每週會議 · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,41,每週會議 · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,42,introductions · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,43,introductions · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,44,作品集 · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,45,作品集 · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,通知,46,健行 · 接收通知,,儲存與重新登入,all,persist-Account*.log
+Account,通知,47,健行 · 清單預覽,,儲存與重新登入,show,persist-Account*.log
+Account,連線,0,選擇連線,51,下級互動,遠端選項在靜態入口阻擋，取消改本機並確認後重開仍為 local,verified.json
+Account,連線,1,檢查並重連,52,下級互動,遠端選項在靜態入口阻擋，取消改本機並確認後重開仍為 local,verified.json
+Account,連線,2,重新檢查,53,下級互動,重新讀取工作階段狀態並顯示本機可用,verified.json
+Account,關於,0,圖示授權 · Lucide,54,下級互動,授權展開並核對 Permission 文字,verified.json
+Account,隱私與例外,2,分享已讀狀態,,儲存與重新登入,true,persist-Account*.log
+Account,隱私與例外,3,最後上線,,儲存與重新登入,everyone,persist-Account*.log
+Account,隱私與例外,4,例外名單 · 0,16,下級互動,依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符,verified.json
+Account,隱私與例外,5,群組邀請,,儲存與重新登入,everyone,persist-Account*.log
+Account,隱私與例外,6,例外名單 · 0,17,下級互動,依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符,verified.json
+Account,隱私與例外,7,來電,,儲存與重新登入,everyone,persist-Account*.log
+Account,隱私與例外,8,例外名單 · 0,18,下級互動,依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符,verified.json
+Account,隱私與例外,9,通話直連,,儲存與重新登入,everyone,persist-Account*.log
+Account,隱私與例外,10,例外名單 · 0,19,下級互動,依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符,verified.json
+Account,隱私與例外,11,轉寄來源,,儲存與重新登入,everyone,persist-Account*.log
+Account,隱私與例外,12,例外名單 · 0,20,下級互動,依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符,verified.json
+Account,隱私與例外,13,個人相片,,儲存與重新登入,everyone,persist-Account*.log
+Account,隱私與例外,14,例外名單 · 0,21,下級互動,依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符,verified.json
+Account,隱私與例外,15,電話號碼,,儲存與重新登入,everyone,persist-Account*.log
+Account,隱私與例外,16,例外名單 · 0,22,下級互動,依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符,verified.json
+Account,隱私與例外,17,透過號碼找到我,,儲存與重新登入,everyone,persist-Account*.log
+Account,隱私與例外,18,例外名單 · 0,23,下級互動,依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符,verified.json
+Account,隱私與例外,19,語音訊息,,儲存與重新登入,everyone,persist-Account*.log
+Account,隱私與例外,20,例外名單 · 0,24,下級互動,依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符,verified.json
+Account,隱私與例外,21,個人簡介,,儲存與重新登入,everyone,persist-Account*.log
+Account,隱私與例外,22,例外名單 · 0,25,下級互動,依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符,verified.json
+Account,隱私與例外,23,生日,,儲存與重新登入,everyone,persist-Account*.log
+Account,隱私與例外,24,例外名單 · 0,26,下級互動,依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符,verified.json
+Account,隱私與例外,25,個人音樂,,儲存與重新登入,everyone,persist-Account*.log
+Account,隱私與例外,26,例外名單 · 0,27,下級互動,依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符,verified.json
+Account,隱私與例外,27,個人封面,,儲存與重新登入,everyone,persist-Account*.log
+Account,隱私與例外,28,例外名單 · 0,28,下級互動,依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符,verified.json
+Account,音訊與視訊,2,麥克風,,儲存與重新登入,default,persist-Account*.log
+Account,音訊與視訊,3,攝影機,,儲存與重新登入,失效裝置保留選值且停用預覽，改選系統預設儲存重開、影像正常,persist-Account*.log
+Account,音訊與視訊,4,喇叭,,儲存與重新登入,default,persist-Account*.log
+Account,音訊與視訊,5,測試麥克風,43,下級互動,測試麥克風 · 測試音源有電平或影像有寬度；停止後所有測試軌道已結束,verified.json
+Account,音訊與視訊,6,預覽攝影機,44,下級互動,預覽攝影機 · 測試音源有電平或影像有寬度；停止後所有測試軌道已結束,verified.json
+Channel,共享內容,0,橋上的日落.png,95,下級互動,橋上的日落.png · 下載非空合成檔案，返回訊息 ID 與檔名吻合,verified.json
+Channel,共享內容,1,首頁素材.zip,96,下級互動,首頁素材.zip · 下載非空合成檔案，返回訊息 ID 與檔名吻合,verified.json
+Channel,基本資料,2,name,,儲存與重新登入,河岸,persist-Channel*.log
+Channel,基本資料,3,bio,,儲存與重新登入,河岸,persist-Channel*.log
+Channel,基本資料,4,自訂圖示,55,下級互動,逐選預設圖示、調裁切，上傳存檔，重載確認解碼並重設後核對,verified.json
+Channel,基本資料,5,成員,56,下級互動,基本資料 → 成員，7 人與範圍一致,verified.json
+Channel,基本資料,6,目前權限,57,下級互動,目前權限直達相同資源的權限頁,verified.json
+Channel,安全與審核,2,加入需審核,,儲存與重新登入,true,persist-Channel*.log
+Channel,安全與審核,3,限制轉寄與複製,,儲存與重新登入,true,persist-Channel*.log
+Channel,安全與審核,4,慢速模式,,儲存與重新登入,10,persist-Channel*.log
+Channel,安全與審核,5,攔截指定字詞,,儲存與重新登入,true,persist-Channel*.log
+Channel,安全與審核,6,指定字詞,90,下級互動,實際發送被阻擋，正常訊息則寫入,verified.json
+Channel,安全與審核,7,proposalReason,91,下級互動,原因重載可讀，合成策略保留原保密模式,verified.json
+Channel,應用與指令,2,成員可使用應用指令,,儲存與重新登入,true,persist-Channel*.log
+Channel,應用與指令,3,只接收直接提及的指令,,儲存與重新登入,true,persist-Channel*.log
+Channel,應用與指令,4,Webhook,92,下級互動,Webhook 顯示名稱在設定及本機策略一致，未呼叫外部,verified.json
+Channel,應用與指令,5,新增指令規則,93,下級互動,協作者指令規則新增重開與移除重開，核對策略，不執行外部指令,verified.json
+Channel,成員,0,篩選成員,58,下級互動,篩選大小寫混合姓名，再清空還原 7 人,verified.json
+Channel,成員,1,Alex Lin,59,下級互動,本人無處置按鈕，能開啟本人首頁,verified.json
+Channel,成員,2,Maya Chen,60,下級互動,Maya Chen · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Channel,成員,3,Grace Yu,61,下級互動,Grace Yu · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Channel,成員,4,Noah Park,62,下級互動,Noah Park · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Channel,成員,5,Daniel Lee,63,下級互動,Daniel Lee · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Channel,成員,6,Oliver Su,64,下級互動,Oliver Su · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Channel,成員,7,Nina Huang,65,下級互動,Nina Huang · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Channel,操作記錄,0,搜尋操作者或變更項目,94,下級互動,中文篩選兩筆策略操作，核對移除指令詳情及無結果,verified.json
+Channel,權限與例外,2,我在此處的權限 · design,73,下級互動,管理員、成員等級與政策管理，收合隱藏,verified.json
+Channel,權限與例外,3,設定對象,74,下級互動,Maya 限定寫入 67 條，未覆蓋預設成員,verified.json
+Channel,權限與例外,4,完整權限模式,75,下級互動,完整模式搜尋與簡潔模式互轉，重載核對 67 條；模式僅當次檢視,verified.json
+Channel,權限與例外,5,Level,,儲存與重新登入,31,persist-Channel*.log
+Channel,權限與例外,6,基本與治理,76,下級互動,基本與治理 · Maya Chen · 批次允許和禁止，儲存、重載後 2 條一致，允許數 1 → 2,verified.json
+Channel,權限與例外,7,高風險操作,77,下級互動,高風險操作 · Maya Chen · 批次允許和禁止，儲存、重載後 1 條一致，允許數 0 → 1,verified.json
+Channel,權限與例外,8,應用與指令,78,下級互動,應用與指令 · Maya Chen · 批次允許和禁止，儲存、重載後 3 條一致，允許數 0 → 1,verified.json
+Channel,權限與例外,9,成員與處置,79,下級互動,成員與處置 · Maya Chen · 批次允許和禁止，儲存、重載後 1 條一致，允許數 0 → 1,verified.json
+Channel,權限與例外,10,訊息與討論,80,下級互動,訊息與討論 · Maya Chen · 批次允許和禁止，儲存、重載後 11 條一致，允許數 0 → 1,verified.json
+Channel,權限與例外,11,語音與視訊,81,下級互動,語音與視訊 · Maya Chen · 批次允許和禁止，儲存、重載後 12 條一致，允許數 3 → 2,verified.json
+Channel,權限與例外,12,活動,82,下級互動,活動 · Maya Chen · 批次允許和禁止，儲存、重載後 3 條一致，允許數 0 → 1,verified.json
+Channel,權限與例外,13,管理員權限,83,下級互動,管理員權限 · Maya Chen · 批次允許和禁止，儲存、重載後 13 條一致，允許數 0 → 1,verified.json
+Channel,權限與例外,14,內容與互動,84,下級互動,內容與互動 · Maya Chen · 批次允許和禁止，儲存、重載後 12 條一致，允許數 5 → 4,verified.json
+Channel,權限與例外,15,傳送媒體,85,下級互動,傳送媒體 · Maya Chen · 批次允許和禁止，儲存、重載後 9 條一致，允許數 8 → 7,verified.json
+Channel,角色,2,篩選角色,66,下級互動,篩選協作者只留一個角色，清空後恢復,verified.json
+Channel,角色,3,新增角色,67,下級互動,新增活動並指派 Maya，重載後成員列與權限對象可見,verified.json
+Channel,角色,4,編輯,68,下級互動,編務0 角色儲存重開，Oliver 成員列顯示,verified.json
+Channel,角色,5,更多,69,下級互動,更多 → 複製，副本0 已獨立指派 Daniel，重開成員列核對,verified.json
+Channel,角色,6,上移,,儲存與重新登入,"[""協作者"", ""編輯""]",persist-Channel*.log
+Channel,角色,7,編輯,70,下級互動,編務1 角色儲存重開，Oliver 成員列顯示,verified.json
+Channel,角色,8,更多,71,下級互動,更多 → 複製，副本1 已獨立指派 Daniel，重開成員列核對,verified.json
+Channel,角色,9,編輯角色權限,72,下級互動,活動角色覆蓋值複核再儲存，重開同一角色讀回,verified.json
+Channel,退出,0,退出,98,下級互動,退出取消、管理員退出受阻，重新登入仍有成員資格,verified.json
+Channel,通知,2,接收通知,,儲存與重新登入,all,persist-Channel*.log
+Channel,通知,3,隱藏預覽,,儲存與重新登入,true,persist-Channel*.log
+Channel,通知,4,還原個人偏好,97,下級互動,提及通知存檔，還原後重新登入核對沿用值及介面顯示的接收範圍,verified.json
+Channel,邀請與審核,2,暫停邀請,,儲存與重新登入,true,persist-Channel*.log
+Channel,邀請與審核,3,name,86,下級互動,名稱與複製碼一致,verified.json
+Channel,邀請與審核,4,days,87,下級互動,到期日為建立後三日,verified.json
+Channel,邀請與審核,5,count,88,下級互動,用量由 0/4 升至 1/4,verified.json
+Channel,邀請與審核,6,approval,89,下級互動,移出演示成員後切至 Maya 申請，Alex 批准後恢復資格,verified.json
+Channel,邀請與審核,7,加入草稿,,邀請,加入草稿並儲存，重開讀取用量，申請和批准後撤銷,check-Channel*inviteB*.log
+Chat,共享內容,0,河濱夕照.png,104,下級互動,河濱夕照.png · 下載非空合成檔案，返回訊息 ID 與檔名吻合,verified.json
+Chat,共享內容,1,河濱散步.zip,105,下級互動,河濱散步.zip · 下載非空合成檔案，返回訊息 ID 與檔名吻合,verified.json
+Chat,基本資料,2,私人備註,,儲存與重新登入,河岸,persist-Chat*.log
+Chat,基本資料,3,接收通知,,儲存與重新登入,all,persist-Chat*.log
+Chat,基本資料,4,隱藏預覽,,儲存與重新登入,true,persist-Chat*.log
+Chat,基本資料,5,還原個人偏好,99,下級互動,提及通知存檔，還原後重新登入核對沿用值及介面顯示的接收範圍,verified.json
+Chat,基本資料,6,移除聯絡人,100,下級互動,移除、申請、取消後重載分別核對下一個可用操作,verified.json
+Chat,基本資料,7,封鎖,101,下級互動,封鎖後申請消失，解除後重載恢復,verified.json
+Chat,基本資料,8,檢舉,102,下級互動,合成檢舉對象與原因於重載後核實，僅限本機,verified.json
+Chat,通知,2,接收通知,,儲存與重新登入,all,persist-Chat*.log
+Chat,通知,3,隱藏預覽,,儲存與重新登入,true,persist-Chat*.log
+Chat,通知,4,還原個人偏好,103,下級互動,提及通知存檔，還原後重新登入核對沿用值及介面顯示的接收範圍,verified.json
+Group,基本資料,2,name,,儲存與重新登入,河岸,persist-Group*.log
+Group,基本資料,3,bio,,儲存與重新登入,河岸,persist-Group*.log
+Group,基本資料,4,成員,106,下級互動,基本資料 → 成員，7 人與範圍一致,verified.json
+Group,基本資料,5,目前權限,107,下級互動,目前權限直達相同資源的權限頁,verified.json
+Group,應用與指令,2,成員可使用應用指令,,儲存與重新登入,true,persist-Group*.log
+Group,應用與指令,3,只接收直接提及的指令,,儲存與重新登入,true,persist-Group*.log
+Group,應用與指令,4,Webhook,154,下級互動,Webhook 顯示名稱在設定及本機策略一致，未呼叫外部,verified.json
+Group,應用與指令,5,新增指令規則,155,下級互動,協作者指令規則新增重開與移除重開，核對策略，不執行外部指令,verified.json
+Group,成員,0,篩選成員,108,下級互動,篩選大小寫混合姓名，再清空還原 7 人,verified.json
+Group,成員,1,Alex Lin,109,下級互動,本人無處置按鈕，能開啟本人首頁,verified.json
+Group,成員,2,Maya Chen,110,下級互動,Maya Chen · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Group,成員,3,Grace Yu,111,下級互動,Grace Yu · 同級管理員操作遭拒，重開未禁言，權限定位相符,verified.json
+Group,成員,4,Noah Park,112,下級互動,Noah Park · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Group,成員,5,Daniel Lee,113,下級互動,Daniel Lee · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Group,成員,6,Oliver Su,114,下級互動,Oliver Su · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Group,成員,7,Nina Huang,115,下級互動,Nina Huang · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Group,操作記錄,0,搜尋操作者或變更項目,156,下級互動,中文篩選兩筆策略操作，核對移除指令詳情及無結果,verified.json
+Group,權限與例外,2,我在此處的權限 · Harbor Collective,123,下級互動,管理員、成員等級與政策管理，收合隱藏,verified.json
+Group,權限與例外,3,設定對象,124,下級互動,Maya 限定寫入 49 條，未覆蓋預設成員,verified.json
+Group,權限與例外,4,完整權限模式,125,下級互動,完整模式搜尋與簡潔模式互轉，重載核對 49 條；模式僅當次檢視,verified.json
+Group,權限與例外,5,Level,,儲存與重新登入,31,persist-Group*.log
+Group,權限與例外,6,基本與治理,126,下級互動,基本與治理 · Maya Chen · 批次允許和禁止，儲存、重載後 5 條一致，允許數 1 → 2,verified.json
+Group,權限與例外,7,高風險操作,127,下級互動,高風險操作 · Maya Chen · 批次允許和禁止，儲存、重載後 2 條一致，允許數 0 → 1,verified.json
+Group,權限與例外,8,應用與指令,128,下級互動,應用與指令 · Maya Chen · 批次允許和禁止，儲存、重載後 3 條一致，允許數 0 → 1,verified.json
+Group,權限與例外,9,成員與處置,129,下級互動,成員與處置 · Maya Chen · 批次允許和禁止，儲存、重載後 6 條一致，允許數 0 → 1,verified.json
+Group,權限與例外,10,訊息與討論,130,下級互動,訊息與討論 · Maya Chen · 批次允許和禁止，儲存、重載後 18 條一致，允許數 3 → 2,verified.json
+Group,權限與例外,11,語音與視訊,131,下級互動,語音與視訊 · Maya Chen · 批次允許和禁止，儲存、重載後 12 條一致，允許數 3 → 2,verified.json
+Group,權限與例外,12,活動,132,下級互動,活動 · Maya Chen · 批次允許和禁止，儲存、重載後 3 條一致，允許數 0 → 1,verified.json
+Group,空間與頻道,2,新增頻道,137,下級互動,新增媒體頻道重開可進入，所屬組織與內容類型吻合,verified.json
+Group,空間與頻道,3,移動至其他空間,138,下級互動,一般討論 → 分區0，重開組織目錄核對,verified.json
+Group,空間與頻道,4,設定,139,下級互動,一般討論 → 獨立頻道設定及成員,verified.json
+Group,空間與頻道,5,上移,,儲存與重新登入,"[""公告"", ""一般討論"", ""design"", ""development"", ""攝影與影片"", ""作品展示"", ""每週會議"", ""introductions""]",persist-Group*.log
+Group,空間與頻道,6,移動至其他空間,140,下級互動,公告 → 分區1，重開組織目錄核對,verified.json
+Group,空間與頻道,7,設定,141,下級互動,公告 → 獨立頻道設定及成員,verified.json
+Group,空間與頻道,8,上移,,儲存與重新登入,"[""一般討論"", ""design"", ""公告"", ""development"", ""攝影與影片"", ""作品展示"", ""每週會議"", ""introductions""]",persist-Group*.log
+Group,空間與頻道,9,移動至其他空間,142,下級互動,design → 分區2，重開組織目錄核對,verified.json
+Group,空間與頻道,10,設定,143,下級互動,design → 獨立頻道設定及成員,verified.json
+Group,空間與頻道,11,上移,,儲存與重新登入,"[""一般討論"", ""公告"", ""development"", ""design"", ""攝影與影片"", ""作品展示"", ""每週會議"", ""introductions""]",persist-Group*.log
+Group,空間與頻道,12,移動至其他空間,144,下級互動,development → 分區3，重開組織目錄核對,verified.json
+Group,空間與頻道,13,設定,145,下級互動,development → 獨立頻道設定及成員,verified.json
+Group,空間與頻道,14,上移,,儲存與重新登入,"[""一般討論"", ""公告"", ""design"", ""攝影與影片"", ""development"", ""作品展示"", ""每週會議"", ""introductions""]",persist-Group*.log
+Group,空間與頻道,15,移動至其他空間,146,下級互動,攝影與影片 → 分區4，重開組織目錄核對,verified.json
+Group,空間與頻道,16,設定,147,下級互動,攝影與影片 → 獨立頻道設定及成員,verified.json
+Group,空間與頻道,17,上移,,儲存與重新登入,"[""一般討論"", ""公告"", ""design"", ""development"", ""作品展示"", ""攝影與影片"", ""每週會議"", ""introductions""]",persist-Group*.log
+Group,空間與頻道,18,移動至其他空間,148,下級互動,作品展示 → 分區5，重開組織目錄核對,verified.json
+Group,空間與頻道,19,設定,149,下級互動,作品展示 → 獨立頻道設定及成員,verified.json
+Group,空間與頻道,20,上移,,儲存與重新登入,"[""一般討論"", ""公告"", ""design"", ""development"", ""攝影與影片"", ""每週會議"", ""作品展示"", ""introductions""]",persist-Group*.log
+Group,空間與頻道,21,移動至其他空間,150,下級互動,每週會議 → 分區6，重開組織目錄核對,verified.json
+Group,空間與頻道,22,設定,151,下級互動,每週會議 → 獨立頻道設定及成員,verified.json
+Group,空間與頻道,23,上移,,儲存與重新登入,"[""一般討論"", ""公告"", ""design"", ""development"", ""攝影與影片"", ""作品展示"", ""introductions"", ""每週會議""]",persist-Group*.log
+Group,空間與頻道,24,移動至其他空間,152,下級互動,introductions → 分區7，重開組織目錄核對,verified.json
+Group,空間與頻道,25,設定,153,下級互動,introductions → 獨立頻道設定及成員,verified.json
+Group,角色,2,篩選角色,116,下級互動,篩選協作者只留一個角色，清空後恢復,verified.json
+Group,角色,3,新增角色,117,下級互動,新增活動並指派 Maya，重載後成員列與權限對象可見,verified.json
+Group,角色,4,編輯,118,下級互動,編務0 角色儲存重開，Oliver 成員列顯示,verified.json
+Group,角色,5,更多,119,下級互動,更多 → 複製，副本0 已獨立指派 Daniel，重開成員列核對,verified.json
+Group,角色,6,上移,,儲存與重新登入,"[""協作者"", ""編輯""]",persist-Group*.log
+Group,角色,7,編輯,120,下級互動,編務1 角色儲存重開，Oliver 成員列顯示,verified.json
+Group,角色,8,更多,121,下級互動,更多 → 複製，副本1 已獨立指派 Daniel，重開成員列核對,verified.json
+Group,角色,9,編輯角色權限,122,下級互動,活動角色覆蓋值複核再儲存，重開同一角色讀回,verified.json
+Group,退出,0,退出,158,下級互動,退出取消、管理員退出受阻，重新登入仍有成員資格,verified.json
+Group,通知,2,接收通知,,儲存與重新登入,all,persist-Group*.log
+Group,通知,3,隱藏預覽,,儲存與重新登入,true,persist-Group*.log
+Group,通知,4,還原個人偏好,157,下級互動,提及通知存檔，還原後重新登入核對沿用值及介面顯示的接收範圍,verified.json
+Group,邀請與審核,2,暫停邀請,,儲存與重新登入,true,persist-Group*.log
+Group,邀請與審核,3,name,133,下級互動,名稱與複製碼一致,verified.json
+Group,邀請與審核,4,days,134,下級互動,到期日為建立後三日,verified.json
+Group,邀請與審核,5,count,135,下級互動,用量由 0/4 升至 1/4,verified.json
+Group,邀請與審核,6,approval,136,下級互動,移出演示成員後切至 Maya 申請，Alex 批准後恢復資格,verified.json
+Group,邀請與審核,7,加入草稿,,邀請,加入草稿並儲存，重開讀取用量，申請和批准後撤銷,check-Group*inviteB*.log
+Room,共享內容,0,河濱步道.png,198,下級互動,河濱步道.png · 下載非空合成檔案，返回訊息 ID 與檔名吻合,verified.json
+Room,基本資料,2,name,,儲存與重新登入,河岸,persist-Room*.log
+Room,基本資料,3,bio,,儲存與重新登入,河岸,persist-Room*.log
+Room,基本資料,4,自訂圖示,159,下級互動,逐選預設圖示、調裁切，上傳存檔，重載確認解碼並重設後核對,verified.json
+Room,基本資料,5,成員,160,下級互動,基本資料 → 成員，7 人與範圍一致,verified.json
+Room,基本資料,6,目前權限,161,下級互動,目前權限直達相同資源的權限頁,verified.json
+Room,安全與審核,2,加入需審核,,儲存與重新登入,true,persist-Room*.log
+Room,安全與審核,3,限制轉寄與複製,,儲存與重新登入,true,persist-Room*.log
+Room,安全與審核,4,慢速模式,,儲存與重新登入,10,persist-Room*.log
+Room,安全與審核,5,攔截指定字詞,,儲存與重新登入,true,persist-Room*.log
+Room,安全與審核,6,指定字詞,194,下級互動,實際發送被阻擋，正常訊息則寫入,verified.json
+Room,應用與指令,2,成員可使用應用指令,,儲存與重新登入,true,persist-Room*.log
+Room,應用與指令,3,只接收直接提及的指令,,儲存與重新登入,true,persist-Room*.log
+Room,應用與指令,4,Webhook,195,下級互動,Webhook 顯示名稱在設定及本機策略一致，未呼叫外部,verified.json
+Room,應用與指令,5,新增指令規則,196,下級互動,協作者指令規則新增重開與移除重開，核對策略，不執行外部指令,verified.json
+Room,成員,0,篩選成員,162,下級互動,篩選大小寫混合姓名，再清空還原 7 人,verified.json
+Room,成員,1,Alex Lin,163,下級互動,本人無處置按鈕，能開啟本人首頁,verified.json
+Room,成員,2,Maya Chen,164,下級互動,Maya Chen · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Room,成員,3,Grace Yu,165,下級互動,Grace Yu · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Room,成員,4,Noah Park,166,下級互動,Noah Park · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Room,成員,5,Daniel Lee,167,下級互動,Daniel Lee · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Room,成員,6,Oliver Su,168,下級互動,Oliver Su · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Room,成員,7,Nina Huang,169,下級互動,Nina Huang · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符,verified.json
+Room,操作記錄,0,搜尋操作者或變更項目,197,下級互動,中文篩選兩筆策略操作，核對移除指令詳情及無結果,verified.json
+Room,權限與例外,2,我在此處的權限 · 週末走讀,177,下級互動,管理員、成員等級與政策管理，收合隱藏,verified.json
+Room,權限與例外,3,設定對象,178,下級互動,Maya 限定寫入 67 條，未覆蓋預設成員,verified.json
+Room,權限與例外,4,完整權限模式,179,下級互動,完整模式搜尋與簡潔模式互轉，重載核對 67 條；模式僅當次檢視,verified.json
+Room,權限與例外,5,Level,,儲存與重新登入,31,persist-Room*.log
+Room,權限與例外,6,基本與治理,180,下級互動,基本與治理 · Maya Chen · 批次允許和禁止，儲存、重載後 2 條一致，允許數 1 → 2,verified.json
+Room,權限與例外,7,高風險操作,181,下級互動,高風險操作 · Maya Chen · 批次允許和禁止，儲存、重載後 1 條一致，允許數 0 → 1,verified.json
+Room,權限與例外,8,應用與指令,182,下級互動,應用與指令 · Maya Chen · 批次允許和禁止，儲存、重載後 3 條一致，允許數 0 → 1,verified.json
+Room,權限與例外,9,成員與處置,183,下級互動,成員與處置 · Maya Chen · 批次允許和禁止，儲存、重載後 1 條一致，允許數 0 → 1,verified.json
+Room,權限與例外,10,訊息與討論,184,下級互動,訊息與討論 · Maya Chen · 批次允許和禁止，儲存、重載後 11 條一致，允許數 0 → 1,verified.json
+Room,權限與例外,11,語音與視訊,185,下級互動,語音與視訊 · Maya Chen · 批次允許和禁止，儲存、重載後 12 條一致，允許數 3 → 2,verified.json
+Room,權限與例外,12,活動,186,下級互動,活動 · Maya Chen · 批次允許和禁止，儲存、重載後 3 條一致，允許數 0 → 1,verified.json
+Room,權限與例外,13,管理員權限,187,下級互動,管理員權限 · Maya Chen · 批次允許和禁止，儲存、重載後 13 條一致，允許數 0 → 1,verified.json
+Room,權限與例外,14,內容與互動,188,下級互動,內容與互動 · Maya Chen · 批次允許和禁止，儲存、重載後 12 條一致，允許數 5 → 4,verified.json
+Room,權限與例外,15,傳送媒體,189,下級互動,傳送媒體 · Maya Chen · 批次允許和禁止，儲存、重載後 9 條一致，允許數 8 → 7,verified.json
+Room,角色,2,篩選角色,170,下級互動,篩選協作者只留一個角色，清空後恢復,verified.json
+Room,角色,3,新增角色,171,下級互動,新增活動並指派 Maya，重載後成員列與權限對象可見,verified.json
+Room,角色,4,編輯,172,下級互動,編務0 角色儲存重開，Oliver 成員列顯示,verified.json
+Room,角色,5,更多,173,下級互動,更多 → 複製，副本0 已獨立指派 Daniel，重開成員列核對,verified.json
+Room,角色,6,上移,,儲存與重新登入,"[""協作者"", ""編輯""]",persist-Room*.log
+Room,角色,7,編輯,174,下級互動,編務1 角色儲存重開，Oliver 成員列顯示,verified.json
+Room,角色,8,更多,175,下級互動,更多 → 複製，副本1 已獨立指派 Daniel，重開成員列核對,verified.json
+Room,角色,9,編輯角色權限,176,下級互動,活動角色覆蓋值複核再儲存，重開同一角色讀回,verified.json
+Room,退出,0,退出,200,下級互動,退出取消、管理員退出受阻，重新登入仍有成員資格,verified.json
+Room,通知,2,接收通知,,儲存與重新登入,all,persist-Room*.log
+Room,通知,3,隱藏預覽,,儲存與重新登入,true,persist-Room*.log
+Room,通知,4,還原個人偏好,199,下級互動,提及通知存檔，還原後重新登入核對沿用值及介面顯示的接收範圍,verified.json
+Room,邀請與審核,2,暫停邀請,,儲存與重新登入,true,persist-Room*.log
+Room,邀請與審核,3,name,190,下級互動,名稱與複製碼一致,verified.json
+Room,邀請與審核,4,days,191,下級互動,到期日為建立後三日,verified.json
+Room,邀請與審核,5,count,192,下級互動,用量由 0/4 升至 1/4,verified.json
+Room,邀請與審核,6,approval,193,下級互動,移出演示成員後切至 Maya 申請，Alex 批准後恢復資格,verified.json
+Room,邀請與審核,7,加入草稿,,邀請,加入草稿並儲存，重開讀取用量，申請和批准後撤銷,check-Room*inviteB*.log

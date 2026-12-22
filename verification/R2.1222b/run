@@ -1,0 +1,6 @@
+set -e
+. ./env
+python -m http.server 4481 --bind 127.0.0.1 -d updated/dist/isolated >/dev/null 2>&1 & server=$!
+trap 'kill $server' EXIT
+sleep .3
+python -u "$1"

@@ -1,0 +1,10 @@
+RUN 基本資料 2 私人備註
+PASS ["Chat", "基本資料", 2, "河岸"]
+RUN 基本資料 3 接收通知
+PASS ["Chat", "基本資料", 3, "all"]
+RUN 基本資料 4 隱藏預覽
+PASS ["Chat", "基本資料", 4, "true"]
+RUN 通知 2 接收通知
+PASS ["Chat", "通知", 2, "all"]
+RUN 通知 3 隱藏預覽
+PASS ["Chat", "通知", 3, "true"]

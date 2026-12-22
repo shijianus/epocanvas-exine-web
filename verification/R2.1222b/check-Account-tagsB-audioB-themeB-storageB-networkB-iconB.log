@@ -1,0 +1,18 @@
+OK 41 選集0 · 已重新命名及改選對話，重載後主清單只顯示指定對話
+OK 42 選集1 · 已重新命名及改選對話，重載後主清單只顯示指定對話
+OK 43 測試麥克風 · 測試音源有電平或影像有寬度；停止後所有測試軌道已結束
+OK 44 預覽攝影機 · 測試音源有電平或影像有寬度；停止後所有測試軌道已結束
+OK 45 先儲存深色再還原，重載背景恢復 rgb(255, 255, 255)
+OK 46 由草稿進入 Oliver Su，輸入區有原草稿
+PASS 5 source variants and denial
+PASS pause, resume, cancel, preview, both export warnings, cancel
+OK 47 暫停、繼續、取消、預覽、兩種匯出警告並取消
+OK 49 5 種來源資訊，無生成資格被拒
+OK 48 不支援的 PDF 顯示拒絕，沒有外部檢視器
+OK 50 取消仍有草稿，確認清除後重載核對全帳號文字草稿已空
+PASS reconnect gate, cancel and confirm local, license
+OK 54 授權展開並核對 Permission 文字
+OK 53 重新讀取工作階段狀態並顯示本機可用
+OK 51 遠端選項在靜態入口阻擋，取消改本機並確認後重開仍為 local
+OK 52 遠端選項在靜態入口阻擋，取消改本機並確認後重開仍為 local
+OK 1 逐選預設圖示、調裁切，上傳存檔，重載確認解碼並重設後核對

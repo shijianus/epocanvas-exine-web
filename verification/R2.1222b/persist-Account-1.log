@@ -1,0 +1,42 @@
+RUN 帳號與個人資料 3 bio
+PASS ["Account", "帳號與個人資料", 3, "河岸"]
+RUN 隱私與例外 5 群組邀請
+PASS ["Account", "隱私與例外", 5, "everyone"]
+RUN 隱私與例外 13 個人相片
+PASS ["Account", "隱私與例外", 13, "everyone"]
+RUN 隱私與例外 21 個人簡介
+PASS ["Account", "隱私與例外", 21, "everyone"]
+RUN 聊天與輸入 5 Enter 
+PASS ["Account", "聊天與輸入", 5, "true"]
+RUN 通知 2 接收通知
+PASS ["Account", "通知", 2, "mentions"]
+RUN 通知 6 Harbor
+PASS ["Account", "通知", 6, "all"]
+RUN 通知 10 Grace 
+PASS ["Account", "通知", 10, "all"]
+RUN 通知 14 Oliver
+PASS ["Account", "通知", 14, "all"]
+RUN 通知 18 Nina H
+PASS ["Account", "通知", 18, "all"]
+RUN 通知 22 Noah P
+PASS ["Account", "通知", 22, "all"]
+RUN 通知 26 Yuna W
+PASS ["Account", "通知", 26, "all"]
+RUN 通知 30 公告 · 接
+PASS ["Account", "通知", 30, "all"]
+RUN 通知 34 develo
+PASS ["Account", "通知", 34, "all"]
+RUN 通知 38 作品展示 ·
+PASS ["Account", "通知", 38, "all"]
+RUN 通知 42 introd
+PASS ["Account", "通知", 42, "all"]
+RUN 通知 46 健行 · 接
+PASS ["Account", "通知", 46, "all"]
+RUN 音訊與視訊 4 喇叭
+PASS ["Account", "音訊與視訊", 4, "default"]
+RUN 外觀 5 Alex L
+PASS ["Account", "外觀", 5, "true"]
+RUN 外觀 9 捲軸顯示
+PASS ["Account", "外觀", 9, "1000"]
+RUN 語言與無障礙 3 文字大小
+PASS ["Account", "語言與無障礙", 3, "130"]

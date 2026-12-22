@@ -1,0 +1,59 @@
+OK 2 本人首頁 → 訪客 → 本人，隱藏及復原私人操作
+OK 3 管理聯絡人 → contacts → Maya Chen
+OK 4 個人資料可見範圍 → privacy → 例外名單
+OK 5 檢視裝置與安全狀態 → security → 客戶端發行
+OK 8 Maya Chen · 個人頁私人備註儲存，重載後對應姓名與備註一致
+OK 9 Grace Yu · 個人頁私人備註儲存，重載後對應姓名與備註一致
+OK 10 Oliver Su · 個人頁私人備註儲存，重載後對應姓名與備註一致
+OK 11 Nina Huang · 個人頁私人備註儲存，重載後對應姓名與備註一致
+OK 12 Daniel Lee · 個人頁私人備註儲存，重載後對應姓名與備註一致
+OK 13 Noah Park · 個人頁私人備註儲存，重載後對應姓名與備註一致
+OK 14 Iris Chang · 個人頁私人備註儲存，重載後對應姓名與備註一致
+OK 15 Yuna Wu · 個人頁私人備註儲存，重載後對應姓名與備註一致
+OK 6 鎖定後設定不可見，解鎖後重新進入
+OK 29 鎖定後設定不可見，解鎖後重新進入
+OK 7 取消留在原頁，確認後返回入口再登入
+PASS four disclosures
+PASS devices
+PASS backup and cancelled restore
+PASS synthetic practice and managed eligibility
+PASS synthetic migration
+OK 30 客戶端發行 · 展開對應 aria-controls 內容再收起
+OK 31 TLS · 展開對應 aria-controls 內容再收起
+OK 32 Layer 0 · 展開對應 aria-controls 內容再收起
+OK 33 裝置與回滾 · 展開對應 aria-controls 內容再收起
+OK 34 逐裝置進入詳情，核對防護及返回，危險操作取消
+OK 35 逐裝置進入詳情，核對防護及返回，危險操作取消
+OK 37 合成 SHBF 資格、備份檢查與還原確認取消
+OK 38 合成圖形次序核對正確
+OK 39 託管復原資格回覆未啟用
+OK 40 合成切換並核對舊寄件匣未重新傳送
+PASS pairing
+OK 36 合成配對核對、匯入、確認並返回對話輸入區
+PASS exceptions 0 8
+PASS exceptions 1 8
+PASS exceptions 2 8
+PASS exceptions 3 8
+PASS exceptions 4 8
+PASS exceptions 5 8
+PASS exceptions 6 8
+PASS exceptions 7 8
+PASS exceptions 8 8
+PASS exceptions 9 8
+PASS exceptions 10 8
+PASS exceptions 11 8
+PASS exceptions 12 8
+PASS reopened all exceptions
+OK 16 依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符
+OK 17 依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符
+OK 18 依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符
+OK 19 依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符
+OK 20 依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符
+OK 21 依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符
+OK 22 依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符
+OK 23 依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符
+OK 24 依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符
+OK 25 依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符
+OK 26 依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符
+OK 27 依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符
+OK 28 依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符

@@ -1,0 +1,1050 @@
+[
+ {
+  "scope": "Account",
+  "page": "帳號與個人資料",
+  "index": 2,
+  "control": "name",
+  "op": "fill",
+  "after": "河岸"
+ },
+ {
+  "scope": "Account",
+  "page": "帳號與個人資料",
+  "index": 3,
+  "control": "bio",
+  "op": "fill",
+  "after": "河岸"
+ },
+ {
+  "scope": "Account",
+  "page": "帳號與個人資料",
+  "index": 4,
+  "control": "emoji",
+  "op": "fill",
+  "after": "河岸"
+ },
+ {
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 2,
+  "control": "分享已讀狀態",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 3,
+  "control": "最後上線",
+  "op": "select",
+  "after": "everyone"
+ },
+ {
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 5,
+  "control": "群組邀請",
+  "op": "select",
+  "after": "everyone"
+ },
+ {
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 7,
+  "control": "來電",
+  "op": "select",
+  "after": "everyone"
+ },
+ {
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 9,
+  "control": "通話直連",
+  "op": "select",
+  "after": "everyone"
+ },
+ {
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 11,
+  "control": "轉寄來源",
+  "op": "select",
+  "after": "everyone"
+ },
+ {
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 13,
+  "control": "個人相片",
+  "op": "select",
+  "after": "everyone"
+ },
+ {
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 15,
+  "control": "電話號碼",
+  "op": "select",
+  "after": "everyone"
+ },
+ {
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 17,
+  "control": "透過號碼找到我",
+  "op": "select",
+  "after": "everyone"
+ },
+ {
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 19,
+  "control": "語音訊息",
+  "op": "select",
+  "after": "everyone"
+ },
+ {
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 21,
+  "control": "個人簡介",
+  "op": "select",
+  "after": "everyone"
+ },
+ {
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 23,
+  "control": "生日",
+  "op": "select",
+  "after": "everyone"
+ },
+ {
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 25,
+  "control": "個人音樂",
+  "op": "select",
+  "after": "everyone"
+ },
+ {
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 27,
+  "control": "個人封面",
+  "op": "select",
+  "after": "everyone"
+ },
+ {
+  "scope": "Account",
+  "page": "聊天與輸入",
+  "index": 5,
+  "control": "Enter 換行",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Account",
+  "page": "聊天與輸入",
+  "index": 6,
+  "control": "收合圖片",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Account",
+  "page": "訊息操作與記錄",
+  "index": 2,
+  "control": "操作記錄",
+  "op": "select",
+  "after": "icon"
+ },
+ {
+  "scope": "Account",
+  "page": "訊息操作與記錄",
+  "index": 3,
+  "control": "刪除時預選同步記錄",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 2,
+  "control": "接收通知",
+  "op": "select",
+  "after": "mentions"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 3,
+  "control": "隱藏預覽",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 4,
+  "control": "Maya Chen · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 5,
+  "control": "Maya Chen · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 6,
+  "control": "Harbor Collective · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 7,
+  "control": "Harbor Collective · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 8,
+  "control": "週末走讀 · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 9,
+  "control": "週末走讀 · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 10,
+  "control": "Grace Yu · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 11,
+  "control": "Grace Yu · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 12,
+  "control": "Design Studio · 接收通知",
+  "op": "select",
+  "after": "inherit"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 13,
+  "control": "Design Studio · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 14,
+  "control": "Oliver Su · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 15,
+  "control": "Oliver Su · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 16,
+  "control": "Weekend Club · 接收通知",
+  "op": "select",
+  "after": "inherit"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 17,
+  "control": "Weekend Club · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 18,
+  "control": "Nina Huang · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 19,
+  "control": "Nina Huang · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 20,
+  "control": "Daniel Lee · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 21,
+  "control": "Daniel Lee · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 22,
+  "control": "Noah Park · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 23,
+  "control": "Noah Park · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 24,
+  "control": "Iris Chang · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 25,
+  "control": "Iris Chang · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 26,
+  "control": "Yuna Wu · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 27,
+  "control": "Yuna Wu · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 28,
+  "control": "一般討論 · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 29,
+  "control": "一般討論 · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 30,
+  "control": "公告 · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 31,
+  "control": "公告 · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 32,
+  "control": "design · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 33,
+  "control": "design · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 34,
+  "control": "development · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 35,
+  "control": "development · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 36,
+  "control": "攝影與影片 · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 37,
+  "control": "攝影與影片 · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 38,
+  "control": "作品展示 · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 39,
+  "control": "作品展示 · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 40,
+  "control": "每週會議 · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 41,
+  "control": "每週會議 · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 42,
+  "control": "introductions · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 43,
+  "control": "introductions · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 44,
+  "control": "作品集 · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 45,
+  "control": "作品集 · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 46,
+  "control": "健行 · 接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Account",
+  "page": "通知",
+  "index": 47,
+  "control": "健行 · 清單預覽",
+  "op": "select",
+  "after": "show"
+ },
+ {
+  "scope": "Account",
+  "page": "音訊與視訊",
+  "index": 2,
+  "control": "麥克風",
+  "op": "select",
+  "after": "default"
+ },
+ {
+  "scope": "Account",
+  "page": "音訊與視訊",
+  "index": 3,
+  "control": "攝影機",
+  "op": "select",
+  "after": "09341a27d3c7df60dd89a323763843b37afd247376aa5cbd4fe874f581553797"
+ },
+ {
+  "scope": "Account",
+  "page": "音訊與視訊",
+  "index": 4,
+  "control": "喇叭",
+  "op": "select",
+  "after": "default"
+ },
+ {
+  "scope": "Account",
+  "page": "外觀",
+  "index": 2,
+  "control": "Alex Lin\n河邊見！\n 晚點見\n淺色",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Account",
+  "page": "外觀",
+  "index": 3,
+  "control": "Alex Lin\n河邊見！\n 晚點見\n深色",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Account",
+  "page": "外觀",
+  "index": 4,
+  "control": "Alex Lin\n河邊見！\n 晚點見\n高對比",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Account",
+  "page": "外觀",
+  "index": 5,
+  "control": "Alex Lin\n河邊見！\n 晚點見\n跟隨系統",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Account",
+  "page": "外觀",
+  "index": 6,
+  "control": "舒適",
+  "op": "click",
+  "after": null
+ },
+ {
+  "scope": "Account",
+  "page": "外觀",
+  "index": 7,
+  "control": "緊湊",
+  "op": "click",
+  "after": null
+ },
+ {
+  "scope": "Account",
+  "page": "外觀",
+  "index": 8,
+  "control": "對話頭像",
+  "op": "select",
+  "after": "reserve"
+ },
+ {
+  "scope": "Account",
+  "page": "外觀",
+  "index": 9,
+  "control": "捲軸顯示",
+  "op": "select",
+  "after": "1000"
+ },
+ {
+  "scope": "Account",
+  "page": "外觀",
+  "index": 10,
+  "control": "文字大小",
+  "op": "range",
+  "after": "130"
+ },
+ {
+  "scope": "Account",
+  "page": "外觀",
+  "index": 11,
+  "control": "減少動態效果",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Account",
+  "page": "語言與無障礙",
+  "index": 2,
+  "control": "語言",
+  "op": "select",
+  "after": "en"
+ },
+ {
+  "scope": "Account",
+  "page": "語言與無障礙",
+  "index": 3,
+  "control": "文字大小",
+  "op": "range",
+  "after": "130"
+ },
+ {
+  "scope": "Account",
+  "page": "語言與無障礙",
+  "index": 4,
+  "control": "減少動態效果",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Account",
+  "page": "儲存與下載",
+  "index": 2,
+  "control": "只顯示圖片名稱",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Channel",
+  "page": "基本資料",
+  "index": 2,
+  "control": "name",
+  "op": "fill",
+  "after": "河岸"
+ },
+ {
+  "scope": "Channel",
+  "page": "基本資料",
+  "index": 3,
+  "control": "bio",
+  "op": "fill",
+  "after": "河岸"
+ },
+ {
+  "scope": "Channel",
+  "page": "角色",
+  "index": 6,
+  "control": "上移",
+  "op": "click",
+  "after": null
+ },
+ {
+  "scope": "Channel",
+  "page": "權限與例外",
+  "index": 5,
+  "control": "Level",
+  "op": "fill",
+  "after": "31"
+ },
+ {
+  "scope": "Channel",
+  "page": "邀請與審核",
+  "index": 2,
+  "control": "暫停邀請",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Channel",
+  "page": "安全與審核",
+  "index": 2,
+  "control": "加入需審核",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Channel",
+  "page": "安全與審核",
+  "index": 3,
+  "control": "限制轉寄與複製",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Channel",
+  "page": "安全與審核",
+  "index": 4,
+  "control": "慢速模式",
+  "op": "select",
+  "after": "10"
+ },
+ {
+  "scope": "Channel",
+  "page": "安全與審核",
+  "index": 5,
+  "control": "攔截指定字詞",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Channel",
+  "page": "應用與指令",
+  "index": 2,
+  "control": "成員可使用應用指令",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Channel",
+  "page": "應用與指令",
+  "index": 3,
+  "control": "只接收直接提及的指令",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Channel",
+  "page": "通知",
+  "index": 2,
+  "control": "接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Channel",
+  "page": "通知",
+  "index": 3,
+  "control": "隱藏預覽",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Chat",
+  "page": "基本資料",
+  "index": 2,
+  "control": "私人備註",
+  "op": "fill",
+  "after": "河岸"
+ },
+ {
+  "scope": "Chat",
+  "page": "基本資料",
+  "index": 3,
+  "control": "接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Chat",
+  "page": "基本資料",
+  "index": 4,
+  "control": "隱藏預覽",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Chat",
+  "page": "通知",
+  "index": 2,
+  "control": "接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Chat",
+  "page": "通知",
+  "index": 3,
+  "control": "隱藏預覽",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Group",
+  "page": "基本資料",
+  "index": 2,
+  "control": "name",
+  "op": "fill",
+  "after": "河岸"
+ },
+ {
+  "scope": "Group",
+  "page": "基本資料",
+  "index": 3,
+  "control": "bio",
+  "op": "fill",
+  "after": "河岸"
+ },
+ {
+  "scope": "Group",
+  "page": "角色",
+  "index": 6,
+  "control": "上移",
+  "op": "click",
+  "after": null
+ },
+ {
+  "scope": "Group",
+  "page": "權限與例外",
+  "index": 5,
+  "control": "Level",
+  "op": "fill",
+  "after": "31"
+ },
+ {
+  "scope": "Group",
+  "page": "邀請與審核",
+  "index": 2,
+  "control": "暫停邀請",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Group",
+  "page": "空間與頻道",
+  "index": 5,
+  "control": "上移",
+  "op": "click",
+  "after": null
+ },
+ {
+  "scope": "Group",
+  "page": "空間與頻道",
+  "index": 8,
+  "control": "上移",
+  "op": "click",
+  "after": null
+ },
+ {
+  "scope": "Group",
+  "page": "空間與頻道",
+  "index": 11,
+  "control": "上移",
+  "op": "click",
+  "after": null
+ },
+ {
+  "scope": "Group",
+  "page": "空間與頻道",
+  "index": 14,
+  "control": "上移",
+  "op": "click",
+  "after": null
+ },
+ {
+  "scope": "Group",
+  "page": "空間與頻道",
+  "index": 17,
+  "control": "上移",
+  "op": "click",
+  "after": null
+ },
+ {
+  "scope": "Group",
+  "page": "空間與頻道",
+  "index": 20,
+  "control": "上移",
+  "op": "click",
+  "after": null
+ },
+ {
+  "scope": "Group",
+  "page": "空間與頻道",
+  "index": 23,
+  "control": "上移",
+  "op": "click",
+  "after": null
+ },
+ {
+  "scope": "Group",
+  "page": "應用與指令",
+  "index": 2,
+  "control": "成員可使用應用指令",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Group",
+  "page": "應用與指令",
+  "index": 3,
+  "control": "只接收直接提及的指令",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Group",
+  "page": "通知",
+  "index": 2,
+  "control": "接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Group",
+  "page": "通知",
+  "index": 3,
+  "control": "隱藏預覽",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Room",
+  "page": "基本資料",
+  "index": 2,
+  "control": "name",
+  "op": "fill",
+  "after": "河岸"
+ },
+ {
+  "scope": "Room",
+  "page": "基本資料",
+  "index": 3,
+  "control": "bio",
+  "op": "fill",
+  "after": "河岸"
+ },
+ {
+  "scope": "Room",
+  "page": "角色",
+  "index": 6,
+  "control": "上移",
+  "op": "click",
+  "after": null
+ },
+ {
+  "scope": "Room",
+  "page": "權限與例外",
+  "index": 5,
+  "control": "Level",
+  "op": "fill",
+  "after": "31"
+ },
+ {
+  "scope": "Room",
+  "page": "邀請與審核",
+  "index": 2,
+  "control": "暫停邀請",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Room",
+  "page": "安全與審核",
+  "index": 2,
+  "control": "加入需審核",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Room",
+  "page": "安全與審核",
+  "index": 3,
+  "control": "限制轉寄與複製",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Room",
+  "page": "安全與審核",
+  "index": 4,
+  "control": "慢速模式",
+  "op": "select",
+  "after": "10"
+ },
+ {
+  "scope": "Room",
+  "page": "安全與審核",
+  "index": 5,
+  "control": "攔截指定字詞",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Room",
+  "page": "應用與指令",
+  "index": 2,
+  "control": "成員可使用應用指令",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Room",
+  "page": "應用與指令",
+  "index": 3,
+  "control": "只接收直接提及的指令",
+  "op": "click",
+  "after": "true"
+ },
+ {
+  "scope": "Room",
+  "page": "通知",
+  "index": 2,
+  "control": "接收通知",
+  "op": "select",
+  "after": "all"
+ },
+ {
+  "scope": "Room",
+  "page": "通知",
+  "index": 3,
+  "control": "隱藏預覽",
+  "op": "click",
+  "after": "true"
+ }
+]

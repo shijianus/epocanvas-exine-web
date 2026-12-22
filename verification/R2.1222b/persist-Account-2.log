@@ -1,0 +1,42 @@
+RUN 帳號與個人資料 4 emoji
+PASS ["Account", "帳號與個人資料", 4, "河岸"]
+RUN 隱私與例外 7 來電
+PASS ["Account", "隱私與例外", 7, "everyone"]
+RUN 隱私與例外 15 電話號碼
+PASS ["Account", "隱私與例外", 15, "everyone"]
+RUN 隱私與例外 23 生日
+PASS ["Account", "隱私與例外", 23, "everyone"]
+RUN 聊天與輸入 6 收合圖片
+PASS ["Account", "聊天與輸入", 6, "true"]
+RUN 通知 3 隱藏預覽
+PASS ["Account", "通知", 3, "true"]
+RUN 通知 7 Harbor
+PASS ["Account", "通知", 7, "show"]
+RUN 通知 11 Grace 
+PASS ["Account", "通知", 11, "show"]
+RUN 通知 15 Oliver
+PASS ["Account", "通知", 15, "show"]
+RUN 通知 19 Nina H
+PASS ["Account", "通知", 19, "show"]
+RUN 通知 23 Noah P
+PASS ["Account", "通知", 23, "show"]
+RUN 通知 27 Yuna W
+PASS ["Account", "通知", 27, "show"]
+RUN 通知 31 公告 · 清
+PASS ["Account", "通知", 31, "show"]
+RUN 通知 35 develo
+PASS ["Account", "通知", 35, "show"]
+RUN 通知 39 作品展示 ·
+PASS ["Account", "通知", 39, "show"]
+RUN 通知 43 introd
+PASS ["Account", "通知", 43, "show"]
+RUN 通知 47 健行 · 清
+PASS ["Account", "通知", 47, "show"]
+RUN 外觀 2 Alex L
+PASS ["Account", "外觀", 2, "true"]
+RUN 外觀 6 舒適
+PASS ["Account", "外觀", 6, true]
+RUN 外觀 10 文字大小
+PASS ["Account", "外觀", 10, "130"]
+RUN 語言與無障礙 4 減少動態效果
+PASS ["Account", "語言與無障礙", 4, "true"]

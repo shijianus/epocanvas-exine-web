@@ -1,0 +1,32 @@
+RUN 基本資料 2 name
+PASS ["Group", "基本資料", 2, "河岸"]
+RUN 基本資料 3 bio
+PASS ["Group", "基本資料", 3, "河岸"]
+RUN 角色 6 上移
+PASS ["Group", "角色", 6, ["協作者", "編輯"]]
+RUN 權限與例外 5 Level
+PASS ["Group", "權限與例外", 5, "31"]
+RUN 邀請與審核 2 暫停邀請
+PASS ["Group", "邀請與審核", 2, "true"]
+RUN 空間與頻道 5 上移
+PASS ["Group", "空間與頻道", 5, ["公告", "一般討論", "design", "development", "攝影與影片", "作品展示", "每週會議", "introductions"]]
+RUN 空間與頻道 8 上移
+PASS ["Group", "空間與頻道", 8, ["一般討論", "design", "公告", "development", "攝影與影片", "作品展示", "每週會議", "introductions"]]
+RUN 空間與頻道 11 上移
+PASS ["Group", "空間與頻道", 11, ["一般討論", "公告", "development", "design", "攝影與影片", "作品展示", "每週會議", "introductions"]]
+RUN 空間與頻道 14 上移
+PASS ["Group", "空間與頻道", 14, ["一般討論", "公告", "design", "攝影與影片", "development", "作品展示", "每週會議", "introductions"]]
+RUN 空間與頻道 17 上移
+PASS ["Group", "空間與頻道", 17, ["一般討論", "公告", "design", "development", "作品展示", "攝影與影片", "每週會議", "introductions"]]
+RUN 空間與頻道 20 上移
+PASS ["Group", "空間與頻道", 20, ["一般討論", "公告", "design", "development", "攝影與影片", "每週會議", "作品展示", "introductions"]]
+RUN 空間與頻道 23 上移
+PASS ["Group", "空間與頻道", 23, ["一般討論", "公告", "design", "development", "攝影與影片", "作品展示", "introductions", "每週會議"]]
+RUN 應用與指令 2 成員可使用應
+PASS ["Group", "應用與指令", 2, "true"]
+RUN 應用與指令 3 只接收直接提
+PASS ["Group", "應用與指令", 3, "true"]
+RUN 通知 2 接收通知
+PASS ["Group", "通知", 2, "all"]
+RUN 通知 3 隱藏預覽
+PASS ["Group", "通知", 3, "true"]

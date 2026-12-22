@@ -1,0 +1,1802 @@
+[
+  {
+    "id": 1,
+    "scope": "Account",
+    "page": "帳號與個人資料",
+    "index": 5,
+    "control": "變更個人頭像",
+    "verified": "逐選預設圖示、調裁切，上傳存檔，重載確認解碼並重設後核對",
+    "current": "變更個人頭像"
+  },
+  {
+    "id": 2,
+    "scope": "Account",
+    "page": "帳號與個人資料",
+    "index": 6,
+    "control": "我的主頁與訪客視角",
+    "verified": "本人首頁 → 訪客 → 本人，隱藏及復原私人操作",
+    "current": "我的主頁與訪客視角"
+  },
+  {
+    "id": 3,
+    "scope": "Account",
+    "page": "帳號與個人資料",
+    "index": 7,
+    "control": "管理聯絡人\n7",
+    "verified": "管理聯絡人 → contacts → Maya Chen",
+    "current": "管理聯絡人\n7"
+  },
+  {
+    "id": 4,
+    "scope": "Account",
+    "page": "帳號與個人資料",
+    "index": 8,
+    "control": "個人資料可見範圍\n頭像、狀態與個別例外",
+    "verified": "個人資料可見範圍 → privacy → 例外名單",
+    "current": "個人資料可見範圍\n頭像、狀態與個別例外"
+  },
+  {
+    "id": 5,
+    "scope": "Account",
+    "page": "帳號與個人資料",
+    "index": 9,
+    "control": "檢視裝置與安全狀態\n已連線",
+    "verified": "檢視裝置與安全狀態 → security → 客戶端發行",
+    "current": "檢視裝置與安全狀態\n已連線"
+  },
+  {
+    "id": 6,
+    "scope": "Account",
+    "page": "帳號與個人資料",
+    "index": 10,
+    "control": "鎖定工作階段",
+    "verified": "鎖定後設定不可見，解鎖後重新進入",
+    "current": "鎖定工作階段"
+  },
+  {
+    "id": 7,
+    "scope": "Account",
+    "page": "帳號與個人資料",
+    "index": 11,
+    "control": "離開工作區",
+    "verified": "取消留在原頁，確認後返回入口再登入",
+    "current": "離開工作區"
+  },
+  {
+    "id": 8,
+    "scope": "Account",
+    "page": "聯絡人與申請",
+    "index": 0,
+    "control": "Maya Chen\n聯絡人",
+    "verified": "Maya Chen · 個人頁私人備註儲存，重載後對應姓名與備註一致",
+    "current": "Maya Chen\n聯絡人"
+  },
+  {
+    "id": 9,
+    "scope": "Account",
+    "page": "聯絡人與申請",
+    "index": 1,
+    "control": "Grace Yu\n聯絡人",
+    "verified": "Grace Yu · 個人頁私人備註儲存，重載後對應姓名與備註一致",
+    "current": "Grace Yu\n聯絡人"
+  },
+  {
+    "id": 10,
+    "scope": "Account",
+    "page": "聯絡人與申請",
+    "index": 2,
+    "control": "Oliver Su\n聯絡人",
+    "verified": "Oliver Su · 個人頁私人備註儲存，重載後對應姓名與備註一致",
+    "current": "Oliver Su\n聯絡人"
+  },
+  {
+    "id": 11,
+    "scope": "Account",
+    "page": "聯絡人與申請",
+    "index": 3,
+    "control": "Nina Huang\n聯絡人",
+    "verified": "Nina Huang · 個人頁私人備註儲存，重載後對應姓名與備註一致",
+    "current": "Nina Huang\n聯絡人"
+  },
+  {
+    "id": 12,
+    "scope": "Account",
+    "page": "聯絡人與申請",
+    "index": 4,
+    "control": "Daniel Lee\n聯絡人",
+    "verified": "Daniel Lee · 個人頁私人備註儲存，重載後對應姓名與備註一致",
+    "current": "Daniel Lee\n聯絡人"
+  },
+  {
+    "id": 13,
+    "scope": "Account",
+    "page": "聯絡人與申請",
+    "index": 5,
+    "control": "Noah Park\n聯絡人",
+    "verified": "Noah Park · 個人頁私人備註儲存，重載後對應姓名與備註一致",
+    "current": "Noah Park\n聯絡人"
+  },
+  {
+    "id": 14,
+    "scope": "Account",
+    "page": "聯絡人與申請",
+    "index": 6,
+    "control": "Iris Chang\n聯絡人",
+    "verified": "Iris Chang · 個人頁私人備註儲存，重載後對應姓名與備註一致",
+    "current": "Iris Chang\n聯絡人"
+  },
+  {
+    "id": 15,
+    "scope": "Account",
+    "page": "聯絡人與申請",
+    "index": 7,
+    "control": "Yuna Wu\n非聯絡人",
+    "verified": "Yuna Wu · 個人頁私人備註儲存，重載後對應姓名與備註一致",
+    "current": "Yuna Wu\n非聯絡人"
+  },
+  {
+    "id": 16,
+    "scope": "Account",
+    "page": "隱私與例外",
+    "index": 4,
+    "control": "例外名單 · 0",
+    "verified": "依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符",
+    "current": "例外名單 · 0"
+  },
+  {
+    "id": 17,
+    "scope": "Account",
+    "page": "隱私與例外",
+    "index": 6,
+    "control": "例外名單 · 0",
+    "verified": "依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符",
+    "current": "例外名單 · 0"
+  },
+  {
+    "id": 18,
+    "scope": "Account",
+    "page": "隱私與例外",
+    "index": 8,
+    "control": "例外名單 · 0",
+    "verified": "依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符",
+    "current": "例外名單 · 0"
+  },
+  {
+    "id": 19,
+    "scope": "Account",
+    "page": "隱私與例外",
+    "index": 10,
+    "control": "例外名單 · 0",
+    "verified": "依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符",
+    "current": "例外名單 · 0"
+  },
+  {
+    "id": 20,
+    "scope": "Account",
+    "page": "隱私與例外",
+    "index": 12,
+    "control": "例外名單 · 0",
+    "verified": "依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符",
+    "current": "例外名單 · 0"
+  },
+  {
+    "id": 21,
+    "scope": "Account",
+    "page": "隱私與例外",
+    "index": 14,
+    "control": "例外名單 · 0",
+    "verified": "依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符",
+    "current": "例外名單 · 0"
+  },
+  {
+    "id": 22,
+    "scope": "Account",
+    "page": "隱私與例外",
+    "index": 16,
+    "control": "例外名單 · 0",
+    "verified": "依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符",
+    "current": "例外名單 · 0"
+  },
+  {
+    "id": 23,
+    "scope": "Account",
+    "page": "隱私與例外",
+    "index": 18,
+    "control": "例外名單 · 0",
+    "verified": "依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符",
+    "current": "例外名單 · 0"
+  },
+  {
+    "id": 24,
+    "scope": "Account",
+    "page": "隱私與例外",
+    "index": 20,
+    "control": "例外名單 · 0",
+    "verified": "依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符",
+    "current": "例外名單 · 0"
+  },
+  {
+    "id": 25,
+    "scope": "Account",
+    "page": "隱私與例外",
+    "index": 22,
+    "control": "例外名單 · 0",
+    "verified": "依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符",
+    "current": "例外名單 · 0"
+  },
+  {
+    "id": 26,
+    "scope": "Account",
+    "page": "隱私與例外",
+    "index": 24,
+    "control": "例外名單 · 0",
+    "verified": "依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符",
+    "current": "例外名單 · 0"
+  },
+  {
+    "id": 27,
+    "scope": "Account",
+    "page": "隱私與例外",
+    "index": 26,
+    "control": "例外名單 · 0",
+    "verified": "依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符",
+    "current": "例外名單 · 0"
+  },
+  {
+    "id": 28,
+    "scope": "Account",
+    "page": "隱私與例外",
+    "index": 28,
+    "control": "例外名單 · 0",
+    "verified": "依序展開每組 8 個人員選單，逐人交錯允許或拒絕後儲存，重新登入逐值相符",
+    "current": "例外名單 · 0"
+  },
+  {
+    "id": 29,
+    "scope": "Account",
+    "page": "安全與裝置",
+    "index": 0,
+    "control": "鎖定",
+    "verified": "鎖定後設定不可見，解鎖後重新進入",
+    "current": "鎖定"
+  },
+  {
+    "id": 30,
+    "scope": "Account",
+    "page": "安全與裝置",
+    "index": 1,
+    "control": "客戶端發行\n此網頁沒有正式發行資格。",
+    "verified": "客戶端發行 · 展開對應 aria-controls 內容再收起",
+    "current": "客戶端發行\n此網頁沒有正式發行資格。"
+  },
+  {
+    "id": 31,
+    "scope": "Account",
+    "page": "安全與裝置",
+    "index": 2,
+    "control": "傳輸連線 · TLS\n沒有遠端服務連線。",
+    "verified": "TLS · 展開對應 aria-controls 內容再收起",
+    "current": "傳輸連線 · TLS\n沒有遠端服務連線。"
+  },
+  {
+    "id": 32,
+    "scope": "Account",
+    "page": "安全與裝置",
+    "index": 3,
+    "control": "裝置基礎信任 · Layer-0\n無法從瀏覽器驗證執行環境。",
+    "verified": "Layer 0 · 展開對應 aria-controls 內容再收起",
+    "current": "裝置基礎信任 · Layer-0\n無法從瀏覽器驗證執行環境。"
+  },
+  {
+    "id": 33,
+    "scope": "Account",
+    "page": "安全與裝置",
+    "index": 4,
+    "control": "裝置與回滾保護\n未取得可核驗的回滾證據。",
+    "verified": "裝置與回滾 · 展開對應 aria-controls 內容再收起",
+    "current": "裝置與回滾保護\n未取得可核驗的回滾證據。"
+  },
+  {
+    "id": 34,
+    "scope": "Account",
+    "page": "安全與裝置",
+    "index": 5,
+    "control": "Web\n此裝置\n已成熟",
+    "verified": "逐裝置進入詳情，核對防護及返回，危險操作取消",
+    "current": "Web\n此裝置\n已成熟"
+  },
+  {
+    "id": 35,
+    "scope": "Account",
+    "page": "安全與裝置",
+    "index": 6,
+    "control": "Pixel · companion device\n觀察期還有 23 天",
+    "verified": "逐裝置進入詳情，核對防護及返回，危險操作取消",
+    "current": "Pixel · companion device\n觀察期還有 23 天"
+  },
+  {
+    "id": 36,
+    "scope": "Account",
+    "page": "安全與裝置",
+    "index": 7,
+    "control": "配對裝置",
+    "verified": "合成配對核對、匯入、確認並返回對話輸入區",
+    "current": "配對裝置"
+  },
+  {
+    "id": 37,
+    "scope": "Account",
+    "page": "安全與裝置",
+    "index": 8,
+    "control": "備份與還原",
+    "verified": "合成 SHBF 資格、備份檢查與還原確認取消",
+    "current": "備份與還原"
+  },
+  {
+    "id": 38,
+    "scope": "Account",
+    "page": "安全與裝置",
+    "index": 9,
+    "control": "復原密鑰",
+    "verified": "合成圖形次序核對正確",
+    "current": "復原密鑰"
+  },
+  {
+    "id": 39,
+    "scope": "Account",
+    "page": "安全與裝置",
+    "index": 10,
+    "control": "託管復原",
+    "verified": "託管復原資格回覆未啟用",
+    "current": "託管復原"
+  },
+  {
+    "id": 40,
+    "scope": "Account",
+    "page": "安全與裝置",
+    "index": 11,
+    "control": "從舊版遷移",
+    "verified": "合成切換並核對舊寄件匣未重新傳送",
+    "current": "從舊版遷移"
+  },
+  {
+    "id": 41,
+    "scope": "Account",
+    "page": "聊天與輸入",
+    "index": 2,
+    "control": "工作\n3 個對話",
+    "verified": "選集0 · 已重新命名及改選對話，重載後主清單只顯示指定對話",
+    "current": "工作\n3 個對話"
+  },
+  {
+    "id": 42,
+    "scope": "Account",
+    "page": "聊天與輸入",
+    "index": 3,
+    "control": "週末\n3 個對話",
+    "verified": "選集1 · 已重新命名及改選對話，重載後主清單只顯示指定對話",
+    "current": "週末\n3 個對話"
+  },
+  {
+    "id": 43,
+    "scope": "Account",
+    "page": "音訊與視訊",
+    "index": 5,
+    "control": "測試麥克風",
+    "verified": "測試麥克風 · 測試音源有電平或影像有寬度；停止後所有測試軌道已結束",
+    "current": "測試麥克風"
+  },
+  {
+    "id": 44,
+    "scope": "Account",
+    "page": "音訊與視訊",
+    "index": 6,
+    "control": "預覽攝影機",
+    "verified": "預覽攝影機 · 測試音源有電平或影像有寬度；停止後所有測試軌道已結束",
+    "current": "預覽攝影機"
+  },
+  {
+    "id": 45,
+    "scope": "Account",
+    "page": "外觀",
+    "index": 12,
+    "control": "還原外觀",
+    "verified": "先儲存深色再還原，重載背景恢復 rgb(255, 255, 255)",
+    "current": "還原外觀"
+  },
+  {
+    "id": 46,
+    "scope": "Account",
+    "page": "儲存與下載",
+    "index": 3,
+    "control": "Oliver Su",
+    "verified": "由草稿進入 Oliver Su，輸入區有原草稿",
+    "current": "Oliver Su"
+  },
+  {
+    "id": 47,
+    "scope": "Account",
+    "page": "儲存與下載",
+    "index": 4,
+    "control": "下載範例",
+    "verified": "暫停、繼續、取消、預覽、兩種匯出警告並取消",
+    "current": "下載範例"
+  },
+  {
+    "id": 48,
+    "scope": "Account",
+    "page": "儲存與下載",
+    "index": 5,
+    "control": "檢查 PDF 預覽",
+    "verified": "不支援的 PDF 顯示拒絕，沒有外部檢視器",
+    "current": "檢查 PDF 預覽"
+  },
+  {
+    "id": 49,
+    "scope": "Account",
+    "page": "儲存與下載",
+    "index": 6,
+    "control": "來源詳情",
+    "verified": "5 種來源資訊，無生成資格被拒",
+    "current": "來源詳情"
+  },
+  {
+    "id": 50,
+    "scope": "Account",
+    "page": "儲存與下載",
+    "index": 7,
+    "control": "清除本機草稿",
+    "verified": "取消仍有草稿，確認清除後重載核對全帳號文字草稿已空",
+    "current": "清除本機草稿"
+  },
+  {
+    "id": 51,
+    "scope": "Account",
+    "page": "連線",
+    "index": 0,
+    "control": "選擇連線",
+    "verified": "遠端選項在靜態入口阻擋，取消改本機並確認後重開仍為 local",
+    "current": "選擇連線"
+  },
+  {
+    "id": 52,
+    "scope": "Account",
+    "page": "連線",
+    "index": 1,
+    "control": "檢查並重連",
+    "verified": "遠端選項在靜態入口阻擋，取消改本機並確認後重開仍為 local",
+    "current": "檢查並重連"
+  },
+  {
+    "id": 53,
+    "scope": "Account",
+    "page": "連線",
+    "index": 2,
+    "control": "重新檢查",
+    "verified": "重新讀取工作階段狀態並顯示本機可用",
+    "current": "重新檢查"
+  },
+  {
+    "id": 54,
+    "scope": "Account",
+    "page": "關於",
+    "index": 0,
+    "control": "圖示授權 · Lucide",
+    "verified": "授權展開並核對 Permission 文字",
+    "current": "圖示授權 · Lucide"
+  },
+  {
+    "id": 55,
+    "scope": "Channel",
+    "page": "基本資料",
+    "index": 4,
+    "control": "自訂圖示",
+    "verified": "逐選預設圖示、調裁切，上傳存檔，重載確認解碼並重設後核對",
+    "current": "自訂圖示"
+  },
+  {
+    "id": 56,
+    "scope": "Channel",
+    "page": "基本資料",
+    "index": 5,
+    "control": "成員\n7",
+    "verified": "基本資料 → 成員，7 人與範圍一致",
+    "current": "成員\n7"
+  },
+  {
+    "id": 57,
+    "scope": "Channel",
+    "page": "基本資料",
+    "index": 6,
+    "control": "目前權限\n管理員",
+    "verified": "目前權限直達相同資源的權限頁",
+    "current": "目前權限\n管理員"
+  },
+  {
+    "id": 58,
+    "scope": "Channel",
+    "page": "成員",
+    "index": 0,
+    "control": "成員\n成員與身分\nAlex Lin\nMaya Chen\nGrace Yu\n編輯\nNoah Park\n協作者\nDaniel Lee\nOliver ",
+    "verified": "篩選大小寫混合姓名，再清空還原 7 人",
+    "current": "篩選成員"
+  },
+  {
+    "id": 59,
+    "scope": "Channel",
+    "page": "成員",
+    "index": 1,
+    "control": "Alex Lin",
+    "verified": "本人無處置按鈕，能開啟本人首頁",
+    "current": "Alex Lin"
+  },
+  {
+    "id": 60,
+    "scope": "Channel",
+    "page": "成員",
+    "index": 2,
+    "control": "Maya Chen",
+    "verified": "Maya Chen · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Maya Chen"
+  },
+  {
+    "id": 61,
+    "scope": "Channel",
+    "page": "成員",
+    "index": 3,
+    "control": "Grace Yu\n編輯",
+    "verified": "Grace Yu · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Grace Yu\n編輯"
+  },
+  {
+    "id": 62,
+    "scope": "Channel",
+    "page": "成員",
+    "index": 4,
+    "control": "Noah Park\n協作者",
+    "verified": "Noah Park · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Noah Park\n協作者"
+  },
+  {
+    "id": 63,
+    "scope": "Channel",
+    "page": "成員",
+    "index": 5,
+    "control": "Daniel Lee",
+    "verified": "Daniel Lee · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Daniel Lee"
+  },
+  {
+    "id": 64,
+    "scope": "Channel",
+    "page": "成員",
+    "index": 6,
+    "control": "Oliver Su",
+    "verified": "Oliver Su · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Oliver Su"
+  },
+  {
+    "id": 65,
+    "scope": "Channel",
+    "page": "成員",
+    "index": 7,
+    "control": "Nina Huang",
+    "verified": "Nina Huang · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Nina Huang"
+  },
+  {
+    "id": 66,
+    "scope": "Channel",
+    "page": "角色",
+    "index": 2,
+    "control": "新增角色\n編輯\nGrace Yu\n協作者\nNoah Park\n編輯角色權限",
+    "verified": "篩選協作者只留一個角色，清空後恢復",
+    "current": "篩選角色"
+  },
+  {
+    "id": 67,
+    "scope": "Channel",
+    "page": "角色",
+    "index": 3,
+    "control": "新增角色",
+    "verified": "新增活動並指派 Maya，重載後成員列與權限對象可見",
+    "current": "新增角色"
+  },
+  {
+    "id": 68,
+    "scope": "Channel",
+    "page": "角色",
+    "index": 4,
+    "control": "編輯",
+    "verified": "編務0 角色儲存重開，Oliver 成員列顯示",
+    "current": "編輯"
+  },
+  {
+    "id": 69,
+    "scope": "Channel",
+    "page": "角色",
+    "index": 5,
+    "control": "更多",
+    "verified": "更多 → 複製，副本0 已獨立指派 Daniel，重開成員列核對",
+    "current": "更多"
+  },
+  {
+    "id": 70,
+    "scope": "Channel",
+    "page": "角色",
+    "index": 7,
+    "control": "編輯",
+    "verified": "編務1 角色儲存重開，Oliver 成員列顯示",
+    "current": "編輯"
+  },
+  {
+    "id": 71,
+    "scope": "Channel",
+    "page": "角色",
+    "index": 8,
+    "control": "更多",
+    "verified": "更多 → 複製，副本1 已獨立指派 Daniel，重開成員列核對",
+    "current": "更多"
+  },
+  {
+    "id": 72,
+    "scope": "Channel",
+    "page": "角色",
+    "index": 9,
+    "control": "編輯角色權限",
+    "verified": "活動角色覆蓋值複核再儲存，重開同一角色讀回",
+    "current": "編輯角色權限"
+  },
+  {
+    "id": 73,
+    "scope": "Channel",
+    "page": "權限與例外",
+    "index": 2,
+    "control": "我在此處的權限 · design",
+    "verified": "管理員、成員等級與政策管理，收合隱藏",
+    "current": "我在此處的權限 · design"
+  },
+  {
+    "id": 74,
+    "scope": "Channel",
+    "page": "權限與例外",
+    "index": 3,
+    "control": "設定對象",
+    "verified": "Maya 限定寫入 67 條，未覆蓋預設成員",
+    "current": "設定對象"
+  },
+  {
+    "id": 75,
+    "scope": "Channel",
+    "page": "權限與例外",
+    "index": 4,
+    "control": "完整權限模式",
+    "verified": "完整模式搜尋與簡潔模式互轉，重載核對 67 條；模式僅當次檢視",
+    "current": "完整權限模式"
+  },
+  {
+    "id": 76,
+    "scope": "Channel",
+    "page": "權限與例外",
+    "index": 6,
+    "control": "基本與治理\n檢視頻道 · 編輯頻道資料\n部分 1/2",
+    "verified": "基本與治理 · Maya Chen · 批次允許和禁止，儲存、重載後 2 條一致，允許數 1 → 2",
+    "current": "基本與治理\n檢視頻道 · 編輯頻道資料\n部分 1/2"
+  },
+  {
+    "id": 77,
+    "scope": "Channel",
+    "page": "權限與例外",
+    "index": 7,
+    "control": "高風險操作\n管理此處角色\n禁止 0/1",
+    "verified": "高風險操作 · Maya Chen · 批次允許和禁止，儲存、重載後 1 條一致，允許數 0 → 1",
+    "current": "高風險操作\n管理此處角色\n禁止 0/1"
+  },
+  {
+    "id": 78,
+    "scope": "Channel",
+    "page": "權限與例外",
+    "index": 8,
+    "control": "應用與指令\n管理 Webhook · 使用應用指令 · 使用外部應用\n禁止 0/3",
+    "verified": "應用與指令 · Maya Chen · 批次允許和禁止，儲存、重載後 3 條一致，允許數 0 → 1",
+    "current": "應用與指令\n管理 Webhook · 使用應用指令 · 使用外部應用\n禁止 0/3"
+  },
+  {
+    "id": 79,
+    "scope": "Channel",
+    "page": "權限與例外",
+    "index": 9,
+    "control": "成員與處置\n建立邀請\n禁止 0/1",
+    "verified": "成員與處置 · Maya Chen · 批次允許和禁止，儲存、重載後 1 條一致，允許數 0 → 1",
+    "current": "成員與處置\n建立邀請\n禁止 0/1"
+  },
+  {
+    "id": 80,
+    "scope": "Channel",
+    "page": "權限與例外",
+    "index": 10,
+    "control": "訊息與討論\n在討論串發言 · 建立公開討論串 · 建立私密討論串\n禁止 0/11",
+    "verified": "訊息與討論 · Maya Chen · 批次允許和禁止，儲存、重載後 11 條一致，允許數 0 → 1",
+    "current": "訊息與討論\n在討論串發言 · 建立公開討論串 · 建立私密討論串\n禁止 0/11"
+  },
+  {
+    "id": 81,
+    "scope": "Channel",
+    "page": "權限與例外",
+    "index": 11,
+    "control": "語音與視訊\n加入語音會議 · 發言 · 開啟視訊與分享畫面\n部分 3/12",
+    "verified": "語音與視訊 · Maya Chen · 批次允許和禁止，儲存、重載後 12 條一致，允許數 3 → 2",
+    "current": "語音與視訊\n加入語音會議 · 發言 · 開啟視訊與分享畫面\n部分 3/12"
+  },
+  {
+    "id": 82,
+    "scope": "Channel",
+    "page": "權限與例外",
+    "index": 12,
+    "control": "活動\n使用活動 · 建立活動 · 管理活動\n禁止 0/3",
+    "verified": "活動 · Maya Chen · 批次允許和禁止，儲存、重載後 3 條一致，允許數 0 → 1",
+    "current": "活動\n使用活動 · 建立活動 · 管理活動\n禁止 0/3"
+  },
+  {
+    "id": 83,
+    "scope": "Channel",
+    "page": "權限與例外",
+    "index": 13,
+    "control": "管理員權限\n管理聊天（基礎） · 刪除他人訊息 · 管理影片聊天/直播\n禁止 0/13",
+    "verified": "管理員權限 · Maya Chen · 批次允許和禁止，儲存、重載後 13 條一致，允許數 0 → 1",
+    "current": "管理員權限\n管理聊天（基礎） · 刪除他人訊息 · 管理影片聊天/直播\n禁止 0/13"
+  },
+  {
+    "id": 84,
+    "scope": "Channel",
+    "page": "權限與例外",
+    "index": 14,
+    "control": "內容與互動\n發送訊息 · 遊戲 · 內嵌應用\n部分 5/12",
+    "verified": "內容與互動 · Maya Chen · 批次允許和禁止，儲存、重載後 12 條一致，允許數 5 → 4",
+    "current": "內容與互動\n發送訊息 · 遊戲 · 內嵌應用\n部分 5/12"
+  },
+  {
+    "id": 85,
+    "scope": "Channel",
+    "page": "權限與例外",
+    "index": 15,
+    "control": "傳送媒體\n媒體總開關 · 貼圖 · 動圖\n部分 8/9",
+    "verified": "傳送媒體 · Maya Chen · 批次允許和禁止，儲存、重載後 9 條一致，允許數 8 → 7",
+    "current": "傳送媒體\n媒體總開關 · 貼圖 · 動圖\n部分 8/9"
+  },
+  {
+    "id": 86,
+    "scope": "Channel",
+    "page": "邀請與審核",
+    "index": 3,
+    "control": "name",
+    "verified": "名稱與複製碼一致",
+    "current": "name"
+  },
+  {
+    "id": 87,
+    "scope": "Channel",
+    "page": "邀請與審核",
+    "index": 4,
+    "control": "days",
+    "verified": "到期日為建立後三日",
+    "current": "days"
+  },
+  {
+    "id": 88,
+    "scope": "Channel",
+    "page": "邀請與審核",
+    "index": 5,
+    "control": "count",
+    "verified": "用量由 0/4 升至 1/4",
+    "current": "count"
+  },
+  {
+    "id": 89,
+    "scope": "Channel",
+    "page": "邀請與審核",
+    "index": 6,
+    "control": "approval",
+    "verified": "移出演示成員後切至 Maya 申請，Alex 批准後恢復資格",
+    "current": "approval"
+  },
+  {
+    "id": 90,
+    "scope": "Channel",
+    "page": "安全與審核",
+    "index": 6,
+    "control": "指定字詞",
+    "verified": "實際發送被阻擋，正常訊息則寫入",
+    "current": "指定字詞"
+  },
+  {
+    "id": 91,
+    "scope": "Channel",
+    "page": "安全與審核",
+    "index": 7,
+    "control": "proposalReason",
+    "verified": "原因重載可讀，合成策略保留原保密模式",
+    "current": "proposalReason"
+  },
+  {
+    "id": 92,
+    "scope": "Channel",
+    "page": "應用與指令",
+    "index": 4,
+    "control": "Webhook\n僅設定目的地，不產生憑證",
+    "verified": "Webhook 顯示名稱在設定及本機策略一致，未呼叫外部",
+    "current": "Webhook\n僅設定目的地，不產生憑證"
+  },
+  {
+    "id": 93,
+    "scope": "Channel",
+    "page": "應用與指令",
+    "index": 5,
+    "control": "新增指令規則",
+    "verified": "協作者指令規則新增重開與移除重開，核對策略，不執行外部指令",
+    "current": "新增指令規則"
+  },
+  {
+    "id": 94,
+    "scope": "Channel",
+    "page": "操作記錄",
+    "index": 0,
+    "control": "操作記錄\n管理變更\n已記錄變更\n0\n\n暫無變更記錄\n\n目前資料\n資源版本\n1\n成員\n7\n角色\n2\n邀請狀態\n未暫停",
+    "verified": "中文篩選兩筆策略操作，核對移除指令詳情及無結果",
+    "current": "搜尋操作者或變更項目"
+  },
+  {
+    "id": 95,
+    "scope": "Channel",
+    "page": "共享內容",
+    "index": 0,
+    "control": "橋上的日落.png\nNoah Park\n2026年12月22日 10:40 [GMT+08:00]",
+    "verified": "橋上的日落.png · 下載非空合成檔案，返回訊息 ID 與檔名吻合",
+    "current": "橋上的日落.png\nNoah Park\n2026年12月22日 10:40 [GMT+08:00]"
+  },
+  {
+    "id": 96,
+    "scope": "Channel",
+    "page": "共享內容",
+    "index": 1,
+    "control": "首頁素材.zip\nMaya Chen · 18 KB\n2026年12月22日 10:38 [GMT+08:00]",
+    "verified": "首頁素材.zip · 下載非空合成檔案，返回訊息 ID 與檔名吻合",
+    "current": "首頁素材.zip\nMaya Chen · 18 KB\n2026年12月22日 10:38 [GMT+08:00]"
+  },
+  {
+    "id": 97,
+    "scope": "Channel",
+    "page": "通知",
+    "index": 4,
+    "control": "還原個人偏好",
+    "verified": "提及通知存檔，還原後重新登入核對沿用值及介面顯示的接收範圍",
+    "current": "還原個人偏好"
+  },
+  {
+    "id": 98,
+    "scope": "Channel",
+    "page": "退出",
+    "index": 0,
+    "control": "退出",
+    "verified": "退出取消、管理員退出受阻，重新登入仍有成員資格",
+    "current": "退出"
+  },
+  {
+    "id": 99,
+    "scope": "Chat",
+    "page": "基本資料",
+    "index": 5,
+    "control": "還原個人偏好",
+    "verified": "提及通知存檔，還原後重新登入核對沿用值及介面顯示的接收範圍",
+    "current": "還原個人偏好"
+  },
+  {
+    "id": 100,
+    "scope": "Chat",
+    "page": "基本資料",
+    "index": 6,
+    "control": "移除聯絡人",
+    "verified": "移除、申請、取消後重載分別核對下一個可用操作",
+    "current": "移除聯絡人"
+  },
+  {
+    "id": 101,
+    "scope": "Chat",
+    "page": "基本資料",
+    "index": 7,
+    "control": "封鎖",
+    "verified": "封鎖後申請消失，解除後重載恢復",
+    "current": "封鎖"
+  },
+  {
+    "id": 102,
+    "scope": "Chat",
+    "page": "基本資料",
+    "index": 8,
+    "control": "檢舉",
+    "verified": "合成檢舉對象與原因於重載後核實，僅限本機",
+    "current": "檢舉"
+  },
+  {
+    "id": 103,
+    "scope": "Chat",
+    "page": "通知",
+    "index": 4,
+    "control": "還原個人偏好",
+    "verified": "提及通知存檔，還原後重新登入核對沿用值及介面顯示的接收範圍",
+    "current": "還原個人偏好"
+  },
+  {
+    "id": 104,
+    "scope": "Chat",
+    "page": "共享內容",
+    "index": 0,
+    "control": "河濱夕照.png\nMaya Chen\n2026年12月22日 10:37 [GMT+08:00]",
+    "verified": "河濱夕照.png · 下載非空合成檔案，返回訊息 ID 與檔名吻合",
+    "current": "河濱夕照.png\nMaya Chen\n2026年12月22日 10:37 [GMT+08:00]"
+  },
+  {
+    "id": 105,
+    "scope": "Chat",
+    "page": "共享內容",
+    "index": 1,
+    "control": "河濱散步.zip\nMaya Chen · 18 KB\n2026年12月22日 10:42 [GMT+08:00]",
+    "verified": "河濱散步.zip · 下載非空合成檔案，返回訊息 ID 與檔名吻合",
+    "current": "河濱散步.zip\nMaya Chen · 18 KB\n2026年12月22日 10:42 [GMT+08:00]"
+  },
+  {
+    "id": 106,
+    "scope": "Group",
+    "page": "基本資料",
+    "index": 4,
+    "control": "成員\n7",
+    "verified": "基本資料 → 成員，7 人與範圍一致",
+    "current": "成員\n7"
+  },
+  {
+    "id": 107,
+    "scope": "Group",
+    "page": "基本資料",
+    "index": 5,
+    "control": "目前權限\n管理員",
+    "verified": "目前權限直達相同資源的權限頁",
+    "current": "目前權限\n管理員"
+  },
+  {
+    "id": 108,
+    "scope": "Group",
+    "page": "成員",
+    "index": 0,
+    "control": "成員\n成員與身分\nAlex Lin\nMaya Chen\nGrace Yu\n編輯\nNoah Park\n協作者\nDaniel Lee\nOliver ",
+    "verified": "篩選大小寫混合姓名，再清空還原 7 人",
+    "current": "篩選成員"
+  },
+  {
+    "id": 109,
+    "scope": "Group",
+    "page": "成員",
+    "index": 1,
+    "control": "Alex Lin",
+    "verified": "本人無處置按鈕，能開啟本人首頁",
+    "current": "Alex Lin"
+  },
+  {
+    "id": 110,
+    "scope": "Group",
+    "page": "成員",
+    "index": 2,
+    "control": "Maya Chen",
+    "verified": "Maya Chen · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Maya Chen"
+  },
+  {
+    "id": 111,
+    "scope": "Group",
+    "page": "成員",
+    "index": 3,
+    "control": "Grace Yu\n編輯",
+    "verified": "Grace Yu · 同級管理員操作遭拒，重開未禁言，權限定位相符",
+    "current": "Grace Yu\n編輯"
+  },
+  {
+    "id": 112,
+    "scope": "Group",
+    "page": "成員",
+    "index": 4,
+    "control": "Noah Park\n協作者",
+    "verified": "Noah Park · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Noah Park\n協作者"
+  },
+  {
+    "id": 113,
+    "scope": "Group",
+    "page": "成員",
+    "index": 5,
+    "control": "Daniel Lee",
+    "verified": "Daniel Lee · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Daniel Lee"
+  },
+  {
+    "id": 114,
+    "scope": "Group",
+    "page": "成員",
+    "index": 6,
+    "control": "Oliver Su",
+    "verified": "Oliver Su · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Oliver Su"
+  },
+  {
+    "id": 115,
+    "scope": "Group",
+    "page": "成員",
+    "index": 7,
+    "control": "Nina Huang",
+    "verified": "Nina Huang · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Nina Huang"
+  },
+  {
+    "id": 116,
+    "scope": "Group",
+    "page": "角色",
+    "index": 2,
+    "control": "新增角色\n編輯\nGrace Yu\n協作者\nNoah Park\n編輯角色權限",
+    "verified": "篩選協作者只留一個角色，清空後恢復",
+    "current": "篩選角色"
+  },
+  {
+    "id": 117,
+    "scope": "Group",
+    "page": "角色",
+    "index": 3,
+    "control": "新增角色",
+    "verified": "新增活動並指派 Maya，重載後成員列與權限對象可見",
+    "current": "新增角色"
+  },
+  {
+    "id": 118,
+    "scope": "Group",
+    "page": "角色",
+    "index": 4,
+    "control": "編輯",
+    "verified": "編務0 角色儲存重開，Oliver 成員列顯示",
+    "current": "編輯"
+  },
+  {
+    "id": 119,
+    "scope": "Group",
+    "page": "角色",
+    "index": 5,
+    "control": "更多",
+    "verified": "更多 → 複製，副本0 已獨立指派 Daniel，重開成員列核對",
+    "current": "更多"
+  },
+  {
+    "id": 120,
+    "scope": "Group",
+    "page": "角色",
+    "index": 7,
+    "control": "編輯",
+    "verified": "編務1 角色儲存重開，Oliver 成員列顯示",
+    "current": "編輯"
+  },
+  {
+    "id": 121,
+    "scope": "Group",
+    "page": "角色",
+    "index": 8,
+    "control": "更多",
+    "verified": "更多 → 複製，副本1 已獨立指派 Daniel，重開成員列核對",
+    "current": "更多"
+  },
+  {
+    "id": 122,
+    "scope": "Group",
+    "page": "角色",
+    "index": 9,
+    "control": "編輯角色權限",
+    "verified": "活動角色覆蓋值複核再儲存，重開同一角色讀回",
+    "current": "編輯角色權限"
+  },
+  {
+    "id": 123,
+    "scope": "Group",
+    "page": "權限與例外",
+    "index": 2,
+    "control": "我在此處的權限 · Harbor Collective",
+    "verified": "管理員、成員等級與政策管理，收合隱藏",
+    "current": "我在此處的權限 · Harbor Collective"
+  },
+  {
+    "id": 124,
+    "scope": "Group",
+    "page": "權限與例外",
+    "index": 3,
+    "control": "設定對象",
+    "verified": "Maya 限定寫入 49 條，未覆蓋預設成員",
+    "current": "設定對象"
+  },
+  {
+    "id": 125,
+    "scope": "Group",
+    "page": "權限與例外",
+    "index": 4,
+    "control": "完整權限模式",
+    "verified": "完整模式搜尋與簡潔模式互轉，重載核對 49 條；模式僅當次檢視",
+    "current": "完整權限模式"
+  },
+  {
+    "id": 126,
+    "scope": "Group",
+    "page": "權限與例外",
+    "index": 6,
+    "control": "基本與治理\n檢視頻道目錄（僅已授權） · 管理頻道引用 · 建立表情與聲音\n部分 1/5",
+    "verified": "基本與治理 · Maya Chen · 批次允許和禁止，儲存、重載後 5 條一致，允許數 1 → 2",
+    "current": "基本與治理\n檢視頻道目錄（僅已授權） · 管理頻道引用 · 建立表情與聲音\n部分 1/5"
+  },
+  {
+    "id": 127,
+    "scope": "Group",
+    "page": "權限與例外",
+    "index": 7,
+    "control": "高風險操作\n管理此處角色 · 管理組織資料\n禁止 0/2",
+    "verified": "高風險操作 · Maya Chen · 批次允許和禁止，儲存、重載後 2 條一致，允許數 0 → 1",
+    "current": "高風險操作\n管理此處角色 · 管理組織資料\n禁止 0/2"
+  },
+  {
+    "id": 128,
+    "scope": "Group",
+    "page": "權限與例外",
+    "index": 8,
+    "control": "應用與指令\n管理 Webhook · 使用應用指令 · 使用外部應用\n禁止 0/3",
+    "verified": "應用與指令 · Maya Chen · 批次允許和禁止，儲存、重載後 3 條一致，允許數 0 → 1",
+    "current": "應用與指令\n管理 Webhook · 使用應用指令 · 使用外部應用\n禁止 0/3"
+  },
+  {
+    "id": 129,
+    "scope": "Group",
+    "page": "權限與例外",
+    "index": 9,
+    "control": "成員與處置\n建立邀請 · 修改自己的暱稱 · 管理暱稱\n禁止 0/6",
+    "verified": "成員與處置 · Maya Chen · 批次允許和禁止，儲存、重載後 6 條一致，允許數 0 → 1",
+    "current": "成員與處置\n建立邀請 · 修改自己的暱稱 · 管理暱稱\n禁止 0/6"
+  },
+  {
+    "id": 130,
+    "scope": "Group",
+    "page": "權限與例外",
+    "index": 10,
+    "control": "訊息與討論\n發布組織訊息 · 在討論串發言 · 建立公開討論串\n部分 3/18",
+    "verified": "訊息與討論 · Maya Chen · 批次允許和禁止，儲存、重載後 18 條一致，允許數 3 → 2",
+    "current": "訊息與討論\n發布組織訊息 · 在討論串發言 · 建立公開討論串\n部分 3/18"
+  },
+  {
+    "id": 131,
+    "scope": "Group",
+    "page": "權限與例外",
+    "index": 11,
+    "control": "語音與視訊\n加入語音會議 · 發言 · 開啟視訊與分享畫面\n部分 3/12",
+    "verified": "語音與視訊 · Maya Chen · 批次允許和禁止，儲存、重載後 12 條一致，允許數 3 → 2",
+    "current": "語音與視訊\n加入語音會議 · 發言 · 開啟視訊與分享畫面\n部分 3/12"
+  },
+  {
+    "id": 132,
+    "scope": "Group",
+    "page": "權限與例外",
+    "index": 12,
+    "control": "活動\n使用活動 · 建立活動 · 管理活動\n禁止 0/3",
+    "verified": "活動 · Maya Chen · 批次允許和禁止，儲存、重載後 3 條一致，允許數 0 → 1",
+    "current": "活動\n使用活動 · 建立活動 · 管理活動\n禁止 0/3"
+  },
+  {
+    "id": 133,
+    "scope": "Group",
+    "page": "邀請與審核",
+    "index": 3,
+    "control": "name",
+    "verified": "名稱與複製碼一致",
+    "current": "name"
+  },
+  {
+    "id": 134,
+    "scope": "Group",
+    "page": "邀請與審核",
+    "index": 4,
+    "control": "days",
+    "verified": "到期日為建立後三日",
+    "current": "days"
+  },
+  {
+    "id": 135,
+    "scope": "Group",
+    "page": "邀請與審核",
+    "index": 5,
+    "control": "count",
+    "verified": "用量由 0/4 升至 1/4",
+    "current": "count"
+  },
+  {
+    "id": 136,
+    "scope": "Group",
+    "page": "邀請與審核",
+    "index": 6,
+    "control": "approval",
+    "verified": "移出演示成員後切至 Maya 申請，Alex 批准後恢復資格",
+    "current": "approval"
+  },
+  {
+    "id": 137,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 2,
+    "control": "新增頻道",
+    "verified": "新增媒體頻道重開可進入，所屬組織與內容類型吻合",
+    "current": "新增頻道"
+  },
+  {
+    "id": 138,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 3,
+    "control": "移動至其他空間",
+    "verified": "一般討論 → 分區0，重開組織目錄核對",
+    "current": "移動至其他空間"
+  },
+  {
+    "id": 139,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 4,
+    "control": "設定",
+    "verified": "一般討論 → 獨立頻道設定及成員",
+    "current": "設定"
+  },
+  {
+    "id": 140,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 6,
+    "control": "移動至其他空間",
+    "verified": "公告 → 分區1，重開組織目錄核對",
+    "current": "移動至其他空間"
+  },
+  {
+    "id": 141,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 7,
+    "control": "設定",
+    "verified": "公告 → 獨立頻道設定及成員",
+    "current": "設定"
+  },
+  {
+    "id": 142,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 9,
+    "control": "移動至其他空間",
+    "verified": "design → 分區2，重開組織目錄核對",
+    "current": "移動至其他空間"
+  },
+  {
+    "id": 143,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 10,
+    "control": "設定",
+    "verified": "design → 獨立頻道設定及成員",
+    "current": "設定"
+  },
+  {
+    "id": 144,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 12,
+    "control": "移動至其他空間",
+    "verified": "development → 分區3，重開組織目錄核對",
+    "current": "移動至其他空間"
+  },
+  {
+    "id": 145,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 13,
+    "control": "設定",
+    "verified": "development → 獨立頻道設定及成員",
+    "current": "設定"
+  },
+  {
+    "id": 146,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 15,
+    "control": "移動至其他空間",
+    "verified": "攝影與影片 → 分區4，重開組織目錄核對",
+    "current": "移動至其他空間"
+  },
+  {
+    "id": 147,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 16,
+    "control": "設定",
+    "verified": "攝影與影片 → 獨立頻道設定及成員",
+    "current": "設定"
+  },
+  {
+    "id": 148,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 18,
+    "control": "移動至其他空間",
+    "verified": "作品展示 → 分區5，重開組織目錄核對",
+    "current": "移動至其他空間"
+  },
+  {
+    "id": 149,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 19,
+    "control": "設定",
+    "verified": "作品展示 → 獨立頻道設定及成員",
+    "current": "設定"
+  },
+  {
+    "id": 150,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 21,
+    "control": "移動至其他空間",
+    "verified": "每週會議 → 分區6，重開組織目錄核對",
+    "current": "移動至其他空間"
+  },
+  {
+    "id": 151,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 22,
+    "control": "設定",
+    "verified": "每週會議 → 獨立頻道設定及成員",
+    "current": "設定"
+  },
+  {
+    "id": 152,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 24,
+    "control": "移動至其他空間",
+    "verified": "introductions → 分區7，重開組織目錄核對",
+    "current": "移動至其他空間"
+  },
+  {
+    "id": 153,
+    "scope": "Group",
+    "page": "空間與頻道",
+    "index": 25,
+    "control": "設定",
+    "verified": "introductions → 獨立頻道設定及成員",
+    "current": "設定"
+  },
+  {
+    "id": 154,
+    "scope": "Group",
+    "page": "應用與指令",
+    "index": 4,
+    "control": "Webhook\n僅設定目的地，不產生憑證",
+    "verified": "Webhook 顯示名稱在設定及本機策略一致，未呼叫外部",
+    "current": "Webhook\n僅設定目的地，不產生憑證"
+  },
+  {
+    "id": 155,
+    "scope": "Group",
+    "page": "應用與指令",
+    "index": 5,
+    "control": "新增指令規則",
+    "verified": "協作者指令規則新增重開與移除重開，核對策略，不執行外部指令",
+    "current": "新增指令規則"
+  },
+  {
+    "id": 156,
+    "scope": "Group",
+    "page": "操作記錄",
+    "index": 0,
+    "control": "操作記錄\n管理變更\n已記錄變更\n0\n\n暫無變更記錄\n\n目前資料\n資源版本\n1\n成員\n7\n角色\n2\n邀請狀態\n未暫停",
+    "verified": "中文篩選兩筆策略操作，核對移除指令詳情及無結果",
+    "current": "搜尋操作者或變更項目"
+  },
+  {
+    "id": 157,
+    "scope": "Group",
+    "page": "通知",
+    "index": 4,
+    "control": "還原個人偏好",
+    "verified": "提及通知存檔，還原後重新登入核對沿用值及介面顯示的接收範圍",
+    "current": "還原個人偏好"
+  },
+  {
+    "id": 158,
+    "scope": "Group",
+    "page": "退出",
+    "index": 0,
+    "control": "退出",
+    "verified": "退出取消、管理員退出受阻，重新登入仍有成員資格",
+    "current": "退出"
+  },
+  {
+    "id": 159,
+    "scope": "Room",
+    "page": "基本資料",
+    "index": 4,
+    "control": "自訂圖示",
+    "verified": "逐選預設圖示、調裁切，上傳存檔，重載確認解碼並重設後核對",
+    "current": "自訂圖示"
+  },
+  {
+    "id": 160,
+    "scope": "Room",
+    "page": "基本資料",
+    "index": 5,
+    "control": "成員\n7",
+    "verified": "基本資料 → 成員，7 人與範圍一致",
+    "current": "成員\n7"
+  },
+  {
+    "id": 161,
+    "scope": "Room",
+    "page": "基本資料",
+    "index": 6,
+    "control": "目前權限\n管理員",
+    "verified": "目前權限直達相同資源的權限頁",
+    "current": "目前權限\n管理員"
+  },
+  {
+    "id": 162,
+    "scope": "Room",
+    "page": "成員",
+    "index": 0,
+    "control": "成員\n成員與身分\nAlex Lin\nMaya Chen\nGrace Yu\n編輯\nNoah Park\n協作者\nDaniel Lee\nOliver ",
+    "verified": "篩選大小寫混合姓名，再清空還原 7 人",
+    "current": "篩選成員"
+  },
+  {
+    "id": 163,
+    "scope": "Room",
+    "page": "成員",
+    "index": 1,
+    "control": "Alex Lin",
+    "verified": "本人無處置按鈕，能開啟本人首頁",
+    "current": "Alex Lin"
+  },
+  {
+    "id": 164,
+    "scope": "Room",
+    "page": "成員",
+    "index": 2,
+    "control": "Maya Chen",
+    "verified": "Maya Chen · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Maya Chen"
+  },
+  {
+    "id": 165,
+    "scope": "Room",
+    "page": "成員",
+    "index": 3,
+    "control": "Grace Yu\n編輯",
+    "verified": "Grace Yu · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Grace Yu\n編輯"
+  },
+  {
+    "id": 166,
+    "scope": "Room",
+    "page": "成員",
+    "index": 4,
+    "control": "Noah Park\n協作者",
+    "verified": "Noah Park · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Noah Park\n協作者"
+  },
+  {
+    "id": 167,
+    "scope": "Room",
+    "page": "成員",
+    "index": 5,
+    "control": "Daniel Lee",
+    "verified": "Daniel Lee · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Daniel Lee"
+  },
+  {
+    "id": 168,
+    "scope": "Room",
+    "page": "成員",
+    "index": 6,
+    "control": "Oliver Su",
+    "verified": "Oliver Su · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Oliver Su"
+  },
+  {
+    "id": 169,
+    "scope": "Room",
+    "page": "成員",
+    "index": 7,
+    "control": "Nina Huang",
+    "verified": "Nina Huang · 移出與封鎖取消；禁言重載、解除再重載；權限目標相符",
+    "current": "Nina Huang"
+  },
+  {
+    "id": 170,
+    "scope": "Room",
+    "page": "角色",
+    "index": 2,
+    "control": "新增角色\n編輯\nGrace Yu\n協作者\nNoah Park\n編輯角色權限",
+    "verified": "篩選協作者只留一個角色，清空後恢復",
+    "current": "篩選角色"
+  },
+  {
+    "id": 171,
+    "scope": "Room",
+    "page": "角色",
+    "index": 3,
+    "control": "新增角色",
+    "verified": "新增活動並指派 Maya，重載後成員列與權限對象可見",
+    "current": "新增角色"
+  },
+  {
+    "id": 172,
+    "scope": "Room",
+    "page": "角色",
+    "index": 4,
+    "control": "編輯",
+    "verified": "編務0 角色儲存重開，Oliver 成員列顯示",
+    "current": "編輯"
+  },
+  {
+    "id": 173,
+    "scope": "Room",
+    "page": "角色",
+    "index": 5,
+    "control": "更多",
+    "verified": "更多 → 複製，副本0 已獨立指派 Daniel，重開成員列核對",
+    "current": "更多"
+  },
+  {
+    "id": 174,
+    "scope": "Room",
+    "page": "角色",
+    "index": 7,
+    "control": "編輯",
+    "verified": "編務1 角色儲存重開，Oliver 成員列顯示",
+    "current": "編輯"
+  },
+  {
+    "id": 175,
+    "scope": "Room",
+    "page": "角色",
+    "index": 8,
+    "control": "更多",
+    "verified": "更多 → 複製，副本1 已獨立指派 Daniel，重開成員列核對",
+    "current": "更多"
+  },
+  {
+    "id": 176,
+    "scope": "Room",
+    "page": "角色",
+    "index": 9,
+    "control": "編輯角色權限",
+    "verified": "活動角色覆蓋值複核再儲存，重開同一角色讀回",
+    "current": "編輯角色權限"
+  },
+  {
+    "id": 177,
+    "scope": "Room",
+    "page": "權限與例外",
+    "index": 2,
+    "control": "我在此處的權限 · 週末走讀",
+    "verified": "管理員、成員等級與政策管理，收合隱藏",
+    "current": "我在此處的權限 · 週末走讀"
+  },
+  {
+    "id": 178,
+    "scope": "Room",
+    "page": "權限與例外",
+    "index": 3,
+    "control": "設定對象",
+    "verified": "Maya 限定寫入 67 條，未覆蓋預設成員",
+    "current": "設定對象"
+  },
+  {
+    "id": 179,
+    "scope": "Room",
+    "page": "權限與例外",
+    "index": 4,
+    "control": "完整權限模式",
+    "verified": "完整模式搜尋與簡潔模式互轉，重載核對 67 條；模式僅當次檢視",
+    "current": "完整權限模式"
+  },
+  {
+    "id": 180,
+    "scope": "Room",
+    "page": "權限與例外",
+    "index": 6,
+    "control": "基本與治理\n檢視房間 · 編輯房間資料\n部分 1/2",
+    "verified": "基本與治理 · Maya Chen · 批次允許和禁止，儲存、重載後 2 條一致，允許數 1 → 2",
+    "current": "基本與治理\n檢視房間 · 編輯房間資料\n部分 1/2"
+  },
+  {
+    "id": 181,
+    "scope": "Room",
+    "page": "權限與例外",
+    "index": 7,
+    "control": "高風險操作\n管理此處角色\n禁止 0/1",
+    "verified": "高風險操作 · Maya Chen · 批次允許和禁止，儲存、重載後 1 條一致，允許數 0 → 1",
+    "current": "高風險操作\n管理此處角色\n禁止 0/1"
+  },
+  {
+    "id": 182,
+    "scope": "Room",
+    "page": "權限與例外",
+    "index": 8,
+    "control": "應用與指令\n管理 Webhook · 使用應用指令 · 使用外部應用\n禁止 0/3",
+    "verified": "應用與指令 · Maya Chen · 批次允許和禁止，儲存、重載後 3 條一致，允許數 0 → 1",
+    "current": "應用與指令\n管理 Webhook · 使用應用指令 · 使用外部應用\n禁止 0/3"
+  },
+  {
+    "id": 183,
+    "scope": "Room",
+    "page": "權限與例外",
+    "index": 9,
+    "control": "成員與處置\n建立邀請\n禁止 0/1",
+    "verified": "成員與處置 · Maya Chen · 批次允許和禁止，儲存、重載後 1 條一致，允許數 0 → 1",
+    "current": "成員與處置\n建立邀請\n禁止 0/1"
+  },
+  {
+    "id": 184,
+    "scope": "Room",
+    "page": "權限與例外",
+    "index": 10,
+    "control": "訊息與討論\n在討論串發言 · 建立公開討論串 · 建立私密討論串\n禁止 0/11",
+    "verified": "訊息與討論 · Maya Chen · 批次允許和禁止，儲存、重載後 11 條一致，允許數 0 → 1",
+    "current": "訊息與討論\n在討論串發言 · 建立公開討論串 · 建立私密討論串\n禁止 0/11"
+  },
+  {
+    "id": 185,
+    "scope": "Room",
+    "page": "權限與例外",
+    "index": 11,
+    "control": "語音與視訊\n加入語音會議 · 發言 · 開啟視訊與分享畫面\n部分 3/12",
+    "verified": "語音與視訊 · Maya Chen · 批次允許和禁止，儲存、重載後 12 條一致，允許數 3 → 2",
+    "current": "語音與視訊\n加入語音會議 · 發言 · 開啟視訊與分享畫面\n部分 3/12"
+  },
+  {
+    "id": 186,
+    "scope": "Room",
+    "page": "權限與例外",
+    "index": 12,
+    "control": "活動\n使用活動 · 建立活動 · 管理活動\n禁止 0/3",
+    "verified": "活動 · Maya Chen · 批次允許和禁止，儲存、重載後 3 條一致，允許數 0 → 1",
+    "current": "活動\n使用活動 · 建立活動 · 管理活動\n禁止 0/3"
+  },
+  {
+    "id": 187,
+    "scope": "Room",
+    "page": "權限與例外",
+    "index": 13,
+    "control": "管理員權限\n管理聊天（基礎） · 刪除他人訊息 · 管理影片聊天/直播\n禁止 0/13",
+    "verified": "管理員權限 · Maya Chen · 批次允許和禁止，儲存、重載後 13 條一致，允許數 0 → 1",
+    "current": "管理員權限\n管理聊天（基礎） · 刪除他人訊息 · 管理影片聊天/直播\n禁止 0/13"
+  },
+  {
+    "id": 188,
+    "scope": "Room",
+    "page": "權限與例外",
+    "index": 14,
+    "control": "內容與互動\n發送訊息 · 遊戲 · 內嵌應用\n部分 5/12",
+    "verified": "內容與互動 · Maya Chen · 批次允許和禁止，儲存、重載後 12 條一致，允許數 5 → 4",
+    "current": "內容與互動\n發送訊息 · 遊戲 · 內嵌應用\n部分 5/12"
+  },
+  {
+    "id": 189,
+    "scope": "Room",
+    "page": "權限與例外",
+    "index": 15,
+    "control": "傳送媒體\n媒體總開關 · 貼圖 · 動圖\n部分 8/9",
+    "verified": "傳送媒體 · Maya Chen · 批次允許和禁止，儲存、重載後 9 條一致，允許數 8 → 7",
+    "current": "傳送媒體\n媒體總開關 · 貼圖 · 動圖\n部分 8/9"
+  },
+  {
+    "id": 190,
+    "scope": "Room",
+    "page": "邀請與審核",
+    "index": 3,
+    "control": "name",
+    "verified": "名稱與複製碼一致",
+    "current": "name"
+  },
+  {
+    "id": 191,
+    "scope": "Room",
+    "page": "邀請與審核",
+    "index": 4,
+    "control": "days",
+    "verified": "到期日為建立後三日",
+    "current": "days"
+  },
+  {
+    "id": 192,
+    "scope": "Room",
+    "page": "邀請與審核",
+    "index": 5,
+    "control": "count",
+    "verified": "用量由 0/4 升至 1/4",
+    "current": "count"
+  },
+  {
+    "id": 193,
+    "scope": "Room",
+    "page": "邀請與審核",
+    "index": 6,
+    "control": "approval",
+    "verified": "移出演示成員後切至 Maya 申請，Alex 批准後恢復資格",
+    "current": "approval"
+  },
+  {
+    "id": 194,
+    "scope": "Room",
+    "page": "安全與審核",
+    "index": 6,
+    "control": "指定字詞",
+    "verified": "實際發送被阻擋，正常訊息則寫入",
+    "current": "指定字詞"
+  },
+  {
+    "id": 195,
+    "scope": "Room",
+    "page": "應用與指令",
+    "index": 4,
+    "control": "Webhook\n僅設定目的地，不產生憑證",
+    "verified": "Webhook 顯示名稱在設定及本機策略一致，未呼叫外部",
+    "current": "Webhook\n僅設定目的地，不產生憑證"
+  },
+  {
+    "id": 196,
+    "scope": "Room",
+    "page": "應用與指令",
+    "index": 5,
+    "control": "新增指令規則",
+    "verified": "協作者指令規則新增重開與移除重開，核對策略，不執行外部指令",
+    "current": "新增指令規則"
+  },
+  {
+    "id": 197,
+    "scope": "Room",
+    "page": "操作記錄",
+    "index": 0,
+    "control": "操作記錄\n管理變更\n已記錄變更\n0\n\n暫無變更記錄\n\n目前資料\n資源版本\n1\n成員\n7\n角色\n2\n邀請狀態\n未暫停",
+    "verified": "中文篩選兩筆策略操作，核對移除指令詳情及無結果",
+    "current": "搜尋操作者或變更項目"
+  },
+  {
+    "id": 198,
+    "scope": "Room",
+    "page": "共享內容",
+    "index": 0,
+    "control": "河濱步道.png\nMaya Chen\n2026年12月22日 09:56 [GMT+08:00]",
+    "verified": "河濱步道.png · 下載非空合成檔案，返回訊息 ID 與檔名吻合",
+    "current": "河濱步道.png\nMaya Chen\n2026年12月22日 09:56 [GMT+08:00]"
+  },
+  {
+    "id": 199,
+    "scope": "Room",
+    "page": "通知",
+    "index": 4,
+    "control": "還原個人偏好",
+    "verified": "提及通知存檔，還原後重新登入核對沿用值及介面顯示的接收範圍",
+    "current": "還原個人偏好"
+  },
+  {
+    "id": 200,
+    "scope": "Room",
+    "page": "退出",
+    "index": 0,
+    "control": "退出",
+    "verified": "退出取消、管理員退出受阻，重新登入仍有成員資格",
+    "current": "退出"
+  }
+]

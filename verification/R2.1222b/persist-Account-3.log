@@ -1,0 +1,42 @@
+RUN 隱私與例外 2 分享已讀狀態
+PASS ["Account", "隱私與例外", 2, "true"]
+RUN 隱私與例外 9 通話直連
+PASS ["Account", "隱私與例外", 9, "everyone"]
+RUN 隱私與例外 17 透過號碼找到
+PASS ["Account", "隱私與例外", 17, "everyone"]
+RUN 隱私與例外 25 個人音樂
+PASS ["Account", "隱私與例外", 25, "everyone"]
+RUN 訊息操作與記錄 2 操作記錄
+PASS ["Account", "訊息操作與記錄", 2, "icon"]
+RUN 通知 4 Maya C
+PASS ["Account", "通知", 4, "all"]
+RUN 通知 8 週末走讀 ·
+PASS ["Account", "通知", 8, "all"]
+RUN 通知 12 Design
+PASS ["Account", "通知", 12, "inherit"]
+RUN 通知 16 Weeken
+PASS ["Account", "通知", 16, "inherit"]
+RUN 通知 20 Daniel
+PASS ["Account", "通知", 20, "all"]
+RUN 通知 24 Iris C
+PASS ["Account", "通知", 24, "all"]
+RUN 通知 28 一般討論 ·
+PASS ["Account", "通知", 28, "all"]
+RUN 通知 32 design
+PASS ["Account", "通知", 32, "all"]
+RUN 通知 36 攝影與影片 
+PASS ["Account", "通知", 36, "all"]
+RUN 通知 40 每週會議 ·
+PASS ["Account", "通知", 40, "all"]
+RUN 通知 44 作品集 · 
+PASS ["Account", "通知", 44, "all"]
+RUN 音訊與視訊 2 麥克風
+PASS ["Account", "音訊與視訊", 2, "default"]
+RUN 外觀 3 Alex L
+PASS ["Account", "外觀", 3, "true"]
+RUN 外觀 7 緊湊
+PASS ["Account", "外觀", 7, true]
+RUN 外觀 11 減少動態效果
+PASS ["Account", "外觀", 11, "true"]
+RUN 儲存與下載 2 只顯示圖片名
+PASS ["Account", "儲存與下載", 2, "true"]

@@ -1,0 +1,26 @@
+RUN 基本資料 2 name
+PASS ["Channel", "基本資料", 2, "河岸"]
+RUN 基本資料 3 bio
+PASS ["Channel", "基本資料", 3, "河岸"]
+RUN 角色 6 上移
+PASS ["Channel", "角色", 6, ["協作者", "編輯"]]
+RUN 權限與例外 5 Level
+PASS ["Channel", "權限與例外", 5, "31"]
+RUN 邀請與審核 2 暫停邀請
+PASS ["Channel", "邀請與審核", 2, "true"]
+RUN 安全與審核 2 加入需審核
+PASS ["Channel", "安全與審核", 2, "true"]
+RUN 安全與審核 3 限制轉寄與複
+PASS ["Channel", "安全與審核", 3, "true"]
+RUN 安全與審核 4 慢速模式
+PASS ["Channel", "安全與審核", 4, "10"]
+RUN 安全與審核 5 攔截指定字詞
+PASS ["Channel", "安全與審核", 5, "true"]
+RUN 應用與指令 2 成員可使用應
+PASS ["Channel", "應用與指令", 2, "true"]
+RUN 應用與指令 3 只接收直接提
+PASS ["Channel", "應用與指令", 3, "true"]
+RUN 通知 2 接收通知
+PASS ["Channel", "通知", 2, "all"]
+RUN 通知 3 隱藏預覽
+PASS ["Channel", "通知", 3, "true"]
