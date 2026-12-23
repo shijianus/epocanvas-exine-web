@@ -1,0 +1,139 @@
+# EpoCanvas Web R2.1224a · 終輪審計
+
+- [ ] 核對 R2.1224 來源、規範和已發佈版本。查閱 GitHub 與 Figma 設計。
+- [ ] 重現首屏空白情境，測試慢速載入、失敗、手動復原與正常啟動。
+- [ ] 複驗以下 131 個設定索引，含 050、051 三帳號實發、撤權與恢復。
+- [ ] 設定、對話和組織視覺檢查，核對窄屏、深淺色、高對比、捲動與焦點。
+- [ ] 程式、建置、媒體與權限回歸。驗收後回讀主分支與公開站。
+- [ ] GitHub 與 ChatGPT 完整備份，核對雜湊。
+- [ ] 001 Account / 帳號與個人資料 / 2 · name
+- [ ] 002 Account / 帳號與個人資料 / 3 · bio
+- [ ] 003 Account / 帳號與個人資料 / 4 · emoji
+- [ ] 004 Account / 隱私與例外 / 2 · 分享已讀狀態
+- [ ] 005 Account / 隱私與例外 / 3 · 最後上線
+- [ ] 006 Account / 隱私與例外 / 5 · 群組邀請
+- [ ] 007 Account / 隱私與例外 / 7 · 來電
+- [ ] 008 Account / 隱私與例外 / 9 · 通話直連
+- [ ] 009 Account / 隱私與例外 / 11 · 轉寄來源
+- [ ] 010 Account / 隱私與例外 / 13 · 個人相片
+- [ ] 011 Account / 隱私與例外 / 15 · 電話號碼
+- [ ] 012 Account / 隱私與例外 / 17 · 透過號碼找到我
+- [ ] 013 Account / 隱私與例外 / 19 · 語音訊息
+- [ ] 014 Account / 隱私與例外 / 21 · 個人簡介
+- [ ] 015 Account / 隱私與例外 / 23 · 生日
+- [ ] 016 Account / 隱私與例外 / 25 · 個人音樂
+- [ ] 017 Account / 隱私與例外 / 27 · 個人封面
+- [ ] 018 Account / 聊天與輸入 / 5 · Enter 換行
+- [ ] 019 Account / 聊天與輸入 / 6 · 收合圖片
+- [ ] 020 Account / 訊息操作與記錄 / 2 · 操作記錄
+- [ ] 021 Account / 訊息操作與記錄 / 3 · 刪除時預選同步記錄
+- [ ] 022 Account / 通知 / 2 · 接收通知
+- [ ] 023 Account / 通知 / 3 · 隱藏預覽
+- [ ] 024 Account / 通知 / 4 · Maya Chen · 接收通知
+- [ ] 025 Account / 通知 / 5 · Maya Chen · 清單預覽
+- [ ] 026 Account / 通知 / 6 · Harbor Collective · 接收通知
+- [ ] 027 Account / 通知 / 7 · Harbor Collective · 清單預覽
+- [ ] 028 Account / 通知 / 8 · 週末走讀 · 接收通知
+- [ ] 029 Account / 通知 / 9 · 週末走讀 · 清單預覽
+- [ ] 030 Account / 通知 / 10 · Grace Yu · 接收通知
+- [ ] 031 Account / 通知 / 11 · Grace Yu · 清單預覽
+- [ ] 032 Account / 通知 / 12 · Design Studio · 接收通知
+- [ ] 033 Account / 通知 / 13 · Design Studio · 清單預覽
+- [ ] 034 Account / 通知 / 14 · Oliver Su · 接收通知
+- [ ] 035 Account / 通知 / 15 · Oliver Su · 清單預覽
+- [ ] 036 Account / 通知 / 16 · Weekend Club · 接收通知
+- [ ] 037 Account / 通知 / 17 · Weekend Club · 清單預覽
+- [ ] 038 Account / 通知 / 18 · Nina Huang · 接收通知
+- [ ] 039 Account / 通知 / 19 · Nina Huang · 清單預覽
+- [ ] 040 Account / 通知 / 20 · Daniel Lee · 接收通知
+- [ ] 041 Account / 通知 / 21 · Daniel Lee · 清單預覽
+- [ ] 042 Account / 通知 / 22 · Noah Park · 接收通知
+- [ ] 043 Account / 通知 / 23 · Noah Park · 清單預覽
+- [ ] 044 Account / 通知 / 24 · Iris Chang · 接收通知
+- [ ] 045 Account / 通知 / 25 · Iris Chang · 清單預覽
+- [ ] 046 Account / 通知 / 26 · Yuna Wu · 接收通知
+- [ ] 047 Account / 通知 / 27 · Yuna Wu · 清單預覽
+- [ ] 048 Account / 通知 / 28 · 一般討論 · 接收通知
+- [ ] 049 Account / 通知 / 29 · 一般討論 · 清單預覽
+- [ ] 050 Account / 通知 / 30 · 公告 · 接收通知
+- [ ] 051 Account / 通知 / 31 · 公告 · 清單預覽
+- [ ] 052 Account / 通知 / 32 · design · 接收通知
+- [ ] 053 Account / 通知 / 33 · design · 清單預覽
+- [ ] 054 Account / 通知 / 34 · development · 接收通知
+- [ ] 055 Account / 通知 / 35 · development · 清單預覽
+- [ ] 056 Account / 通知 / 36 · 攝影與影片 · 接收通知
+- [ ] 057 Account / 通知 / 37 · 攝影與影片 · 清單預覽
+- [ ] 058 Account / 通知 / 38 · 作品展示 · 接收通知
+- [ ] 059 Account / 通知 / 39 · 作品展示 · 清單預覽
+- [ ] 060 Account / 通知 / 40 · 每週會議 · 接收通知
+- [ ] 061 Account / 通知 / 41 · 每週會議 · 清單預覽
+- [ ] 062 Account / 通知 / 42 · introductions · 接收通知
+- [ ] 063 Account / 通知 / 43 · introductions · 清單預覽
+- [ ] 064 Account / 通知 / 44 · 作品集 · 接收通知
+- [ ] 065 Account / 通知 / 45 · 作品集 · 清單預覽
+- [ ] 066 Account / 通知 / 46 · 健行 · 接收通知
+- [ ] 067 Account / 通知 / 47 · 健行 · 清單預覽
+- [ ] 068 Account / 音訊與視訊 / 2 · 麥克風
+- [ ] 069 Account / 音訊與視訊 / 3 · 攝影機
+- [ ] 070 Account / 音訊與視訊 / 4 · 喇叭
+- [ ] 071 Account / 外觀 / 2 · Alex Lin
+- [ ] 072 Account / 外觀 / 3 · Alex Lin
+- [ ] 073 Account / 外觀 / 4 · Alex Lin
+- [ ] 074 Account / 外觀 / 5 · Alex Lin
+- [ ] 075 Account / 外觀 / 6 · 舒適
+- [ ] 076 Account / 外觀 / 7 · 緊湊
+- [ ] 077 Account / 外觀 / 8 · 對話頭像
+- [ ] 078 Account / 外觀 / 9 · 捲軸顯示
+- [ ] 079 Account / 外觀 / 10 · 文字大小
+- [ ] 080 Account / 外觀 / 11 · 減少動態效果
+- [ ] 081 Account / 語言與無障礙 / 2 · 語言
+- [ ] 082 Account / 語言與無障礙 / 3 · 文字大小
+- [ ] 083 Account / 語言與無障礙 / 4 · 減少動態效果
+- [ ] 084 Account / 儲存與下載 / 2 · 只顯示圖片名稱
+- [ ] 085 Channel / 基本資料 / 2 · name
+- [ ] 086 Channel / 基本資料 / 3 · bio
+- [ ] 087 Channel / 角色 / 6 · 上移
+- [ ] 088 Channel / 權限與例外 / 5 · Level
+- [ ] 089 Channel / 邀請與審核 / 2 · 暫停邀請
+- [ ] 090 Channel / 安全與審核 / 2 · 加入需審核
+- [ ] 091 Channel / 安全與審核 / 3 · 限制轉寄與複製
+- [ ] 092 Channel / 安全與審核 / 4 · 慢速模式
+- [ ] 093 Channel / 安全與審核 / 5 · 攔截指定字詞
+- [ ] 094 Channel / 應用與指令 / 2 · 成員可使用應用指令
+- [ ] 095 Channel / 應用與指令 / 3 · 只接收直接提及的指令
+- [ ] 096 Channel / 通知 / 2 · 接收通知
+- [ ] 097 Channel / 通知 / 3 · 隱藏預覽
+- [ ] 098 Chat / 基本資料 / 2 · 私人備註
+- [ ] 099 Chat / 基本資料 / 3 · 接收通知
+- [ ] 100 Chat / 基本資料 / 4 · 隱藏預覽
+- [ ] 101 Chat / 通知 / 2 · 接收通知
+- [ ] 102 Chat / 通知 / 3 · 隱藏預覽
+- [ ] 103 Group / 基本資料 / 2 · name
+- [ ] 104 Group / 基本資料 / 3 · bio
+- [ ] 105 Group / 角色 / 6 · 上移
+- [ ] 106 Group / 權限與例外 / 5 · Level
+- [ ] 107 Group / 邀請與審核 / 2 · 暫停邀請
+- [ ] 108 Group / 空間與頻道 / 5 · 上移
+- [ ] 109 Group / 空間與頻道 / 8 · 上移
+- [ ] 110 Group / 空間與頻道 / 11 · 上移
+- [ ] 111 Group / 空間與頻道 / 14 · 上移
+- [ ] 112 Group / 空間與頻道 / 17 · 上移
+- [ ] 113 Group / 空間與頻道 / 20 · 上移
+- [ ] 114 Group / 空間與頻道 / 23 · 上移
+- [ ] 115 Group / 應用與指令 / 2 · 成員可使用應用指令
+- [ ] 116 Group / 應用與指令 / 3 · 只接收直接提及的指令
+- [ ] 117 Group / 通知 / 2 · 接收通知
+- [ ] 118 Group / 通知 / 3 · 隱藏預覽
+- [ ] 119 Room / 基本資料 / 2 · name
+- [ ] 120 Room / 基本資料 / 3 · bio
+- [ ] 121 Room / 角色 / 6 · 上移
+- [ ] 122 Room / 權限與例外 / 5 · Level
+- [ ] 123 Room / 邀請與審核 / 2 · 暫停邀請
+- [ ] 124 Room / 安全與審核 / 2 · 加入需審核
+- [ ] 125 Room / 安全與審核 / 3 · 限制轉寄與複製
+- [ ] 126 Room / 安全與審核 / 4 · 慢速模式
+- [ ] 127 Room / 安全與審核 / 5 · 攔截指定字詞
+- [ ] 128 Room / 應用與指令 / 2 · 成員可使用應用指令
+- [ ] 129 Room / 應用與指令 / 3 · 只接收直接提及的指令
+- [ ] 130 Room / 通知 / 2 · 接收通知
+- [ ] 131 Room / 通知 / 3 · 隱藏預覽

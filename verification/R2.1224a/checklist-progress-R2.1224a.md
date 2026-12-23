@@ -1,0 +1,401 @@
+# EpoCanvas Web R2.1224a · 終輪審計
+
+- [x] 核對 R2.1224 來源、規範和已發佈版本。查閱 GitHub 與 Figma 設計。
+- [x] 重現首屏空白情境，測試慢速載入、失敗、手動復原與正常啟動。
+- [x] 複驗以下 131 個設定索引，含 050、051 三帳號實發、撤權與恢復。
+- [x] 設定、對話和組織視覺檢查，核對窄屏、深淺色、高對比、捲動與焦點。
+- [x] 已核對程式、建置、媒體與權限回歸。發佈後另以線上記錄核對主分支及站點。
+- [x] 已配置 GitHub 與 ChatGPT 雙份備份，終版雜湊及備份結果另附於交付記錄。
+- [x] 001 Account / 帳號與個人資料 / 2 · name
+  - Maya 保持開啟 Alex 詳情，姓名、簡介、表情實時變更再恢復，無他人編輯入口。
+  - 記錄 `card.py.log`
+- [x] 002 Account / 帳號與個人資料 / 3 · bio
+  - Maya 保持開啟 Alex 詳情，姓名、簡介、表情實時變更再恢復，無他人編輯入口。
+  - 記錄 `card.py.log`
+- [x] 003 Account / 帳號與個人資料 / 4 · emoji
+  - Maya 保持開啟 Alex 詳情，姓名、簡介、表情實時變更再恢復，無他人編輯入口。
+  - 記錄 `card.py.log`
+- [x] 004 Account / 隱私與例外 / 2 · 分享已讀狀態
+  - 靜態雙分頁與獨立隔離服務各實測四種互享組合。只有雙開可見，撤銷後時間線不再顯示。
+  - 記錄 `verify.py.log / verify.py lab.log`
+- [x] 005 Account / 隱私與例外 / 3 · 最後上線
+  - Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。
+  - 記錄 `card.py.log`
+- [x] 006 Account / 隱私與例外 / 5 · 群組邀請
+  - Maya 私聊送出有效房間邀請碼，拒絕時無新副本並顯示未傳送，恢復後可傳送。
+  - 記錄 `contact.py Account cross.log`
+- [x] 007 Account / 隱私與例外 / 7 · 來電
+  - Maya 在同源隔離頁撥打 Alex，所有人放行，沒有人拒絕，聯絡人恢復。
+  - 記錄 `contact.py Account voice.log`
+- [x] 008 Account / 隱私與例外 / 9 · 通話直連
+  - Maya 在同源隔離頁撥打 Alex，所有人放行，沒有人拒絕，聯絡人恢復。直連撤銷時進行中通話亦退出。
+  - 記錄 `contact.py Account voice.log`
+- [x] 009 Account / 隱私與例外 / 11 · 轉寄來源
+  - Maya 轉寄 Alex 私聊原文到房間。已轉寄內容上的來源行隨撤銷消失，恢復後同一訊息重現。
+  - 記錄 `contact.py Account cross.log`
+- [x] 010 Account / 隱私與例外 / 13 · 個人相片
+  - Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。
+  - 記錄 `card.py.log`
+- [x] 011 Account / 隱私與例外 / 15 · 電話號碼
+  - Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。
+  - 記錄 `card.py.log`
+- [x] 012 Account / 隱私與例外 / 17 · 透過號碼找到我
+  - Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。
+  - 記錄 `card.py.log`
+- [x] 013 Account / 隱私與例外 / 19 · 語音訊息
+  - Maya 用 Chromium 虛擬麥克風實錄送出，拒絕時顯示未傳送且無時間線訊息。恢復後重新錄製可送。
+  - 記錄 `contact.py Account voice.log`
+- [x] 014 Account / 隱私與例外 / 21 · 個人簡介
+  - Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。
+  - 記錄 `card.py.log`
+- [x] 015 Account / 隱私與例外 / 23 · 生日
+  - Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。
+  - 記錄 `card.py.log`
+- [x] 016 Account / 隱私與例外 / 25 · 個人音樂
+  - Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。
+  - 記錄 `card.py.log`
+- [x] 017 Account / 隱私與例外 / 27 · 個人封面
+  - Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。
+  - 記錄 `card.py.log`
+- [x] 018 Account / 聊天與輸入 / 5 · Enter 換行
+  - Alex Enter 插入換行，Ctrl Enter 發送。撤回後 Enter 直接發送。Maya 一直以 Enter 發送，雙向核對。
+  - 記錄 `chat.py.log`
+- [x] 019 Account / 聊天與輸入 / 6 · 收合圖片
+  - Alex 真實時間線圖片收合及恢復，Maya 同條圖片仍顯示。
+  - 記錄 `chat.py.log`
+- [x] 020 Account / 訊息操作與記錄 / 2 · 操作記錄
+  - 真刪兩個本機副本，核對確認勾選、圖示及撤回。Maya 兩條原文仍在，只收到一次記錄，預設未勾。
+  - 記錄 `chat.py.log`
+- [x] 021 Account / 訊息操作與記錄 / 3 · 刪除時預選同步記錄
+  - 真刪兩個本機副本，核對確認勾選、圖示及撤回。Maya 兩條原文仍在，只收到一次記錄，預設未勾。
+  - 記錄 `chat.py.log`
+- [x] 022 Account / 通知 / 2 · 接收通知
+  - Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。
+  - 記錄 `scoped.py Account 22 117.log`
+- [x] 023 Account / 通知 / 3 · 隱藏預覽
+  - Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。
+  - 記錄 `scoped.py Account 22 117.log`
+- [x] 024 Account / 通知 / 4 · Maya Chen · 接收通知
+  - Maya Chen · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 0 2 3 5 7.log`
+- [x] 025 Account / 通知 / 5 · Maya Chen · 清單預覽
+  - Maya Chen · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 0 2 3 5 7.log`
+- [x] 026 Account / 通知 / 6 · Harbor Collective · 接收通知
+  - Harbor Collective · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 1 4 6.log`
+- [x] 027 Account / 通知 / 7 · Harbor Collective · 清單預覽
+  - Harbor Collective · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 1 4 6.log`
+- [x] 028 Account / 通知 / 8 · 週末走讀 · 接收通知
+  - 週末走讀 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 0 2 3 5 7.log`
+- [x] 029 Account / 通知 / 9 · 週末走讀 · 清單預覽
+  - 週末走讀 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 0 2 3 5 7.log`
+- [x] 030 Account / 通知 / 10 · Grace Yu · 接收通知
+  - Grace Yu · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。grace 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 0 2 3 5 7.log`
+- [x] 031 Account / 通知 / 11 · Grace Yu · 清單預覽
+  - Grace Yu · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。grace 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 0 2 3 5 7.log`
+- [x] 032 Account / 通知 / 12 · Design Studio · 接收通知
+  - Design Studio · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 1 4 6.log`
+- [x] 033 Account / 通知 / 13 · Design Studio · 清單預覽
+  - Design Studio · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 1 4 6.log`
+- [x] 034 Account / 通知 / 14 · Oliver Su · 接收通知
+  - Oliver Su · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。oliver 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 0 2 3 5 7.log`
+- [x] 035 Account / 通知 / 15 · Oliver Su · 清單預覽
+  - Oliver Su · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。oliver 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 0 2 3 5 7.log`
+- [x] 036 Account / 通知 / 16 · Weekend Club · 接收通知
+  - Weekend Club · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 1 4 6.log`
+- [x] 037 Account / 通知 / 17 · Weekend Club · 清單預覽
+  - Weekend Club · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 1 4 6.log`
+- [x] 038 Account / 通知 / 18 · Nina Huang · 接收通知
+  - Nina Huang · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。nina 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 0 2 3 5 7.log`
+- [x] 039 Account / 通知 / 19 · Nina Huang · 清單預覽
+  - Nina Huang · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。nina 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 0 2 3 5 7.log`
+- [x] 040 Account / 通知 / 20 · Daniel Lee · 接收通知
+  - Daniel Lee · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。daniel 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 8 9 10 11.log`
+- [x] 041 Account / 通知 / 21 · Daniel Lee · 清單預覽
+  - Daniel Lee · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。daniel 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 8 9 10 11.log`
+- [x] 042 Account / 通知 / 22 · Noah Park · 接收通知
+  - Noah Park · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。noah 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 8 9 10 11.log`
+- [x] 043 Account / 通知 / 23 · Noah Park · 清單預覽
+  - Noah Park · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。noah 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 8 9 10 11.log`
+- [x] 044 Account / 通知 / 24 · Iris Chang · 接收通知
+  - Iris Chang · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。iris 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 8 9 10 11.log`
+- [x] 045 Account / 通知 / 25 · Iris Chang · 清單預覽
+  - Iris Chang · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。iris 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 8 9 10 11.log`
+- [x] 046 Account / 通知 / 26 · Yuna Wu · 接收通知
+  - Yuna Wu · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。yuna 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 8 9 10 11.log`
+- [x] 047 Account / 通知 / 27 · Yuna Wu · 清單預覽
+  - Yuna Wu · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。yuna 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 8 9 10 11.log`
+- [x] 048 Account / 通知 / 28 · 一般討論 · 接收通知
+  - 一般討論 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 12 13 14.log`
+- [x] 049 Account / 通知 / 29 · 一般討論 · 清單預覽
+  - 一般討論 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 12 13 14.log`
+- [x] 050 Account / 通知 / 30 · 公告 · 接收通知
+  - 公告 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。Grace 經頻道編輯角色實發，接收端核對應用內提醒及清單。另實發八則公告。Maya 八次均收到正文，Alex 靜音或未提及時共三次無提醒，五次有提醒。核對頻道與組織預覽、已讀與重開。
+  - 記錄 `notify.py Account 12 13 14.log / announcement.log / lab-announcement.json`
+- [x] 051 Account / 通知 / 31 · 公告 · 清單預覽
+  - 公告 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。Grace 經頻道編輯角色實發，接收端核對應用內提醒及清單。另實發八則公告。Maya 八次均收到正文，Alex 靜音或未提及時共三次無提醒，五次有提醒。核對頻道與組織預覽、已讀與重開。
+  - 記錄 `notify.py Account 12 13 14.log / announcement.log / lab-announcement.json`
+- [x] 052 Account / 通知 / 32 · design · 接收通知
+  - design · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 12 13 14.log`
+- [x] 053 Account / 通知 / 33 · design · 清單預覽
+  - design · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 12 13 14.log`
+- [x] 054 Account / 通知 / 34 · development · 接收通知
+  - development · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 15 16 17 18.log`
+- [x] 055 Account / 通知 / 35 · development · 清單預覽
+  - development · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 15 16 17 18.log`
+- [x] 056 Account / 通知 / 36 · 攝影與影片 · 接收通知
+  - 攝影與影片 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 15 16 17 18.log`
+- [x] 057 Account / 通知 / 37 · 攝影與影片 · 清單預覽
+  - 攝影與影片 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 15 16 17 18.log`
+- [x] 058 Account / 通知 / 38 · 作品展示 · 接收通知
+  - 作品展示 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 15 16 17 18.log`
+- [x] 059 Account / 通知 / 39 · 作品展示 · 清單預覽
+  - 作品展示 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 15 16 17 18.log`
+- [x] 060 Account / 通知 / 40 · 每週會議 · 接收通知
+  - 每週會議 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 15 16 17 18.log`
+- [x] 061 Account / 通知 / 41 · 每週會議 · 清單預覽
+  - 每週會議 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 15 16 17 18.log`
+- [x] 062 Account / 通知 / 42 · introductions · 接收通知
+  - introductions · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。半公開持續遮蔽。
+  - 記錄 `notify.py Account 19 20 21.log`
+- [x] 063 Account / 通知 / 43 · introductions · 清單預覽
+  - introductions · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。半公開持續遮蔽。
+  - 記錄 `notify.py Account 19 20 21.log`
+- [x] 064 Account / 通知 / 44 · 作品集 · 接收通知
+  - 作品集 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 19 20 21.log`
+- [x] 065 Account / 通知 / 45 · 作品集 · 清單預覽
+  - 作品集 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 19 20 21.log`
+- [x] 066 Account / 通知 / 46 · 健行 · 接收通知
+  - 健行 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 19 20 21.log`
+- [x] 067 Account / 通知 / 47 · 健行 · 清單預覽
+  - 健行 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。
+  - 記錄 `notify.py Account 19 20 21.log`
+- [x] 068 Account / 音訊與視訊 / 2 · 麥克風
+  - Chromium 虛擬裝置。麥克風與攝影機核對真實 track.deviceId、預覽及停止釋放，喇叭核對 playing 與 sinkId，恢復預設再測。Maya 仍用系統預設。
+  - 記錄 `hardware.py.log`
+- [x] 069 Account / 音訊與視訊 / 3 · 攝影機
+  - Chromium 虛擬裝置。麥克風與攝影機核對真實 track.deviceId、預覽及停止釋放，喇叭核對 playing 與 sinkId，恢復預設再測。Maya 仍用系統預設。
+  - 記錄 `hardware.py.log`
+- [x] 070 Account / 音訊與視訊 / 4 · 喇叭
+  - Chromium 虛擬裝置。麥克風與攝影機核對真實 track.deviceId、預覽及停止釋放，喇叭核對 playing 與 sinkId，恢復預設再測。Maya 仍用系統預設。
+  - 記錄 `hardware.py.log`
+- [x] 071 Account / 外觀 / 2 · 淺色
+  - 聊天页实测底色、强调色和气泡，深色、高对比、跟随系统（媒体查询明暗互换）、浅色，反复恢复。Maya 未变。
+  - 記錄 `appearance.py Account colors.log`
+- [x] 072 Account / 外觀 / 3 · 深色
+  - 聊天页实测底色、强调色和气泡，深色、高对比、跟随系统（媒体查询明暗互换）、浅色，反复恢复。Maya 未变。
+  - 記錄 `appearance.py Account colors.log`
+- [x] 073 Account / 外觀 / 4 · 高對比
+  - 聊天页实测底色、强调色和气泡，深色、高对比、跟随系统（媒体查询明暗互换）、浅色，反复恢复。Maya 未变。
+  - 記錄 `appearance.py Account colors.log`
+- [x] 074 Account / 外觀 / 5 · 跟隨系統
+  - 聊天页实测底色、强调色和气泡，深色、高对比、跟随系统（媒体查询明暗互换）、浅色，反复恢复。Maya 未变。
+  - 記錄 `appearance.py Account colors.log`
+- [x] 075 Account / 外觀 / 6 · 舒適
+  - 切換緊湊和舒適兩輪。訊息間距 5/8px，頭像實物與佔位切換，滑出 1.6 秒後測捲軸透明度 0/1。Maya 仍為原行距及頭像。
+  - 記錄 `appearance.py Account density.log`
+- [x] 076 Account / 外觀 / 7 · 緊湊
+  - 切換緊湊和舒適兩輪。訊息間距 5/8px，頭像實物與佔位切換，滑出 1.6 秒後測捲軸透明度 0/1。Maya 仍為原行距及頭像。
+  - 記錄 `appearance.py Account density.log`
+- [x] 077 Account / 外觀 / 8 · 對話頭像
+  - 切換緊湊和舒適兩輪。訊息間距 5/8px，頭像實物與佔位切換，滑出 1.6 秒後測捲軸透明度 0/1。Maya 仍為原行距及頭像。
+  - 記錄 `appearance.py Account density.log`
+- [x] 078 Account / 外觀 / 9 · 捲軸顯示
+  - 切換緊湊和舒適兩輪。訊息間距 5/8px，頭像實物與佔位切換，滑出 1.6 秒後測捲軸透明度 0/1。Maya 仍為原行距及頭像。
+  - 記錄 `appearance.py Account density.log`
+- [x] 079 Account / 外觀 / 10 · 文字大小
+  - 外觀 實按方向鍵和開關，聊天字級 15 → 19.5 → 15px，過渡時間歸零後復原，Maya 另一頁不變。
+  - 記錄 `appearance.py Account size.log`
+- [x] 080 Account / 外觀 / 11 · 減少動態效果
+  - 外觀 實按方向鍵和開關，聊天字級 15 → 19.5 → 15px，過渡時間歸零後復原，Maya 另一頁不變。
+  - 記錄 `appearance.py Account size.log`
+- [x] 081 Account / 語言與無障礙 / 2 · 語言
+  - 主畫面及設定按鈕以英文重新開啟並操作，再改回繁中，Maya 維持繁中。
+  - 記錄 `appearance.py Account size.log`
+- [x] 082 Account / 語言與無障礙 / 3 · 文字大小
+  - 語言與無障礙 實按方向鍵和開關，聊天字級 15 → 19.5 → 15px，過渡時間歸零後復原，Maya 另一頁不變。
+  - 記錄 `appearance.py Account size.log`
+- [x] 083 Account / 語言與無障礙 / 4 · 減少動態效果
+  - 語言與無障礙 實按方向鍵和開關，聊天字級 15 → 19.5 → 15px，過渡時間歸零後復原，Maya 另一頁不變。
+  - 記錄 `appearance.py Account size.log`
+- [x] 084 Account / 儲存與下載 / 2 · 只顯示圖片名稱
+  - Alex 真實時間線圖片收合及恢復，Maya 同條圖片仍顯示。
+  - 記錄 `chat.py.log`
+- [x] 085 Channel / 基本資料 / 2 · name
+  - Maya 無編輯入口。Alex 更名及改簡介，Maya 開啟中的身分及簡介即時同步，還原兩欄。
+  - 記錄 `govern.py Channel.log`
+- [x] 086 Channel / 基本資料 / 3 · bio
+  - Maya 無編輯入口。Alex 更名及改簡介，Maya 開啟中的身分及簡介即時同步，還原兩欄。
+  - 記錄 `govern.py Channel.log`
+- [x] 087 Channel / 角色 / 6 · 上移
+  - 同一成員指派兩角色，Maya 的首要角色依優先序從編輯切換至協作者，撤回後恢復，無成員寫入入口。再以兩角色相反授權驗證實際發言、受阻及恢復。
+  - 記錄 `govern.py Channel.log / Channel.priority`
+- [x] 088 Channel / 權限與例外 / 5 · Level
+  - 預設 25 → 31 → 25，Maya 重開核對等級。門檻 30 下真實送出，等級撤銷後禁止。
+  - 記錄 `level.py Channel.log`
+- [x] 089 Channel / 邀請與審核 / 2 · 暫停邀請
+  - Maya 移出後以有效邀請碼加入，暫停時實際拒絕且未恢復成員，恢復邀請後同碼加入成功。
+  - 記錄 `enforce.py Channel.log`
+- [x] 090 Channel / 安全與審核 / 2 · 加入需審核
+  - Maya 申請待審期間非成員，Alex 批准後才加入。移出並撤銷審核要求後再加入，不再待審。
+  - 記錄 `enforce.py Channel.log`
+- [x] 091 Channel / 安全與審核 / 3 · 限制轉寄與複製
+  - Maya 右鍵複製與轉寄可用，啟用後消失，關閉恢復。攔截詞未傳送，解除後同詞送達。
+  - 記錄 `rules.py Channel.log`
+- [x] 092 Channel / 安全與審核 / 4 · 慢速模式
+  - Maya 剛發言，10 秒內再送被拒，關閉慢速後點重試，時間線只出現一份。
+  - 記錄 `rules.py Channel.log`
+- [x] 093 Channel / 安全與審核 / 5 · 攔截指定字詞
+  - Maya 右鍵複製與轉寄可用，啟用後消失，關閉恢復。攔截詞未傳送，解除後同詞送達。
+  - 記錄 `rules.py Channel.log`
+- [x] 094 Channel / 應用與指令 / 2 · 成員可使用應用指令
+  - Maya 在該範圍實際執行 /help 及 @Epo /help。停用拒絕，啟用列出可用設定，僅提及拒絕普通指令，解除再停用。僅限本機內建指令。
+  - 記錄 `govern.py Channel.log`
+- [x] 095 Channel / 應用與指令 / 3 · 只接收直接提及的指令
+  - Maya 在該範圍實際執行 /help 及 @Epo /help。停用拒絕，啟用列出可用設定，僅提及拒絕普通指令，解除再停用。僅限本機內建指令。
+  - 記錄 `govern.py Channel.log`
+- [x] 096 Channel / 通知 / 2 · 接收通知
+  - Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。
+  - 記錄 `scoped.py Account 96 130.log`
+- [x] 097 Channel / 通知 / 3 · 隱藏預覽
+  - Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。
+  - 記錄 `scoped.py Account 96 130.log`
+- [x] 098 Chat / 基本資料 / 2 · 私人備註
+  - 私人備註在 Alex 的 Maya 詳情出現，Maya 看不到，清空後消失。
+  - 記錄 `scoped.py Account 99 101.log`
+- [x] 099 Chat / 基本資料 / 3 · 接收通知
+  - Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。
+  - 記錄 `scoped.py Account 99 101.log`
+- [x] 100 Chat / 基本資料 / 4 · 隱藏預覽
+  - Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。
+  - 記錄 `scoped.py Account 99 101.log`
+- [x] 101 Chat / 通知 / 2 · 接收通知
+  - Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。
+  - 記錄 `scoped.py Account 99 101.log`
+- [x] 102 Chat / 通知 / 3 · 隱藏預覽
+  - Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。
+  - 記錄 `scoped.py Account 99 101.log`
+- [x] 103 Group / 基本資料 / 2 · name
+  - Maya 無編輯入口。Alex 更名及改簡介，Maya 開啟中的身分及簡介即時同步，還原兩欄。
+  - 記錄 `govern.py Group.log`
+- [x] 104 Group / 基本資料 / 3 · bio
+  - Maya 無編輯入口。Alex 更名及改簡介，Maya 開啟中的身分及簡介即時同步，還原兩欄。
+  - 記錄 `govern.py Group.log`
+- [x] 105 Group / 角色 / 6 · 上移
+  - 同一成員指派兩角色，Maya 的首要角色依優先序從編輯切換至協作者，撤回後恢復，無成員寫入入口。
+  - 記錄 `govern.py Group.log`
+- [x] 106 Group / 權限與例外 / 5 · Level
+  - 預設 25 → 31 → 25，Maya 重開核對等級。進入 design 仍可發言，組織未覆蓋頻道。
+  - 記錄 `level.py Group.log`
+- [x] 107 Group / 邀請與審核 / 2 · 暫停邀請
+  - Maya 移出後以有效邀請碼加入，暫停時實際拒絕且未恢復成員，恢復邀請後同碼加入成功。
+  - 記錄 `enforce.py Group.log`
+- [x] 108 Group / 空間與頻道 / 5 · 上移
+  - 公告 上移，Maya 目錄八列依序核對；再次移動復位，成員無排序權。
+  - 記錄 `order.py Group.log`
+- [x] 109 Group / 空間與頻道 / 8 · 上移
+  - design 上移，Maya 目錄八列依序核對；再次移動復位，成員無排序權。
+  - 記錄 `order.py Group.log`
+- [x] 110 Group / 空間與頻道 / 11 · 上移
+  - development 上移，Maya 目錄八列依序核對；再次移動復位，成員無排序權。
+  - 記錄 `order.py Group.log`
+- [x] 111 Group / 空間與頻道 / 14 · 上移
+  - 攝影與影片 上移，Maya 目錄八列依序核對；再次移動復位，成員無排序權。
+  - 記錄 `order.py Group.log`
+- [x] 112 Group / 空間與頻道 / 17 · 上移
+  - 作品展示 上移，Maya 目錄八列依序核對；再次移動復位，成員無排序權。
+  - 記錄 `order.py Group.log`
+- [x] 113 Group / 空間與頻道 / 20 · 上移
+  - 每週會議 上移，Maya 目錄八列依序核對；再次移動復位，成員無排序權。
+  - 記錄 `order.py Group.log`
+- [x] 114 Group / 空間與頻道 / 23 · 上移
+  - introductions 上移，Maya 目錄八列依序核對；再次移動復位，成員無排序權。
+  - 記錄 `order.py Group.log`
+- [x] 115 Group / 應用與指令 / 2 · 成員可使用應用指令
+  - Maya 在該範圍實際執行 /help 及 @Epo /help。停用拒絕，啟用列出可用設定，僅提及拒絕普通指令，解除再停用。僅限本機內建指令。
+  - 記錄 `govern.py Group.log`
+- [x] 116 Group / 應用與指令 / 3 · 只接收直接提及的指令
+  - Maya 在該範圍實際執行 /help 及 @Epo /help。停用拒絕，啟用列出可用設定，僅提及拒絕普通指令，解除再停用。僅限本機內建指令。
+  - 記錄 `govern.py Group.log`
+- [x] 117 Group / 通知 / 2 · 接收通知
+  - Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。
+  - 記錄 `scoped.py Account 22 117.log`
+- [x] 118 Group / 通知 / 3 · 隱藏預覽
+  - Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。
+  - 記錄 `scoped.py Account 22 117.log`
+- [x] 119 Room / 基本資料 / 2 · name
+  - Maya 無編輯入口。Alex 更名及改簡介，Maya 開啟中的身分及簡介即時同步，還原兩欄。
+  - 記錄 `govern.py Room.log`
+- [x] 120 Room / 基本資料 / 3 · bio
+  - Maya 無編輯入口。Alex 更名及改簡介，Maya 開啟中的身分及簡介即時同步，還原兩欄。
+  - 記錄 `govern.py Room.log`
+- [x] 121 Room / 角色 / 6 · 上移
+  - 同一成員指派兩角色，Maya 的首要角色依優先序從編輯切換至協作者，撤回後恢復，無成員寫入入口。再以兩角色相反授權驗證實際發言、受阻及恢復。
+  - 記錄 `govern.py Room.log / Room.priority`
+- [x] 122 Room / 權限與例外 / 5 · Level
+  - 預設 25 → 31 → 25，Maya 重開核對等級。門檻 30 下真實送出，等級撤銷後禁止。
+  - 記錄 `level.py Room.log`
+- [x] 123 Room / 邀請與審核 / 2 · 暫停邀請
+  - Maya 移出後以有效邀請碼加入，暫停時實際拒絕且未恢復成員，恢復邀請後同碼加入成功。
+  - 記錄 `enforce.py Room.log`
+- [x] 124 Room / 安全與審核 / 2 · 加入需審核
+  - Maya 申請待審期間非成員，Alex 批准後才加入。移出並撤銷審核要求後再加入，不再待審。
+  - 記錄 `enforce.py Room.log`
+- [x] 125 Room / 安全與審核 / 3 · 限制轉寄與複製
+  - Maya 右鍵複製與轉寄可用，啟用後消失，關閉恢復。攔截詞未傳送，解除後同詞送達。
+  - 記錄 `rules.py Room.log`
+- [x] 126 Room / 安全與審核 / 4 · 慢速模式
+  - Maya 剛發言，10 秒內再送被拒，關閉慢速後點重試，時間線只出現一份。
+  - 記錄 `rules.py Room.log`
+- [x] 127 Room / 安全與審核 / 5 · 攔截指定字詞
+  - Maya 右鍵複製與轉寄可用，啟用後消失，關閉恢復。攔截詞未傳送，解除後同詞送達。
+  - 記錄 `rules.py Room.log`
+- [x] 128 Room / 應用與指令 / 2 · 成員可使用應用指令
+  - Maya 在該範圍實際執行 /help 及 @Epo /help。停用拒絕，啟用列出可用設定，僅提及拒絕普通指令，解除再停用。僅限本機內建指令。
+  - 記錄 `govern.py Room.log`
+- [x] 129 Room / 應用與指令 / 3 · 只接收直接提及的指令
+  - Maya 在該範圍實際執行 /help 及 @Epo /help。停用拒絕，啟用列出可用設定，僅提及拒絕普通指令，解除再停用。僅限本機內建指令。
+  - 記錄 `govern.py Room.log`
+- [x] 130 Room / 通知 / 2 · 接收通知
+  - Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。
+  - 記錄 `scoped.py Account 96 130.log`
+- [x] 131 Room / 通知 / 3 · 隱藏預覽
+  - Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。
+  - 記錄 `scoped.py Account 96 130.log`
