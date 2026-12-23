@@ -60,6 +60,7 @@ import './refine.css';
 import './interaction.css';
 import './workspace.css';
 import './edition.css';
+import './entry.css';
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 const root = createRoot(document.getElementById('root'));
 function Home() {
@@ -546,7 +547,7 @@ function App({ c }) {
         </>
       )}
       <small className="boundary">
-        TEST ONLY · {lab.actor ? 'Lab · ' + lab.actor : 'R2.1224'}
+        TEST ONLY · {lab.actor ? 'Lab · ' + lab.actor : 'R2.1224a'}
       </small>
       {u.menu && !u.modal && <Pop m={u.menu} />}
       {u.modal && <Modal m={u.modal} />}
@@ -638,55 +639,59 @@ function GenesisExercise({ owner }) {
     </main>
   );
 }
-async function launch() {
-  if (import.meta.env.MODE === 'isolated') {
-    const { isolated, reset, practiceOwner } = await import('./isolated');
-    try {
-      await enter();
-    } catch {
-      root.render(
-        <p role="alert">隔離測試連結已失效，請使用本次啟動的新連結。</p>,
-      );
-      return;
-    }
-    root.render(
-      <div className="welcome">
-        <h2>EpoCanvas Web</h2>
-        <p>僅供演示／測試 · TEST ONLY</p>
-        <p>
-          {lab.actor
-            ? '隔離連線 · 僅限合成測試。裝置預設關閉，開啟後會向已入會的測試帳號傳送聲音或畫面。伺服器留存操作摘要，不錄製影音。'
-            : '合成資料儲存在這台裝置。請勿輸入真實憑證、金鑰或私人內容。只選用公開測試檔。通話、權限與收發由本機演練，不連接其他人。定位與媒體預覽需瀏覽器授權。'}
-        </p>
+// Keep portrait indexes in the same order as the bundled contact sheet.
+const identities = [
+  ['maya','Maya Chen'], ['alex','Alex Lin'], ['grace','Grace Yu · 組織管理'],
+  ['oliver','Oliver Su'], ['nina','Nina Huang'], ['daniel','Daniel Lee'],
+  ['noah','Noah Park'], ['iris','Iris Chang'], ['yuna','Yuna Wu'],
+];
+
+function Entry({isolated, reset, practiceOwner}) {
+  const [actor, setActor] = useState(lab.actor || 'alex');
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [feedback, setFeedback] = useState('');
+  const photo = identities.findIndex(([id]) => id === actor);
+  return (
+    <main className="entry">
+      <div className="entryPanel">
+        <header>
+          <h1>EpoCanvas Web</h1>
+          <small>TEST ONLY · 合成資料</small>
+          <p>{lab.actor
+            ? '隔離連線 · 裝置預設關閉。開啟後會向已入會的測試帳號傳送聲音或畫面。伺服器留存操作摘要，不錄製影音。'
+            : '對話與設定保存在這台裝置。同一瀏覽器的分頁可以切換帳號互傳訊息。通話僅供本機演練，定位與媒體預覽需瀏覽器授權。'}</p>
+        </header>
+        <section>
+          <h2>選擇測試身分</h2>
+          <p>請勿輸入真實憑證、金鑰或私人內容。只選用公開測試檔。</p>
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            if (confirmReset) return;
             const d = new FormData(e.currentTarget);
-            root.render(
-              <App
-                c={isolated(
-                  lab.actor || d.get('actor'),
-                  lab.actor ? 'normal' : d.get('scenario'),
-                )}
-              />,
-            );
+            try {
+              const account = lab.actor || d.get('actor');
+              const scenario = lab.actor ? 'normal' : d.get('scenario');
+              root.render(<App c={isolated(account, scenario)} />);
+            } catch {
+              setFeedback('無法開啟本機工作區。請確認瀏覽器允許這個網站儲存資料，再重試。');
+            }
           }}
         >
-          <label className="field">
+          <label className="entryField">
             帳號
+            <span className="accountPicker">
+            <span aria-hidden="true" style={{backgroundPosition: (photo % 3)*50 + "% " + Math.floor(photo/3)*50 + "%"}} />
             <select
               name="actor"
               disabled={!!lab.actor}
-              defaultValue={lab.actor || 'alex'}
+              value={actor} onChange={e=>setActor(e.target.value)}
             >
-              <option value="alex">Alex Lin</option>
-              <option value="maya">Maya Chen</option>
-              <option value="grace">Grace Yu · 組織管理</option>
-              {!lab.actor && ['Oliver Su','Nina Huang','Daniel Lee','Noah Park','Iris Chang','Yuna Wu'].map(name=>
-                <option key={name} value={name.split(' ')[0].toLowerCase()}>{name}</option>)}
+              {[identities[1], identities[0], ...identities.slice(2)].map(([value, name]) => <option key={value} value={value}>{name}</option>)}
             </select>
+            </span>
           </label>
-          <label className="field">
+          <label className="entryField">
             情境
             <select name="scenario" disabled={!!lab.actor}>
               {Object.entries({
@@ -718,30 +723,53 @@ async function launch() {
               ))}
             </select>
           </label>
-          <button className="primary">進入工作區</button>{' '}
-          <button
-            className="action"
-            type="button"
-            onClick={() => {
-              if (confirm('清除所有本機演練資料？')) reset();
-            }}
-          >
-            重設資料
-          </button>
-          {!lab.actor && (
-            <button
-              type="button"
-              className="action"
-              onClick={() =>
-                root.render(<GenesisExercise owner={practiceOwner()} />)
-              }
-            >
-              建立身分練習
-            </button>
-          )}
+          <button className="primary" disabled={confirmReset}>進入工作區</button>
         </form>
-      </div>,
-    );
+        {confirmReset ? (
+          <div className="entryReset" onKeyDown={e => {if (e.key === 'Escape') setConfirmReset(false)}}>
+            <p role="alert">清除本機所有測試帳號的演練資料？此操作無法復原。</p>
+            <button type="button" autoFocus onClick={()=>setConfirmReset(false)}>取消</button>
+            <button type="button" className="erase" onClick={()=>{
+              try {reset(); setFeedback('本機演練資料已重設。')}
+              catch {setFeedback('無法完成重設，請檢查瀏覽器的儲存權限。')}
+              setConfirmReset(false)
+            }}>確認清除</button>
+          </div>
+        ) : (
+          <footer>
+            {!lab.actor && <button type="button" onClick={() =>
+              root.render(<GenesisExercise owner={practiceOwner()} />)
+            }>建立身分練習</button>}
+            <button type="button" className="erase" onClick={()=>{setFeedback(''); setConfirmReset(true)}}>重設資料</button>
+          </footer>
+        )}
+        {feedback && <p role="status">{feedback}</p>}
+        </section>
+      </div>
+    </main>
+  );
+}
+async function launch() {
+  // A failed stylesheet must not expose an unstyled workspace.
+  if (!getComputedStyle(document.documentElement).getPropertyValue('--epo-style-ready').trim()) {
+    root.render(<main style={{padding:'2rem',fontFamily:'system-ui'}}>
+      <h2>EpoCanvas Web · TEST ONLY</h2>
+      <p role="alert">無法載入介面樣式。請檢查連線後再試。</p>
+      <a href="">重新載入</a>
+    </main>);
+    return;
+  }
+  if (import.meta.env.MODE === 'isolated') {
+    const { isolated, reset, practiceOwner } = await import('./isolated');
+    try {
+      await enter();
+    } catch {
+      root.render(
+        <main className="welcome"><h2>EpoCanvas Web · TEST ONLY</h2><p role="alert">隔離測試連結已失效，請使用本次啟動的新連結。</p></main>,
+      );
+      return;
+    }
+    root.render(<Entry isolated={isolated} reset={reset} practiceOwner={practiceOwner} />);
   } else
     try {
       root.render(<App c={await connect(window.epoTestClient)} />);
@@ -757,4 +785,10 @@ async function launch() {
       );
     }
 }
-launch();
+launch().catch(() => root.render(
+  <main className="welcome">
+    <h2>EpoCanvas Web · TEST ONLY</h2>
+    <p role="alert">無法載入工作區。請檢查連線後再試。</p>
+    <button className="primary" onClick={() => location.reload()}>重新載入</button>
+  </main>
+));

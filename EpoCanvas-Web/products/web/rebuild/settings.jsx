@@ -1228,7 +1228,7 @@ function Personal({ k, a }) {
         <I n="monitor" z={28}/><div><h3>EpoCanvas Web</h3>
         <small>{L(import.meta.env.MODE==='isolated'?'隔離測試版 · 合成資料|Isolated test build · Synthetic data':'整合測試版|Integration test build')}</small></div>
       </div>
-      <Row n="info" l="介面版本|Interface release" end="R2.1224" />
+      <Row n="info" l="介面版本|Interface release" end="R2.1224a" />
       <Row
         n="globe"
         l="顯示語言|Language"

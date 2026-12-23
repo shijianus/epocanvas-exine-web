@@ -1,12 +1,16 @@
 # EpoCanvas Web
 
-瀏覽器版通訊工作區，支援私聊、Room、Group 與獨立授權的 Channel。**R2.1224** 為隔離測試版，僅使用合成帳號與公開測試檔。
+瀏覽器版通訊工作區，支援私聊、Room、Group 與獨立授權的 Channel。**R2.1224a** 為隔離測試版，僅使用合成帳號與公開測試檔。
 
-[線上試用](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/) · [下載](releases/R2.1224/) · [驗收清單](EpoCanvas-Web/checklist.md) · [原生終端](X03/) · [版本說明](EpoCanvas-Web/R2-1224.md)
+[線上試用](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/) · [下載](releases/R2.1224a/) · [驗收清單](EpoCanvas-Web/checklist.md) · [原生終端](X03/) · [版本說明](EpoCanvas-Web/R2-1224a.md)
 
-[連續操作錄影](releases/R2.1224/Walkthrough.mp4) · [本輪視覺複核](releases/R2.1224/EpoCanvas-Review.pdf) · [主頁草圖](releases/R2.1224/Home-Sketch.svg) · [131 項核對表](verification/R2.1224/R2.1224-Audit.csv) · [生效與撤銷結果](verification/R2.1224/verified.json)
+[連續操作錄影](releases/R2.1224a/Walkthrough.mp4) · [本輪視覺複核](releases/R2.1224a/EpoCanvas-Review.pdf) · [主頁草圖](releases/R2.1224a/Home-Sketch.svg) · [131 項核對表](verification/R2.1224a/R2.1224a-Audit.csv) · [生效與撤銷結果](verification/R2.1224a/verified.json)
 
-![隔離版對話](releases/R2.1224/Chat.png)
+![Web 入口](releases/R2.1224a/Entry.png)
+
+## 首次使用
+
+一般情境預設為 Alex Lin。選取帳號後按「進入工作區」，同一瀏覽器可另開分頁切換到其他測試帳號。網路中斷時，連線恢復後可按「重新載入」。重設資料會清除各個測試帳號的本機演練資料，請勿用來處理連線問題。
 
 ## 試發公告
 
@@ -33,7 +37,7 @@ npm start
 
 - [Web 原始碼](EpoCanvas-Web/products/web/rebuild/) 包含畫面、樣本和隔離配接器。根目錄的 HTML 與 assets 由隔離建置產生。
 - 在 EpoCanvas-Web 執行 `npm run check` 和 `npm run check:design`。另見 [瀏覽器回歸](verification/) 與 [變更記錄](EpoCanvas-Web/CHANGELOG.md)。
-- [下載校驗碼](releases/R2.1224/SHA256SUMS.txt) 與各版本分開保存。回退可在獨立工作樹簽出 `575d0e5`。delivery 與 restore.mjs 僅供歷史版本使用。
+- [下載校驗碼](releases/R2.1224a/SHA256SUMS.txt) 與各版本分開保存。回退可在獨立工作樹簽出 `504edb7`。delivery 與 restore.mjs 僅供歷史版本使用。
 
 ## 隔離服務
 
