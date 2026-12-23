@@ -70,8 +70,8 @@ export function Selection({ send }) {
                 allowed().length !== list.length
               )
                 return close();
-              for (const { text, type, url, bytes, caption } of allowed())
-                send({ text, type, url, bytes, caption }, a.id);
+              for (const { id,text, type, url, bytes, caption } of allowed())
+                send({ text, type, url, bytes, caption, ...(s.coverEditing && {forwardFrom:{resource:r,id}}) }, a.id);
               close();
               cancel();
             }}

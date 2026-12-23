@@ -1,3 +1,5 @@
+import { delivery } from './delivery';
+import tone from './art/tone.ogg?url';
 import { Connection } from './mail';
 import { Transfer } from './transfer';
 import { matchesSheet, sheetKey, readSheet, stash, stage, Modal } from './ui';
@@ -404,6 +406,26 @@ function InputLevel({ stream }) {
   return <label className="row"><span className="flex">{L('輸入音量|Input level')}</span><meter ref={meter} max="128" /></label>;
 }
 
+function TestOutput({missing}) {
+  const ref=useRef(null);
+  const [playing,toggle]=useState(false);
+  const sink=p.audiooutput || '';
+  useEffect(()=>()=>{ref.current?.pause();ref.current=null},[sink]);
+  async function check() {
+    if(ref.current){ref.current.pause();ref.current=null;toggle(false);return}
+    const a=ref.current=new Audio(tone);
+    const end=()=>{if(ref.current===a){ref.current=null;toggle(false)}};
+    a.onended=end;
+    toggle(true);
+    try{
+      if(sink) await a.setSinkId(sink);
+      if(ref.current===a) await a.play();
+    } catch {
+      if(ref.current===a) {end();toast('無法播放，請檢查輸出裝置。|Check your output device.')}
+    }
+  }
+  return <Row n="volume-2" l={playing?'停止播放|Stop playback':'測試喇叭|Test speaker'} disabled={missing} on={check}/>;
+}
 function Devices() {
   const [stream, S] = useState(null), [devices, D] = useState(null), [waiting, W] = useState(false);
   const list = devices || [];
@@ -453,7 +475,7 @@ function Devices() {
         return (
           <Row key={k} l={label} sub={devices && unavailable
             ? '請重新選擇裝置或改用系統預設，再儲存。|Choose a listed device or the system default and save.'
-            : undefined}>
+            : L(['用於語音通話及會議|Voice calls and meetings','用於視訊與本機預覽|Video calls and preview','播放通話中的遠端聲音|Remote call audio'][i])}>
             <select aria-label={L(label)} value={p[k] || ''}
               onChange={(e) => {
                 if (k !== 'audiooutput') {request.current++;W(false);S(null)}
@@ -469,6 +491,15 @@ function Devices() {
           </Row>
         );
       })}
+      <h4>{L('已儲存的通話裝置|Saved call devices')}</h4>
+      <dl className="soundRoutes">{['audioinput','videoinput','audiooutput'].map((k,i)=>{
+        const current=s.prefs[k];
+        const device=list.find(d=>d.kind===k && d.deviceId===current);
+        return <div key={k}><dt><I n={['mic','video','volume-2'][i]} z={17}/>
+          {L(['輸入|Input','影像|Video','輸出|Output'][i])}</dt>
+          <dd>{!current?L('系統預設|System default'):device?.label || L(devices?'無法辨識裝置|Device not recognized':'讀取中|Checking')}</dd>
+          {current!==p[k] && <small>{L('待儲存|Unsaved')}</small>}</div>
+      })}</dl>
       <h4>{L('本機測試|Device check')}</h4>
       <div className="mediaFacts" role="status">
         <span>{L('瀏覽器可見裝置|Devices listed by browser')} <b>{list.length}</b></span>
@@ -490,6 +521,7 @@ function Devices() {
         <>
           <Row l="測試麥克風|Check microphone" n="mic" disabled={missing("audioinput")} on={() => test(true)} />
           <Row l="預覽攝影機|Preview camera" n="video" disabled={missing("videoinput")} on={() => test(false)} />
+          <TestOutput key={p.audiooutput || 'default'} missing={missing('audiooutput')}/>
         </>
       )}
     </>
@@ -864,6 +896,10 @@ function Personal({ k, a }) {
           'notifyRemoval',
           '刪除時預選同步記錄|Preselect sharing a deletion record',
         )}
+        <h4>{L('移除後的時間線|After local removal')}</h4>
+        <Row n="history" l="在這台裝置|On this device" end="保留操作記錄|Removal event"/>
+        <Row n="user-round" l="對方的對話|Other participants"
+          end={p.notifyRemoval ? '原訊息和移除記錄|Original and removal event' : '只保留原訊息|Original only'}/>
       </>
     );
   if (k === 'chat')
@@ -896,13 +932,8 @@ function Personal({ k, a }) {
     const key = 'notice:' + a.id,
       hide = 'hide:' + a.id;
     const stored = p[key] ?? (self ? 'all' : 'inherit');
-    const isHidden = p[hide] ?? p['hide:' + s.me] ?? false;
+    const {hidden:isHidden,mode} = delivery(p,s.me,a);
     const mute = p.muted?.includes(a.id);
-    const mode = mute
-      ? 'none'
-      : stored === 'inherit'
-        ? p['notice:' + s.me] || 'all'
-        : stored;
     const labels = {
       all: '所有訊息|All messages',
       mentions: '只在提及我時|Mentions only',
@@ -922,7 +953,7 @@ function Personal({ k, a }) {
           opts={
             self
               ? labels
-              : { inherit: '沿用個人設定|Use personal preference', ...labels }
+              : { inherit: a.group ? '沿用組織設定|Use group' : '沿用個人設定|Use personal preference', ...labels }
           }
         />
         <h4>{L('清單隱私|List privacy')}</h4>
@@ -937,7 +968,7 @@ function Personal({ k, a }) {
             <b>{a.name}</b>
             <small>
               {L(
-                isHidden
+                isHidden || a.semi
                   ? '已隱藏預覽|Preview hidden'
                   : '範例 · 下午兩點見|Example · See you at two',
               )}
@@ -955,10 +986,12 @@ function Personal({ k, a }) {
         {self ? (
           <>
             <div className="noticeTable">
+              <div className="noticeLabels" aria-hidden><span>{L('對象|Conversation')}</span>
+                <span>{L('接收通知|Notifications')}</span><span>{L('清單預覽|Preview')}</span></div>
               {s.list.map((v) => {
                 const level = 'notice:' + v.id,
                   hidden = 'hide:' + v.id;
-                const inherited = { inherit: '沿用個人設定|Inherit' };
+                const inherited = { inherit: v.group ? '沿用組織設定|Use group' : '沿用個人設定|Inherit' };
                 return (
                   <div className="noticeEntry" key={v.id}>
                     <Avatar a={v} hidePresence size={32} />
@@ -1026,6 +1059,12 @@ function Personal({ k, a }) {
               l="目前接收範圍|Current delivery preference"
               end={labels[mode]}
             />
+            <Row l="清單與提醒預覽|List and alert previews"
+              end={a.semi || isHidden ? '已隱藏預覽|Preview hidden' : '顯示預覽|Show preview'}/>
+            <Row l="通知來源|Delivery setting"
+              end={stored!=='inherit' || mute ? a.name :
+                a.group && (p['notice:'+a.group] || p.muted?.includes(a.group)) ?
+                get(a.group)?.name : '個人設定|Personal settings'}/>
             <Row
               n="refresh-cw"
               l="還原個人偏好|Restore personal defaults"
@@ -1176,7 +1215,7 @@ function Personal({ k, a }) {
         <I n="monitor" z={28}/><div><h3>EpoCanvas Web</h3>
         <small>{L(import.meta.env.MODE==='isolated'?'隔離測試版 · 合成資料|Isolated test build · Synthetic data':'整合測試版|Integration test build')}</small></div>
       </div>
-      <Row n="info" l="介面版本|Interface release" end="R2.1222b" />
+      <Row n="info" l="介面版本|Interface release" end="R2.1223" />
       <Row
         n="globe"
         l="顯示語言|Language"
@@ -1406,6 +1445,30 @@ function measureHeading(el) {
   observer.observe(el)
   return ()=>observer.disconnect()
 }
+function MemberTools({a}){
+  const [cmd,setCmd]=useState('');
+  const [ran,run]=useState('');
+  const {enabled,mentions,role}=a.localHelp;
+  const ordered=s.list.filter(v=>v.group===a.id);
+  const rank=id=>a.policy.order?.indexOf(id)??-1;
+  if(a.policy.order) ordered.sort((l,r)=>rank(l.id)-rank(r.id));
+  return <>
+    <Row l="成員等級|Member level" end={String(a.power)}/>
+    {role && <Row l="首要角色|Primary role" end={role}/>}
+    <h4>{L('本機指令|Local commands')}</h4>
+    <form className="localHelp line" onSubmit={e=>{e.preventDefault();run(cmd.trim())}}>
+      <input aria-label={L('本機指令|Local command')} placeholder={mentions?'@Epo /help':'/help'} value={cmd}
+        onChange={e=>{setCmd(e.target.value);run('')}}/>
+      <button type="submit" className="action">{L('執行|Run')}</button>
+    </form>
+    {ran && <p role="status" className="policyNote">{!enabled?L('此處已停用應用指令|Commands disabled'):
+      mentions && !ran.startsWith('@Epo ')?L('請直接提及 @Epo|Mention @Epo first'):
+      /^(?:@Epo )?\/help$/.test(ran)?a.name+' · '+L('可用設定|Available settings')+' · '+['members','notice','shared'].map(k=>L(sections[k][1])).join(' / '):
+      L('未知指令|Unknown command')}</p>}
+    {!!ordered.length && <><h4>{L('可見頻道|Visible channels')}</h4>
+      {ordered.map(v=><Row key={v.id} l={v.name} end={v.space} n="channel" on={()=>go(v.id)}/>)}</>}
+  </>;
+}
 export function Settings() {
   const self = u.scopeKey === 'self',
     a = self ? me : get(u.scopeKey),
@@ -1540,6 +1603,7 @@ export function Settings() {
           ) : (
             <>
               {a.admin && <IdentityFields a={a} />}
+              {!a.admin && a.localHelp && <MemberTools key={a.id} a={a}/>}
               <h4>{L('存取範圍|Access')}</h4>
               {a.group && (
                 <Row

@@ -118,6 +118,14 @@ function Identity({ a, self, guest, edit }) {
           </small>
         )}
         {a.bio && <p>{a.bio}</p>}
+        {chat && !guest && !self && a.publicDetails && (
+          <div className="cardFacts">
+            {Object.entries(a.publicDetails).map(([k,v])=><span key={k}>
+              <I n={{phone:"phone",music:"headset",birthday:"calendar"}[k]} z={14}/>
+              {L({phone:"電話|Phone",music:"音樂|Music",birthday:"生日|Birthday"}[k])} · {v}
+            </span>)}
+          </div>
+        )}
         {!chat && (
           <p>
             {a.semi ? L('半公開頻道|Semi-public channel') + ' · ' : ''}

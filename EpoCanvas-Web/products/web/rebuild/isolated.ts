@@ -36,6 +36,11 @@ export const defaults: Record<string, boolean> = Object.fromEntries(
     'STREAM',
   ].map((k) => [k, true]),
 );
+// Non-dialable fixtures stay inside the isolated adapter, including exact-match lookup.
+const cards: Record<string,{phone:string; birthday:string; music:string}> = {
+  alex:{phone:'0000-000-001',birthday:'09/12',music:'河岸夜曲'},
+  maya:{phone:'0000-000-002',birthday:'03/16',music:'小城午後'},
+};
 const baseKey = 'epo:rebuild1:isolated:5';
 const wait = (n: number) => new Promise((r) => setTimeout(r, n));
 const fail = (s: string): never => {
@@ -239,6 +244,9 @@ export function isolated(me: string, scenario: string): ExineClient {
     db.prefs[peer]?.readReceipts === true &&
     !db.prefs[me]?.['block:' + peer] &&
     !db.prefs[peer]?.['block:' + me];
+  const direct = (id:string) =>
+    audience(db.prefs[id] || {},'PhoneP2P',me) &&
+    audience(db.prefs[me] || {},'PhoneP2P',id);
   function snapshot(): Snapshot {
     const { name, photo, bio, emoji, status, icon } = db.all.find(
       (y) => y.id === me,
@@ -265,11 +273,16 @@ export function isolated(me: string, scenario: string): ExineClient {
         policy.order = x.policy.order.filter((k: string) =>
           db.all.some((a) => a.group === x.id && a.id === k && visible(a)),
         );
+      const attribution = (key?:string) => {
+        if (!key || (key!==me && (!audience(db.prefs[key] || {},'Forwards',me) || prefs['block:'+key]))) return;
+        return db.all.find(a=>a.kind==='chat' && a.id===key)?.name;
+      };
       const messages = source.messages.map(
-        ({ readByPeer: _read, unreadHere: _unread, ...m }) =>
+        ({ readByPeer: _read, unreadHere: _unread, attribution: author, forwardFrom: _src, ...m }) =>
           canSee(m, me)
             ? {
                 ...m,
+                ...(author && {attribution:attribution(author)}),
                 deleted: Object.fromEntries(
                   Object.entries(m.deleted || {}).filter(
                     ([k, v]) => k === me || v > 0,
@@ -287,7 +300,7 @@ export function isolated(me: string, scenario: string): ExineClient {
               },
       );
       const audienceOf = (field: string) =>
-        x.kind !== 'chat' || audience(db.prefs[x.id] || {}, field, me);
+        x.kind !== 'chat' || (!prefs['block:'+x.id] && audience(db.prefs[x.id] || {}, field, me));
       for (const m of messages)
         if (m.sender === me && db.done[me + m.id] === x.id && canSee(m, me))
           Object.assign(m, { acceptedLocally: true });
@@ -320,7 +333,21 @@ export function isolated(me: string, scenario: string): ExineClient {
         ...x,
         unread,
         ...coverFields(x),
-        ...(x.kind === 'chat' && { members: [me, x.id] }),
+        ...(x.kind === 'chat' ? {
+          members:[me,x.id],directAllowed:direct(x.id),
+          discoverable:audienceOf('AddedByPhone'),
+          publicDetails: cards[x.id] ? {
+            ...(audienceOf('PhoneNumber') && {phone:cards[x.id].phone}),
+            ...(audienceOf('Birthday') && {birthday:cards[x.id].birthday}),
+            ...(audienceOf('SavedMusic') && {music:cards[x.id].music}),
+          } : undefined,
+        } : {localHelp:{
+          enabled:!!x.policy.commands && (x.policy.rules || []).filter((rule:{cmd:string}) =>
+            rule.cmd.trim()==='/help').every((rule:{role:string}) =>
+              x.roles.some(role=>role.id===rule.role && role.members.includes(me))),
+          mentions:!!x.policy.bot,
+          role:x.roles.find(y=>y.members.includes(me))?.name
+        }}),
         ...(!audienceOf('About') && { bio: '' }),
         ...((!audienceOf('StatusTimestamp') ||
           (x.kind === 'chat' && !audience(prefs, 'StatusTimestamp', x.id))) && {
@@ -341,7 +368,7 @@ export function isolated(me: string, scenario: string): ExineClient {
         canIcon:
           permitted && me === x.admin && ['room', 'channel'].includes(x.kind),
         canWrite:
-          allowed(x, me, 'send_messages') &&
+          allowed(source, me, 'send_messages') &&
           ack(x) &&
           !prefs['block:' + x.id] &&
           !db.prefs[x.id]?.['block:' + me],
@@ -492,7 +519,13 @@ export function isolated(me: string, scenario: string): ExineClient {
     async search(q, k, t, src, d, page, signal) {
       await wait(scenario === 'slow' ? 1500 : 110);
       signal.throwIfAborted();
-      return find(snapshot(), q, k, t, src, d, page);
+      const view=snapshot();
+      const results=find(view,q,k,t,src,d,page);
+      if (!t && !d && page===1 && (!k || k==='chat')) {
+        const peer=view.list.find(x=>x.discoverable && (!src || src===x.id) && cards[x.id]?.phone===q);
+        if(peer && !results.some(y=>y.resource===peer.id && !y.anchor)) results.unshift({resource:peer.id});
+      }
+      return results;
     },
     async upload(file, r, signal) {
       if (file.size > 1500000) fail('quota');
@@ -732,13 +765,13 @@ export function isolated(me: string, scenario: string): ExineClient {
         if (
           x.kind === 'chat' &&
           a.data.action !== 'reject' &&
-          !audience(db.prefs[x.id] || {}, 'PhoneCall', me)
+          (!direct(x.id) || !audience(db.prefs[x.id] || {}, 'PhoneCall', me))
         )
           fail('denied');
         if (a.data.action === 'reject') once = '';
         else if (
           !snapshot().list.find((y) => y.id === r)?.canWrite ||
-          !allowed(x, me, 'CONNECT')
+          !allowed(x.id === 'alex' ? db.all.find(y=>y.id===me)! : x, me, 'CONNECT')
         )
           fail('denied');
         once = '';
@@ -951,8 +984,26 @@ export function isolated(me: string, scenario: string): ExineClient {
           fail('denied');
         if (a.type === 'send') {
           if (x.kind === 'group') fail('denied');
-          const m = a.data,
-            k = sendKeys[m.type || 'text'];
+          const {forwardFrom,attribution:_untrusted,...m} = a.data;
+          let author:string|undefined;
+          if(forwardFrom){
+            const origin=db.all.find(y=>y.id===forwardFrom.resource && visible(y));
+            const thread=origin?.id==='alex'?db.all.find(y=>y.id===me):origin;
+            const original=thread?.messages.find(y=>y.id===forwardFrom.id);
+            if(!origin || origin.policy.protect || origin.semi || !original || !canSee(original,me)
+              || original.text!==m.text || original.url!==m.url || original.type!==m.type ||
+              original.caption!==m.caption || original.bytes!==m.bytes) throw Error('denied');
+            author=original.attribution || original.sender;
+          }
+          if(x.kind==='chat' && m.text) {
+            const code=m.text.trim();
+            const source=db.all.find(y=>y.policy.links?.some((l:any)=>l.code===code));
+            const link=source?.policy.links.find((l:any)=>l.code===code);
+            if(source && (!visible(source) || source.policy.pause || link.expiry<now ||
+              link.used>=link.limit || source.policy['ban:'+x.id] ||
+              !audience(db.prefs[x.id]||{},'ChatInvite',me))) fail('denied');
+          }
+          const k = sendKeys[m.type || 'text'];
           if (
             m.type === 'audio' &&
             x.kind === 'chat' &&
@@ -960,12 +1011,12 @@ export function isolated(me: string, scenario: string): ExineClient {
           )
             fail('denied');
           if (
-            (k && !allowed(x, me, k)) ||
+            (k && !allowed(thread, me, k)) ||
             ((['file', 'audio', 'photo', 'movie', 'music', 'gif'].includes(
               m.type || '',
             ) ||
               m.url) &&
-              !allowed(x, me, 'send_media'))
+              !allowed(thread, me, 'send_media'))
           )
             fail('denied');
           if (
@@ -988,6 +1039,7 @@ export function isolated(me: string, scenario: string): ExineClient {
             fail('blocked');
           thread.messages.push({
             ...m,
+            ...(author && {attribution:author}),
             id: a.op,
             time: now,
             text: m.text || '',
@@ -1024,12 +1076,12 @@ export function isolated(me: string, scenario: string): ExineClient {
               m.edited = true;
               break;
             case 'react':
-              if (!allowed(x, me, 'send_reactions')) fail('denied');
+              if (!allowed(thread, me, 'send_reactions')) fail('denied');
               (m.reactions ??= {})[me] =
                 m.reactions?.[me] === a.data.emoji ? '' : a.data.emoji;
               break;
             case 'pin':
-              if (!allowed(x, me, 'pin_messages')) fail('denied');
+              if (!allowed(thread, me, 'pin_messages')) fail('denied');
               m.pin = !m.pin;
               break;
             case 'vote':

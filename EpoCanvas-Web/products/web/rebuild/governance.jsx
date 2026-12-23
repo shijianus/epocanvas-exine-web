@@ -273,7 +273,7 @@ export function Permissions({ a, initial }) {
           if (unchanged() && get(a.id)?.admin) {
             stash({ key, diff: {} });
             stash({ key: legacy, diff: {} });
-            revision.current = undefined;
+            revision.current = JSON.stringify(readSheet(key));
           }
           if (!active()) return;
           writeDraft({});
@@ -1192,6 +1192,13 @@ export function Governance({ a, k, nav, initial }) {
       <>
         {toggle('commands', '成員可使用應用指令|Allow commands')}
         {toggle('bot', '只接收直接提及的指令|Only receive mentions')}
+        {a.localHelp && <div className="policyNote">
+          <I n="blocks" z={18}/>
+          {L(!q.commands ? '成員無法執行本機指令。|Member commands disabled.' :
+            q.bot ? '成員可在基本資料輸入 @Epo /help 查看可用設定。|Members can use @Epo /help in Overview.' :
+            '成員可在基本資料輸入 /help 查看可用設定。|Members can use /help in Overview.')}
+        </div>}
+        <h4>{L('整合與角色限制|Integrations and role restrictions')}</h4>
         <Row
           n="link"
           l="Webhook"

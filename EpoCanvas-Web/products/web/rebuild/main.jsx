@@ -1,3 +1,4 @@
+import {notice} from './delivery';
 import { Relay, retireMail } from './mail';
 import './mail.css';
 import { useRetiredFocus, resetFocus, retireSheets } from './ui';
@@ -68,6 +69,8 @@ function Home() {
     active = u.call?.id === a.id,
     privateCall = active && !u.call.group;
   const list = s.list.filter((c) => c.group === a.id);
+  const order=a.policy.order;
+  if(group && order) list.sort((l,r)=>order.indexOf(l.id)-order.indexOf(r.id));
   const gallery = React.useRef();
   useViewed(gallery, ['media', 'show'].includes(a.layout) ? a.messages : []);
   return (
@@ -288,6 +291,15 @@ function Home() {
     </main>
   );
 }
+function Incoming(){
+  const {resource,id}=u.incoming;
+  const a=get(resource);
+  const item=a?.messages.findLast(m=>m.id===id);
+  const alert=item && notice(s,a,item);
+  if(!alert) return null;
+  return <div className="toast incoming" role="status"><b>{alert.name}</b>
+    <span className="cut">{alert.body || L('新訊息|New message')}</span></div>;
+}
 function App({ c }) {
   const [, update] = useReducer((v) => v + 1, 0);
   init(c, update);
@@ -299,6 +311,18 @@ function App({ c }) {
       const prior = x,
         before = s;
       sync();
+      if (u.stage==='home' && before.me===s.me &&
+        c.owner.getSnapshot().session.status==='unlocked') {
+        for (const a of s.list) {
+          const previous=before.list.find(y=>y.id===a.id);
+          const last=a.messages.at(-1);
+          if (!previous || !last || previous.messages.at(-1)?.id === last.id ||
+              !notice(s,a,last) || previous.messages.some(m=>m.id===last.id)) continue;
+          clearTimeout(u.incomingTimer);
+          u.incoming={resource:a.id,id:last.id};
+          u.incomingTimer=setTimeout(()=>set({incoming:null}),3200);
+        }
+      } else u.incoming=null;
       const retired = before.list.filter(
         (a) => !get(a.id) || (a.admin && !get(a.id)?.admin),
       );
@@ -337,7 +361,7 @@ function App({ c }) {
       }
       if (
         u.call &&
-        (!get(u.call.id)?.canWrite ||
+        (!get(u.call.id)?.canWrite || get(u.call.id)?.directAllowed===false ||
           c.owner.getSnapshot().session.status !== 'unlocked')
       )
         stop('blocked');
@@ -522,10 +546,11 @@ function App({ c }) {
         </>
       )}
       <small className="boundary">
-        TEST ONLY · {lab.actor ? 'Lab · ' + lab.actor : 'R2.1222b'}
+        TEST ONLY · {lab.actor ? 'Lab · ' + lab.actor : 'R2.1223'}
       </small>
       {u.menu && !u.modal && <Pop m={u.menu} />}
       {u.modal && <Modal m={u.modal} />}
+      {u.incoming && !u.toast && !u.modal && u.stage==='home' && <Incoming/>}
       {u.toast && !u.modal && (
         <div className="toast" role="status">
           {u.toast}
@@ -657,6 +682,8 @@ async function launch() {
               <option value="alex">Alex Lin</option>
               <option value="maya">Maya Chen</option>
               <option value="grace">Grace Yu · 組織管理</option>
+              {!lab.actor && ['Oliver Su','Nina Huang','Daniel Lee','Noah Park','Iris Chang','Yuna Wu'].map(name=>
+                <option key={name} value={name.split(' ')[0].toLowerCase()}>{name}</option>)}
             </select>
           </label>
           <label className="field">

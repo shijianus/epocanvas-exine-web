@@ -1,8 +1,8 @@
 # EpoCanvas Web
 
-繁體中文與英文通訊工作區，支援私聊、Room、Group 和獨立授權的 Channel。**R2.1222b 隔離測試版**。此目錄保留 D04 Product 2.2.0 的測試邊界。
+繁體中文與英文通訊工作區，支援私聊、Room、Group 和獨立授權的 Channel。**R2.1223 隔離測試版**。此目錄保留 D04 Product 2.2.0 的測試邊界。
 
-[驗收清單](checklist.md) · [本輪驗證](R2-1222b.md) · [跨帳號操作](R2-1221b.md) · [變更記錄](CHANGELOG.md) · [交付憲法](CONSTITUTION.md)
+[驗收清單](checklist.md) · [本輪驗證](R2-1223.md) · [跨帳號操作](R2-1221b.md) · [變更記錄](CHANGELOG.md) · [交付憲法](CONSTITUTION.md)
 
 在一般情境開兩個同源分頁，分別選 Alex、Maya。兩人於「個人設定 → 隱私與例外」各自啟用並儲存「分享已讀狀態」，再互傳新訊息。預設均關閉。
 

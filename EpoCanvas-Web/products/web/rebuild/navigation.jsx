@@ -1,3 +1,4 @@
+import { delivery } from './delivery';
 import { useInbox } from './mail';
 import React, { useEffect, useState, useRef, useLayoutEffect } from 'react';
 import {
@@ -275,7 +276,7 @@ function dayLabel(d) {
       : d
   ).replaceAll('-', '/');
 }
-const hidden = (a) => p['hide:' + a.id] ?? p['hide:' + s.me] ?? false;
+const hidden = (a) => a.semi || delivery(p,s.me,a).hidden;
 function latest(a, space) {
   const list =
     a.kind === 'group'
@@ -365,7 +366,7 @@ function Results() {
       .map(
         (a) =>
           a.id +
-          a.name +
+          a.name + a.discoverable +
           a.messages
             .map(
               (m) =>
@@ -623,7 +624,7 @@ export function listMenu(e, a) {
         inList =
           ar.includes(a.id) ||
           (k === 'muted' &&
-            (p['notice:' + a.id] ?? p['notice:' + s.me]) === 'none');
+            delivery(p,s.me,a).mode==='none');
       return [
         n,
         inList ? f : l,
@@ -721,9 +722,7 @@ function Conversations({ group }) {
     .map((a) => {
       const active = (compact ? group.id : u.current) === a.id,
         pinned = p.pins?.includes(a.id),
-        muted =
-          (p['notice:' + a.id] ?? p['notice:' + s.me]) === 'none' ||
-          p.muted?.includes(a.id);
+        muted = delivery(p,s.me,a).mode==='none';
       const recent =
         a.kind === 'group'
           ? s.list
@@ -975,7 +974,11 @@ export function Channels({ group }) {
                         z={18}
                       />
                     )}
-                    <span className="cut">{a.name}</span>
+                    <span className="flex cut"><span className="cut">{a.name}</span>
+                      <small className="cut channelSummary">{hidden(a) ? L('已隱藏預覽|Preview hidden') :
+                        a.messages.findLast(m=>canSee(m,s.me))?.text}</small>
+                    </span>
+                    {delivery(p,s.me,a).mode==='none' && <I n="bell-off" z={14}/>}
                     {a.space !== name ? (
                       <I n="link" z={14} />
                     ) : a.readOnly ? (

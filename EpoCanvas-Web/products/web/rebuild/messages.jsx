@@ -313,6 +313,7 @@ function Message({ m, prev }) {
                         close();
                         send(
                           {
+                            ...(s.coverEditing && {forwardFrom:{resource:x.id,id:m.id}}),
                             text: m.text,
                             url: m.url,
                             type: m.type,
@@ -504,6 +505,7 @@ function Message({ m, prev }) {
               'bubble ' + (isPic ? 'picture ' : '') + (notice ? 'deleted' : '')
             }
           >
+            {m.attribution && <small className="accent">{L('轉寄自 |Forwarded from ')}{m.attribution}</small>}
             {multi && !own && !chain && (
               <small className="accent">{author.name}</small>
             )}

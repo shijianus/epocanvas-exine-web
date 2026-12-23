@@ -311,7 +311,7 @@ export async function call(a, video = false, invite = '') {
     if (lab.actor) {
       await mesh.join(channelKey(a), video, invite);
       if (
-        !get(a.id)?.canWrite ||
+        !get(a.id)?.canWrite || get(a.id)?.directAllowed===false ||
         client.owner.getSnapshot().session.status !== 'unlocked'
       ) {
         mesh.leave();

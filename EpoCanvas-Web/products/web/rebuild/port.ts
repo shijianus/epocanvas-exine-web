@@ -13,6 +13,8 @@ export type Media =
   | 'relay'
   | 'link';
 export interface Item {
+  forwardFrom?: {resource:string; id:string};
+  attribution?: string;
   readByPeer?: boolean;
   unreadHere?: boolean;
   id: string;
@@ -43,6 +45,10 @@ export interface CoverRecord {
   scope: CoverAudience;
 }
 export interface Resource {
+  publicDetails?: {phone?:string; birthday?:string; music?:string};
+  discoverable?: boolean;
+  directAllowed?: boolean;
+  localHelp?: {enabled:boolean; mentions:boolean; role?:string};
   cover?: CoverArt;
   coverRevision?: number;
   coverScope?: CoverAudience;
