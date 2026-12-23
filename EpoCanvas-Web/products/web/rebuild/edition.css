@@ -729,3 +729,60 @@
   border-color:var(--line);background-color:var(--field)
 }
 .app .preferences .page button.row:disabled:not(.danger) {color:var(--sub);opacity:1}
+
+/* Notification rows share a label rail and two stable control columns. */
+.app .preferences .page[data-section=notice] {
+  --choice:min(28%,15rem);
+}
+.app .preferences .page .previewOptions {
+  display:grid;align-items:center;
+  border-block-end:1px solid var(--rule);
+}
+.app .preferences .page .previewOptions .row {border:0}
+.app .preferences .page .previewOptions .previewLine {
+  margin:0 var(--pad) 8px;padding:8px 12px;gap:10px;
+  background:var(--field);color:var(--ink);
+  border-inline-start:3px solid var(--line);
+}
+.app .preferences .page .sheetFields:enabled .previewLine {border-color:var(--accent)}
+.app .preferences .noticeName {
+  display:flex;align-items:center;gap:6px;font-weight:550;line-height:1.4;
+}
+.app .preferences .noticeName i {color:var(--sub);flex:none}
+.app .preferences .noticeEntry small {font-size:.83em;line-height:1.35}
+.app .preferences .page .noticeEntry:focus-within {box-shadow:inset 3px 0 var(--accent)}
+.app .preferences .page .noticeEntry[data-mode=none] select:first-of-type:enabled,
+.app .preferences .page .noticeEntry[data-hidden=true] select:last-of-type:enabled {
+  background-color:var(--stripe);color:var(--accent);border-color:var(--accent);
+}
+@media(min-width:801px) {
+  .app .preferences .page .previewOptions {
+    grid-template-columns:minmax(0,1fr) minmax(15rem,42%);
+  }
+  .app .preferences .page .previewOptions .previewLine {
+    grid-column:1;grid-row:1;margin:6px var(--pad);
+  }
+  .app .preferences .page .previewOptions .row {grid-column:2;grid-row:1}
+  .app .preferences .page .noticeLabels {
+    position:sticky;top:var(--heading-height,80px);z-index:2;
+    color:var(--ink);background:var(--field);border-block-end:1px solid var(--line);
+  }
+  .app .preferences .page .noticeTable .noticeEntry {padding-block:4px}
+  .app .preferences .page .noticeTable select {scroll-margin-top:3rem}
+  .app .preferences .page[data-section=notice] .sheetFields > .row select {width:var(--choice)}
+}
+@media(max-width:800px) {
+  .app .preferences .page .noticeTable .noticeEntry {
+    display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);
+    align-items:center;gap:6px 10px;padding:9px var(--pad);
+  }
+  .app .preferences .page .noticeEntry > .flex {grid-column:2/-1;min-width:0}
+  .app .preferences .page .noticeEntry select {width:100%;max-width:none;min-height:40px}
+  .app .preferences .page .noticeEntry select:first-of-type {grid-column:2}
+}
+@media(max-width:480px) {
+  .app .preferences .page .noticeTable .noticeEntry {
+    grid-template-columns:32px minmax(0,1fr) calc(50% - 4px);column-gap:8px;
+  }
+  .app .preferences .page .noticeEntry select:first-of-type {grid-column:1/3}
+}

@@ -1,6 +1,6 @@
 import { canSee, type Resource, type Item, type Snapshot } from './port';
 
-export function delivery(p: Snapshot['prefs'], me:string, a:Resource) {
+export function delivery(p: Snapshot['prefs'], me:string, a:Pick<Resource,'id' | 'group'>) {
   const mode=(id:string)=>p.muted?.includes(id)?'none':p['notice:'+id];
   return {
     mode: mode(a.id) ?? (a.group && mode(a.group)) ?? mode(me) ?? 'all',

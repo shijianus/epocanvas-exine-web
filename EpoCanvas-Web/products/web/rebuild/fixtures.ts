@@ -178,7 +178,10 @@ export function fresh(history = false) {
       space,
       layout,
       semi: id === 'intro',
-      readOnly: id === 'announce',
+      // Local channel role, independent of the organization's administrators.
+      ...(layout === 'notice' && {
+        policy: { level: 25, 'editor:send_messages': true },
+      }),
       unread: id === 'general' ? 2 : id === 'design' || id === 'hike' ? 1 : 0,
     });
     if (id === 'design') {

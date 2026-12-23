@@ -956,7 +956,7 @@ function Personal({ k, a }) {
               : { inherit: a.group ? '沿用組織設定|Use group' : '沿用個人設定|Use personal preference', ...labels }
           }
         />
-        <h4>{L('清單隱私|List privacy')}</h4>
+        <div className="previewOptions">
         <Toggle
           l="隱藏預覽|Hide previews"
           v={isHidden}
@@ -976,6 +976,7 @@ function Personal({ k, a }) {
           </div>
           <I n={mode === 'none' ? 'bell-off' : 'bell'} />
         </div>
+        </div>
         <h4>
           {L(
             self
@@ -991,12 +992,24 @@ function Personal({ k, a }) {
               {s.list.map((v) => {
                 const level = 'notice:' + v.id,
                   hidden = 'hide:' + v.id;
-                const inherited = { inherit: v.group ? '沿用組織設定|Use group' : '沿用個人設定|Inherit' };
+                // Show what inheritance would do even while editing an override.
+                const base = delivery(p,s.me,{id:v.group || s.me});
+                const source = L(v.group ? '組織|Group' : '個人|Personal');
+                const inherited = { inherit: source + ' · ' + L({
+                  all:'全部|All', mentions:'提及|Mentions', none:'靜音|Muted'
+                }[base.mode]) };
+                const effective = delivery(p,s.me,v);
+                const concealed = v.semi || effective.hidden;
                 return (
-                  <div className="noticeEntry" key={v.id}>
+                  <div className="noticeEntry" key={v.id}
+                    data-mode={effective.mode} data-hidden={concealed}>
+
                     <Avatar a={v} hidePresence size={32} />
                     <span className="flex cut">
-                      {v.name}
+                      <span className="noticeName"><span className="cut">{v.name}</span>
+                        {effective.mode === 'none' && <I n="bell-off" z={15}/>}
+                        {concealed && <I n="eye-off" z={15}/>}
+                      </span>
                       {v.group && (
                         <small className="cut">{get(v.group)?.name}</small>
                       )}
@@ -1043,9 +1056,9 @@ function Personal({ k, a }) {
                       }
                     >
                       <option value="inherit">
-                        {L('預覽沿用設定|Inherit preview')}
+                        {v.semi ? L('限制預覽|Restricted') : source + ' · ' + L(base.hidden ? '隱藏|Hide' : '顯示|Show')}
                       </option>
-                      <option value="show">{L('顯示預覽|Show preview')}</option>
+                      <option value="show">{L(v.semi ? '仍須遮蔽|Restricted' : '顯示預覽|Show preview')}</option>
                       <option value="hide">{L('隱藏預覽|Hide preview')}</option>
                     </select>
                   </div>
@@ -1215,7 +1228,7 @@ function Personal({ k, a }) {
         <I n="monitor" z={28}/><div><h3>EpoCanvas Web</h3>
         <small>{L(import.meta.env.MODE==='isolated'?'隔離測試版 · 合成資料|Isolated test build · Synthetic data':'整合測試版|Integration test build')}</small></div>
       </div>
-      <Row n="info" l="介面版本|Interface release" end="R2.1223" />
+      <Row n="info" l="介面版本|Interface release" end="R2.1224" />
       <Row
         n="globe"
         l="顯示語言|Language"
@@ -1754,7 +1767,7 @@ export function Settings() {
                     security: '目前工作階段|Current session',
                     chat: '管理標籤|Manage tags',
                     record: '時間線顯示|Timeline',
-                    notice: '接收範圍|Delivery',
+                    notice: '接收與預覽|Delivery and previews',
                     audio: '輸入與輸出|Input & output',
                     language: '顯示語言|Display language',
                     storage: '媒體與本機資料|Media and storage',

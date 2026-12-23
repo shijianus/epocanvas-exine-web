@@ -46,6 +46,12 @@ const wait = (n: number) => new Promise((r) => setTimeout(r, n));
 const fail = (s: string): never => {
   throw Error(s);
 };
+// Announcements use the same channel permission editor and send gate as text.
+// Clearing an override must always fall back to a silent audience.
+const noticeDefaults = { ...defaults, send_messages: false };
+const rulesFor = (x: Resource): Record<string, boolean> =>
+  x.kind === 'channel' && x.layout === 'notice' ? noticeDefaults : defaults;
+
 export function allowed(x: Resource, me: string, k: string, now = Date.now()) {
   const p = x.policy,
     until = p['until:' + me],
@@ -66,7 +72,7 @@ export function allowed(x: Resource, me: string, k: string, now = Date.now()) {
     individual ??
     (role ? p[role.id + ':' + k] : undefined) ??
     p['default:' + k] ??
-    defaults[k] ??
+    rulesFor(x)[k] ??
     false
   );
 }
@@ -137,6 +143,18 @@ export function isolated(me: string, scenario: string): ExineClient {
         layout: 'text',
       });
     }
+    // The original sample had a hard lock. Do not activate dormant grants
+    // when loading an existing workspace. Let its owner opt in from Settings.
+    const legacy = saved.all.find((x: Resource) =>
+      x.id === 'announce' && x.kind === 'channel' && x.layout === 'notice' && x.readOnly);
+    if (legacy) {
+      for (const k of Object.keys(legacy.policy)) {
+        if (k.endsWith(':send_messages') && legacy.policy[k] === true)
+          legacy.policy[k] = false;
+      }
+      delete legacy.readOnly;
+      legacy.version++;
+    }
     saved.covers ??= {};
     // Upgrade existing test stores once, retaining user edits, ids and per-device state.
     if (!saved.views) {
@@ -161,6 +179,16 @@ export function isolated(me: string, scenario: string): ExineClient {
       }
       saved.views = {};
     }
+    // Before the last sample time of the day, future fixtures would mask
+    // genuine new posts in the group preview. Shift the sample calendar as
+    // one block, keeping the spacing, ids and actual user timestamps intact.
+    const examples = (saved.all as Resource[]).flatMap(x =>
+      x.messages.filter(m => !saved.done[m.sender + m.id] &&
+        (m.id.startsWith('sample-') ||
+          (m.id.startsWith(x.id) && /^\d+$/.test(m.id.slice(x.id.length))))));
+    const latest = examples.reduce((max,m) => Math.max(max,m.time),0);
+    const days = Math.ceil((latest - Date.now()) / 86400000);
+    if (days > 0) for (const m of examples) m.time -= days * 86400000;
     return saved;
   }
   let db = load(),
@@ -359,7 +387,7 @@ export function isolated(me: string, scenario: string): ExineClient {
           icon: undefined,
         }),
         power: x.policy['power:' + me] ?? x.policy.level,
-        defaults,
+        defaults: rulesFor(x),
         policy,
         roles: permitted ? x.roles : [],
         audit: permitted ? x.audit : [],

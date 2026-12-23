@@ -981,13 +981,14 @@ export function Channels({ group }) {
                     {delivery(p,s.me,a).mode==='none' && <I n="bell-off" z={14}/>}
                     {a.space !== name ? (
                       <I n="link" z={14} />
-                    ) : a.readOnly ? (
+                    ) : a.readOnly || (a.layout === 'notice' && !a.canWrite) ? (
                       <I n="lock-keyhole" z={14} />
                     ) : u.call?.id === a.id ? (
                       <I n="audio-lines" />
-                    ) : a.unread > 0 ? (
-                      <strong>{a.unread}</strong>
                     ) : null}
+                    {a.space === name && a.unread > 0 && (
+                      <strong className={delivery(p,s.me,a).mode === 'none' ? 'muted' : ''}>{a.unread}</strong>
+                    )}
                   </button>
                 ))}
           </section>
