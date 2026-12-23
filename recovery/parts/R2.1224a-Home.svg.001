@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="810" viewBox="0 0 1320 810" role="img">
+<title>公告時間線、通知狀態與權限 · R2.1224a 手繪工作區</title>
+<defs>
+<style>text{font:16px 'Noto Sans CJK TC',sans-serif;fill:#17213b}.name{font-size:18px;font-weight:bold}.s{font-size:14px;fill:#435372}.main{font-size:22px;font-weight:700}.a{fill:#3047ba}.w{fill:#fff}.line{stroke:#c6cfe5;fill:none}.icon{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}</style>
+<g id="person" class="icon"><circle cx="10" cy="6" r="4"/><path d="M3 18q0-6 7-6t7 6"/></g>
+<g id="lens" class="icon"><circle cx="8" cy="8" r="7"/><path d="M14 14l6 6"/></g>
+<g id="room" class="icon"><path d="M3 2h14v10H9l-4 4v-4H3Z M10 16h4l4 3v-3h3V7"/></g>
+<g id="vid" class="icon"><rect x="0" y="3" width="15" height="14" rx="3"/><path d="M15 8l7-4v12l-7-4"/></g>
+<g id="mic" class="icon"><rect x="7" y="0" width="6" height="13" rx="3"/><path d="M3 9a7 7 0 0 0 14 0M10 16v4"/></g>
+</defs>
+<rect width="1320" height="810" fill="#fcfdff"/><path fill="#f0f3fa" d="M0 0h342v810H0z"/>
+<rect x="16" y="14" width="270" height="42" rx="10" fill="#dae5ff"/><text x="30" y="41" class="a">全部 ﹀</text><use href="#lens" x="110" y="25"/><text x="144" y="41" class="s">搜尋</text><path class="icon" d="M303 36h20m-10-10v20"/>
+<text x="26" y="90" class="name a">對話</text><text x="84" y="90">工作 3</text><text x="155" y="90">週末 5</text><text x="241" y="90" class="s">未讀</text><text x="299" y="90" class="s">草稿</text>
+<path stroke="#3047ba" stroke-width="3" d="M19 101h50"/><text x="80" y="138" class="s">封存的對話</text><path class="icon" d="M32 126h25v6H32zM34 132v11h21v-11m-14 5h7"/>
+<rect x="12" y="233" width="318" height="72" rx="8" fill="#dce4ff"/><rect x="12" y="233" width="4" height="72" rx="2" fill="#3047ba"/><circle cx="48" cy="196" r="23" fill="#92a4ec"/><use href="#person" x="89" y="172"/><text x="116" y="189" class="name">Maya Chen</text><text class="s" x="89" y="214">我會帶地圖。</text>
+<rect x="25" y="246" width="46" height="46" rx="4" fill="#3047ba"/><path d="M32 279l16-23 16 23m-24 0 8-11 8 11" class="icon" color="white"/><text x="89" y="264" class="name">Harbor Collective</text><text x="89" y="287" class="s">公告 · 走讀公告 8 · 活動結束</text>
+<circle cx="48" cy="341" r="23" fill="#667653"/><use href="#room" x="36" y="331" color="white"/><use href="#room" x="89" y="317"/><text x="118" y="334" class="name">週末走讀</text><text x="89" y="358" class="s">河濱集合地點確認了。</text>
+<circle cx="48" cy="414" r="23" fill="#eac2ad"/><use href="#person" x="89" y="391"/><text x="116" y="408" class="name">Grace Yu</text><text x="89" y="432" class="s">週末要帶哪顆鏡頭？</text>
+<path class="line" d="M342 0V810M342 73H1320M1010 73V810M0 741H342"/><path class="line" d="M26 467h288"/><text class="name" x="26" y="505">Harbor Collective</text><text x="26" y="542" class="s">日常交流</text>
+<use href="#room" x="30" y="563"/><text x="70" y="580">一般討論</text>
+<rect x="16" y="598" width="308" height="46" fill="#dce4ff" rx="7"/><rect x="16" y="598" width="4" height="46" rx="2" fill="#3047ba"/>
+<path class="icon" d="M31 618h6l15-8v22l-15-8h-6zM35 624l3 7"/><text x="70" y="627" class="a name">公告</text>
+<path class="icon" d="M288 620h14v11h-14zM291 620v-4a4 4 0 0 1 8 0v4" color="#435372"/>
+<text x="26" y="681" class="s">專案</text><use href="#room" x="30" y="699"/><text x="70" y="716">design</text>
+<circle cx="47" cy="775" r="20" fill="#849cb4"/><text x="86" y="781" class="name">Alex Lin</text><text x="225" y="781" class="s">TEST ONLY</text>
+<path class="icon" d="M373 32h8l17-9v26l-17-9h-8zM378 40l3 9"/>
+<text x="417" y="45" class="main">公告</text><text x="494" y="44" class="s">Harbor Collective</text><use href="#lens" x="911" y="26"/><path class="icon" d="M959 37h1m7 0h1m7 0h1"/>
+<text x="646" y="123" class="s">12 / 24</text><path class="line" d="M376 118H623 M721 118H975"/>
+<g transform="translate(373,155)"><circle cx="20" cy="21" r="20" fill="#eac2ad"/><text x="14" y="27">G</text><rect x="55" width="455" height="90" rx="14" fill="#edf1fa"/><text class="a" x="71" y="26">Grace Yu</text><text x="163" y="26" class="s">16:00</text><text x="71" y="51" class="name">集合時間</text><text x="71" y="75">週末走讀改為下午四點，請在北門集合。</text></g>
+<g transform="translate(373,266)"><circle cx="20" cy="21" r="20" fill="#eac2ad"/><text x="14" y="27">G</text><rect x="55" width="455" height="90" rx="14" fill="#edf1fa"/><text class="a" x="71" y="26">Grace Yu</text><text x="163" y="26" class="s">16:01</text><text x="71" y="51" class="name">路線更新</text><text x="71" y="75">今天沿河岸走，路面有些濕滑，記得帶雨具。</text></g>
+<g transform="translate(373,377)"><circle cx="20" cy="21" r="20" fill="#eac2ad"/><text x="14" y="27">G</text><rect x="55" width="335" height="90" rx="14" fill="#edf1fa"/><text class="a" x="71" y="26">Grace Yu</text><text x="163" y="26" class="s">16:02</text><text x="71" y="51" class="name">走讀公告 6</text><text x="71" y="75">@alex　請幫忙確認人數。</text></g>
+<g transform="translate(373,488)"><circle cx="20" cy="21" r="20" fill="#eac2ad"/><text x="14" y="27">G</text><rect x="55" width="245" height="90" rx="14" fill="#edf1fa"/><text class="a" x="71" y="26">Grace Yu</text><text x="163" y="26" class="s">16:03</text><text x="71" y="51" class="name">走讀公告 7</text><text x="71" y="75">準時出發</text></g>
+<g transform="translate(373,599)"><circle cx="20" cy="21" r="20" fill="#eac2ad"/><text x="14" y="27">G</text><rect x="55" width="245" height="90" rx="14" fill="#edf1fa"/><text class="a" x="71" y="26">Grace Yu</text><text x="163" y="26" class="s">16:04</text><text x="71" y="51" class="name">走讀公告 8</text><text x="71" y="75">活動結束</text></g>
+<rect x="371" y="731" width="609" height="54" rx="10" fill="#eaf0f8"/><text x="610" y="764" class="s">目前僅能閱讀</text>
+<text x="1035" y="124" class="main">頻道資料</text><text x="1035" y="167" class="s">Harbor Collective　/　公告</text>
+<path class="line" d="M1034 193H1296M1034 365H1296M1034 516H1296"/>
+<text x="1035" y="237" class="name">通知</text><text x="1035" y="281">接收通知</text><text x="1293" y="281" text-anchor="end" class="a">組織 · 全部</text>
+<text x="1035" y="331">清單預覽</text><text x="1293" y="331" text-anchor="end" class="a">組織 · 顯示</text>
+<text x="1035" y="408" class="name">我的權限</text><text x="1035" y="453">檢視頻道</text><text x="1293" y="453" text-anchor="end" fill="#00664e" style="fill:#00664e">允許</text><text x="1035" y="493">發送訊息</text><text x="1293" y="493" text-anchor="end" style="fill:#aa263b">禁止</text>
+<text x="1035" y="560" class="name">成員</text><circle cx="1054" cy="604" r="18" fill="#eac2ad"/><text x="1088" y="610">Grace Yu</text><text x="1293" y="610" class="s" text-anchor="end">編輯</text>
+<circle cx="1054" cy="656" r="18" fill="#92a4ec"/><text x="1088" y="662">Maya Chen</text><text x="1293" y="662" class="s" text-anchor="end">成員</text>
+<text x="1035" y="774" class="s">R2.1224a · 手繪流程示意</text></svg>
