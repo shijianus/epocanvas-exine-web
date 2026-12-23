@@ -1,0 +1,1181 @@
+[
+ {
+  "number": 1,
+  "scope": "Account",
+  "page": "帳號與個人資料",
+  "index": 2,
+  "control": "name",
+  "verified": "Maya 保持開啟 Alex 詳情，姓名、簡介、表情實時變更再恢復，無他人編輯入口。",
+  "logs": "card.py.log"
+ },
+ {
+  "number": 2,
+  "scope": "Account",
+  "page": "帳號與個人資料",
+  "index": 3,
+  "control": "bio",
+  "verified": "Maya 保持開啟 Alex 詳情，姓名、簡介、表情實時變更再恢復，無他人編輯入口。",
+  "logs": "card.py.log"
+ },
+ {
+  "number": 3,
+  "scope": "Account",
+  "page": "帳號與個人資料",
+  "index": 4,
+  "control": "emoji",
+  "verified": "Maya 保持開啟 Alex 詳情，姓名、簡介、表情實時變更再恢復，無他人編輯入口。",
+  "logs": "card.py.log"
+ },
+ {
+  "number": 4,
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 2,
+  "control": "分享已讀狀態",
+  "verified": "靜態雙分頁與獨立隔離服務各實測四種互享組合。只有雙開可見，撤銷後時間線不再顯示。",
+  "logs": "verify.py.log / verify.py lab.log"
+ },
+ {
+  "number": 5,
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 3,
+  "control": "最後上線",
+  "verified": "Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。",
+  "logs": "card.py.log"
+ },
+ {
+  "number": 6,
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 5,
+  "control": "群組邀請",
+  "verified": "Maya 私聊送出有效房間邀請碼，拒絕時無新副本並顯示未傳送，恢復後可傳送。",
+  "logs": "contact.py Account cross.log"
+ },
+ {
+  "number": 7,
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 7,
+  "control": "來電",
+  "verified": "Maya 在同源隔離頁撥打 Alex，所有人放行，沒有人拒絕，聯絡人恢復。",
+  "logs": "contact.py Account voice.log"
+ },
+ {
+  "number": 8,
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 9,
+  "control": "通話直連",
+  "verified": "Maya 在同源隔離頁撥打 Alex，所有人放行，沒有人拒絕，聯絡人恢復。直連撤銷時進行中通話亦退出。",
+  "logs": "contact.py Account voice.log"
+ },
+ {
+  "number": 9,
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 11,
+  "control": "轉寄來源",
+  "verified": "Maya 轉寄 Alex 私聊原文到房間。已轉寄內容上的來源行隨撤銷消失，恢復後同一訊息重現。",
+  "logs": "contact.py Account cross.log"
+ },
+ {
+  "number": 10,
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 13,
+  "control": "個人相片",
+  "verified": "Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。",
+  "logs": "card.py.log"
+ },
+ {
+  "number": 11,
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 15,
+  "control": "電話號碼",
+  "verified": "Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。",
+  "logs": "card.py.log"
+ },
+ {
+  "number": 12,
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 17,
+  "control": "透過號碼找到我",
+  "verified": "Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。",
+  "logs": "card.py.log"
+ },
+ {
+  "number": 13,
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 19,
+  "control": "語音訊息",
+  "verified": "Maya 用 Chromium 虛擬麥克風實錄送出，拒絕時顯示未傳送且無時間線訊息。恢復後重新錄製可送。",
+  "logs": "contact.py Account voice.log"
+ },
+ {
+  "number": 14,
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 21,
+  "control": "個人簡介",
+  "verified": "Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。",
+  "logs": "card.py.log"
+ },
+ {
+  "number": 15,
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 23,
+  "control": "生日",
+  "verified": "Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。",
+  "logs": "card.py.log"
+ },
+ {
+  "number": 16,
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 25,
+  "control": "個人音樂",
+  "verified": "Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。",
+  "logs": "card.py.log"
+ },
+ {
+  "number": 17,
+  "scope": "Account",
+  "page": "隱私與例外",
+  "index": 27,
+  "control": "個人封面",
+  "verified": "Maya 開啟的 Alex 主頁和號碼精確搜尋。所有人 → 沒有人 → 聯絡人。逐一斷言狀態、圖像、自訂封面、合成資料、搜尋結果隱藏及復原。",
+  "logs": "card.py.log"
+ },
+ {
+  "number": 18,
+  "scope": "Account",
+  "page": "聊天與輸入",
+  "index": 5,
+  "control": "Enter 換行",
+  "verified": "Alex Enter 插入換行，Ctrl Enter 發送。撤回後 Enter 直接發送。Maya 一直以 Enter 發送，雙向核對。",
+  "logs": "chat.py.log"
+ },
+ {
+  "number": 19,
+  "scope": "Account",
+  "page": "聊天與輸入",
+  "index": 6,
+  "control": "收合圖片",
+  "verified": "Alex 真實時間線圖片收合及恢復，Maya 同條圖片仍顯示。",
+  "logs": "chat.py.log"
+ },
+ {
+  "number": 20,
+  "scope": "Account",
+  "page": "訊息操作與記錄",
+  "index": 2,
+  "control": "操作記錄",
+  "verified": "真刪兩個本機副本，核對確認勾選、圖示及撤回。Maya 兩條原文仍在，只收到一次記錄，預設未勾。",
+  "logs": "chat.py.log"
+ },
+ {
+  "number": 21,
+  "scope": "Account",
+  "page": "訊息操作與記錄",
+  "index": 3,
+  "control": "刪除時預選同步記錄",
+  "verified": "真刪兩個本機副本，核對確認勾選、圖示及撤回。Maya 兩條原文仍在，只收到一次記錄，預設未勾。",
+  "logs": "chat.py.log"
+ },
+ {
+  "number": 22,
+  "scope": "Account",
+  "page": "通知",
+  "index": 2,
+  "control": "接收通知",
+  "verified": "Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。",
+  "logs": "scoped.py Account 22 117.log"
+ },
+ {
+  "number": 23,
+  "scope": "Account",
+  "page": "通知",
+  "index": 3,
+  "control": "隱藏預覽",
+  "verified": "Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。",
+  "logs": "scoped.py Account 22 117.log"
+ },
+ {
+  "number": 24,
+  "scope": "Account",
+  "page": "通知",
+  "index": 4,
+  "control": "Maya Chen · 接收通知",
+  "verified": "Maya Chen · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 0 2 3 5 7.log"
+ },
+ {
+  "number": 25,
+  "scope": "Account",
+  "page": "通知",
+  "index": 5,
+  "control": "Maya Chen · 清單預覽",
+  "verified": "Maya Chen · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 0 2 3 5 7.log"
+ },
+ {
+  "number": 26,
+  "scope": "Account",
+  "page": "通知",
+  "index": 6,
+  "control": "Harbor Collective · 接收通知",
+  "verified": "Harbor Collective · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 1 4 6.log"
+ },
+ {
+  "number": 27,
+  "scope": "Account",
+  "page": "通知",
+  "index": 7,
+  "control": "Harbor Collective · 清單預覽",
+  "verified": "Harbor Collective · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 1 4 6.log"
+ },
+ {
+  "number": 28,
+  "scope": "Account",
+  "page": "通知",
+  "index": 8,
+  "control": "週末走讀 · 接收通知",
+  "verified": "週末走讀 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 0 2 3 5 7.log"
+ },
+ {
+  "number": 29,
+  "scope": "Account",
+  "page": "通知",
+  "index": 9,
+  "control": "週末走讀 · 清單預覽",
+  "verified": "週末走讀 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 0 2 3 5 7.log"
+ },
+ {
+  "number": 30,
+  "scope": "Account",
+  "page": "通知",
+  "index": 10,
+  "control": "Grace Yu · 接收通知",
+  "verified": "Grace Yu · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。grace 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 0 2 3 5 7.log"
+ },
+ {
+  "number": 31,
+  "scope": "Account",
+  "page": "通知",
+  "index": 11,
+  "control": "Grace Yu · 清單預覽",
+  "verified": "Grace Yu · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。grace 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 0 2 3 5 7.log"
+ },
+ {
+  "number": 32,
+  "scope": "Account",
+  "page": "通知",
+  "index": 12,
+  "control": "Design Studio · 接收通知",
+  "verified": "Design Studio · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 1 4 6.log"
+ },
+ {
+  "number": 33,
+  "scope": "Account",
+  "page": "通知",
+  "index": 13,
+  "control": "Design Studio · 清單預覽",
+  "verified": "Design Studio · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 1 4 6.log"
+ },
+ {
+  "number": 34,
+  "scope": "Account",
+  "page": "通知",
+  "index": 14,
+  "control": "Oliver Su · 接收通知",
+  "verified": "Oliver Su · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。oliver 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 0 2 3 5 7.log"
+ },
+ {
+  "number": 35,
+  "scope": "Account",
+  "page": "通知",
+  "index": 15,
+  "control": "Oliver Su · 清單預覽",
+  "verified": "Oliver Su · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。oliver 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 0 2 3 5 7.log"
+ },
+ {
+  "number": 36,
+  "scope": "Account",
+  "page": "通知",
+  "index": 16,
+  "control": "Weekend Club · 接收通知",
+  "verified": "Weekend Club · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 1 4 6.log"
+ },
+ {
+  "number": 37,
+  "scope": "Account",
+  "page": "通知",
+  "index": 17,
+  "control": "Weekend Club · 清單預覽",
+  "verified": "Weekend Club · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 1 4 6.log"
+ },
+ {
+  "number": 38,
+  "scope": "Account",
+  "page": "通知",
+  "index": 18,
+  "control": "Nina Huang · 接收通知",
+  "verified": "Nina Huang · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。nina 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 0 2 3 5 7.log"
+ },
+ {
+  "number": 39,
+  "scope": "Account",
+  "page": "通知",
+  "index": 19,
+  "control": "Nina Huang · 清單預覽",
+  "verified": "Nina Huang · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。nina 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 0 2 3 5 7.log"
+ },
+ {
+  "number": 40,
+  "scope": "Account",
+  "page": "通知",
+  "index": 20,
+  "control": "Daniel Lee · 接收通知",
+  "verified": "Daniel Lee · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。daniel 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 8 9 10 11.log"
+ },
+ {
+  "number": 41,
+  "scope": "Account",
+  "page": "通知",
+  "index": 21,
+  "control": "Daniel Lee · 清單預覽",
+  "verified": "Daniel Lee · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。daniel 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 8 9 10 11.log"
+ },
+ {
+  "number": 42,
+  "scope": "Account",
+  "page": "通知",
+  "index": 22,
+  "control": "Noah Park · 接收通知",
+  "verified": "Noah Park · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。noah 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 8 9 10 11.log"
+ },
+ {
+  "number": 43,
+  "scope": "Account",
+  "page": "通知",
+  "index": 23,
+  "control": "Noah Park · 清單預覽",
+  "verified": "Noah Park · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。noah 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 8 9 10 11.log"
+ },
+ {
+  "number": 44,
+  "scope": "Account",
+  "page": "通知",
+  "index": 24,
+  "control": "Iris Chang · 接收通知",
+  "verified": "Iris Chang · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。iris 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 8 9 10 11.log"
+ },
+ {
+  "number": 45,
+  "scope": "Account",
+  "page": "通知",
+  "index": 25,
+  "control": "Iris Chang · 清單預覽",
+  "verified": "Iris Chang · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。iris 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 8 9 10 11.log"
+ },
+ {
+  "number": 46,
+  "scope": "Account",
+  "page": "通知",
+  "index": 26,
+  "control": "Yuna Wu · 接收通知",
+  "verified": "Yuna Wu · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。yuna 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 8 9 10 11.log"
+ },
+ {
+  "number": 47,
+  "scope": "Account",
+  "page": "通知",
+  "index": 27,
+  "control": "Yuna Wu · 清單預覽",
+  "verified": "Yuna Wu · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。yuna 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 8 9 10 11.log"
+ },
+ {
+  "number": 48,
+  "scope": "Account",
+  "page": "通知",
+  "index": 28,
+  "control": "一般討論 · 接收通知",
+  "verified": "一般討論 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 12 13 14.log"
+ },
+ {
+  "number": 49,
+  "scope": "Account",
+  "page": "通知",
+  "index": 29,
+  "control": "一般討論 · 清單預覽",
+  "verified": "一般討論 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 12 13 14.log"
+ },
+ {
+  "number": 50,
+  "scope": "Account",
+  "page": "通知",
+  "index": 30,
+  "control": "公告 · 接收通知",
+  "verified": "公告 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。Grace 經頻道編輯角色實發，接收端核對應用內提醒及清單。另實發八則公告。Maya 八次均收到正文，Alex 靜音或未提及時共三次無提醒，五次有提醒。核對頻道與組織預覽、已讀與重開。",
+  "logs": "notify.py Account 12 13 14.log / announcement.log / lab-announcement.json"
+ },
+ {
+  "number": 51,
+  "scope": "Account",
+  "page": "通知",
+  "index": 31,
+  "control": "公告 · 清單預覽",
+  "verified": "公告 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。Grace 經頻道編輯角色實發，接收端核對應用內提醒及清單。另實發八則公告。Maya 八次均收到正文，Alex 靜音或未提及時共三次無提醒，五次有提醒。核對頻道與組織預覽、已讀與重開。",
+  "logs": "notify.py Account 12 13 14.log / announcement.log / lab-announcement.json"
+ },
+ {
+  "number": 52,
+  "scope": "Account",
+  "page": "通知",
+  "index": 32,
+  "control": "design · 接收通知",
+  "verified": "design · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 12 13 14.log"
+ },
+ {
+  "number": 53,
+  "scope": "Account",
+  "page": "通知",
+  "index": 33,
+  "control": "design · 清單預覽",
+  "verified": "design · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 12 13 14.log"
+ },
+ {
+  "number": 54,
+  "scope": "Account",
+  "page": "通知",
+  "index": 34,
+  "control": "development · 接收通知",
+  "verified": "development · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 15 16 17 18.log"
+ },
+ {
+  "number": 55,
+  "scope": "Account",
+  "page": "通知",
+  "index": 35,
+  "control": "development · 清單預覽",
+  "verified": "development · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 15 16 17 18.log"
+ },
+ {
+  "number": 56,
+  "scope": "Account",
+  "page": "通知",
+  "index": 36,
+  "control": "攝影與影片 · 接收通知",
+  "verified": "攝影與影片 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 15 16 17 18.log"
+ },
+ {
+  "number": 57,
+  "scope": "Account",
+  "page": "通知",
+  "index": 37,
+  "control": "攝影與影片 · 清單預覽",
+  "verified": "攝影與影片 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 15 16 17 18.log"
+ },
+ {
+  "number": 58,
+  "scope": "Account",
+  "page": "通知",
+  "index": 38,
+  "control": "作品展示 · 接收通知",
+  "verified": "作品展示 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 15 16 17 18.log"
+ },
+ {
+  "number": 59,
+  "scope": "Account",
+  "page": "通知",
+  "index": 39,
+  "control": "作品展示 · 清單預覽",
+  "verified": "作品展示 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 15 16 17 18.log"
+ },
+ {
+  "number": 60,
+  "scope": "Account",
+  "page": "通知",
+  "index": 40,
+  "control": "每週會議 · 接收通知",
+  "verified": "每週會議 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 15 16 17 18.log"
+ },
+ {
+  "number": 61,
+  "scope": "Account",
+  "page": "通知",
+  "index": 41,
+  "control": "每週會議 · 清單預覽",
+  "verified": "每週會議 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 15 16 17 18.log"
+ },
+ {
+  "number": 62,
+  "scope": "Account",
+  "page": "通知",
+  "index": 42,
+  "control": "introductions · 接收通知",
+  "verified": "introductions · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。半公開持續遮蔽。",
+  "logs": "notify.py Account 19 20 21.log"
+ },
+ {
+  "number": 63,
+  "scope": "Account",
+  "page": "通知",
+  "index": 43,
+  "control": "introductions · 清單預覽",
+  "verified": "introductions · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。半公開持續遮蔽。",
+  "logs": "notify.py Account 19 20 21.log"
+ },
+ {
+  "number": 64,
+  "scope": "Account",
+  "page": "通知",
+  "index": 44,
+  "control": "作品集 · 接收通知",
+  "verified": "作品集 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 19 20 21.log"
+ },
+ {
+  "number": 65,
+  "scope": "Account",
+  "page": "通知",
+  "index": 45,
+  "control": "作品集 · 清單預覽",
+  "verified": "作品集 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 19 20 21.log"
+ },
+ {
+  "number": 66,
+  "scope": "Account",
+  "page": "通知",
+  "index": 46,
+  "control": "健行 · 接收通知",
+  "verified": "健行 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 19 20 21.log"
+ },
+ {
+  "number": 67,
+  "scope": "Account",
+  "page": "通知",
+  "index": 47,
+  "control": "健行 · 清單預覽",
+  "verified": "健行 · 顯示並接收 → 靜音隱藏 → 恢復，清單與靜音圖示核對。maya 實際送出，發送端未受影響，接收提醒開關及恢復。",
+  "logs": "notify.py Account 19 20 21.log"
+ },
+ {
+  "number": 68,
+  "scope": "Account",
+  "page": "音訊與視訊",
+  "index": 2,
+  "control": "麥克風",
+  "verified": "Chromium 虛擬裝置。麥克風與攝影機核對真實 track.deviceId、預覽及停止釋放，喇叭核對 playing 與 sinkId，恢復預設再測。Maya 仍用系統預設。",
+  "logs": "hardware.py.log"
+ },
+ {
+  "number": 69,
+  "scope": "Account",
+  "page": "音訊與視訊",
+  "index": 3,
+  "control": "攝影機",
+  "verified": "Chromium 虛擬裝置。麥克風與攝影機核對真實 track.deviceId、預覽及停止釋放，喇叭核對 playing 與 sinkId，恢復預設再測。Maya 仍用系統預設。",
+  "logs": "hardware.py.log"
+ },
+ {
+  "number": 70,
+  "scope": "Account",
+  "page": "音訊與視訊",
+  "index": 4,
+  "control": "喇叭",
+  "verified": "Chromium 虛擬裝置。麥克風與攝影機核對真實 track.deviceId、預覽及停止釋放，喇叭核對 playing 與 sinkId，恢復預設再測。Maya 仍用系統預設。",
+  "logs": "hardware.py.log"
+ },
+ {
+  "number": 71,
+  "scope": "Account",
+  "page": "外觀",
+  "index": 2,
+  "control": "Alex Lin\n河邊見！\n 晚點見\n淺色",
+  "verified": "聊天页实测底色、强调色和气泡，深色、高对比、跟随系统（媒体查询明暗互换）、浅色，反复恢复。Maya 未变。",
+  "logs": "appearance.py Account colors.log"
+ },
+ {
+  "number": 72,
+  "scope": "Account",
+  "page": "外觀",
+  "index": 3,
+  "control": "Alex Lin\n河邊見！\n 晚點見\n深色",
+  "verified": "聊天页实测底色、强调色和气泡，深色、高对比、跟随系统（媒体查询明暗互换）、浅色，反复恢复。Maya 未变。",
+  "logs": "appearance.py Account colors.log"
+ },
+ {
+  "number": 73,
+  "scope": "Account",
+  "page": "外觀",
+  "index": 4,
+  "control": "Alex Lin\n河邊見！\n 晚點見\n高對比",
+  "verified": "聊天页实测底色、强调色和气泡，深色、高对比、跟随系统（媒体查询明暗互换）、浅色，反复恢复。Maya 未变。",
+  "logs": "appearance.py Account colors.log"
+ },
+ {
+  "number": 74,
+  "scope": "Account",
+  "page": "外觀",
+  "index": 5,
+  "control": "Alex Lin\n河邊見！\n 晚點見\n跟隨系統",
+  "verified": "聊天页实测底色、强调色和气泡，深色、高对比、跟随系统（媒体查询明暗互换）、浅色，反复恢复。Maya 未变。",
+  "logs": "appearance.py Account colors.log"
+ },
+ {
+  "number": 75,
+  "scope": "Account",
+  "page": "外觀",
+  "index": 6,
+  "control": "舒適",
+  "verified": "切換緊湊和舒適兩輪。訊息間距 5/8px，頭像實物與佔位切換，滑出 1.6 秒後測捲軸透明度 0/1。Maya 仍為原行距及頭像。",
+  "logs": "appearance.py Account density.log"
+ },
+ {
+  "number": 76,
+  "scope": "Account",
+  "page": "外觀",
+  "index": 7,
+  "control": "緊湊",
+  "verified": "切換緊湊和舒適兩輪。訊息間距 5/8px，頭像實物與佔位切換，滑出 1.6 秒後測捲軸透明度 0/1。Maya 仍為原行距及頭像。",
+  "logs": "appearance.py Account density.log"
+ },
+ {
+  "number": 77,
+  "scope": "Account",
+  "page": "外觀",
+  "index": 8,
+  "control": "對話頭像",
+  "verified": "切換緊湊和舒適兩輪。訊息間距 5/8px，頭像實物與佔位切換，滑出 1.6 秒後測捲軸透明度 0/1。Maya 仍為原行距及頭像。",
+  "logs": "appearance.py Account density.log"
+ },
+ {
+  "number": 78,
+  "scope": "Account",
+  "page": "外觀",
+  "index": 9,
+  "control": "捲軸顯示",
+  "verified": "切換緊湊和舒適兩輪。訊息間距 5/8px，頭像實物與佔位切換，滑出 1.6 秒後測捲軸透明度 0/1。Maya 仍為原行距及頭像。",
+  "logs": "appearance.py Account density.log"
+ },
+ {
+  "number": 79,
+  "scope": "Account",
+  "page": "外觀",
+  "index": 10,
+  "control": "文字大小",
+  "verified": "外觀 實按方向鍵和開關，聊天字級 15 → 19.5 → 15px，過渡時間歸零後復原，Maya 另一頁不變。",
+  "logs": "appearance.py Account size.log"
+ },
+ {
+  "number": 80,
+  "scope": "Account",
+  "page": "外觀",
+  "index": 11,
+  "control": "減少動態效果",
+  "verified": "外觀 實按方向鍵和開關，聊天字級 15 → 19.5 → 15px，過渡時間歸零後復原，Maya 另一頁不變。",
+  "logs": "appearance.py Account size.log"
+ },
+ {
+  "number": 81,
+  "scope": "Account",
+  "page": "語言與無障礙",
+  "index": 2,
+  "control": "語言",
+  "verified": "主畫面及設定按鈕以英文重新開啟並操作，再改回繁中，Maya 維持繁中。",
+  "logs": "appearance.py Account size.log"
+ },
+ {
+  "number": 82,
+  "scope": "Account",
+  "page": "語言與無障礙",
+  "index": 3,
+  "control": "文字大小",
+  "verified": "語言與無障礙 實按方向鍵和開關，聊天字級 15 → 19.5 → 15px，過渡時間歸零後復原，Maya 另一頁不變。",
+  "logs": "appearance.py Account size.log"
+ },
+ {
+  "number": 83,
+  "scope": "Account",
+  "page": "語言與無障礙",
+  "index": 4,
+  "control": "減少動態效果",
+  "verified": "語言與無障礙 實按方向鍵和開關，聊天字級 15 → 19.5 → 15px，過渡時間歸零後復原，Maya 另一頁不變。",
+  "logs": "appearance.py Account size.log"
+ },
+ {
+  "number": 84,
+  "scope": "Account",
+  "page": "儲存與下載",
+  "index": 2,
+  "control": "只顯示圖片名稱",
+  "verified": "Alex 真實時間線圖片收合及恢復，Maya 同條圖片仍顯示。",
+  "logs": "chat.py.log"
+ },
+ {
+  "number": 85,
+  "scope": "Channel",
+  "page": "基本資料",
+  "index": 2,
+  "control": "name",
+  "verified": "Maya 無編輯入口。Alex 更名及改簡介，Maya 開啟中的身分及簡介即時同步，還原兩欄。",
+  "logs": "govern.py Channel.log"
+ },
+ {
+  "number": 86,
+  "scope": "Channel",
+  "page": "基本資料",
+  "index": 3,
+  "control": "bio",
+  "verified": "Maya 無編輯入口。Alex 更名及改簡介，Maya 開啟中的身分及簡介即時同步，還原兩欄。",
+  "logs": "govern.py Channel.log"
+ },
+ {
+  "number": 87,
+  "scope": "Channel",
+  "page": "角色",
+  "index": 6,
+  "control": "上移",
+  "verified": "同一成員指派兩角色，Maya 的首要角色依優先序從編輯切換至協作者，撤回後恢復，無成員寫入入口。再以兩角色相反授權驗證實際發言、受阻及恢復。",
+  "logs": "govern.py Channel.log / Channel.priority"
+ },
+ {
+  "number": 88,
+  "scope": "Channel",
+  "page": "權限與例外",
+  "index": 5,
+  "control": "Level",
+  "verified": "預設 25 → 31 → 25，Maya 重開核對等級。門檻 30 下真實送出，等級撤銷後禁止。",
+  "logs": "level.py Channel.log"
+ },
+ {
+  "number": 89,
+  "scope": "Channel",
+  "page": "邀請與審核",
+  "index": 2,
+  "control": "暫停邀請",
+  "verified": "Maya 移出後以有效邀請碼加入，暫停時實際拒絕且未恢復成員，恢復邀請後同碼加入成功。",
+  "logs": "enforce.py Channel.log"
+ },
+ {
+  "number": 90,
+  "scope": "Channel",
+  "page": "安全與審核",
+  "index": 2,
+  "control": "加入需審核",
+  "verified": "Maya 申請待審期間非成員，Alex 批准後才加入。移出並撤銷審核要求後再加入，不再待審。",
+  "logs": "enforce.py Channel.log"
+ },
+ {
+  "number": 91,
+  "scope": "Channel",
+  "page": "安全與審核",
+  "index": 3,
+  "control": "限制轉寄與複製",
+  "verified": "Maya 右鍵複製與轉寄可用，啟用後消失，關閉恢復。攔截詞未傳送，解除後同詞送達。",
+  "logs": "rules.py Channel.log"
+ },
+ {
+  "number": 92,
+  "scope": "Channel",
+  "page": "安全與審核",
+  "index": 4,
+  "control": "慢速模式",
+  "verified": "Maya 剛發言，10 秒內再送被拒，關閉慢速後點重試，時間線只出現一份。",
+  "logs": "rules.py Channel.log"
+ },
+ {
+  "number": 93,
+  "scope": "Channel",
+  "page": "安全與審核",
+  "index": 5,
+  "control": "攔截指定字詞",
+  "verified": "Maya 右鍵複製與轉寄可用，啟用後消失，關閉恢復。攔截詞未傳送，解除後同詞送達。",
+  "logs": "rules.py Channel.log"
+ },
+ {
+  "number": 94,
+  "scope": "Channel",
+  "page": "應用與指令",
+  "index": 2,
+  "control": "成員可使用應用指令",
+  "verified": "Maya 在該範圍實際執行 /help 及 @Epo /help。停用拒絕，啟用列出可用設定，僅提及拒絕普通指令，解除再停用。僅限本機內建指令。",
+  "logs": "govern.py Channel.log"
+ },
+ {
+  "number": 95,
+  "scope": "Channel",
+  "page": "應用與指令",
+  "index": 3,
+  "control": "只接收直接提及的指令",
+  "verified": "Maya 在該範圍實際執行 /help 及 @Epo /help。停用拒絕，啟用列出可用設定，僅提及拒絕普通指令，解除再停用。僅限本機內建指令。",
+  "logs": "govern.py Channel.log"
+ },
+ {
+  "number": 96,
+  "scope": "Channel",
+  "page": "通知",
+  "index": 2,
+  "control": "接收通知",
+  "verified": "Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。",
+  "logs": "scoped.py Account 96 130.log"
+ },
+ {
+  "number": 97,
+  "scope": "Channel",
+  "page": "通知",
+  "index": 3,
+  "control": "隱藏預覽",
+  "verified": "Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。",
+  "logs": "scoped.py Account 96 130.log"
+ },
+ {
+  "number": 98,
+  "scope": "Chat",
+  "page": "基本資料",
+  "index": 2,
+  "control": "私人備註",
+  "verified": "私人備註在 Alex 的 Maya 詳情出現，Maya 看不到，清空後消失。",
+  "logs": "scoped.py Account 99 101.log"
+ },
+ {
+  "number": 99,
+  "scope": "Chat",
+  "page": "基本資料",
+  "index": 3,
+  "control": "接收通知",
+  "verified": "Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。",
+  "logs": "scoped.py Account 99 101.log"
+ },
+ {
+  "number": 100,
+  "scope": "Chat",
+  "page": "基本資料",
+  "index": 4,
+  "control": "隱藏預覽",
+  "verified": "Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。",
+  "logs": "scoped.py Account 99 101.log"
+ },
+ {
+  "number": 101,
+  "scope": "Chat",
+  "page": "通知",
+  "index": 2,
+  "control": "接收通知",
+  "verified": "Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。",
+  "logs": "scoped.py Account 99 101.log"
+ },
+ {
+  "number": 102,
+  "scope": "Chat",
+  "page": "通知",
+  "index": 3,
+  "control": "隱藏預覽",
+  "verified": "Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。",
+  "logs": "scoped.py Account 99 101.log"
+ },
+ {
+  "number": 103,
+  "scope": "Group",
+  "page": "基本資料",
+  "index": 2,
+  "control": "name",
+  "verified": "Maya 無編輯入口。Alex 更名及改簡介，Maya 開啟中的身分及簡介即時同步，還原兩欄。",
+  "logs": "govern.py Group.log"
+ },
+ {
+  "number": 104,
+  "scope": "Group",
+  "page": "基本資料",
+  "index": 3,
+  "control": "bio",
+  "verified": "Maya 無編輯入口。Alex 更名及改簡介，Maya 開啟中的身分及簡介即時同步，還原兩欄。",
+  "logs": "govern.py Group.log"
+ },
+ {
+  "number": 105,
+  "scope": "Group",
+  "page": "角色",
+  "index": 6,
+  "control": "上移",
+  "verified": "同一成員指派兩角色，Maya 的首要角色依優先序從編輯切換至協作者，撤回後恢復，無成員寫入入口。",
+  "logs": "govern.py Group.log"
+ },
+ {
+  "number": 106,
+  "scope": "Group",
+  "page": "權限與例外",
+  "index": 5,
+  "control": "Level",
+  "verified": "預設 25 → 31 → 25，Maya 重開核對等級。進入 design 仍可發言，組織未覆蓋頻道。",
+  "logs": "level.py Group.log"
+ },
+ {
+  "number": 107,
+  "scope": "Group",
+  "page": "邀請與審核",
+  "index": 2,
+  "control": "暫停邀請",
+  "verified": "Maya 移出後以有效邀請碼加入，暫停時實際拒絕且未恢復成員，恢復邀請後同碼加入成功。",
+  "logs": "enforce.py Group.log"
+ },
+ {
+  "number": 108,
+  "scope": "Group",
+  "page": "空間與頻道",
+  "index": 5,
+  "control": "上移",
+  "verified": "公告 上移，Maya 目錄八列依序核對；再次移動復位，成員無排序權。",
+  "logs": "order.py Group.log"
+ },
+ {
+  "number": 109,
+  "scope": "Group",
+  "page": "空間與頻道",
+  "index": 8,
+  "control": "上移",
+  "verified": "design 上移，Maya 目錄八列依序核對；再次移動復位，成員無排序權。",
+  "logs": "order.py Group.log"
+ },
+ {
+  "number": 110,
+  "scope": "Group",
+  "page": "空間與頻道",
+  "index": 11,
+  "control": "上移",
+  "verified": "development 上移，Maya 目錄八列依序核對；再次移動復位，成員無排序權。",
+  "logs": "order.py Group.log"
+ },
+ {
+  "number": 111,
+  "scope": "Group",
+  "page": "空間與頻道",
+  "index": 14,
+  "control": "上移",
+  "verified": "攝影與影片 上移，Maya 目錄八列依序核對；再次移動復位，成員無排序權。",
+  "logs": "order.py Group.log"
+ },
+ {
+  "number": 112,
+  "scope": "Group",
+  "page": "空間與頻道",
+  "index": 17,
+  "control": "上移",
+  "verified": "作品展示 上移，Maya 目錄八列依序核對；再次移動復位，成員無排序權。",
+  "logs": "order.py Group.log"
+ },
+ {
+  "number": 113,
+  "scope": "Group",
+  "page": "空間與頻道",
+  "index": 20,
+  "control": "上移",
+  "verified": "每週會議 上移，Maya 目錄八列依序核對；再次移動復位，成員無排序權。",
+  "logs": "order.py Group.log"
+ },
+ {
+  "number": 114,
+  "scope": "Group",
+  "page": "空間與頻道",
+  "index": 23,
+  "control": "上移",
+  "verified": "introductions 上移，Maya 目錄八列依序核對；再次移動復位，成員無排序權。",
+  "logs": "order.py Group.log"
+ },
+ {
+  "number": 115,
+  "scope": "Group",
+  "page": "應用與指令",
+  "index": 2,
+  "control": "成員可使用應用指令",
+  "verified": "Maya 在該範圍實際執行 /help 及 @Epo /help。停用拒絕，啟用列出可用設定，僅提及拒絕普通指令，解除再停用。僅限本機內建指令。",
+  "logs": "govern.py Group.log"
+ },
+ {
+  "number": 116,
+  "scope": "Group",
+  "page": "應用與指令",
+  "index": 3,
+  "control": "只接收直接提及的指令",
+  "verified": "Maya 在該範圍實際執行 /help 及 @Epo /help。停用拒絕，啟用列出可用設定，僅提及拒絕普通指令，解除再停用。僅限本機內建指令。",
+  "logs": "govern.py Group.log"
+ },
+ {
+  "number": 117,
+  "scope": "Group",
+  "page": "通知",
+  "index": 2,
+  "control": "接收通知",
+  "verified": "Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。",
+  "logs": "scoped.py Account 22 117.log"
+ },
+ {
+  "number": 118,
+  "scope": "Group",
+  "page": "通知",
+  "index": 3,
+  "control": "隱藏預覽",
+  "verified": "Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。",
+  "logs": "scoped.py Account 22 117.log"
+ },
+ {
+  "number": 119,
+  "scope": "Room",
+  "page": "基本資料",
+  "index": 2,
+  "control": "name",
+  "verified": "Maya 無編輯入口。Alex 更名及改簡介，Maya 開啟中的身分及簡介即時同步，還原兩欄。",
+  "logs": "govern.py Room.log"
+ },
+ {
+  "number": 120,
+  "scope": "Room",
+  "page": "基本資料",
+  "index": 3,
+  "control": "bio",
+  "verified": "Maya 無編輯入口。Alex 更名及改簡介，Maya 開啟中的身分及簡介即時同步，還原兩欄。",
+  "logs": "govern.py Room.log"
+ },
+ {
+  "number": 121,
+  "scope": "Room",
+  "page": "角色",
+  "index": 6,
+  "control": "上移",
+  "verified": "同一成員指派兩角色，Maya 的首要角色依優先序從編輯切換至協作者，撤回後恢復，無成員寫入入口。再以兩角色相反授權驗證實際發言、受阻及恢復。",
+  "logs": "govern.py Room.log / Room.priority"
+ },
+ {
+  "number": 122,
+  "scope": "Room",
+  "page": "權限與例外",
+  "index": 5,
+  "control": "Level",
+  "verified": "預設 25 → 31 → 25，Maya 重開核對等級。門檻 30 下真實送出，等級撤銷後禁止。",
+  "logs": "level.py Room.log"
+ },
+ {
+  "number": 123,
+  "scope": "Room",
+  "page": "邀請與審核",
+  "index": 2,
+  "control": "暫停邀請",
+  "verified": "Maya 移出後以有效邀請碼加入，暫停時實際拒絕且未恢復成員，恢復邀請後同碼加入成功。",
+  "logs": "enforce.py Room.log"
+ },
+ {
+  "number": 124,
+  "scope": "Room",
+  "page": "安全與審核",
+  "index": 2,
+  "control": "加入需審核",
+  "verified": "Maya 申請待審期間非成員，Alex 批准後才加入。移出並撤銷審核要求後再加入，不再待審。",
+  "logs": "enforce.py Room.log"
+ },
+ {
+  "number": 125,
+  "scope": "Room",
+  "page": "安全與審核",
+  "index": 3,
+  "control": "限制轉寄與複製",
+  "verified": "Maya 右鍵複製與轉寄可用，啟用後消失，關閉恢復。攔截詞未傳送，解除後同詞送達。",
+  "logs": "rules.py Room.log"
+ },
+ {
+  "number": 126,
+  "scope": "Room",
+  "page": "安全與審核",
+  "index": 4,
+  "control": "慢速模式",
+  "verified": "Maya 剛發言，10 秒內再送被拒，關閉慢速後點重試，時間線只出現一份。",
+  "logs": "rules.py Room.log"
+ },
+ {
+  "number": 127,
+  "scope": "Room",
+  "page": "安全與審核",
+  "index": 5,
+  "control": "攔截指定字詞",
+  "verified": "Maya 右鍵複製與轉寄可用，啟用後消失，關閉恢復。攔截詞未傳送，解除後同詞送達。",
+  "logs": "rules.py Room.log"
+ },
+ {
+  "number": 128,
+  "scope": "Room",
+  "page": "應用與指令",
+  "index": 2,
+  "control": "成員可使用應用指令",
+  "verified": "Maya 在該範圍實際執行 /help 及 @Epo /help。停用拒絕，啟用列出可用設定，僅提及拒絕普通指令，解除再停用。僅限本機內建指令。",
+  "logs": "govern.py Room.log"
+ },
+ {
+  "number": 129,
+  "scope": "Room",
+  "page": "應用與指令",
+  "index": 3,
+  "control": "只接收直接提及的指令",
+  "verified": "Maya 在該範圍實際執行 /help 及 @Epo /help。停用拒絕，啟用列出可用設定，僅提及拒絕普通指令，解除再停用。僅限本機內建指令。",
+  "logs": "govern.py Room.log"
+ },
+ {
+  "number": 130,
+  "scope": "Room",
+  "page": "通知",
+  "index": 2,
+  "control": "接收通知",
+  "verified": "Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。",
+  "logs": "scoped.py Account 96 130.log"
+ },
+ {
+  "number": 131,
+  "scope": "Room",
+  "page": "通知",
+  "index": 3,
+  "control": "隱藏預覽",
+  "verified": "Maya 實發普通與 @alex 訊息；全部 → 僅提及並隱藏 → 全部。清單遮蔽，提醒在提及時觸發且不含原文，恢復後可見。",
+  "logs": "scoped.py Account 96 130.log"
+ }
+]
