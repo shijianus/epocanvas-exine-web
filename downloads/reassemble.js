@@ -8,8 +8,8 @@ const archives={
       "Evidence.zip.part05",
       "Evidence.zip.part06"
     ],
-    "sha256": "8155c11c1e9b8effeb7cfcd70e673838f022157cccfa86c567a279c393dfb074",
-    "size": 19242008
+    "sha256": "38c6f97dece267ce53980415dba159591dc41e8ac0d59ec0460d6eab38f5ee68",
+    "size": 19262008
   },
   "Source.zip": {
     "parts": [
@@ -20,8 +20,8 @@ const archives={
       "Source.zip.part05",
       "Source.zip.part06"
     ],
-    "sha256": "4ad68683689ada6ef5f9c2d7121df124ae9cdfcd8621cf8a6e1d5594f834dc2d",
-    "size": 17066191
+    "sha256": "ad6928fa9a6b41767587639f3e6e9c9d93ec2bd01d3931e9f7f6659de79c16aa",
+    "size": 17329174
   },
   "Full.zip": {
     "parts": [
@@ -36,10 +36,11 @@ const archives={
       "Full.zip.part09",
       "Full.zip.part10",
       "Full.zip.part11",
-      "Full.zip.part12"
+      "Full.zip.part12",
+      "Full.zip.part13"
     ],
-    "sha256": "5985447dd56a8455e9beb2b5fa7d7ef2db65fd5c0d354ede70a51f608216218e",
-    "size": 39436473
+    "sha256": "ab0bd01fb20842544c6a85ddff38f4351237a1954ada48e51bb251de24866cc3",
+    "size": 40489612
   }
 };
 // The hosted copy uses same-origin parts. No external script or upload is required.
