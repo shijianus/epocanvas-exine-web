@@ -728,15 +728,6 @@ function Personal({ k, a }) {
   if (k === 'info')
     return (
       <>
-        <div className="identity">
-          <Avatar a={me} size={72} />
-          <div>
-            <h3>
-              {me.name} {me.emoji}
-            </h3>
-            <p>{me.bio}</p>
-          </div>
-        </div>
         <IdentityFields a={me} self />
         <Row
           n="eye"
@@ -1286,7 +1277,7 @@ function Personal({ k, a }) {
         <I n="monitor" z={28}/><div><h3>EpoCanvas Web</h3>
         <small>{L(import.meta.env.MODE==='isolated'?'隔離測試版 · 合成資料|Isolated test build · Synthetic data':'整合測試版|Integration test build')}</small></div>
       </div>
-      <Row n="info" l="介面版本|Interface release" end="R2.1224b" />
+      <Row n="info" l="介面版本|Interface release" end="R2.1226" />
       <h4>{L('使用範圍與授權|Scope and licensing')}</h4>
       <p className="policyNote">{L('測試環境 · 無正式發行資格|Test environment · Not qualified for release')}</p>
       <details className="attribution"><summary>{L('圖示授權|Icon licenses')} · Lucide</summary><p>{license}</p></details>
@@ -1299,18 +1290,19 @@ function IdentityFields({ a, self = false }) {
   const e = u.editor,
     current = { ...a, ...e?.diff };
   return (
+    <div className="identityLayout">
     <fieldset className="sheetFields identityFields" disabled={!e || e.busy}>
-      {['name', 'bio', ...(self ? ['emoji'] : [])].map((key, i) => (
-        <label className="field" key={key}>
-          {L(['名稱|Name', '簡介|Bio', '狀態 Emoji|Status emoji'][i])}
-          <input
-            name={key}
-            maxLength={[80, 240, 8][i]}
-            value={current[key] || ''}
-            onChange={(ev) => stage({ [key]: ev.target.value }, a)}
-          />
-        </label>
-      ))}
+      {['name', 'bio', ...(self ? ['emoji'] : [])].map((key, i) => {
+        const Field=key==='bio'?'textarea':'input', max=[66,500,8][i];
+        const value=current[key]||'';
+        return <label className={'field identity-'+key} key={key}>
+          <span>{L(['名稱|Name','簡介|Bio','狀態 Emoji|Status emoji'][i])}
+            <small className={value.length>max?'danger':''}>{value.length} / {max}</small></span>
+          <Field name={key} rows={key==='bio'?4:undefined}
+            maxLength={max} value={value}
+            onChange={ev=>stage({[key]:ev.target.value.slice(0,max)},a)}/>
+        </label>;
+      })}
       {(self || a.canIcon) && e && (
         <details>
           <summary>
@@ -1327,6 +1319,12 @@ function IdentityFields({ a, self = false }) {
         </details>
       )}
     </fieldset>
+    <aside className="identityProof">
+      <small>{L('資料預覽|Profile preview')}</small>
+      <Avatar a={current} hidePresence size={64} />
+      <strong>{current.name} {current.emoji}</strong>
+      {current.bio&&<p>{current.bio}</p>}
+    </aside></div>
   );
 }
 function Toolbar({ type, a }) {
@@ -1368,6 +1366,8 @@ function Toolbar({ type, a }) {
     if (!dirty || stale || !e || e.busy) return;
     if (['profile', 'rename'].includes(type) && !(e.diff.name ?? a.name).trim())
       return toast('請填寫名稱|Enter a name');
+    if ((e.diff.name?.length || 0)>66 || (e.diff.bio?.length || 0)>500)
+      return toast('請縮短名稱或簡介|Shorten your name or bio');
     if(e.diff.tags){
       const tags=e.diff.tags, invalid=tags.findIndex((_,i)=>invalidTag(tags,i));
       if(invalid>=0){
@@ -1655,13 +1655,13 @@ export function Settings() {
     if (k === 'info')
       return (
         <>
-          <div className="identity">
+          {(!a.admin || a.kind==='chat') && <div className="identity">
             <Avatar a={a} size={70} />
             <div>
               <h3>{a.name}</h3>
               <p>{a.bio}</p>
             </div>
-          </div>
+          </div>}
           {a.kind === 'channel' && <div className="channelPurpose">
             <I n={({text:'message-square',voice:'headphones',forum:'messages-square',notice:'megaphone',event:'calendar-days'})[channelKind(a)]} z={20}/>
             <div><b>{L(({text:'文字頻道|Text channel',voice:'音視頻道|Voice & video channel',forum:'論壇頻道|Forum channel',notice:'公告頻道|Announcement channel',event:'活動頻道|Event channel'})[channelKind(a)])}</b>
@@ -1826,6 +1826,8 @@ export function Settings() {
               {k === 'rights' && <div id="accessTools" />}
               {form && <Toolbar type={form} a={a} />}
             </div>
+            {u.loseTarget===a?.id && <div className={'statusStrip '+(a.admin?'attention':'urgent')} role="status"><I n="shield-alert"/><div><b>{L(a.admin?'編輯時失權|Loss of access during editing':'管理權限已撤銷|Management access removed')}</b>
+              <span>{L(a.admin?'試著編輯名稱並儲存。隔離服務會在寫入前撤銷管理權，變更將不會生效。|Edit the name and save. Access will expire before the write.':'原變更未寫入。請向管理員重新申請權限。|Changes were not saved. Request access again.')}</span></div></div>}
             {settingDescriptions[k] && <p className="settingsLead">{L(k==='chat' && !self ? '只調整這個對話的送出方式；其他對話仍沿用個人設定。|Change sending behavior for this conversation only. Other conversations keep your personal preference.' : settingDescriptions[k])}</p>}
             {k !== 'appearance' && (
               <h4 className="sectionName">

@@ -1,0 +1,222 @@
+[
+  {
+    "theme": "Sound",
+    "foreground": "ink",
+    "background": "paper",
+    "colors": [
+      "19282E",
+      "FFFFFF"
+    ],
+    "ratio": 15.17
+  },
+  {
+    "theme": "Sound",
+    "foreground": "ink",
+    "background": "in",
+    "colors": [
+      "19282E",
+      "EFF2F3"
+    ],
+    "ratio": 13.483
+  },
+  {
+    "theme": "Sound",
+    "foreground": "ink",
+    "background": "out",
+    "colors": [
+      "19282E",
+      "D6EFE7"
+    ],
+    "ratio": 12.54
+  },
+  {
+    "theme": "Sound",
+    "foreground": "ink",
+    "background": "field",
+    "colors": [
+      "19282E",
+      "F3F6F6"
+    ],
+    "ratio": 13.959
+  },
+  {
+    "theme": "Sound",
+    "foreground": "sub",
+    "background": "in",
+    "colors": [
+      "47585F",
+      "EFF2F3"
+    ],
+    "ratio": 6.598
+  },
+  {
+    "theme": "Sound",
+    "foreground": "sub",
+    "background": "out",
+    "colors": [
+      "47585F",
+      "D6EFE7"
+    ],
+    "ratio": 6.136
+  },
+  {
+    "theme": "Sound",
+    "foreground": "sub",
+    "background": "sidebar",
+    "colors": [
+      "47585F",
+      "F4F6F6"
+    ],
+    "ratio": 6.843
+  },
+  {
+    "theme": "Sound",
+    "foreground": "sub",
+    "background": "sel",
+    "colors": [
+      "47585F",
+      "CFEAE5"
+    ],
+    "ratio": 5.851
+  },
+  {
+    "theme": "Sound",
+    "foreground": "accent",
+    "background": "paper",
+    "colors": [
+      "006B68",
+      "FFFFFF"
+    ],
+    "ratio": 6.358
+  },
+  {
+    "theme": "Sound",
+    "foreground": "accent",
+    "background": "sel",
+    "colors": [
+      "006B68",
+      "CFEAE5"
+    ],
+    "ratio": 5.012
+  },
+  {
+    "theme": "Sound",
+    "foreground": "inverse",
+    "background": "accent",
+    "colors": [
+      "FFFFFF",
+      "006B68"
+    ],
+    "ratio": 6.358
+  },
+  {
+    "theme": "Dusk",
+    "foreground": "ink",
+    "background": "paper",
+    "colors": [
+      "EEF3F3",
+      "1F2427"
+    ],
+    "ratio": 13.993
+  },
+  {
+    "theme": "Dusk",
+    "foreground": "ink",
+    "background": "in",
+    "colors": [
+      "EEF3F3",
+      "2B3439"
+    ],
+    "ratio": 11.343
+  },
+  {
+    "theme": "Dusk",
+    "foreground": "ink",
+    "background": "out",
+    "colors": [
+      "EEF3F3",
+      "164642"
+    ],
+    "ratio": 9.428
+  },
+  {
+    "theme": "Dusk",
+    "foreground": "ink",
+    "background": "field",
+    "colors": [
+      "EEF3F3",
+      "282F33"
+    ],
+    "ratio": 12.139
+  },
+  {
+    "theme": "Dusk",
+    "foreground": "sub",
+    "background": "in",
+    "colors": [
+      "BCCBCF",
+      "2B3439"
+    ],
+    "ratio": 7.611
+  },
+  {
+    "theme": "Dusk",
+    "foreground": "sub",
+    "background": "out",
+    "colors": [
+      "BCCBCF",
+      "164642"
+    ],
+    "ratio": 6.326
+  },
+  {
+    "theme": "Dusk",
+    "foreground": "sub",
+    "background": "sidebar",
+    "colors": [
+      "BCCBCF",
+      "171C1F"
+    ],
+    "ratio": 10.293
+  },
+  {
+    "theme": "Dusk",
+    "foreground": "sub",
+    "background": "sel",
+    "colors": [
+      "BCCBCF",
+      "164B48"
+    ],
+    "ratio": 5.895
+  },
+  {
+    "theme": "Dusk",
+    "foreground": "accent",
+    "background": "paper",
+    "colors": [
+      "78DED0",
+      "1F2427"
+    ],
+    "ratio": 9.82
+  },
+  {
+    "theme": "Dusk",
+    "foreground": "accent",
+    "background": "sel",
+    "colors": [
+      "78DED0",
+      "164B48"
+    ],
+    "ratio": 6.166
+  },
+  {
+    "theme": "Dusk",
+    "foreground": "inverse",
+    "background": "accent",
+    "colors": [
+      "0B302E",
+      "78DED0"
+    ],
+    "ratio": 8.912
+  }
+]

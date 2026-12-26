@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { u, s, p, set, get, who, L, B, I, Avatar, submit, error, stamp, go, toast } from './ui';
-import { Composer, media, useViewed, composerKeyAction } from './messages';
+import { Reading } from "./reading";
+import { WaitingMessages, JobState, Composer, media, useViewed, composerKeyAction } from './messages';
 import { call, stop, Stage, Timeline } from './calls';
 import { channelKind } from './channel-model';
 import clip from './art/sample.webm?url';
@@ -68,7 +69,7 @@ function ChatRows({messages,empty}) {
 }
 function InlineMessage({a,id,action='room.send',disabled=false,placeholder='輸入訊息|Message',kind,parent,reply}) {
   const [text,setText,clear]=useDraft(a,`${action}:${id}:${kind || ''}:${parent || ''}`,'');
-  const [run,busy]=useAction(a),[expanded,expand]=useState(false);
+  const [run,busy]=useAction(a),[expanded,expand]=useState(false),[canExpand,allow]=useState(false);
   const ref=useRef(null),panel=useRef(null),wasExpanded=useRef(false),compositionEnd=useRef(0);
   const enterNewline=p['newline:'+a.id]??p.newline??false;
   const resize=open=>{expand(open);set({composerExpanded:open,menu:null});};
@@ -78,6 +79,7 @@ function InlineMessage({a,id,action='room.send',disabled=false,placeholder='輸�
       if(!node) return;
       node.style.height='auto';
       const cap=expanded?Math.max(100,window.innerHeight-200):Math.max(44,window.innerHeight/3-62);
+      if(!expanded)allow(!!text && node.scrollHeight>window.innerHeight/3);
       const height=Math.min(Math.max(44,node.scrollHeight),cap);
       node.style.height=height+'px';node.style.overflowY=node.scrollHeight>height?'auto':'hidden';
     };
@@ -85,10 +87,10 @@ function InlineMessage({a,id,action='room.send',disabled=false,placeholder='輸�
     return ()=>window.removeEventListener('resize',fit);
   },[text,expanded]);
   useEffect(()=>{
-    if(expanded&&panel.current&&!panel.current.open) panel.current.showModal();
+
     const focusFrame=(expanded||wasExpanded.current) ? requestAnimationFrame(()=>ref.current?.focus()) : null;
     wasExpanded.current=expanded;
-    return ()=>{if(focusFrame!==null)cancelAnimationFrame(focusFrame);if(panel.current?.open)panel.current.close();};
+    return ()=>{if(focusFrame!==null)cancelAnimationFrame(focusFrame);};
   },[expanded]);
   useEffect(()=>()=>{u.composerExpanded=false;},[]);
   const send=()=>{if(text.trim()&&!disabled&&!busy)run({action,id,text,...(kind&&{kind}),...(parent&&{parent}),...(reply&&{reply})},()=>{clear();if(expanded)resize(false);});};
@@ -105,10 +107,10 @@ function InlineMessage({a,id,action='room.send',disabled=false,placeholder='輸�
   };
   const form=<form className={'channelInlineMessage'+(expanded?' expanded':'')} onSubmit={e=>{e.preventDefault();send();}}>
     {expanded&&<header><h2>{L('編寫訊息|Compose message')}</h2><B n="x" l="收起編輯|Close editor" on={()=>resize(false)}/></header>}
-    <div className="channelEditorField"><textarea ref={ref} rows={1} aria-label={L(placeholder)} placeholder={L(placeholder)} value={text} maxLength={kind==='boost'?160:6000} onKeyDown={key} onCompositionEnd={()=>{compositionEnd.current=Date.now();}} onChange={e=>setText(e.target.value)} disabled={disabled||busy}/>{!expanded&&<B n="expand" c="channelEditorExpand" l="放大編輯|Expand editor" on={()=>resize(true)}/>}</div>
+    <div className="channelEditorField"><textarea ref={ref} rows={1} aria-label={L(placeholder)} placeholder={L(placeholder)} value={text} maxLength={kind==='boost'?160:6000} onKeyDown={key} onCompositionEnd={()=>{compositionEnd.current=Date.now();}} onChange={e=>setText(e.target.value)} disabled={disabled||busy}/>{expanded&&<Reading text={text}/>}{!expanded&&canExpand&&<B n="expand" c="channelEditorExpand" l="放大編輯|Expand editor" on={()=>resize(true)}/>}</div>
     <footer><small>{kind==='boost'?`${text.length}/160`:L(enterNewline?'Ctrl+Enter 傳送 · Enter 換行|Ctrl+Enter to send · Enter for a new line':'Enter 傳送 · Ctrl+Enter 換行|Enter to send · Ctrl+Enter for a new line')}{expanded&&' · TEST ONLY'}</small><button className="primary" disabled={disabled||busy||!text.trim()}>{busy?L('傳送中…|Sending…'):L('傳送|Send')}</button></footer>
   </form>;
-  return expanded?<dialog ref={panel} className="channelExpandedEditor" aria-label={L('全螢幕訊息編輯器|Fullscreen message editor')} onCancel={e=>{e.preventDefault();resize(false);}}>{form}</dialog>:form;
+  return expanded?<div ref={panel} className="channelExpandedEditor">{form}</div>:form;
 }
 function Attachment({a,item}) {
   return <button className="channelFile" onClick={()=>media(item,a.id)}><I n={item.type==='photo'?'image':'file'} z={24}/><span><b>{item.text}</b><small>{L('點擊預覽|Click to preview')}</small></span><I n="arrow-right"/></button>;
@@ -128,9 +130,9 @@ function ForumChannel({a}) {
   const post=view.posts.find(x=>x.id===selected);
   const tags=[...new Set(view.posts.flatMap(x=>x.tags))];
   const posts=view.posts.filter(x=>(status==='all'||x.closed===(status==='closed'))&&(!tag||x.tags.includes(tag))&&(!query||`${x.title} ${x.body} ${x.tags.join(' ')}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()))).sort((a,b)=>b.time-a.time);
-  const replyTo = (kind, parent='') => {setReplyKind(kind);setParent(parent);requestAnimationFrame(()=>viewed.current?.querySelector('.channelInlineMessage textarea')?.focus());};
+  const replyTo = (kind, parent='') => {setReplyKind(kind);setParent(parent);requestAnimationFrame(()=>{const input=viewed.current?.querySelector('.channelInlineMessage textarea');input?.focus({preventScroll:true});input?.scrollIntoView({block:'center'});});};
   return <section className="channelSurface" ref={viewed} aria-label={L(channelLabels.forum)}>
-    <Heading icon="messages-square" title="話題廣場|Discussion board" sub="用 Gesture 開始話題，以 SubGesture 深入交流。|Start a topic with a Gesture and continue with SubGestures.">
+    <Heading icon="messages-square" title="話題廣場|Discussion board" >
       <button className="primary" disabled={!a.canWrite} onClick={()=>{write(!writing);select('');}}><I n={writing?'x':'plus'}/>{L(writing?'收起草稿|Hide draft':'發佈 Gesture|New Gesture')}</button>
     </Heading>
     {writing && <form className="channelForm" onSubmit={e=>{e.preventDefault();run({action:'post.create',title:draft.title,body:draft.body,tags:draft.tags.split(/[,，]/).map(t=>t.trim()).filter(Boolean)},()=>{clear();write(false);});}}>
@@ -144,18 +146,21 @@ function ForumChannel({a}) {
       <div className="channelFilters"><label className="channelSearch"><I n="search"/><input aria-label={L('搜尋 Gesture|Search Gestures')} placeholder={L('搜尋話題、內容或標籤|Search topics, content or tags')} value={query} onChange={e=>find(e.target.value)}/></label><select aria-label={L('話題狀態|Topic status')} value={status} onChange={e=>setStatus(e.target.value)}><option value="open">{L('開放討論|Open')}</option><option value="closed">{L('已結束|Closed')}</option><option value="all">{L('全部|All')}</option></select></div>
       <div className="channelTags"><button className={!tag?'active':''} onClick={()=>filter('')}>{L('全部標籤|All tags')}</button>{tags.map(t=><button className={tag===t?'active':''} key={t} onClick={()=>filter(tag===t?'':t)}>{t}</button>)}</div>
       <div className="gestureList">{posts.map(x=><button className="gestureRow" id={x.id} key={x.id} onClick={()=>{listPosition.current=viewed.current.scrollTop;select(x.id);write(false);setParent('');setReplyKind('subgesture');}}>
-        <div className="gestureCount"><I n="messages-square"/><b>{x.replies.filter(r=>r.kind==='subgesture').length}</b><small>SubGesture</small></div>
-        <div className="gestureSummary"><div className="channelTags">{x.tags.map(t=><span key={t}>{t}</span>)}{x.closed && <span>{L('已結束|Closed')}</span>}</div><h3>{x.title}</h3><p>{x.body}</p><div className="gestureFoot"><span>{publicMember(x.author).name}</span><time>{date(x.time)}</time>{!!x.replies.filter(r=>r.kind==='boost').length&&<span>{x.replies.filter(r=>r.kind==='boost').length} Boost</span>}{x.media && <span><I n="file" z={14}/>{L('附有檔案|Attachment')}</span>}</div></div><I n="chevron-right"/>
+        <Avatar a={publicMember(x.author)} hidePresence size={42}/>
+        <div className="gestureSummary"><div className="channelTags">{x.tags.map(t=><span key={t}>{t}</span>)}{x.closed && <span>{L('已結束|Closed')}</span>}</div><h3>{x.title}</h3><p>{x.body}</p><div className="gestureFoot"><span>{publicMember(x.author).name}</span><time>{date(x.time)}</time>{!!x.replies.filter(r=>r.kind==='boost').length&&<span>{x.replies.filter(r=>r.kind==='boost').length} Boost</span>}{x.media && <span><I n="file" z={14}/>{L('附有檔案|Attachment')}</span>}</div></div><span className="postStats"><I n="messages-square" z={16}/>{x.replies.filter(r=>r.kind==='subgesture').length}</span>
       </button>)}</div>
       {!posts.length && <Empty title="沒有符合的話題|No matching topics">嘗試其他關鍵字或發佈新的 Gesture。|Try another keyword or create a Gesture.</Empty>}
     </> : <div className="gestureThread">
       <button className="action" onClick={()=>select('')}><I n="arrow-left"/>{L('所有話題|All topics')}</button>
-      <article className="gestureArticle" id={post.id}><FaceLine actor={post.author} when={post.time}/><h2>{post.title}</h2><div className="channelTags">{post.tags.map(t=><span key={t}>{t}</span>)}</div><p className="channelBody">{post.body}</p>{post.media&&<Attachment a={a} item={a.messages.find(m=>m.id===post.id)||{id:post.id,...post.media}}/>}
+      <header className="topicHead"><h2>{post.title}</h2>
+        <span>{post.replies.length} {L('則回應|responses')}</span></header>
+        <article className="gestureArticle floor" id={post.id}><FaceLine actor={post.author} when={post.time}><strong>{L('主樓|Original post')} · #1</strong></FaceLine><div className="channelTags">{post.tags.map(t=><span key={t}>{t}</span>)}</div><p className="channelBody">{post.body}</p>{post.media&&<Attachment a={a} item={a.messages.find(m=>m.id===post.id)||{id:post.id,...post.media}}/>}
         <div className="channelFormActions"><button className="action" disabled={post.closed||!a.canWrite} onClick={()=>replyTo('subgesture')}>{L('回覆 SubGesture|Reply with SubGesture')}</button><button className="action" disabled={post.closed||!a.canWrite} onClick={()=>replyTo('boost')}>{L('短回覆 Boost|Quick Boost')}</button>{(post.author===s.me||view.canManage)&&<button className="action" disabled={busy} onClick={()=>run({action:'post.close',id:post.id,closed:!post.closed})}>{L(post.closed?'重新開放|Reopen':'結束討論|Close discussion')}</button>}</div>
+      <div className="boostReplies rootBoosts">{post.replies.filter(r=>r.kind==='boost'&&!r.parent).map(boost=><div className="boostEntry" key={boost.id}><Avatar a={publicMember(boost.sender)} size={22} hidePresence/><div><b>{publicMember(boost.sender).name}</b> <small>Boost · {clock(boost.time)}</small><p>{boost.text}</p></div></div>)}</div>
       </article>
       <h3 className="channelSectionTitle">{L('討論|Discussion')} <small>{post.replies.length}</small></h3>
-      {post.replies.filter(r=>r.kind==='subgesture').map(reply=><article className="subGesture" key={reply.id}><FaceLine actor={reply.sender} when={reply.time}/><p className="channelBody">{reply.text}</p><button className="action" disabled={post.closed||!a.canWrite} onClick={()=>replyTo('boost',reply.id)}>{L('短回覆|Quick reply')} · Boost</button><div className="boostReplies">{post.replies.filter(r=>r.parent===reply.id).map(boost=><p key={boost.id}><b>{publicMember(boost.sender).name}</b> {boost.text}</p>)}</div></article>)}
-      <div className="boostReplies rootBoosts">{post.replies.filter(r=>r.kind==='boost'&&!r.parent).map(boost=><p key={boost.id}><b>{publicMember(boost.sender).name}</b> {boost.text}</p>)}</div>
+      {post.replies.filter(r=>r.kind==='subgesture').map((reply,i)=><article className="subGesture floor" key={reply.id}><FaceLine actor={reply.sender} when={reply.time}><strong>#{i+2}</strong></FaceLine><p className="channelBody">{reply.text}</p><button className="action" disabled={post.closed||!a.canWrite} onClick={()=>replyTo('boost',reply.id)}>{L('短回覆|Quick reply')} · Boost</button><div className="boostReplies">{post.replies.filter(r=>r.parent===reply.id).map(boost=><div className="boostEntry" key={boost.id}><Avatar a={publicMember(boost.sender)} size={22} hidePresence/><div><b>{publicMember(boost.sender).name}</b> <small>Boost · {clock(boost.time)}</small><p>{boost.text}</p></div></div>)}</div></article>)}
+
       {post.closed?<p className="channelStatus">{L('此話題已結束，內容仍可閱讀。|This discussion is closed and remains readable.')}</p>:<div className="channelReplyBox"><div className="channelTabs"><button className={replyKind==='subgesture'?'active':''} onClick={()=>replyTo('subgesture')}>SubGesture</button><button className={replyKind==='boost'?'active':''} onClick={()=>replyTo('boost')}>Boost · 160</button></div>{parent&&<p className="channelReplyHint">{L('回覆|Replying to')} {publicMember(post.replies.find(r=>r.id===parent)?.sender).name}<B n="x" l="取消引用|Cancel reply" on={()=>setParent('')}/></p>}<InlineMessage key={`${post.id}:${replyKind}:${parent}`} a={a} id={post.id} action="post.reply" kind={replyKind} parent={parent} disabled={!a.canWrite} placeholder={replyKind==='boost'?'寫一則簡短 Boost|Write a short Boost':'寫一則 SubGesture|Write a SubGesture'}/></div>}
     </div>}
   </section>;
@@ -253,10 +258,10 @@ function NoticeChannel({a}) {
     }
   },[a.id,anchor,posts.length]);
   return <section className="channelSurface noticeSurface" aria-label={L(channelLabels.notice)} ref={visible}>
-    <Heading icon="megaphone" title="公告板|Announcements" sub="重要消息，集中在這裡。|Important updates, all in one place.">{view.canPublish&&a.canWrite&&<button className="primary" onClick={()=>{if(post){select('');publish(true);}else publish(!publishing);}}><I n={publishing&&!post?'x':'plus'}/>{L(publishing&&!post?'收起編輯|Hide editor':'發佈公告|Publish announcement')}</button>}</Heading>
+    <Heading icon="megaphone" title="公告板|Announcements" >{view.canPublish&&a.canWrite&&<button className="primary" onClick={()=>{if(post){select('');publish(true);}else publish(!publishing);}}><I n={publishing&&!post?'x':'plus'}/>{L(publishing&&!post?'收起編輯|Hide editor':'發佈公告|Publish announcement')}</button>}</Heading>
     {view.canManage&&<NoticeLink a={a}/>}
     {publishing&&!post&&view.canPublish&&a.canWrite&&<section className="noticeCompose"><h3>{L('新的公告|New announcement')}</h3><Composer/></section>}
-    {post?<div className="noticeDiscussion"><button className="action" onClick={()=>select('')}><I n="arrow-left"/>{L('所有公告|All announcements')}</button><div className="noticeQuote"><I n="megaphone"/><div><b>{L('回覆公告|Replying to announcement')}</b><p>{post.text}</p></div></div>{view.discussionTarget&&<button className="action" onClick={()=>go(view.discussionTarget)}><I n="link"/>{view.discussionLabel}</button>}<ChatRows messages={view.comments.filter(m=>m.announcement?.post===post.id)} empty="還沒有人留言|No comments yet"/>{view.discussionEnabled?<InlineMessage a={a} id={post.id} action="notice.comment" placeholder="在此公告下留言|Comment on this announcement"/>:<p className="channelStatus">{L('目前無法留言。房間或頻道權限可能已變更。|Comments are unavailable. Room or channel permissions may have changed.')}</p>}</div>:<div className="noticePostList">{posts.slice().reverse().map(post=><article className="noticePost" id={post.id} data-mid={post.id} key={post.id}><FaceLine actor={post.sender} when={post.time}/>{post.type==='text'?<p className="channelBody">{post.text}</p>:<Attachment a={a} item={post}/>}<div className="noticePostFoot"><span><I n="megaphone" z={16}/>{L('公告|Announcement')}</span>{view.discussionEnabled&&<button className="action" onClick={()=>select(post.id)}><I n="messages-square"/>{view.comments.filter(c=>c.announcement?.post===post.id).length} {L('則留言|comments')}<I n="chevron-right"/></button>}{post.sender===s.me&&<button className="action" onClick={()=>submit('recall',{id:post.id},a.id).catch(error)}>{L('撤回|Recall')}</button>}</div></article>)}{!posts.length&&<Empty icon="megaphone" title="尚無公告|No announcements yet">具備公告發佈權限的管理員可以在這裡發佈。|Administrators with publishing permission can post here.</Empty>}</div>}
+    {post?<div className="noticeDiscussion"><button className="action" onClick={()=>select('')}><I n="arrow-left"/>{L('所有公告|All announcements')}</button><div className="noticeQuote"><I n="megaphone"/><div><b>{L('回覆公告|Replying to announcement')}</b><p>{post.text}</p></div></div>{view.discussionTarget&&<button className="action" onClick={()=>go(view.discussionTarget)}><I n="link"/>{view.discussionLabel}</button>}<ChatRows messages={view.comments.filter(m=>m.announcement?.post===post.id)} empty="還沒有人留言|No comments yet"/>{view.discussionEnabled?<InlineMessage a={a} id={post.id} action="notice.comment" placeholder="在此公告下留言|Comment on this announcement"/>:<p className="channelStatus">{L('目前無法留言。房間或頻道權限可能已變更。|Comments are unavailable. Room or channel permissions may have changed.')}</p>}</div>:<div className="noticePostList"><WaitingMessages room={a}/>{posts.slice().reverse().map((post,i)=><article className="noticePost floor" id={post.id} data-mid={post.id} key={post.id}><FaceLine actor={post.sender} when={post.time}><strong>#{posts.length-i}</strong></FaceLine>{post.type==='text'?<p className="channelBody">{post.text}</p>:<Attachment a={a} item={post}/>}{u.out.filter(o=>o.r===a.id&&o.op===post.id).map(o=><JobState key={o.op} job={o}/>)}<div className="noticePostFoot"><span><I n="megaphone" z={16}/>{L('公告|Announcement')}</span>{view.discussionEnabled&&<button className="action" onClick={()=>select(post.id)}><I n="messages-square"/>{view.comments.filter(c=>c.announcement?.post===post.id).length} {L('則留言|comments')}<I n="chevron-right"/></button>}{post.sender===s.me&&<button className="action" onClick={()=>submit('recall',{id:post.id},a.id).catch(error)}>{L('撤回|Recall')}</button>}</div></article>)}{!posts.length&&<Empty icon="megaphone" title="尚無公告|No announcements yet">具備公告發佈權限的管理員可以在這裡發佈。|Administrators with publishing permission can post here.</Empty>}</div>}
   </section>;
 }
 function datetimeInput(value) {const d=new Date(value);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}

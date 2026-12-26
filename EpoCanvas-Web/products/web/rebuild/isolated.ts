@@ -392,6 +392,7 @@ export function isolated(me: string, scenario: string): ExineClient {
         return db.all.find(a=>a.kind==='chat' && a.id===key)?.name;
       };
       const readableMessages = source.messages.filter(m => {
+        if (m.recalled && prefs.hidden?.includes(m.id)) return false;
         if (source.kind === 'channel' && ['voice','event'].includes(channelKind(source))) return false;
         if (!m.announcement) return true;
         const origin = db.all.find(a => a.id === m.announcement!.source && visible(a));

@@ -1,8 +1,8 @@
 # EpoCanvas Web
 
-繁體中文與英文通訊工作區，支援私聊、Room、Group 與獨立授權的 Channel。**R2.1224b · 隔離測試版**，沿用 Product 2.2.0 / WEB-D04 工程與凍結契約。
+繁體中文與英文通訊工作區，支援私聊、Room、Group 與獨立授權的 Channel。**R2.1226 · 隔離測試版**，沿用 Product 2.2.0 / WEB-D04 工程與凍結契約。
 
-[線上試用](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/) · [本輪清單](checklist-progress-R2.1224b.md) · [設計依據](docs/R2.1224b-design.md) · [手工布局稿](docs/R2.1224b-Home.svg) · [交付憲法](CONSTITUTION.md)
+[線上試用](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/) · [本輪清單](checklist-progress-R2.1226.md) · [設計依據](docs/R2.1226-design.md) · [手工布局稿](docs/R2.1226-Home.svg) · [交付憲法](CONSTITUTION.md)
 
 ## 工作區
 
@@ -14,7 +14,7 @@
 | 公告 | 獨立發布權限、公告與關聯 SubRoom 評論；隱藏掛載不公開其他歷史 |
 | 活動 | 排程、報名、立即開始與結束；文字、音訊、視訊或共同觀影模式 |
 
-一般聊天輸入區最多佔可視高度三分之一，長文在內部捲動，可放大到全螢幕。預設 Enter 送出、Ctrl/⌘+Enter 換行；個人及指定對話可各自設定。設定依任務分組，以「編輯 → 儲存」套用；未儲存內容保留為本機草稿。
+一般聊天輸入區最多佔可視高度三分之一，長文在內部捲動，超出才顯示右欄展開鍵，支援純文字及部分 Markdown 預覽。預設 Enter 送出、Ctrl/⌘+Enter 換行；個人及指定對話可各自設定。設定依任務分組，以「編輯 → 儲存」套用；未儲存內容保留為本機草稿。
 
 ## 快速開始
 
@@ -58,7 +58,7 @@ node scripts/check-receipts.mjs
 node scripts/check-mail.mjs
 ```
 
-逐項點按與視覺證據見 [本輪清單](checklist-progress-R2.1224b.md) 與 `evidence/R2.1224b/`。原生服務封包測試、瀏覽器操作與實體媒體裝置測試分別報告，不能互相代替。
+逐項點按與視覺證據見 [本輪清單](checklist-progress-R2.1226.md) 與 `evidence/R2.1226/`。原生服務封包測試、瀏覽器操作與實體媒體裝置測試分別報告，不能互相代替。
 
 ## 工程結構
 

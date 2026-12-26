@@ -24,7 +24,7 @@ vi.mock('../products/web/rebuild/ui', async () => {
   };
 });
 vi.mock('../products/web/rebuild/mail', () => ({ MailBar: () => null, useLetters: () => [] }));
-vi.mock('../products/web/rebuild/port', () => ({}));
+
 vi.mock('../products/web/rebuild/controls', () => ({ hasGlyph: () => false }));
 vi.mock('../products/web/rebuild/selection', () => ({ Selection: () => null }));
 // @ts-expect-error The rebuilt Web source is authored as JSX, without declarations.
@@ -64,11 +64,11 @@ describe('R2 composer shortcuts in compact and fullscreen editing', () => {
     expect(composerKeyAction({ ...enter, key: 'ArrowLeft' }, false, true)).toBe('native');
   });
 
-  it('renders the same retained draft beside a reachable expansion control', () => {
+  it('retains short drafts without an expansion control until overflow is measured', () => {
     ui.prefs['draft:maya'] = '既有草稿\n第二行';
     const html = renderToStaticMarkup(createElement(Composer));
     expect(html).toContain('composer composerBounded');
-    expect(html).toContain('aria-label="放大編輯"');
+    expect(html).not.toContain('aria-label="放大編輯"');
     expect(html).toContain('aria-label="訊息草稿"');
     expect(html).toContain('既有草稿\n第二行');
     expect(html).not.toContain('<dialog');
@@ -102,10 +102,26 @@ describe('R2 composer shortcuts in compact and fullscreen editing', () => {
       expect(html).toContain('class="msg mine"');
       expect(html.match(/class="selectionMark"/g)).toHaveLength(2);
       expect(html.match(/class="messageContent" inert=""/g)).toHaveLength(2);
-      expect(html).toMatch(/class="date"[^>]*>[^<]+<\/div>/);
+      expect(html).toMatch(/class="date"[^>]*>[^<]+<\/h2>/);
     } finally {
       ui.state.selected = null;
       ui.resource.messages = [];
     }
+  });
+});
+
+describe('R2.1226 long-form preview', () => {
+  it('renders the presentation subset without activating remote content', async () => {
+    const { Reading } = await import('../products/web/rebuild/reading.jsx');
+    const html = renderToStaticMarkup(createElement(Reading, {text:'# 題目\n**字重**\n[外站](https://example.org)\n<img src=x onerror=alert(1)>'}));
+    expect(html).toContain('<strong>字重</strong>');
+    expect(html).toContain('&lt;img');
+    expect(html).not.toMatch(/<img|<script|href=/);
+  });
+  it('leaves plain lines and blank lines visible', async () => {
+    const { Reading } = await import('../products/web/rebuild/reading.jsx');
+    const html = renderToStaticMarkup(createElement(Reading, {text:'原文\n\n第三行'}));
+    expect(html).toMatch(/原文.*第三行/);
+    expect(html).toContain('\u00a0');
   });
 });

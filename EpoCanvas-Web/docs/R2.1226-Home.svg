@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" role="img" aria-labelledby="title description">
+  <title id="title">EpoCanvas R2.1226 首頁布局草圖</title>
+  <desc id="description">手工繪製的 SVG 介面布局說明，並非執行畫面或驗收證據。展示組織目錄、五類頻道、頻道懸停快捷、限制寬度的標題身分區、中央日期定位、整行多選和有界的多行編輯器。示意內容不表示已傳送、已讀或已完成通話。</desc>
+  <defs>
+    <style>
+      text {font-family:Inter,"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;fill:#19282E}
+      .sub {fill:#47585F}
+      .accent {fill:#006B68}
+      .stroke {fill:none;stroke:#47585F;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+      .white {fill:#fff}
+      .cap {font-size:12px;font-weight:650;letter-spacing:.5px}
+      .label {font-size:14px}
+      .small {font-size:12px}
+      .bold {font-weight:650}
+    </style>
+    <clipPath id="workspace"><rect x="32" y="106" width="1376" height="730" rx="14"/></clipPath>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.6"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5l-2 3Zm5 4h4"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="m8 3 8 0-1 7 4 4H5l4-4-1-7Zm4 11v7"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><path d="m9 3 6 0 1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.2"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3.2 3.2 0 0 1 0 6m2 5a5 5 0 0 1 3 4v2"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8M8 12h5"/></symbol>
+    <symbol id="headphones" viewBox="0 0 24 24"><path d="M4 13V10a8 8 0 0 1 16 0v3M4 12H2v8h5v-8H4Zm16 0h2v8h-5v-8h3Z"/></symbol>
+    <symbol id="forum" viewBox="0 0 24 24"><path d="M3 3h14v11H8l-5 4V3Zm15 5h3v13l-5-4h-4"/></symbol>
+    <symbol id="announce" viewBox="0 0 24 24"><path d="m3 8 14-5v16L3 14V8Zm4 8 2 6h4l-2-5M20 8l2-1m-2 5h3m-3 4 2 1"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18M8 14h1m5 0h1m-7 4h1"/></symbol>
+    <symbol id="check" viewBox="0 0 20 20"><path d="m5 10 3.2 3.5L15 6.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+
+  <rect width="1440" height="1040" fill="#F3F6F6"/>
+  <text x="34" y="44" font-size="27" font-weight="720">EpoCanvas</text>
+  <text x="190" y="43" font-size="17" class="sub">R2.1226 · 首頁布局草圖</text>
+<text x="34" y="75" class="label sub">互動分解圖　｜　上方為多選，下方為回到輸入後的草稿。兩種狀態分別操作。</text>
+  <rect x="1236" y="24" width="172" height="34" rx="17" fill="#E4ECEC" stroke="#CBD8D8"/>
+  <text x="1322" y="46" text-anchor="middle" class="cap sub">LAYOUT STUDY / WEB</text>
+
+  <g clip-path="url(#workspace)">
+    <rect x="32" y="106" width="1376" height="730" fill="#FFFFFF"/>
+    <!-- Global index and independently expanded Group directory. -->
+    <rect x="32" y="106" width="64" height="730" fill="#E4ECEC"/>
+    <rect x="96" y="106" width="248" height="730" fill="#EAF0F8"/>
+    <path d="M96 106v730M344 106v730" stroke="#CBD8D8"/>
+    <rect x="46" y="125" width="36" height="36" rx="10" fill="#006B68"/>
+    <text x="64" y="150" text-anchor="middle" font-size="22" font-weight="700" class="white">E</text>
+    <circle cx="64" cy="202" r="20" fill="#D2D8E7"/>
+    <text x="64" y="207" text-anchor="middle" class="small bold">MC</text>
+    <rect x="41" y="241" width="46" height="46" rx="10" fill="none" stroke="#006B68" stroke-width="2"/>
+    <rect x="47" y="247" width="34" height="34" rx="7" fill="#155B7E"/>
+    <path d="m54 270 10-14 10 14m-16 0 6-8 6 8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="64" cy="326" r="20" fill="#76856A"/>
+    <use href="#chat" x="52" y="314" width="24" height="24" class="stroke" style="stroke:white"/>
+    <rect x="46" y="370" width="36" height="36" rx="7" fill="#81618C"/>
+    <rect x="54" y="378" width="7" height="8" fill="none" stroke="white"/><rect x="65" y="378" width="9" height="18" fill="none" stroke="white"/><rect x="54" y="390" width="7" height="6" fill="none" stroke="white"/>
+    <circle cx="64" cy="450" r="20" fill="#E6D5CB"/><text x="64" y="455" text-anchor="middle" class="small bold">GY</text>
+    <path d="M48 500h32" stroke="#CBD8D8"/>
+    <circle cx="64" cy="531" r="18" fill="#F3F6F6" stroke="#CBD8D8"/><path d="M57 531h14m-7-7v14" class="stroke"/>
+    <rect x="111" y="121" width="218" height="38" rx="8" fill="#FFFFFF" stroke="#CBD8D8"/>
+    <text x="124" y="145" class="label accent bold">全部</text><path d="m159 138 4 4 4-4" class="stroke"/>
+    <path d="M176 129v22" stroke="#CBD8D8"/><use href="#search" x="185" y="131" width="19" height="19" class="stroke"/>
+    <text x="211" y="145" class="label sub">搜尋</text>
+    <text x="111" y="187" class="small accent bold">對話</text><text x="162" y="187" class="small sub">工作</text><text x="212" y="187" class="small sub">週末</text><text x="269" y="187" class="small sub">未讀</text>
+    <path d="m115 214-5 5 5 5m-5-5h12" class="stroke"/>
+    <text x="132" y="224" class="label bold">Harbor Collective</text><use href="#more" x="303" y="209" width="20" height="20" class="stroke"/>
+<text x="111" y="259" class="small sub bold">日常交流</text><path d="m169 252 4 4 4-4" class="stroke"/><path d="M187 255h141" stroke="#BBCFCE"/>
+    <rect x="105" y="272" width="230" height="48" rx="7" fill="#CFEAE5"/>
+    <path d="M106 277v38" stroke="#006B68" stroke-width="3"/>
+    <use href="#chat" x="117" y="286" width="20" height="20" class="stroke" style="stroke:#006B68"/>
+    <text x="146" y="299" class="label accent bold">一般討論</text>
+    <rect x="274" y="283" width="25" height="26" rx="5" fill="#FFFFFF"/><use href="#bell" x="279" y="288" width="16" height="16" class="stroke"/>
+    <rect x="302" y="283" width="25" height="26" rx="5" fill="#FFFFFF"/><use href="#more" x="306" y="287" width="18" height="18" class="stroke"/>
+    <use href="#announce" x="117" y="337" width="20" height="20" class="stroke"/><text x="146" y="352" class="label">公告</text>
+    <use href="#forum" x="117" y="383" width="20" height="20" class="stroke"/><text x="146" y="398" class="label">論壇</text>
+<text x="111" y="445" class="small sub bold">一起參與</text><path d="m169 438 4 4 4-4" class="stroke"/><path d="M187 441h141" stroke="#BBCFCE"/>
+    <use href="#headphones" x="117" y="466" width="20" height="20" class="stroke"/><text x="146" y="481" class="label">音視房間</text>
+    <use href="#calendar" x="117" y="512" width="20" height="20" class="stroke"/><text x="146" y="527" class="label">活動</text>
+    <path d="M96 768h248" stroke="#CBD8D8"/>
+    <circle cx="126" cy="802" r="19" fill="#183436"/><text x="126" y="807" text-anchor="middle" class="small white">AL</text>
+    <text x="157" y="799" class="label bold">Alex Lin</text><text x="157" y="818" class="small sub">個人設定</text>
+    <use href="#gear" x="303" y="789" width="24" height="24" class="stroke"/>
+
+    <!-- Header: identity limited to one third of conversation width. -->
+    <path d="M344 180h1064" stroke="#CBD8D8"/>
+    <use href="#chat" x="367" y="128" width="27" height="27" class="stroke"/>
+    <text x="408" y="137" font-size="17" font-weight="700">一般討論</text>
+    <text x="408" y="159" class="small sub">Harbor Collective / 日常交流</text>
+<rect x="813" y="124" width="126" height="38" rx="19" fill="#EFF4F4"/><use href="#calendar" x="827" y="134" width="18" height="18" class="stroke"/><text x="853" y="148" class="label sub">跳至日期</text><path d="m914 141 4 4 4-4" class="stroke"/>
+
+
+
+
+    <use href="#people" x="1212" y="132" width="23" height="23" class="stroke"/>
+    <use href="#search" x="1257" y="132" width="23" height="23" class="stroke"/>
+    <use href="#gear" x="1303" y="132" width="23" height="23" class="stroke"/>
+    <use href="#more" x="1350" y="132" width="23" height="23" class="stroke"/>
+    <path d="M356 113h342" stroke="#006B68" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <circle cx="698" cy="113" r="10" fill="#006B68"/><text x="698" y="117" text-anchor="middle" class="small white bold">1</text>
+
+<!-- Checkmarks occupy the near edge of each bubble. -->
+    <rect x="344" y="181" width="1064" height="45" fill="#F3F6F6"/>
+    <circle cx="368" cy="203" r="14" fill="#E4ECEC"/><path d="m363 198 10 10m0-10-10 10" class="stroke"/>
+    <text x="396" y="209" class="label bold">已選取 2</text>
+    <path d="M1225 195h13v15h-13Zm5-5h13v15" class="stroke"/><path d="M1273 210v-6q0-7 10-7h8m-6-5 6 5-6 5" class="stroke"/>
+    <path d="M1331 195h16m-13 0v17h10v-17m-8-4h6m-5 9v7m4-7v7" class="stroke"/>
+    <text x="876" y="251" text-anchor="middle" class="small sub">12/24</text>
+    <rect x="344" y="268" width="1064" height="93" fill="#C6DEDD"/>
+    <circle cx="896" cy="315" r="10" fill="#006B68"/><use href="#check" x="886" y="305" width="20" height="20"/>
+<g transform="translate(0,32)">    <circle cx="412" cy="295" r="18" fill="#E1D3CA"/><text x="412" y="299" text-anchor="middle" class="small bold">MC</text></g>
+    <rect x="441" y="281" width="437" height="65" rx="13" fill="#EFF2F3"/>
+    <text x="455" y="303" class="small accent bold">Maya Chen</text>
+    <text x="455" y="328" class="label">我們在北門集合，再一起去河邊。</text><text x="828" y="328" class="small sub">10:20</text>
+    <circle cx="814" cy="408" r="10" fill="none" stroke="#546281" stroke-width="1.5"/>
+<g transform="translate(0,32)">    <circle cx="412" cy="389" r="18" fill="#D1DFCF"/><text x="412" y="394" text-anchor="middle" class="small bold">GY</text></g>
+    <rect x="441" y="374" width="355" height="65" rx="13" fill="#EFF2F3"/>
+    <text x="455" y="396" class="small accent bold">Grace Yu</text><text x="455" y="421" class="label">我會帶相機和路線資料。</text><text x="746" y="421" class="small sub">10:22</text>
+    <rect x="344" y="451" width="1064" height="87" fill="#C6DEDD"/>
+    <circle cx="966" cy="494" r="10" fill="#006B68"/><use href="#check" x="956" y="484" width="20" height="20"/>
+    <rect x="984" y="467" width="327" height="52" rx="13" fill="#D6EFE7"/>
+    <text x="1000" y="497" class="label">兩點出發可以嗎？</text><text x="1260" y="497" class="small sub">10:24</text>
+<g transform="translate(0,14)">    <circle cx="1340" cy="485" r="18" fill="#183436"/><text x="1340" y="490" text-anchor="middle" class="small white">AL</text></g>
+    <circle cx="843" cy="584" r="10" fill="none" stroke="#546281" stroke-width="1.5"/>
+<g transform="translate(0,31)">    <circle cx="412" cy="570" r="18" fill="#E1D3CA"/><text x="412" y="575" text-anchor="middle" class="small bold">MC</text></g>
+    <rect x="441" y="551" width="384" height="69" rx="13" fill="#EFF2F3"/>
+    <path d="M459 566h15l7 7v30h-22v-37Zm15 0v9h7" class="stroke"/>
+    <text x="494" y="578" class="label bold">河濱路線.pdf</text><text x="494" y="600" class="small sub">檔案摘要 · 點按才預覽</text>
+    <rect x="1397" y="242" width="3" height="390" rx="1.5" fill="#E4ECEC"/><rect x="1397" y="408" width="3" height="114" rx="1.5" fill="#546281"/>
+    <circle cx="1385" cy="494" r="10" fill="#006B68"/><text x="1385" y="498" text-anchor="middle" class="small white bold">3</text>
+
+    <!-- Bounded editor. Expanded composition is deliberately not represented as sent. -->
+    <rect x="388" y="648" width="972" height="165" rx="13" fill="#FFFFFF" stroke="#CBD8D8" stroke-width="1.5"/>
+    <rect x="405" y="663" width="936" height="105" rx="8" fill="#F3F6F6"/>
+    <text x="420" y="689" class="label">週末安排草稿</text><text x="420" y="713" class="label">先確認集合地點，再整理要帶的物品。</text><text x="420" y="737" class="label">這段內容尚未傳送。</text>
+
+
+    <path d="M410 788h16m-8-8v16" class="stroke"/>
+    <circle cx="1270" cy="788" r="10" class="stroke"/><path d="M1266 791q4 4 8 0" class="stroke"/><circle cx="1266" cy="785" r="1" fill="#47585F"/><circle cx="1274" cy="785" r="1" fill="#47585F"/>
+    <rect x="1301" y="773" width="43" height="31" rx="7" fill="#006B68"/><path d="m1314 781 17 7-17 7 3-7-3-7Zm3 7h14" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="1379" cy="685" r="10" fill="#006B68"/><text x="1379" y="689" text-anchor="middle" class="small white bold">4</text>
+  </g>
+  <rect x="32" y="106" width="1376" height="730" rx="14" fill="none" stroke="#CBD8D8"/>
+  <circle cx="331" cy="262" r="10" fill="#006B68"/><text x="331" y="266" text-anchor="middle" class="small white bold">2</text>
+
+  <g transform="translate(32,870)">
+    <rect width="332" height="110" rx="9" fill="#FFFFFF" stroke="#CBD8D8"/>
+    <circle cx="23" cy="24" r="11" fill="#006B68"/><text x="23" y="28" text-anchor="middle" class="small white bold">1</text>
+    <text x="44" y="29" class="label bold">標題有界，中央提供有效捷徑</text>
+    <text x="17" y="57" class="small sub">身分區最多佔主區的三分之一。</text><text x="17" y="78" class="small sub">日期定位只提供有訊息的日期。</text>
+  </g>
+  <g transform="translate(380,870)">
+    <rect width="332" height="110" rx="9" fill="#FFFFFF" stroke="#CBD8D8"/>
+    <circle cx="23" cy="24" r="11" fill="#006B68"/><text x="23" y="28" text-anchor="middle" class="small white bold">2</text>
+    <text x="44" y="29" class="label bold">目錄與頻道快捷分開</text>
+    <text x="17" y="57" class="small sub">點空間名稱管理，右側箭頭折疊。</text><text x="17" y="78" class="small sub">頻道懸停時顯示通知與更多操作。</text>
+  </g>
+  <g transform="translate(728,870)">
+    <rect width="332" height="110" rx="9" fill="#FFFFFF" stroke="#CBD8D8"/>
+    <circle cx="23" cy="24" r="11" fill="#006B68"/><text x="23" y="28" text-anchor="middle" class="small white bold">3</text>
+    <text x="44" y="29" class="label bold">整列高亮，勾選貼近內容</text>
+    <text x="17" y="57" class="small sub">按住氣泡即可進入多選，空白不選。</text><text x="17" y="78" class="small sub">鍵盤焦點環留在勾選處。</text>
+  </g>
+  <g transform="translate(1076,870)">
+    <rect width="332" height="110" rx="9" fill="#FFFFFF" stroke="#CBD8D8"/>
+    <circle cx="23" cy="24" r="11" fill="#006B68"/><text x="23" y="28" text-anchor="middle" class="small white bold">4</text>
+    <text x="44" y="29" class="label bold">多行編輯器有上限</text>
+    <text x="17" y="57" class="small sub">一般模式最高 1/3 視窗，超出後區內捲動。</text><text x="17" y="78" class="small sub">超出才可展開右欄，並排核對預覽。</text>
+  </g>
+  <text x="34" y="1014" class="small sub">此文件是布局草圖，示意資料不代表執行結果。實際互動、儲存、授權和視覺驗收須以動態 Web 審計為準。</text>
+  <text x="1408" y="1014" text-anchor="end" class="small sub">2026-12-26 · EpoCanvas</text>
+</svg>

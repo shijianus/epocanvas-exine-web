@@ -55,22 +55,16 @@ export function objectItems(a,{archive=true}={}) {
   ].filter(Boolean);
 }
 export function HeaderContext({a}) {
-  const visible=a.messages.filter(m=>canSee(m,s.me));
-  const pinned=visible.filter(m=>m.pin);
-  const last=pinned.at(-1);
-  const shared=visible.filter(m=>m.url||m.type==='link').length;
-  const detail=!shared && a.kind==='channel';
-  const label=detail ? channelNames[a.layout]||'頻道資料|Channel details' : '共享內容|Shared content';
-  const open=()=>last?go(a.id,last.id):detail?profile(a.id):settings(a.id,'shared');
-  return <nav className="headerContext" aria-label={L('對話快捷|Conversation shortcuts')}>
-    <button className={last?'contextPin':''} onClick={open} title={last?.text||L(detail?'查看頻道資料|View channel details':label)}>
-      <I n={last?'pin':detail?channelIcons[a.layout]||'info':'images'} z={16}/>
-      <span className="cut">{last ? last.text||L('置頂訊息|Pinned message') : L(label)}</span>
-      {(last||shared>0)&&<small>{last?pinned.length:shared}</small>}
-    </button>
-    <button className="contextNotice" onClick={e=>menu(e,[['bell-off','靜音|Mute',null,false,muteItems(a)],['bell','通知範圍|Notification level',null,false,notificationItems(a)]])} title={L('快捷通知設定|Quick notification settings')}>
-      <I n={delivery(p,s.me,a).mode==='none'?'bell-off':'bell'} z={16}/>
-      <span>{L(delivery(p,s.me,a).mode==='none'?'靜音中|Muted':'通知|Notify')}</span>
+  if (a.kind==='channel' && a.layout && a.layout!=='text') return null;
+  const days = new Map();
+  for(const m of a.messages) if(canSee(m,s.me)){
+    const d=new Date(m.time).toLocaleDateString(p.lang==='en'?'en-US':'zh-TW',{year:'numeric',month:'short',day:'numeric'});
+    if(!days.has(d)) days.set(d,m.id);
+  }
+  if(!days.size) return null;
+  return <nav className="headerContext" aria-label={L('日期索引|Date index')}>
+    <button onClick={e=>menu(e,Array.from(days,([day,id])=>['calendar',day,()=>go(a.id,id)]).reverse())}>
+      <I n="calendar-days" z={16}/><span>{L('跳至日期|Jump to date')}</span><I n="chevron-down" z={14}/>
     </button>
   </nav>;
 }

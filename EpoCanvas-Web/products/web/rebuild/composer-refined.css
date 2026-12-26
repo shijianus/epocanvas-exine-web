@@ -263,12 +263,11 @@
 }
 
 .app .flow[data-selecting='true'] .msg:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-
-.app .flow[data-selecting='true'] .msg:focus-visible .bubble {
   outline: none;
+}
+.app .flow[data-selecting='true'] .msg:focus-visible .selectionMark {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .app .flow[data-selecting='true'] .msg .quick {

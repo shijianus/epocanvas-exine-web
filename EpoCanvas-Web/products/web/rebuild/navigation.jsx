@@ -593,6 +593,7 @@ function Results() {
               {L('更多結果|More')}
             </button>
           )}
+          {hits && <div className="resultsEnd">{L(hits.length===u.page*30 ? '本頁結束|End of page' : limit&&hits.length>5 ? '摘要結束|End of preview' : '搜尋結果結束|End of results')}</div>}
         </div>
         {days.length > 1 && (
           <div className="dayRail" aria-label={L('依日期定位|Jump by date')}>
@@ -848,35 +849,11 @@ export function Channels({ group }) {
           }
         />
       </div>
-      {s.directory
-        ?.filter((entry) => entry.group === group.id)
-        .map((entry) => (
-          <details className="listedChannel" key={entry.name}>
-            <summary>
-              <I n="lock-keyhole" z={15} /> {entry.name}{' '}
-              <small>{L('未加入|Not joined')}</small>
-            </summary>
-            <p>
-              {L(
-                '需另取得頻道成員資格。成員與訊息不公開。|Separate membership required. Members and messages are private.',
-              )}
-            </p>
-          </details>
-        ))}
       {[...new Set(list.map((a) => a.space))].map((name) => {
         const key = group.id + name;
         return (
           <section key={name}>
             <div className="spaceLine">
-              <button
-                aria-expanded={!u.fold[key]}
-                aria-label={L('展開或收合|Toggle') + ' ' + name}
-                onClick={() =>
-                  set({ fold: { ...u.fold, [key]: !u.fold[key] } })
-                }
-              >
-                <I n={u.fold[key] ? 'chevron-right' : 'chevron-down'} z={14} />
-              </button>
               <button
                 className={'space ' + (name === u.focusSpace ? 'selected' : '')}
                 onClick={() => {
@@ -887,9 +864,18 @@ export function Channels({ group }) {
               >
                 {name}
               </button>
+              <button
+                aria-expanded={!u.fold[key]}
+                aria-label={L('展開或收合|Toggle') + ' ' + name}
+                onClick={() =>
+                  set({ fold: { ...u.fold, [key]: !u.fold[key] } })
+                }
+              >
+                <I n="chevron-right" z={15} />
+              </button>
             </div>
-            {!u.fold[key] &&
-              list
+            <div className="spaceContents" data-folded={!!u.fold[key]} inert={u.fold[key] || undefined}><div>
+              {list
                 .filter(
                   (a) =>
                     a.space === name ||
@@ -956,6 +942,7 @@ export function Channels({ group }) {
                     </span>
                   </div>
                 ))}
+            </div></div>
           </section>
         );
       })}

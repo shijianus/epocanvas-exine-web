@@ -1,0 +1,15 @@
+Rejected changed field seq
+Rejected changed field at
+Rejected changed field actor
+Rejected changed field room
+Rejected changed field event
+Rejected changed field value
+Rejected changed field previous
+Rejected changed field callId
+Rejected changed field origin
+Rejected changed field reportId
+Rejected changed field hash
+Rejected changed field signature
+Rejected stale, reordered and duplicate exports
+Rejected combined rollback of DB and local checkpoints
+Rejected missing independent head

@@ -1,0 +1,31 @@
+{
+  "parent": "3b0c47c84ee70eaeb51f0635025e6b8b5e6e90a9",
+  "source": "bada79579b9745703d434ed12f1a7c3163737263dcc575496e89677bb6234b6e",
+  "artifacts": {
+    "dist/integration/404.html": "918a723e384775f69ba29907cf261b8b8fe41ca76bee0f15410f8d9fbcca470f",
+    "dist/integration/assets/blue-ridge-Czo2uApP.jpg": "134fafd9d6e72f274e300a3a8ab54e30f51997aab9b0a0e7a9dccca059400462",
+    "dist/integration/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+    "dist/integration/assets/index-B7aCzBGV.js": "df4c7445a7e75625ff053469303cd73b812ec1c7c135a7cb2bd38afd93748311",
+    "dist/integration/assets/index-C1l0P8ej.css": "f1f342cf52aebe7c9cd9daf7fc4ccd131286dd5eba30599ed687389d80b364a1",
+    "dist/integration/assets/people-C9tXsZbr.webp": "459d294ad907df61dc2463651edd200a0e6ceddf417d2acd5efb8310ec9d1191",
+    "dist/integration/assets/sample-BP8w87pu.webm": "6a16802577cfc304e086c482b51c824848d674cdb704a1a105dcc50711541ab3",
+    "dist/integration/assets/tone-DUjTmj3Y.ogg": "7237e96b0fd17ee9461b4b5c0759ee122d5960fe8053a8dcde918446772f45ef",
+    "dist/integration/index.html": "dd68f7c47a13d65950eb0d63d838b14870b97a375d89ae027a2157c8470a1e8a",
+    "dist/isolated/404.html": "918a723e384775f69ba29907cf261b8b8fe41ca76bee0f15410f8d9fbcca470f",
+    "dist/isolated/assets/blue-DMKCUkD_.png": "873654b9c3aae3d9e8b7af975a4cf336679b075a531509ffadbf5062d048df64",
+    "dist/isolated/assets/blue-ridge-Czo2uApP.jpg": "134fafd9d6e72f274e300a3a8ab54e30f51997aab9b0a0e7a9dccca059400462",
+    "dist/isolated/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+    "dist/isolated/assets/haze-c7AHNWeA.png": "22e91ced1cb943404891a15211e1059ee0a1c2d29108135e253e267053625b37",
+    "dist/isolated/assets/index-C1l0P8ej.css": "f1f342cf52aebe7c9cd9daf7fc4ccd131286dd5eba30599ed687389d80b364a1",
+    "dist/isolated/assets/index-D0QgeVlx.js": "10db040c112dc489b28a787d3657eba97c0921bb78178fd94a8072f408fa425a",
+    "dist/isolated/assets/isolated-rmggMgmz.js": "54c1a3b5b3ebcc2d6338f726e034ca07697e92cab6bd16c3276e071cb7938205",
+    "dist/isolated/assets/motion-DL9k8g2s.gif": "24f29fa3cd714b2294f8e7af24a9fc4e835b19668a58473f8fccccb6ed0f0eb7",
+    "dist/isolated/assets/people-C9tXsZbr.webp": "459d294ad907df61dc2463651edd200a0e6ceddf417d2acd5efb8310ec9d1191",
+    "dist/isolated/assets/river-_PgvQgQk.png": "22d3ff737ff23a4713a96303e3a561ea3d64682e136418e3cbb295dc73ceddf7",
+    "dist/isolated/assets/sample-BP8w87pu.webm": "6a16802577cfc304e086c482b51c824848d674cdb704a1a105dcc50711541ab3",
+    "dist/isolated/assets/tone-DUjTmj3Y.ogg": "7237e96b0fd17ee9461b4b5c0759ee122d5960fe8053a8dcde918446772f45ef",
+    "dist/isolated/assets/walk-i8cxoiI6.zip": "f522c7469142791bf8175fa805ae0acf2e3843ce8233af7576b92956c0127247",
+    "dist/isolated/index.html": "d8775daa0ddef1d10694a8c774e4666663fd61e2a44ba4c5d6d20859dfba978a"
+  },
+  "qualification": "TEST ONLY"
+}

@@ -64,6 +64,7 @@ import './workspace.css';
 import './edition.css';
 import './entry.css';
 import './detail-refined.css';
+import './folio26.css';
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 const root = createRoot(document.getElementById('root'));
 function Home() {
@@ -173,11 +174,7 @@ function Home() {
         </button>
       )}
       {u.dial && <div className="bar">…</div>}
-      {!s.online && (
-        <div className="notice">
-          {L('離線中，傳送功能暫停|Offline. Sending paused.')}
-        </div>
-      )}
+      <StatusStrip />
       {a.semi && (
         <button className="notice" onClick={disclosure}>
           🔓⚠️ 半公開大群（不可搜尋 · 伺服器可協管路由） ·{' '}
@@ -316,8 +313,8 @@ function App({ c }) {
       try {
         const resource = decodeURIComponent(location.hash.slice(6));
         if (get(resource)) go(resource);
-        else toast('目前無法存取此對話|This conversation is not accessible');
-      } catch { toast('無效連結|Invalid link'); }
+        else set({missing:true});
+      } catch { set({missing:true}); }
     };
     openLink();
     window.addEventListener('hashchange', openLink);
@@ -474,20 +471,6 @@ function App({ c }) {
       mq.removeEventListener('change', update);
     };
   }, []);
-  useEffect(() => {
-    if (s.incoming && get(s.incoming))
-      dialog(
-        '來電|Incoming call',
-        <h3>{get(s.incoming).name}</h3>,
-        '接聽|Accept',
-        () => call(get(s.incoming)),
-        false,
-        () => {
-          submit('call', { action: 'reject' }, s.incoming);
-          close();
-        },
-      );
-  }, [s.incoming]);
   const style = colors(p.theme);
   Object.assign(document.body.style, {
     fontSize: (p.size || 100) * 0.15 + 'px',
@@ -496,24 +479,7 @@ function App({ c }) {
   document.body.dataset.dark = String(style['--paper'] !== '#FFFFFF');
   document.documentElement.lang = p.lang || 'zh-Hant';
   if (['runtime-blocked', 'unqualified'].includes(owner.faults.release))
-    return (
-      <main className="welcome">
-        <small>TEST ONLY</small>
-        <h2 role="alert">
-          {owner.faults.release === 'runtime-blocked'
-            ? L('執行環境遭阻擋|Runtime blocked')
-            : L('發行資格不足|Unqualified client')}
-        </h2>
-        <p>
-          {L(
-            '無法顯示對話或存取草稿。|Conversations and drafts are unavailable.',
-          )}
-        </p>
-        <button className="action" onClick={() => location.reload()}>
-          {L('離開工作區|Leave workspace')}
-        </button>
-      </main>
-    );
+    return <Unavailable reason={owner.faults.release}/>;
   if (owner.session.status === 'bootstrap')
     return (
       <main className="page scroll" style={{ height: '100dvh' }}>
@@ -537,6 +503,7 @@ function App({ c }) {
         </button>
       </div>
     );
+  if(u.missing)return <Unavailable reason="missing" />;
   return (
     <div
       className="app"
@@ -566,10 +533,11 @@ function App({ c }) {
         </>
       )}
       <small className="boundary">
-        TEST ONLY · {lab.actor ? 'Lab · ' + lab.actor : 'R2.1224b'}
+        TEST ONLY · {lab.actor ? 'Lab · ' + lab.actor : 'R2.1226'}
       </small>
       {u.menu && !u.modal && !u.composerExpanded && <Pop m={u.menu} />}
       {u.modal && <Modal m={u.modal} />}
+      {!u.modal && s.incoming && get(s.incoming) && <Ringing a={get(s.incoming)} />}
       {u.incoming && !u.toast && !u.modal && u.stage==='home' && <Incoming/>}
       {u.toast && !u.modal && (
         <div className="toast" role="status">
@@ -691,7 +659,19 @@ function Entry({isolated, reset, practiceOwner}) {
             try {
               const account = lab.actor || d.get('actor');
               const scenario = lab.actor ? 'normal' : d.get('scenario');
-              root.render(<App c={isolated(account, scenario)} />);
+              const session=isolated(account,scenario);
+              u.scenario=scenario;
+              u.loseTarget=undefined;u.acknowledgedLoss=false;
+              const available=session.snapshot().list;
+              if(scenario==='directory') {
+                u.current=available.find(v=>v.id==='independent-garden')?.id;
+                u.directory=available.find(v=>v.id==='harbor')?.id;
+              }
+              if(scenario==='lose') {
+                const target=available.find(v=>v.admin&&v.kind==='channel'&&v.layout==='text')||available.find(v=>v.admin&&v.kind==='group');
+                if(target) Object.assign(u,{current:target.id,stage:'settings',scopeKey:target.id,section:'info',mobile:'body',loseTarget:target.id});
+              }
+              root.render(<App c={session}/>);
             } catch {
               setFeedback('無法開啟本機工作區。請確認瀏覽器允許這個網站儲存資料，再重試。');
             }
@@ -784,7 +764,7 @@ async function launch() {
       await enter();
     } catch {
       root.render(
-        <main className="welcome"><h2>EpoCanvas Web · TEST ONLY</h2><p role="alert">隔離測試連結已失效，請使用本次啟動的新連結。</p></main>,
+        <Unavailable reason="expired"/>,
       );
       return;
     }
@@ -794,20 +774,72 @@ async function launch() {
       root.render(<App c={await connect(window.epoTestClient)} />);
     } catch {
       root.render(
-        <div className="welcome">
-          <h2>EpoCanvas Web · TEST ONLY</h2>
-          <p>尚未連接獲准的隔離服務。未載入帳號或本機資料。</p>
-          <button className="primary" onClick={() => location.reload()}>
-            重新連線
-          </button>
-        </div>,
+        <Unavailable reason="service"/>,
       );
     }
 }
-launch().catch(() => root.render(
-  <main className="welcome">
-    <h2>EpoCanvas Web · TEST ONLY</h2>
-    <p role="alert">無法載入工作區。請檢查連線後再試。</p>
-    <button className="primary" onClick={() => location.reload()}>重新載入</button>
-  </main>
-));
+launch().catch(() => root.render(<Unavailable reason="service"/>));
+
+function Unavailable({reason}) {
+  const [title,body]={
+    'runtime-blocked':['執行環境遭阻擋','請用受支援的瀏覽器開啟工作區，確認裝置與瀏覽器允許隔離儲存。限制持續時請聯絡管理員。'],
+    unqualified:['發行資格不足','請向管理員取得已核准的版本，再從原入口重新連線。這個版本無法取得正式資格。'],
+    expired:['測試連結已失效','請從隔離服務取得新的工作階段連結。'],
+    missing:['找不到內容','連結可能已失效，或此帳號沒有檢視權限。請核對帳號並向分享者索取有效連結。'],
+    service:['無法連線至工作區','請檢查網路及已核准的隔離服務是否正在執行，再重新連線。']
+  }[reason];
+  return <main className="fallbackScene"><section>
+    <span>EpoCanvas　/　TEST ONLY</span>
+    <I n={reason==='service'?'wifi-off':'shield-alert'} z={38}/>
+    <h1 role="alert">{title}</h1><p>{body}</p>
+    {reason!=='missing'&&<p>目前無法顯示對話或存取草稿。</p>}
+    <button onClick={()=>{if(location.hash)location.replace(location.pathname); location.reload()}}>{reason==='service'?'重新連線':reason==='missing'?'返回入口':'離開工作區'}</button>
+  </section><small>Blue Ridge Parkway · Chris Mobley / U.S. Department of the Interior</small></main>;
+}
+function Ringing({a}) {
+  const [busy,wait]=useState(false);
+  async function pick(yes){
+    if(busy || !get(a.id) || s.incoming!==a.id)return;
+    wait(true);
+    try{if(yes) await call(a); else await submit('call',{action:'reject'},a.id);}
+    catch(e){error(e)}finally{wait(false);set({});}
+  }
+  return <aside className="ringing" aria-label={L('來電|Incoming call')}>
+    <div className="callPulse"><Avatar a={a} size={68} hidePresence/>
+      <svg viewBox="0 0 100 100" aria-hidden="true">{[0,1,2].map(i=><circle key={i} cx="50" cy="50" r={36+i*5} style={{animationDelay:(i*.25)+'s'}}/>)}</svg>
+    </div>
+    <div role="alert"><strong>{a.name}</strong><small><I n="phone-incoming" z={16}/>{L('語音來電|Incoming voice call')}</small></div>
+    <div className="callDecisions">
+      <button disabled={busy} className="decline" onClick={()=>pick(false)}><I n="phone" z={19}/>{L('拒接|Decline')}</button>
+      <button disabled={busy} className="answer" onClick={()=>pick(true)}><I n="phone" z={19}/>{L('接聽|Accept')}</button>
+    </div>
+  </aside>;
+}
+function StatusStrip(){
+  const f=client.owner.getSnapshot().faults;
+  const rules={
+    'update-required':['需要更新|Update required','請安裝核准版本並重新開啟。|Install the approved release and reopen.'],
+    'update-rejected':['更新遭拒|Update rejected','請向管理員取得有效的更新套件。|Request a valid update from the administrator.',true],
+    stale:['政策過期|Policy expired','請連線取得最新政策，再重新檢查。|Reconnect to refresh policy and check again.'],
+    recovery:['復原凍結|Recovery freeze','請在受信任裝置完成復原檢查。|Complete recovery on a trusted device.',true],
+    hardened:['等候獨立檢查點|Awaiting independent checkpoint','請等待獨立見證確認，再重新檢查。|Wait for independent confirmation before checking again.'],
+    offline:['離線中|Offline','請檢查網路連線。|Check your network connection.']
+  };
+  const key=[f.release,f.policy,f.ssr,!s.online?'offline':''].find(k=>rules[k]);
+  if(!key){
+    if(u.loseTarget===x.id&&!x.admin&&!u.acknowledgedLoss)return <div role="alert" className="statusStrip urgent">
+      <I n="shield-alert"/><div><b>{L('管理權限已撤銷|Management access removed')}</b>
+      <span>{L('變更未套用。已關閉編輯，請向頻道管理員確認權限。|Changes were not applied. Editing closed. Contact the channel administrator.')}</span></div>
+      <button onClick={()=>set({acknowledgedLoss:true})}>{L('知道了|Dismiss')}</button></div>;
+    if(s.testCase!=='directory'||!['independent-garden','design','harbor'].includes(x.id))return null;
+    return <div className="statusStrip reference"><I n="link"/><div><b>{L('獨立頻道與引用|Independent channels & references')}</b>
+      <span>{L('同一頻道可從不同空間開啟，引用不會授予額外權限。|Different paths open the same channel without granting extra rights.')}</span></div>
+      {s.references?.map(ref=>get(ref.id)&&<button key={ref.id} onClick={()=>{go(ref.id);set({refPath:ref})}}>{ref.space} / {get(ref.id).name}</button>)}</div>;
+  }
+  const [name,help,danger]=rules[key];
+  return <div role="alert" className={'statusStrip '+(danger?'urgent':'attention')}>
+    <I n={key==='offline'?'wifi-off':'shield-alert'}/><div><b>{L(name)}</b>
+    <span>{L('傳送已暫停，可繼續編輯本機草稿。|Sending paused. You can still edit local drafts.')} {L(help)}</span></div>
+    <button onClick={()=>settings('self',key==='offline'?'connection':'security')}>{L(key==='offline'?'檢查連線|Connection':'查看安全狀態|Security')}</button>
+  </div>;
+}

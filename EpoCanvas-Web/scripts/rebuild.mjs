@@ -1,5 +1,6 @@
 import { build, preview } from 'vite';
 import react from '@vitejs/plugin-react';
+import { readFileSync,writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 if (process.env.ECCP_PRODUCT_PROFILE === 'production')
   throw Error('NC-003: production Web prohibited');
@@ -22,7 +23,12 @@ for (const mode of ['isolated', 'integration']) {
       strictPort: true,
     },
   };
-  if (process.argv[2] === 'build') await build(cfg);
+  if (process.argv[2] === 'build') {
+    await build(cfg);
+    const photo=readFileSync(resolve(cfg.root,'art/blue-ridge.jpg')).toString('base64');
+    const template=readFileSync(resolve(cfg.root,'missing.html'),'utf8');
+    writeFileSync(resolve(cfg.build.outDir,'404.html'),template.replace('__SCENERY__',photo));
+  }
   else if (mode === (process.env.ARTIFACT || 'isolated'))
     (await preview(cfg)).printUrls();
 }

@@ -1,3 +1,4 @@
+import { Reading } from './reading';
 import { channelKind } from './channel-model';
 import { Letter, useLetters, activeMail, sendMail, MailBar } from './mail';
 import React, { useRef, useState, useLayoutEffect, useEffect } from 'react';
@@ -23,7 +24,7 @@ import {
   ask,
   toast,
   error,
-  jump,
+  jump, search,
   time,
   stamp,
   L,
@@ -55,11 +56,13 @@ export function composerKeyAction(event, enterNewline = false, settling = false)
 function send(data, r = x.id) {
   const job = { data, r, op: id(), state: 'pending' };
   u.out.push(job);
+  if (x?.id===r) requestAnimationFrame(bottom);
   run(job);
 }
 async function run(o) {
   const c = (o.ctrl = new AbortController());
   o.state = 'pending';
+  o.started = Date.now();
   const timer = setTimeout(() => {
     if (!c.signal.aborted && u.out.includes(o) && o.state === 'pending') {
       o.state = 'uncertain';
@@ -281,6 +284,7 @@ function Message({ m, prev }) {
       document.querySelector('.compose textarea')?.focus();
     };
   const more = (e) => {
+    if(job) return jobMenu(e,job);
     const box = document
       .getElementById(m.id)
       ?.querySelector('.bubble')
@@ -299,10 +303,15 @@ function Message({ m, prev }) {
             '編輯|Edit',
             () => set({ edit: m.id, edited: m.text, reply: null }),
           ],
-        m.url && ['file', '檔案詳細資料|File details', () => media(m)],
+        m.url && ['file', {audio:'播放語音|Play voice message',music:'播放音樂|Play audio',photo:'檢視圖片|View photo',movie:'播放影片|Play video',gif:'檢視動圖|View GIF'}[m.type]||'檔案詳細資料|File details', () => media(m,x.id)],
+        m.url && !x.policy.protect && ['download','下載檔案|Download file',()=>{
+          const a=document.createElement('a'); a.href=m.url; a.download=m.text||'attachment';a.click();
+        }],
+        m.caption && !x.policy.protect && ['copy','複製說明|Copy caption',()=>navigator.clipboard.writeText(m.caption).then(()=>toast('已複製|Copied')).catch(error)],
+        text && !x.semi && ['search','搜尋此段文字|Search this text',()=>{search(true);set({query:m.text.slice(0,80)});}],
         !x.policy.protect && [
           'copy',
-          '複製|Copy',
+          m.url?'複製檔名|Copy filename':m.type==='link'?'複製連結|Copy link':'複製文字|Copy text',
           () =>
             navigator.clipboard
               .writeText(m.text)
@@ -351,17 +360,7 @@ function Message({ m, prev }) {
           () =>
             dialog(
               '訊息詳細資料|Message details',
-              <>
-                <h4>{author.name}</h4>
-                <p>{stamp(m.time)}</p>
-                {m.acceptedLocally && s.coverEditing && (
-                  <p>
-                    {L('本機隔離服務已接納|Accepted by local test service')} ·{' '}
-                    {x.name}
-                  </p>
-                )}
-                <ReceiptNote room={x.id} id={m.id} />
-              </>,
+              <MessageFacts room={x.id} id={m.id}/>,
             ),
         ],
         own &&
@@ -412,7 +411,8 @@ function Message({ m, prev }) {
     if (x.canWrite) u.menu.head = <Reactions on={respond} a={u.menu.a} />;
   };
   const timer = useRef(),
-    end = () => clearTimeout(timer.current);
+    origin = useRef(), end = () => {clearTimeout(timer.current);origin.current=null;};
+  useEffect(()=>end,[]);
   const gone = m.recalled || m.deleted?.[s.me],
     notice = Object.entries(m.deleted || {}).find(
       ([k, t]) => k !== s.me && t > 0,
@@ -428,16 +428,10 @@ function Message({ m, prev }) {
       )}
     </div>
   );
+  const job = own && u.out.find(o=>o.r===x.id && o.op===m.id);
   const isPic = !p.hidePictures && ['photo', 'gif'].includes(m.type);
   return (
     <>
-      {!sameDay && (
-        <div className="date">
-          {localDayKey(m.time) === localDayKey(Date.now())
-            ? L('今天|Today')
-            : localDayKey(m.time)}
-        </div>
-      )}
       {gone ? (
         record(Math.abs(gone), m.recalled ? m.sender : s.me, !!m.recalled)
       ) : (
@@ -446,8 +440,8 @@ function Message({ m, prev }) {
           className={'msg ' + mine + (chain ? ' chain' : '')}
           tabIndex={0}
           data-picked={!!u.selected?.includes(m.id)}
-          role={u.selected ? 'checkbox' : undefined}
-          aria-checked={u.selected ? u.selected.includes(m.id) : undefined}
+          role={u.selected && !job ? 'checkbox' : undefined}
+          aria-checked={u.selected && !job ? u.selected.includes(m.id) : undefined}
           aria-label={u.selected ? author.name + ' · ' + (m.text || m.caption || L('訊息|Message')) : undefined}
           onClickCapture={(e) => {
             if (u.skipTap > Date.now()) {
@@ -455,73 +449,58 @@ function Message({ m, prev }) {
               return;
             }
             if (u.selected) {
+              if(!e.target.closest('.bubble,.selectionMark') || job)return;
               e.preventDefault();
               e.stopPropagation();
               toggleMessage(m.id);
             }
           }}
           onContextMenu={(e) => {
-            if (u.selected || e.nativeEvent.pointerType === 'touch') {
+            if (!e.target.closest('.bubble,.selectionMark') || u.selected || e.nativeEvent.pointerType === 'touch') {
               e.preventDefault();
               return;
             }
             more(e);
           }}
           onKeyDown={(e) => {
-            if (u.selected && (e.key === ' ' || e.key === 'Enter')) {
+            if (u.selected && !job && (e.key === ' ' || e.key === 'Enter')) {
               e.preventDefault();
               e.stopPropagation();
               toggleMessage(m.id);
             } else if (e.key === 'F10' && e.shiftKey) more(e);
           }}
-          onPointerDown={(e) => {
-            if (e.pointerType === 'touch') {
-              end();
-              const { clientX, clientY, currentTarget } = e;
-              timer.current = setTimeout(() => {
-                if (!currentTarget.isConnected || u.modal || u.menu) return;
-                if (u.selected) toggleMessage(m.id);
-                else
-                  more({
-                    type: 'contextmenu',
-                    clientX,
-                    clientY,
-                    currentTarget,
-                    preventDefault() {},
-                  });
-                u.skipTap = Date.now() + 350;
-              }, 510);
-            }
+          onPointerDown={e=>{
+            end();
+            if(e.button!==0 || !e.isPrimary || !e.target.closest('.bubble') || job) return;
+            origin.current=[e.clientX,e.clientY];
+            const row=e.currentTarget;
+            timer.current=setTimeout(()=>{
+              if(!row.isConnected || u.modal || u.menu || !origin.current || !canSee(m,s.me))return;
+              if(window.getSelection()?.type==='Range')return;
+              toggleMessage(m.id);
+              u.skipTap=Date.now()+600;
+              origin.current.held=true;
+            },460);
           }}
-          onPointerUp={end}
-          onPointerMove={(e) => {
-            if (Math.abs(e.movementX) + Math.abs(e.movementY) > 3) end();
+          onPointerUp={()=>{if(origin.current?.held)u.skipTap=Date.now()+320;end();}}
+          onPointerLeave={end}
+          onPointerMove={e=>{
+            const point=origin.current;
+            if(point && Math.hypot(e.clientX-point[0],e.clientY-point[1])>9)end();
           }}
           onPointerCancel={end}
         >
-          {u.selected && (
+          {u.selected && !job && (
             <span className="selectionMark" aria-hidden="true">
               <I n={u.selected.includes(m.id) ? 'check' : 'circle'} z={17} />
             </span>
           )}
-          <div className="messageContent" inert={u.selected ? true : undefined}>
-          {p.avatars !== 'none' &&
-            (chain || p.avatars === 'reserve' ? (
-              <span className="spacer" />
-            ) : (
-              <button
-                className="sender"
-                aria-label={author.name}
-                onClick={() => profile(m.sender)}
-              >
-                <Avatar a={author} hidePresence={own} size={32} />
-              </button>
-            ))}
           <div
             className={
               'bubble ' + (isPic ? 'picture ' : '') + (notice ? 'deleted' : '')
             }
           >
+            <div className="messageContent" inert={u.selected?true:undefined}>
             {m.attribution && <small className="accent">{L('轉寄自 |Forwarded from ')}{m.attribution}</small>}
             {multi && !own && !chain && (
               <small className="accent">{author.name}</small>
@@ -609,15 +588,16 @@ function Message({ m, prev }) {
                 {localClockTime(m.time)}
               </time>
             )}
+            </div>
+          {job && <JobState job={job}/>}
           </div>
-          {x.canWrite && (
+          {x.canWrite && !job && (
             <div className="quick">
               <B n="smile" l="回應|React" on={react} z={17} />
               <B n="reply" l="回覆|Reply" on={reply} z={17} />
               <B n="ellipsis" l="更多操作|More actions" on={more} z={17} />
             </div>
           )}
-          </div>
         </div>
       )}
       {!gone && notice && record(notice[1], notice[0], false)}
@@ -768,14 +748,22 @@ export function Flow() {
           {!list.length && (
             <p className="date">{L('還沒有訊息|No messages yet')}</p>
           )}
-          {list.map((m, i) => (
-            <React.Fragment key={m.id}>
-              {m.unreadHere && unreadIds[0] === m.id ? (
-                <small className="accent date">{L('未讀訊息|Unread')}</small>
-              ) : null}
-              <Message m={m} prev={list[i - 1]} />
-            </React.Fragment>
-          ))}
+          {runs(list,unreadIds[0]).map(({items,first,start})=>{
+            const own=first.sender===s.me, author=who(first.sender);
+            return <React.Fragment key={first.id}>
+              {first.id===unreadIds[0] && <small className="accent date">{L('未讀訊息|Unread')}</small>}
+              {(!list[start-1]||localDayKey(first.time)!==localDayKey(list[start-1].time))&&
+                <h2 className="date">{dayLabel(first.time)}</h2>}
+              <div className={'messageRun'+(own?' selfRun':'')} data-avatars={p.avatars}>
+                {p.avatars!=='none' && p.avatars!=='reserve' && canSee(first,s.me) &&
+                  <button className="sender" aria-label={author.name} onClick={()=>profile(first.sender)}>
+                    <Avatar a={author} hidePresence={own} size={32}/>
+                  </button>}
+                <div className="runBody">{items.map((m,i)=><Message key={m.id} m={m} prev={items[i-1]}/>)}</div>
+              </div>
+            </React.Fragment>;
+          })}
+          <WaitingMessages room={x}/>
           {letters.map((m) => (
             <Letter key={m.id} m={m} />
           ))}
@@ -874,6 +862,7 @@ export function upload(files, r, caption = '', reply) {
     client
       .upload(f, r, o.ctrl.signal)
       .then((a) => {
+        if (o.ctrl.signal.aborted || !u.out.includes(o)) return;
         Object.assign(o.data, a);
         o.file = null;
         run(o);
@@ -979,6 +968,7 @@ export function Composer() {
     compositionEnded = useRef(0),
     previousScope = useRef(scope),
     mounted = useRef(true),
+    [canExpand, allowExpand] = useState(false),
     [expanded, expandEditor] = useState(false),
     [audio, record] = useState(null);
   useEffect(
@@ -1024,7 +1014,7 @@ export function Composer() {
   }
   useLayoutEffect(() => {
     const panel = shell.current;
-    if (expanded && panel?.tagName === 'DIALOG' && !panel.open) panel.showModal();
+
     const caret = selection.current;
     if (ref.current && caret) {
       ref.current.focus({ preventScroll: true });
@@ -1089,6 +1079,7 @@ export function Composer() {
         available = Math.max(40, viewport / 3 - (context?.offsetHeight || 0) - chrome),
         natural = Math.max(40, input.scrollHeight),
         height = Math.min(natural, available);
+      allowExpand(input.value.length>0 && natural>viewport/3);
       input.style.height = height + 'px';
       input.style.overflowY = natural > height + 1 ? 'auto' : 'hidden';
       input.scrollTop = Math.min(previousScroll, Math.max(0, input.scrollHeight - input.clientHeight));
@@ -1201,7 +1192,7 @@ export function Composer() {
     file.current.accept = accept;
     file.current.click();
   };
-  const Panel = expanded ? 'dialog' : 'div';
+  const Panel = 'div';
   return (
     <Panel
       ref={shell}
@@ -1219,8 +1210,8 @@ export function Composer() {
       {expanded && (
         <div className="composerEditorHeader">
           <div className="flex">
-            <b id="composer-fullscreen-title">{L('全螢幕編輯|Fullscreen editor')}</b>
-            <small className="cut">{x.name}</small>
+            <b id="composer-fullscreen-title">{x.name}</b>
+            <small>{text.length} {L('字|characters')}</small>
           </div>
           <B n="arrow-left" l="返回聊天 · 保留草稿|Return to chat · Keep draft" on={() => resizeEditor(false)} />
         </div>
@@ -1233,14 +1224,6 @@ export function Composer() {
         </div>
       ) : null}
       <MailBar />
-      {reason && (
-        <div className="riskNote" role="status">
-          {L(reason)} ·{' '}
-          {L(
-            '可編輯本機草稿，已暫停傳送。|Local drafts available. Sending paused.',
-          )}
-        </div>
-      )}
       {!u.edit && u.overDraft.has(r) && (
         <div className="riskNote" role="alert">
           {L(
@@ -1248,67 +1231,6 @@ export function Composer() {
           )}
         </div>
       )}
-      <div className="composerOutbox">
-        {u.out
-          .filter((o) => o.r === r)
-          .map((o) => (
-            <div className="bar" key={o.op}>
-              <span className="cut">{o.data.text}</span>
-              {o.state === 'uncertain' ? (
-                <button
-                  onClick={async () => {
-                    if (!o.op || o.checking) return;
-                    o.checking = true;
-                    let v;
-                    try {
-                      v = await client.reconcile(o.op);
-                    } catch {
-                      v = 'unknown';
-                    } finally {
-                      o.checking = false;
-                    }
-                    if (!u.out.includes(o) || o.ctrl?.signal.aborted) return;
-                    if (v === 'accepted')
-                      set({ out: u.out.filter((a) => a !== o) });
-                    else toast('仍待確認|Still unknown');
-                  }}
-                >
-                  {L('結果不明 · 核對原操作|Unknown · Check original')}
-                </button>
-              ) : o.state === 'failed' ? (
-                <button
-                  className="danger"
-                  disabled={!!reason}
-                  onClick={() => {
-                    if (o.file) {
-                      u.out = u.out.filter((a) => a !== o);
-                      upload([o.file], r, o.data.caption, o.data.reply);
-                    } else run(o);
-                  }}
-                >
-                  {L('未傳送 · 重試|Failed · Retry')}
-                </button>
-              ) : (
-                <>
-                  <span className="spin">
-                    <I n="loader-circle" z={15} />
-                  </span>
-                  {L('正在傳送…|Sending…')}
-                </>
-              )}
-              {o.state !== 'uncertain' && (
-                <B
-                  n="x"
-                  l="取消|Cancel"
-                  on={() => {
-                    o.ctrl.abort();
-                    set({ out: u.out.filter((a) => a !== o) });
-                  }}
-                />
-              )}
-            </div>
-          ))}
-      </div>
       {u.drop?.r === r && !u.edit && <PendingFiles />}
       {(u.reply || u.edit) && (
         <div className="bar">
@@ -1419,7 +1341,8 @@ export function Composer() {
               }
             }}
           />
-          {!expanded && <B n="expand" c="composerExpand" l="放大編輯|Expand editor" z={16} on={() => resizeEditor(true)} />}
+          {expanded && <Reading text={text}/>}
+          {!expanded && canExpand && <B n="expand" c="composerExpand" l="放大編輯|Expand editor" z={16} on={() => resizeEditor(true)} />}
           </div>
           <B
             n="smile"
@@ -1458,8 +1381,127 @@ export function Composer() {
           <small>TEST ONLY · {L('測試環境|Test environment')}</small>
         </footer>
       )}
-      {expanded && u.toast && <div className="composerEditorStatus" role="status">{u.toast}</div>}
+
       {expanded && u.menu && !u.modal && <Pop m={u.menu} />}
     </Panel>
   );
+}
+
+function dayLabel(t) {
+  const key=localDayKey(t), today=localDayKey(Date.now());
+  if (key===today) return L('今天|Today');
+  const [y,m,d]=key.split('-');
+  return (today.startsWith(y+'-')?'':y+'/')+Number(m)+'/'+Number(d);
+}
+function runs(list,unread) {
+  const result=[];
+  list.forEach((m,i)=>{
+    const prev=list[i-1];
+    if(!prev || m.id===unread || !canSee(prev,s.me) || !canSee(m,s.me)
+       || m.sender!==prev.sender || m.time-prev.time>=300000
+       || localDayKey(prev.time)!==localDayKey(m.time)) result.push({first:m,start:i,items:[]});
+    result.at(-1).items.push(m);
+  });
+  return result;
+}
+
+function MessageFacts({room,id}){
+  const a=get(room),m=a?.messages.find(v=>v.id===id&&canSee(v,s.me));
+  if(!m) return <p>{L('此訊息已不可用|Message no longer available')}</p>;
+  const job=u.out.find(o=>o.r===room&&o.op===id);
+  const details=[
+    ['建立時間 (UTC)|Created (UTC)',new Date(m.time).toISOString()],
+    ['訊息識別碼|Message ID',id],
+    ['內容類型|Content type',m.type+(m.edited?L(' · 已編輯| · Edited'):'')],
+    [m.url?'檔案大小|File size':'文字大小|Text size',m.url?(m.bytes?m.bytes+' B':L('未提供|Unavailable')):new TextEncoder().encode(m.text).length+' B · UTF-8'],
+    ['引用來源|Reply to',a.messages.some(v=>v.id===m.reply&&canSee(v,s.me))?m.reply:''],
+    ['複製與轉寄|Copy & forward',L(a.policy.protect?'受到限制|Restricted':'未限制|Unrestricted')],
+    ['來源主機|Link host',m.type==='link'?safeHost(m.text):''],
+  ];
+  return <section className="facts">
+    <div className="factAuthor"><Avatar a={who(m.sender)} hidePresence size={44}/><div><strong>{who(m.sender).name}</strong><small>{a.name===who(m.sender).name?m.sender:a.name}</small></div></div>
+    <dl>{details.filter(([,v])=>v).map(([k,v])=><React.Fragment key={k}><dt>{L(k)}</dt><dd>{v}</dd></React.Fragment>)}</dl>
+    <div className="factPolicy"><I n="shield-alert"/><div>
+      <b>{L(a.semi?'已揭露的伺服器可讀取內容|Disclosed servers can read this':'未提供此訊息的獨立驗證證明|No independent proof for this message')}</b>
+      {job?<p>{L('仍在核對送出結果|Submission not yet confirmed')}</p>:m.acceptedLocally&&s.coverEditing?<p>{L('本機隔離服務已接納|Accepted by local test service')}</p>:null}
+      {m.sender===s.me&&<ReceiptNote room={room} id={id}/>}
+    </div></div>
+  </section>;
+}
+function safeHost(value){try{return new URL(value.split(/\s/)[0]).hostname}catch{return ''}}
+
+function removeJob(job,label){
+  set({out:u.out.filter(o=>o!==job)});
+  toast(label);
+}
+async function reconcileJob(job){
+  if(job.checking)return;
+  job.checking=true;
+  try{
+    const result=await client.reconcile(job.op);
+    if(!u.out.includes(job))return;
+    if(result==='accepted')removeJob(job,'已確認接納|Acceptance confirmed');
+    else if(result==='absent'&&job.ctrl.signal.aborted)removeJob(job,'未接納，已取消|Not accepted. Cancelled');
+    else toast('尚未確認，請稍後再查|Unconfirmed. Check again later');
+  }catch(e){error(e)}finally{job.checking=false}
+}
+function stopJob(o,discard) {
+  const accepted=()=>get(o.r)?.messages.find(m=>m.id===o.op&&m.sender===s.me&&canSee(m,s.me));
+  const finish=async()=>{
+    if(!u.out.includes(o))return toast('狀態已更新，請檢查訊息|State changed. Check the message');
+    const failed=o.state==='failed',loading=o.state==='loading';
+    o.ctrl.abort();
+    if(!failed&&!loading){
+      const result=accepted()?'accepted':await client.reconcile(o.op).catch(()=>'unknown');
+      if(!u.out.includes(o))return;
+      if(result==='accepted'&&accepted()){
+        try {
+          await submit('recall',{id:o.op},o.r);
+          if(discard && s.coverEditing)await pref({hidden:[...new Set([...(p.hidden||[]),o.op])]});
+          return removeJob(o,discard?'已撤回並從本機移除|Recalled and removed locally':'已撤回，對方可能已看過|Recalled. It may have been seen');
+        }catch(e){removeJob(o,'撤回未確認，請檢查原訊息|Recall unconfirmed. Check original message');return;}
+      }
+      if(result!=='absent'){o.state='uncertain';set({});return toast('取消結果待核對|Cancellation unconfirmed');}
+    }
+    if(discard) return removeJob(o,'已移除待送訊息|Pending message removed');
+    o.state='cancelled';set({});toast('已取消傳送，可重新送出|Cancelled. You can resend');
+  };
+  if(accepted() || discard || o.state==='uncertain')return ask(discard?'刪除待送訊息？|Delete pending message?':'取消傳送？|Cancel sending?',
+    '如已接納，將嘗試撤回。對方可能已看過或下載。|Accepted messages will be recalled if possible. Recipients may already have seen or saved them.',finish,discard?'刪除|Delete':'取消傳送|Cancel send',true);
+  return finish();
+}
+function resend(o){
+  if(!u.out.includes(o)||!get(o.r)?.canWrite||!s.online)return;
+  if(o.file){u.out=u.out.filter(j=>j!==o);upload([o.file],o.r,o.data.caption,o.data.reply);}
+  else run(o);
+}
+function jobMenu(e,o){
+  const inactive=['failed','cancelled'].includes(o.state);
+  menu(e,[
+    o.state==='uncertain'&&['search','核對原操作|Check original operation',()=>reconcileJob(o)],
+    inactive&&['send','重新送出|Resend',()=>resend(o)],
+    !inactive&&['x','取消傳送|Cancel sending',()=>stopJob(o,false)],
+    ['trash-2',inactive?'刪除|Delete':'取消並刪除|Cancel and delete',()=>stopJob(o,true),true]
+  ]);
+  if(u.menu) Object.assign(u.menu,{job:o,jobState:o.state});
+}
+export function JobState({job:o}){
+  const failed=o.state==='failed', cancelled=o.state==='cancelled', unknown=o.state==='uncertain';
+  return <div className={'job '+o.state} onContextMenu={e=>{e.stopPropagation();jobMenu(e,o)}}>
+    <button className="jobAction" onClick={e=>failed||cancelled?resend(o):unknown?reconcileJob(o):jobMenu(e,o)}>
+      <I n={failed?'circle-alert':cancelled?'x':'clock'} z={16}/>
+      <span>{L(failed?'未傳送 · 重試|Failed · Retry':cancelled?'已取消 · 重新送出|Cancelled · Resend':unknown?'結果不明 · 核對原操作|Unknown · Check original':o.state==='loading'?'正在準備檔案|Preparing file':'等候送出回應|Awaiting confirmation')}</span>
+    </button>
+    <B n="ellipsis" z={16} l="傳送選項|Sending options" on={e=>jobMenu(e,o)}/>
+    {!failed&&!cancelled&&!unknown&&<span className="pendingTrack" role="progressbar" aria-label={L('等待確認|Awaiting confirmation')}/>}
+  </div>
+}
+export function WaitingMessages({room}){
+  if(!room.canWrite)return null;
+  return u.out.filter(o=>o.r===room.id&&!room.messages.some(m=>m.id===o.op)).map(o=>
+    <div key={o.op} className="msg mine temporary">
+      <div className="bubble" onContextMenu={e=>jobMenu(e,o)}>{o.data.text}
+        {o.data.caption&&<p>{o.data.caption}</p>}<JobState job={o}/>
+      </div>
+    </div>);
 }
