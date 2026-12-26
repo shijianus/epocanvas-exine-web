@@ -6,40 +6,40 @@
     {
       "file": "Full.zip",
       "files": 1221,
-      "bytes": 39434665,
-      "sha256": "558c6f867268e71e38415c6ddab286067edf2d072d36db552d7fca71c9c7560f",
+      "bytes": 39436473,
+      "sha256": "5985447dd56a8455e9beb2b5fa7d7ef2db65fd5c0d354ede70a51f608216218e",
       "member_bytes_verified": true,
       "internal_sha256_verified": true
     },
     {
       "file": "Source.zip",
       "files": 824,
-      "bytes": 17065501,
-      "sha256": "b7c908a22f045f9e57a5e3cd6af42a379dff41dbab7b00ad3c4d323b10723754",
+      "bytes": 17066191,
+      "sha256": "4ad68683689ada6ef5f9c2d7121df124ae9cdfcd8621cf8a6e1d5594f834dc2d",
       "member_bytes_verified": true,
       "internal_sha256_verified": true
     },
     {
       "file": "Isolated.zip",
       "files": 16,
-      "bytes": 697948,
-      "sha256": "299a4c1229bccb4af6c1200ee776c15d2da6f3d08f62012afd43743cc1a259df",
+      "bytes": 697979,
+      "sha256": "08e2ebfafef462fb950ef546135f10f8cf1bdfd17c40632475bc4cc0bace8d98",
       "member_bytes_verified": true,
       "internal_sha256_verified": true
     },
     {
       "file": "Integration.zip",
       "files": 10,
-      "bytes": 593128,
-      "sha256": "53436245f503ca09973909994e189153b3600c8008406a92479762fdf7061d7c",
+      "bytes": 593130,
+      "sha256": "3e801e895d28c7776a2037294a922af91ee92377ed5e4977dfd2953f9d2c7ca4",
       "member_bytes_verified": true,
       "internal_sha256_verified": true
     },
     {
       "file": "Evidence.zip",
       "files": 266,
-      "bytes": 19240889,
-      "sha256": "d0dbae0c9c2b33f15b093214a6b356323d81af9cb66cfec34407a9f909a8bcf3",
+      "bytes": 19242008,
+      "sha256": "8155c11c1e9b8effeb7cfcd70e673838f022157cccfa86c567a279c393dfb074",
       "member_bytes_verified": true,
       "internal_sha256_verified": true
     }
@@ -48,7 +48,7 @@
   "historical_evidence": "R2.1221c native PTY records; hashes verified against prior archived inventory; not retested",
   "excluded_paths_count": 2,
   "remote_writes": false,
-  "prepared_at": "2026-12-26T10:28:01.060732+08:00",
+  "prepared_at": "2026-12-26T10:41:55.389530+08:00",
   "all_input_file_lists_unchanged": true,
   "all_source_bytes_unchanged": true,
   "runtime_acceptance": "Not evaluated by this packaging script"
