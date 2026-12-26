@@ -1,47 +1,71 @@
 # EpoCanvas Web
 
-繁體中文與英文通訊工作區，支援私聊、Room、Group 和獨立授權的 Channel。**R2.1224a 隔離測試版**。此目錄保留 D04 Product 2.2.0 的測試邊界。
+繁體中文與英文通訊工作區，支援私聊、Room、Group 與獨立授權的 Channel。**R2.1224b · 隔離測試版**，沿用 Product 2.2.0 / WEB-D04 工程與凍結契約。
 
-[驗收清單](checklist.md) · [本輪驗證](R2-1224a.md) · [跨帳號操作](R2-1221b.md) · [變更記錄](CHANGELOG.md) · [交付憲法](CONSTITUTION.md)
+[線上試用](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/) · [本輪清單](checklist-progress-R2.1224b.md) · [設計依據](docs/R2.1224b-design.md) · [手工布局稿](docs/R2.1224b-Home.svg) · [交付憲法](CONSTITUTION.md)
 
-在一般情境開兩個同源分頁，分別選 Alex、Maya。兩人於「個人設定 → 隱私與例外」各自啟用並儲存「分享已讀狀態」，再互傳新訊息。預設均關閉。
+## 工作區
 
-## 首次使用
+| 頻道 | 主要操作 |
+| --- | --- |
+| 文字 | 訊息、附件、引用與整行多選；不提供頻道通話 |
+| 音視 | 領用房間、邀請、加入與結束；每次場次獨立，舊紀錄只供曾參與者 |
+| 論壇 | Gesture 主帖、SubGesture 回覆及針對主帖／回覆的文字 Boost |
+| 公告 | 獨立發布權限、公告與關聯 SubRoom 評論；隱藏掛載不公開其他歷史 |
+| 活動 | 排程、報名、立即開始與結束；文字、音訊、視訊或共同觀影模式 |
 
-一般情境預設為 Alex Lin。選取帳號後按「進入工作區」，同一瀏覽器可另開分頁切換到其他測試帳號。網路中斷時，連線恢復後可按「重新載入」。重設資料會清除各個測試帳號的本機演練資料，請勿用來處理連線問題。
+一般聊天輸入區最多佔可視高度三分之一，長文在內部捲動，可放大到全螢幕。預設 Enter 送出、Ctrl/⌘+Enter 換行；個人及指定對話可各自設定。設定依任務分組，以「編輯 → 儲存」套用；未儲存內容保留為本機草稿。
 
-## 試發公告
+## 快速開始
 
-在同一瀏覽器開三個同源分頁，分別以 Grace、Alex、Maya 進入一般情境。Grace 在 Harbor Collective 的「公告」發布。Alex 在「個人設定 → 通知」分別修改公告的接收方式與預覽，每次儲存後回到其他對話。讓 Maya 留在其他對話作對照。靜音仍累積未讀，隱藏預覽仍可開啟原文。
-
-新工作區的頻道「編輯」角色可發言。舊資料升級預設保留唯讀。可由 Alex 在「公告 → 更多 → 設定 → 權限與例外」編輯，啟用完整權限模式，選取「編輯」角色，切換「發送訊息」並確認儲存。
-
-## 本機啟動
-
-需要 Node.js 24、npm 及支援 WebCodecs 與可寫入媒體軌的 Chromium。只用合成帳號和測試媒體，勿輸入憑證、復原密鑰或私人檔案。
+需要 **Node.js 24** 與 npm。
 
 ```sh
 npm ci
 npm run build
+npm start
+```
+
+開啟終端顯示的 `http://127.0.0.1:4186/`，選擇合成帳號和「一般」情境。同一瀏覽器可另開分頁使用不同帳號。Harbor Collective 目錄提供五類頻道。點 Group 只切換目錄；點其 Channel 或 Space 才切換主要內容。
+
+請使用合成資料與公開測試檔。靜態版的同源帳號共享本機隔離資料；這不是正式帳號服務。私聊已讀分享預設關閉，只有雙方都開啟時才能互看；查看消息仍會清除自己的未讀提示。
+
+## 本機跨帳號服務
+
+```sh
+npm run build
 npm run lab
 ```
 
-以三個隔離的瀏覽器設定檔開啟終端列出的不同入口。不要轉傳一次性網址。只有回環服務提供 Alex 與 Maya 的私聊文字、跨帳號媒體和伺服器簽署的事件記錄。裝置須由參與者自行開啟。Ctrl+C 停止。
+服務只監聽 `127.0.0.1`，終端提供 Alex、Maya、Grace 三個一次性入口，請以各自的瀏覽器設定檔開啟。入口憑據不要轉傳或納入備份。通話需使用者允許相機／麥克風與受支援的 Chromium 媒體能力。
 
-| 入口 | 用途 |
+服務具有獨立場次准入、租約、邀請與撤權檢查；訊息與操作記錄在伺服器留存，事件摘要與既有簽署／見證記錄核對。未參與者不能讀取其他場次歷史。檢查或寫入失敗時停止承諾成功。正式網際網路部署、正式身分及 ECCP 生產接線仍受 NC-003 限制。
+
+| 執行入口 | 資料與通話邊界 |
 | --- | --- |
-| `npm run lab` | 127.0.0.1 上的文字回執、雙人及三人通話與操作摘要 |
-| `npm start` | 靜態演練。開啟 http://127.0.0.1:4186/ ，選「多日期搜尋」核對日期分組。同一設定檔的帳號共用本機測試資料 |
-| `ARTIFACT=integration npm start` | 未提供合格配接器時拒絕載入資料。未開放正式帳號及網際網路服務 |
+| `npm start` / 線上 Site | 同源隔離資料；通話只有本機預覽，無遠端服務時不製造遠端參與者 |
+| `npm run lab` | 既有私聊／Room 加上 `meet`、`events` 的已認證隔離服務與獨立場次 |
+| `ARTIFACT=integration npm start` | 需合格 Exine 配接器；未提供時拒絕載入，不以樣本假裝正式接線 |
 
-## 檢查
+## 驗證
 
 ```sh
 npm run check
 npm run check:design
+node --test tests/lab-channel-sessions.test.mjs tests/lab-channel-http.test.mjs
 node scripts/check-lab.mjs
 node scripts/check-receipts.mjs
 node scripts/check-mail.mjs
 ```
 
-介面在 `products/web/rebuild`，本機隔離服務在 `scripts/lab.mjs`。舊版 `products/web/src` 及既有 handoff 資料留作對照，不能用作本版驗收。瀏覽器測試與逐項結果見本輪證據包。發佈前需重新通過清單及視覺檢查。
+逐項點按與視覺證據見 [本輪清單](checklist-progress-R2.1224b.md) 與 `evidence/R2.1224b/`。原生服務封包測試、瀏覽器操作與實體媒體裝置測試分別報告，不能互相代替。
+
+## 工程結構
+
+- `products/web/rebuild/`：目前 Web UI、應用埠、隔離資料配接器。
+- `scripts/lab*.mjs`：回環隔離服務、記錄、信箱及場次管理。
+- `shared/`、`contracts/`：既有跨平台語義與凍結契約。
+- `tests/`、`evidence/`：行為回歸與實際驗證資料。
+- `docs/`、`handoff/`、`legacy/`、其他平台：保留既有設計與工程，不作為本輪新驗收。
+
+不公開開發主機，不攜帶帳號憑據、SDK 快取或 `node_modules`。完整來源、隔離與整合建置、檢查記錄分開保存，下載包帶 SHA-256 清單。

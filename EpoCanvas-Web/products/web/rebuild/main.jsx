@@ -41,6 +41,8 @@ import {
 } from './ui';
 import { connect } from './port';
 import { Sidebar } from './navigation';
+import { HeaderContext, objectItems, channelIcons } from './shortcuts';
+import { ChannelSurface } from './channel-types';
 import { stageFiles } from './ui';
 import { Composer, Flow, useViewed, media, disclosure } from './messages';
 import {
@@ -61,6 +63,7 @@ import './interaction.css';
 import './workspace.css';
 import './edition.css';
 import './entry.css';
+import './detail-refined.css';
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 const root = createRoot(document.getElementById('root'));
 function Home() {
@@ -83,7 +86,7 @@ function Home() {
         if (!u.modal && !u.menu) stageFiles(e.dataTransfer.files, a.id);
       }}
     >
-      <header>
+      <header className="conversationHeader">
         <B
           c={u.history.length ? '' : 'mobile'}
           n="arrow-left"
@@ -91,13 +94,13 @@ function Home() {
           on={back}
         />
         <button
-          className="line flex"
+          className="line headerIdentity"
           onClick={() => (group ? settings(a.id, 'info') : profile(a.id))}
         >
           {group ? (
             <I n="blocks" />
           ) : a.group && !a.icon ? (
-            <I n={voice ? 'headset' : 'channel'} />
+            <I n={channelIcons[a.layout] || 'channel'} />
           ) : (
             <Avatar a={a} size={42} />
           )}
@@ -131,6 +134,8 @@ function Home() {
             </small>
           </span>
         </button>
+        {!group && <HeaderContext a={a} />}
+        <div className="headerTools">
         {a.kind === 'chat' && !active && (
           <>
             <B n="phone" l="語音通話|Call" on={() => call(a)} />
@@ -148,23 +153,19 @@ function Home() {
           />
         )}
         <B n="search" l="搜尋對話|Search chat" on={() => search(true)} />
+        <B c="headerSettings" n="settings" l="對話設定|Conversation settings" on={() => settings(a.id)} />
         <B
           n="ellipsis"
           l="更多|More"
           on={(e) =>
             menu(e, [
-              ['settings', '設定|Settings', () => settings(a.id)],
-              !group && [
-                'images',
-                '共享內容|Shared content',
-                () => settings(a.id, 'shared'),
-              ],
-              ['bell', '通知|Notifications', () => settings(a.id, 'notice')],
+              ...objectItems(a),
               a.kind === 'room' &&
                 !active && ['phone', '開始通話|Start call', () => call(a)],
             ])
           }
         />
+        </div>
       </header>
       {u.call && !active && (
         <button className="bar mobile" onClick={resume}>
@@ -234,6 +235,8 @@ function Home() {
             />
           ))}
         </section>
+      ) : a.kind === 'channel' && ['voice','forum','notice','event'].includes(a.layout) ? (
+        <ChannelSurface a={a} />
       ) : active && (!privateCall || u.call.showStage || u.call.screen) ? (
         <Stage />
       ) : (
@@ -308,6 +311,16 @@ function App({ c }) {
   const owner = c.owner.getSnapshot();
   useEffect(() => {
     recoverSession();
+    const openLink = () => {
+      if (!location.hash.startsWith('#open=')) return;
+      try {
+        const resource = decodeURIComponent(location.hash.slice(6));
+        if (get(resource)) go(resource);
+        else toast('目前無法存取此對話|This conversation is not accessible');
+      } catch { toast('無效連結|Invalid link'); }
+    };
+    openLink();
+    window.addEventListener('hashchange', openLink);
     const unsub = c.subscribe(() => {
       const prior = x,
         before = s;
@@ -328,12 +341,17 @@ function App({ c }) {
         (a) => !get(a.id) || (a.admin && !get(a.id)?.admin),
       );
       const lost = retired.length > 0;
+      const callTarget = u.call && get(u.call.id);
+      const sessionCall = callTarget?.kind === 'channel' && ['voice', 'event'].includes(callTarget.layout);
+      const callAllowed = !u.call || (sessionCall
+        ? callTarget.channelView?.canParticipate && callTarget.channelView.rooms.some(room =>
+            room.id === u.call.session && !room.ended && room.current.includes(s.me))
+        : callTarget?.canWrite && callTarget.directAllowed !== false);
       if (
         lab.actor &&
         (before.me !== s.me ||
-          lost ||
           before.device !== s.device ||
-          (prior?.canWrite && !x?.canWrite) ||
+          !callAllowed ||
           c.owner.getSnapshot().session.status !== 'unlocked')
       )
         retireMail();
@@ -362,7 +380,7 @@ function App({ c }) {
       }
       if (
         u.call &&
-        (!get(u.call.id)?.canWrite || get(u.call.id)?.directAllowed===false ||
+        (!callAllowed ||
           c.owner.getSnapshot().session.status !== 'unlocked')
       )
         stop('blocked');
@@ -439,7 +457,7 @@ function App({ c }) {
         (e.ctrlKey || e.metaKey) &&
         e.key === 'k' &&
         u.stage === 'home' &&
-        !u.modal
+        !u.modal && !u.composerExpanded
       ) {
         e.preventDefault();
         if (u.search) document.querySelector('.find input')?.focus();
@@ -452,6 +470,7 @@ function App({ c }) {
     return () => {
       unsub();
       window.removeEventListener('keydown', key);
+      window.removeEventListener('hashchange', openLink);
       mq.removeEventListener('change', update);
     };
   }, []);
@@ -547,9 +566,9 @@ function App({ c }) {
         </>
       )}
       <small className="boundary">
-        TEST ONLY · {lab.actor ? 'Lab · ' + lab.actor : 'R2.1224a'}
+        TEST ONLY · {lab.actor ? 'Lab · ' + lab.actor : 'R2.1224b'}
       </small>
-      {u.menu && !u.modal && <Pop m={u.menu} />}
+      {u.menu && !u.modal && !u.composerExpanded && <Pop m={u.menu} />}
       {u.modal && <Modal m={u.modal} />}
       {u.incoming && !u.toast && !u.modal && u.stage==='home' && <Incoming/>}
       {u.toast && !u.modal && (

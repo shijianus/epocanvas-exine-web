@@ -1,0 +1,165 @@
+{
+  "release": "R2.1224b",
+  "date": "2026-12-24 Asia/Taipei",
+  "scope": "R2.1224b preview prior final freeze; no remote camera qualification",
+  "checks": [
+    {
+      "id": "composer-bounds",
+      "method": "live-browser",
+      "result": "pass",
+      "observed": {
+        "viewport_height": 936,
+        "input_lines": 32,
+        "composer_height": 312,
+        "textarea_height": 296,
+        "textarea_scroll_height": 784,
+        "overflowY": "auto"
+      }
+    },
+    {
+      "id": "composer-fullscreen-shrink",
+      "method": "live-browser",
+      "result": "pass",
+      "observed": {
+        "fullscreen_textarea_height": 759.14,
+        "retained_lines": 32,
+        "after_replace_singleline_height": 40,
+        "compact_composer_height": 56
+      }
+    },
+    {
+      "id": "composer-default-send",
+      "method": "live-browser",
+      "result": "pass",
+      "observed": {
+        "ctrl_enter": "newline, 64px textarea",
+        "enter": "actual new message and cleared draft",
+        "message_id": "28927624-a120-4df9-bb69-15fbc5fda7d8"
+      }
+    },
+    {
+      "id": "composer-scoped-preference",
+      "method": "live-browser",
+      "result": "pass",
+      "actions": [
+        "settings edit",
+        "Enter newline selection",
+        "explicit save",
+        "close settings",
+        "open conversation",
+        "Enter newline",
+        "Ctrl+Enter submit",
+        "observe new message"
+      ],
+      "observed": {
+        "message_id": "aeae9e43-5431-4ef9-912e-6ea4da40f8fd",
+        "new_line_height": 64,
+        "cleared_after_send": true
+      }
+    },
+    {
+      "id": "whole-row-selection",
+      "method": "live-browser",
+      "result": "pass",
+      "observed": {
+        "selection_count": 3,
+        "row_widths": [
+          868,
+          868,
+          868
+        ],
+        "row_heights": [
+          54,
+          54,
+          74.98
+        ],
+        "checkbox_column": "left",
+        "computed_selected_background": "color(srgb 0.845765 0.862902 0.948588)"
+      }
+    },
+    {
+      "id": "profile-file-preview",
+      "method": "live-browser",
+      "result": "pass",
+      "actions": [
+        "open profile",
+        "shared photo displayed as file row",
+        "click photo row",
+        "centered file preview",
+        "close returns profile"
+      ],
+      "screenshot": "01-file-preview.jpg"
+    },
+    {
+      "id": "submenu-keyboard",
+      "method": "live-browser",
+      "result": "pass",
+      "actions": [
+        "open conversation More",
+        "ArrowRight on Mute",
+        "focus 15 minutes",
+        "ArrowDown focuses 1 hour",
+        "Enter applies",
+        "open notification settings"
+      ],
+      "observed": {
+        "menu_right_edges": [
+          1344.98,
+          1164.62
+        ],
+        "viewport_width": 1363,
+        "horizontal_overflow": false,
+        "settings_effective": "Muted until 12/24 11:15"
+      }
+    },
+    {
+      "id": "settings-alignment",
+      "method": "live-browser",
+      "result": "pass",
+      "observed": {
+        "four_row_edges": [
+          [
+            319,
+            1330
+          ],
+          [
+            319,
+            1330
+          ],
+          [
+            319,
+            1330
+          ],
+          [
+            319,
+            1330
+          ]
+        ],
+        "root_and_settings_horizontal_overflow": false
+      }
+    },
+    {
+      "id": "close-geometry",
+      "method": "live-browser",
+      "result": "pass",
+      "observed": {
+        "button": [
+          303.375,
+          14.5,
+          34,
+          34
+        ],
+        "parent": [
+          14,
+          12,
+          330.375,
+          39
+        ],
+        "border_radius": "50%",
+        "focus_outline_offset": "-3px",
+        "hover_target": "End search"
+      }
+    }
+  ],
+  "screenshot_note": "Only 01-file-preview.jpg verified here. Screenshots during concurrent tab work are not retained as proof; final serial visual pass required."
+}

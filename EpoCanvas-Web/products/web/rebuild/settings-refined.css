@@ -1,0 +1,228 @@
+/* R2.1224b — purposeful settings hierarchy, explicit editing, shared alignment. */
+.app .settings.settingsRefinedNav {
+  flex: 0 0 clamp(248px, 21vw, 300px);
+  width: clamp(248px, 21vw, 300px);
+  min-width: 0;
+  background: var(--rail);
+}
+.app .settings.settingsRefinedNav .idbox { margin-bottom: 12px; padding: 8px 16px 16px; }
+.app .settings.settingsRefinedNav .idbox b { overflow-wrap: anywhere; }
+.app .settings.settingsRefinedNav .settingsNavList { padding: 0 10px 14px; min-width: 0; }
+.app .settings.settingsRefinedNav .navSection {
+  margin: 18px 10px 6px;
+  color: var(--sub);
+  font-size: .76rem;
+  letter-spacing: .035em;
+  font-weight: 650;
+}
+.app .settings.settingsRefinedNav .navSection:first-child { margin-top: 8px; }
+.app .settings.settingsRefinedNav button.row {
+  min-height: 40px;
+  padding: 8px 12px;
+  margin: 2px 0;
+  border-radius: 7px;
+  gap: 10px;
+  color: var(--ink);
+  font-size: .93rem;
+}
+.app .settings.settingsRefinedNav button.row > span { min-width: 0; white-space: normal; text-align: start; }
+.app .settings.settingsRefinedNav button.row.selected {
+  color: var(--accent);
+  background: var(--sel);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.app .settings.settingsRefinedNav button.row.danger { color: var(--danger); }
+.app .settings.settingsRefinedNav .settingsSearch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 16px 8px;
+  padding: 5px 8px;
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--sub);
+  background: var(--paper);
+}
+.app .settings.settingsRefinedNav .settingsSearch:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.app .settings.settingsRefinedNav .settingsSearch input {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  padding: 3px 0;
+  color: var(--ink);
+  font-size: .88rem;
+}
+.app .settings.settingsRefinedNav .settingsSearch input::-webkit-search-cancel-button { display: none; }
+.app .settings.settingsRefinedNav .settingsSearch button { flex: 0 0 24px; width: 24px; height: 24px; min-width: 24px; min-height: 24px; padding: 3px; border-radius: 50%; }
+.app .settings.settingsRefinedNav .settingsSearch button:focus-visible { outline-offset: -2px; }
+.app .settings.settingsRefinedNav .settingsEmpty { padding: 12px; color: var(--sub); font-size: .88rem; line-height: 1.6; }
+
+.app .preferences.settingsRefined {
+  --inset: clamp(16px, 2.4vw, 34px);
+  --measure: 1240px;
+  --pad: 16px;
+  --stripe: color-mix(in srgb, var(--sel) 40%, var(--paper));
+  min-width: 0;
+  background: var(--paper);
+}
+.app .preferences.settingsRefined > section { background: var(--paper); min-width: 0; }
+.app .preferences.settingsRefined .page.settingsPage {
+  min-width: 0;
+  border-bottom: 0;
+  padding-bottom: 30px;
+  margin-bottom: 0;
+}
+.app .preferences.settingsRefined .settingsPage .sheetHeading {
+  gap: 8px 18px;
+  padding-block: 16px 12px;
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+}
+.app .preferences.settingsRefined .settingsPage .sheetHeading:has([data-edit=true]) { border-bottom: 2px solid var(--accent); padding-bottom: 11px; }
+.app .preferences.settingsRefined .settingsPage .sheetHeading h2 { font-size: 1.35rem; line-height: 1.35; letter-spacing: -.015em; }
+.app .preferences.settingsRefined .settingsPage .sheetBar > span { font-size: .8rem; }
+.app .preferences.settingsRefined .settingsPage .settingsLead { color: var(--sub); font-size: .88rem; line-height: 1.6; margin: 0; padding: 12px var(--pad) 2px; }
+.app .preferences.settingsRefined .settingsPage h4:not(.navSection) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 23px 0 4px;
+  padding: 8px var(--pad);
+  color: var(--ink);
+  background: var(--field);
+  border: 0;
+  border-radius: 6px;
+  font-size: .88rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.app .preferences.settingsRefined .settingsPage h4.sectionName { margin-top: 14px; }
+.app .preferences.settingsRefined .settingsPage h4:after { display: none; }
+.app .preferences.settingsRefined .settingsPage:has(.sheetBar[data-edit=true]) h4:not(.navSection) { color: var(--accent); background: var(--stripe); }
+.app .preferences.settingsRefined .settingsPage .row { min-width: 0; min-height: 54px; padding: 10px var(--pad); gap: 16px; align-items: center; }
+.app .preferences.settingsRefined .settingsPage .row > .flex { min-width: 0; line-height: 1.5; }
+.app .preferences.settingsRefined .settingsPage .row small { line-height: 1.5; }
+.app .preferences.settingsRefined .settingsPage .row > .flex > small { margin-top: 3px; }
+.app .preferences.settingsRefined .settingsPage .row > small { flex-shrink: 1; max-width: 42%; text-align: end; overflow-wrap: anywhere; }
+.app .preferences.settingsRefined .settingsPage .row select {
+  width: clamp(160px, 24vw, 246px);
+  min-width: 0;
+  max-width: 48%;
+  min-height: 38px;
+  border-radius: 6px;
+  padding: 7px 30px 7px 10px;
+  text-overflow: ellipsis;
+  font-size: .9rem;
+}
+.app .preferences.settingsRefined .settingsPage .sheetFields:disabled { color: var(--ink); }
+.app .preferences.settingsRefined .settingsPage :is(select,input,textarea):disabled { color: var(--sub); background: var(--field); border-color: var(--line); opacity: 1; }
+.app .preferences.settingsRefined .settingsPage :is(select,input:not([type=range],[type=checkbox],[type=radio]),textarea):enabled { border-color: var(--faint); background: var(--paper); }
+.app .preferences.settingsRefined .settingsPage :is(select,input,textarea):enabled:focus { border-color: var(--accent); }
+.app .preferences.settingsRefined .settingsPage .toggle { flex-shrink: 0; width: 42px; min-width: 42px; height: 25px; padding: 3px; }
+.app .preferences.settingsRefined .settingsPage .toggle span { width: 19px; height: 19px; }
+.app .preferences.settingsRefined .settingsPage .fieldHint { color: var(--sub); font-size: .81rem; line-height: 1.55; margin: 6px 0 16px; padding-inline: var(--pad); }
+.app .preferences.settingsRefined .settingsPage .identity {
+  background: var(--field);
+  padding: 18px var(--pad);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 12px 0 16px;
+  gap: 16px;
+}
+.app .preferences.settingsRefined .settingsPage .identity h3 { margin: 0 0 4px; font-size: 1.1rem; overflow-wrap: anywhere; }
+.app .preferences.settingsRefined .settingsPage .identity p { margin: 0; color: var(--sub); font-size: .92rem; line-height: 1.6; }
+.app .preferences.settingsRefined .settingsPage .identityFields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, .36fr); gap: 12px 18px; margin: 0; padding: 0 var(--pad) 4px; }
+.app .preferences.settingsRefined .settingsPage .identityFields .field { min-width: 0; margin: 0; padding: 0; font-size: .87rem; }
+.app .preferences.settingsRefined .settingsPage .identityFields .field:has(input[name=bio]) { grid-column: 1/-1; grid-row: 2; }
+.app .preferences.settingsRefined .settingsPage .identityFields .field input { width: 100%; min-width: 0; margin-top: 5px; min-height: 40px; }
+.app .preferences.settingsRefined .settingsPage .identityFields:not(:has(input[name=emoji])) { grid-template-columns: minmax(0,1fr); }
+.app .preferences.settingsRefined .settingsPage .identityFields details { grid-column: 1/-1; margin-top: 4px; }
+.app .preferences.settingsRefined .settingsPage .policyNote { margin: 10px 0; padding: 11px var(--pad); border: 1px solid var(--line); background: var(--field); border-radius: 6px; font-size: .86rem; line-height: 1.6; }
+.app .preferences.settingsRefined .settingsPage .shortcutSample { margin: 10px var(--pad) 8px; padding: 12px 14px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px 20px; align-items: center; background: var(--field); border: 1px solid var(--line); border-radius: 7px; font-size: .88rem; }
+.app .preferences.settingsRefined .settingsPage .shortcutSample kbd { justify-self: end; font-size: .8rem; white-space: normal; text-align: end; }
+.app .preferences.settingsRefined .settingsPage .keyboardReference { margin-top: 18px; border-top: 1px solid var(--line); }
+.app .preferences.settingsRefined .settingsPage .keyboardReference > summary { cursor: pointer; color: var(--sub); font-size: .87rem; padding: 14px var(--pad); }
+.app .preferences.settingsRefined .settingsPage .keyboardReference[open] > summary { color: var(--accent); }
+.app .preferences.settingsRefined .settingsPage .settingsPreview { margin: 12px var(--pad); padding: 12px 14px 4px; border: 1px solid var(--line); background: var(--field); border-radius: 7px; }
+.app .preferences.settingsRefined .settingsPage .settingsPreview > small { font-size: .78rem; color: var(--sub); }
+.app .preferences.settingsRefined .settingsPage .settingsPreview .bar { min-height: 40px; padding: 8px 0; font-size: .9rem; }
+.app .preferences.settingsRefined .settingsPage .settingsPreview .bar:last-child { border-bottom: 0; }
+.app .preferences.settingsRefined .settingsPage .previewOptions { display: block; padding: 0; margin: 0; border-bottom: 1px solid var(--line); }
+.app .preferences.settingsRefined .settingsPage .previewOptions > .row { border-bottom: 0; }
+.app .preferences.settingsRefined .settingsPage .previewOptions .previewLine { margin: 0 var(--pad) 14px; padding: 12px 14px; max-width: 100%; min-width: 0; width: auto; border: 1px solid var(--line); border-inline-start: 3px solid var(--faint); background: var(--field); border-radius: 7px; }
+.app .preferences.settingsRefined .settingsPage .sheetFields:enabled .previewOptions .previewLine { border-inline-start-color: var(--accent); }
+.app .preferences.settingsRefined .settingsPage .previewLine .flex { min-width: 0; }
+.app .preferences.settingsRefined .settingsPage .previewLine b { overflow-wrap: anywhere; }
+.app .preferences.settingsRefined .settingsPage .previewLine small { display: block; color: var(--sub); font-size: .82rem; margin-top: 3px; }
+.app .preferences.settingsRefined .settingsPage .muteDeadline { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; color: var(--accent); padding: 0 var(--pad); margin: 9px 0 12px; font-size: .82rem; }
+.app .preferences.settingsRefined .settingsPage .effectiveNotice { display: flex; align-items: center; gap: 12px; padding: 14px var(--pad); border-bottom: 1px solid var(--line); font-size: .9rem; }
+.app .preferences.settingsRefined .settingsPage .effectiveNotice > div { min-width: 0; flex: 1; }
+.app .preferences.settingsRefined .settingsPage .effectiveNotice b { font-weight: 650; }
+.app .preferences.settingsRefined .settingsPage .effectiveNotice small { display: block; color: var(--sub); margin-top: 4px; overflow-wrap: anywhere; }
+.app .preferences.settingsRefined .settingsPage .noticeTime { font-size: .8rem; color: var(--accent); }
+.app .preferences.settingsRefined .settingsPage .noticeTable { --choice: min(24%, 230px); }
+.app .preferences.settingsRefined .settingsPage .noticeTable :is(.noticeEntry,.noticeLabels) { grid-template-columns: 32px minmax(0,1fr) var(--choice) var(--choice); gap: 8px 12px; }
+.app .preferences.settingsRefined .settingsPage .noticeEntry { min-height: 58px; padding: 7px var(--pad); }
+.app .preferences.settingsRefined .settingsPage .noticeTable .noticeEntry select { width: 100%; max-width: 100%; min-width: 0; min-height: 36px; padding: 6px 23px 6px 8px; font-size: .85rem; }
+.app .preferences.settingsRefined .settingsPage .noticeLabels { padding: 10px var(--pad); font-size: .78rem; color: var(--sub); }
+.app .preferences.settingsRefined .settingsPage .noticeLabels > span:first-child { grid-column: 1/3; }
+.app .preferences.settingsRefined .settingsPage .audience { min-width: 0; --action: 132px; }
+.app .preferences.settingsRefined .settingsPage .audience .row { min-height: 52px; }
+.app .preferences.settingsRefined .settingsPage .audience .row select { width: clamp(154px,22vw,220px); }
+.app .preferences.settingsRefined .settingsPage .audience summary { padding-inline: 10px var(--pad); font-size: .8rem; }
+.app .preferences.settingsRefined .settingsPage .privacyExceptions .row { background: var(--field); }
+.app .preferences.settingsRefined .settingsPage .tagEditor > summary { padding-block: 12px; }
+
+@media (min-width: 1500px) {
+  .app .preferences.settingsRefined .settingsPage .previewOptions { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px,.9fr); align-items: center; gap: 18px; }
+  .app .preferences.settingsRefined .settingsPage .previewOptions > .row { grid-column: 1; grid-row: 1; }
+  .app .preferences.settingsRefined .settingsPage .previewOptions .previewLine { grid-column: 2; grid-row: 1; margin: 10px var(--pad) 10px 0; }
+}
+@media (max-width: 1000px) and (min-width: 801px) {
+  .app .settings.settingsRefinedNav { flex-basis: 240px; width: 240px; }
+  .app .preferences.settingsRefined { --inset: 16px; --pad: 12px; }
+  .app .preferences.settingsRefined .settingsPage .noticeTable :is(.noticeEntry,.noticeLabels) { grid-template-columns: 32px minmax(0,1fr) minmax(0,1fr); }
+  .app .preferences.settingsRefined .settingsPage .noticeEntry > .flex { grid-column: 2/-1; }
+  .app .preferences.settingsRefined .settingsPage .noticeEntry select:first-of-type { grid-column: 2; }
+  .app .preferences.settingsRefined .settingsPage .noticeLabels { display: none; }
+}
+@media (max-width: 800px) {
+  .app .settings.settingsRefinedNav { width: 100%; max-width: 100%; flex-basis: 100%; }
+  .app .preferences.settingsRefined { --inset: 10px; --pad: 12px; }
+  .app .preferences.settingsRefined .settingsPage .sheetHeading { flex-wrap: wrap; padding-block: 12px; }
+  .app .preferences.settingsRefined .settingsPage .sheetHeading h2 { font-size: 1.16rem; }
+  .app .preferences.settingsRefined .settingsPage .settingsLead { padding-top: 10px; }
+  .app .preferences.settingsRefined .settingsPage .row { gap: 10px; padding-block: 11px; }
+  .app .preferences.settingsRefined .settingsPage .row select { width: 48%; max-width: 48%; }
+  .app .preferences.settingsRefined .settingsPage .noticeTable :is(.noticeEntry,.noticeLabels) { grid-template-columns: 32px minmax(0,1fr) minmax(0,1fr); }
+  .app .preferences.settingsRefined .settingsPage .noticeEntry > .flex { grid-column: 2/-1; }
+  .app .preferences.settingsRefined .settingsPage .noticeEntry select:first-of-type { grid-column: 2; }
+  .app .preferences.settingsRefined .settingsPage .noticeLabels { display: none; }
+  .app .preferences.settingsRefined .settingsPage .audience { display: block; }
+  .app .preferences.settingsRefined .settingsPage .audience summary { text-align: start; padding: 0 var(--pad) 12px; }
+  .app .preferences.settingsRefined .settingsPage .audience > .row { padding-inline: var(--pad); }
+  .app .preferences.settingsRefined .settingsPage .privacyExceptions .row { padding-inline: var(--pad); }
+}
+@media (max-width: 480px) {
+  .app .preferences.settingsRefined .settingsPage .identityFields { grid-template-columns: minmax(0,1fr); }
+  .app .preferences.settingsRefined .settingsPage .identityFields .field:has(input[name=bio]) { grid-row: auto; }
+  .app .preferences.settingsRefined .settingsPage .shortcutSample { margin-inline: 0; gap: 10px; padding: 12px; }
+  .app .preferences.settingsRefined .settingsPage .noticeEntry select:first-of-type { grid-column: 1/3; }
+  .app .preferences.settingsRefined .settingsPage .noticeTime { display: none; }
+}
+
+.app .preferences.settingsRefined .settingsPage .channelPurpose {display:flex;align-items:flex-start;gap:12px;padding:12px var(--pad);margin:0 0 16px;border-bottom:1px solid var(--line);font-size:.9rem}
+.app .preferences.settingsRefined .settingsPage .channelPurpose > div {min-width:0}
+.app .preferences.settingsRefined .settingsPage .channelPurpose b {font-weight:650}
+.app .preferences.settingsRefined .settingsPage .channelPurpose p {margin:4px 0 0;color:var(--sub);line-height:1.55;font-size:.85rem}
+.app .preferences.settingsRefined .settingsPage .channelPurpose > i {flex-shrink:0;color:var(--accent)}
+.app .preferences.settingsRefined .settingsPage .channelKindHint {margin:8px 0 12px;padding:10px 12px;border:1px solid var(--line);background:var(--field);border-radius:6px}
+
+.app .preferences.settingsRefined .settingsPage .sheetFields:not(.identityFields) > label.field {padding-inline:var(--pad);margin-block:12px 0;font-size:.87rem}
+.app .preferences.settingsRefined .settingsPage .sheetFields:not(.identityFields) > label.field input {min-height:40px;margin-top:5px}

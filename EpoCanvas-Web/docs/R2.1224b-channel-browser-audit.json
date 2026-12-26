@@ -1,0 +1,239 @@
+{
+  "revision": "R2.1224b",
+  "date": "2026-12-24",
+  "timeZone": "Asia/Taipei",
+  "target": "http://127.0.0.1:4173/",
+  "tabs": {
+    "grace": "1571235721",
+    "maya": "1571235722"
+  },
+  "method": "Direct cloud browser CUA UI interaction. Existing Web preview TEST ONLY normal scenario; actors selected through the entry UI. No runtime state injection, no synthetic inbound message insertion, no terminal browser automation.",
+  "authority": "The isolated adapter processed actual channelAction/send submissions under selected test actors. These are same-origin isolated test accounts and are not proof of production identity federation or cross-device server operation.",
+  "previewIdentity": "R2.1224b preview built by root before the final member-card/date/notice-editor corrections; final visual checks must use the rebuilt exact deliverable.",
+  "operator": "channel_types",
+  "findings": [
+    {
+      "id": "C-F01",
+      "observed": "Grace and Maya shared-resource member names fell back to internal ids and letter avatars.",
+      "cause": "who() found only direct chats in the actor's authorized snapshot.",
+      "fix": "Added per-resource minimal memberCards projection. Names only for disclosed members; photo audience and blocks enforced; revoked members filtered. No personal bio/contact/status/history included.",
+      "status": "source-corrected; final-build visual recheck required"
+    },
+    {
+      "id": "C-F02",
+      "observed": "Future event tiles repeated date in the time row.",
+      "cause": "Generic time() returns dates for non-today messages.",
+      "fix": "Used explicit HH:mm formatter with Asia/Taipei display zone.",
+      "status": "source-corrected; final-build visual recheck required"
+    },
+    {
+      "id": "C-F03",
+      "observed": "Admin opening comments while announcement publisher remained open saw two composers.",
+      "fix": "Announcement publisher is absent while a selected comment thread is open; Publish action returns to list and opens publisher intentionally.",
+      "status": "source-corrected; final-build visual recheck required"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "C-B01",
+      "actor": "grace",
+      "action": "Open Harbor announcement channel; click Publish announcement; enter supplied test announcement; click Send.",
+      "actual": "A new announcement appeared after pending completed, with Grace as sender.",
+      "item": "4645af12-c0d4-4b40-bd23-503a3af2516b",
+      "text": "R2.1224b 公告實測：週末走讀改為下午四點在北門集合。",
+      "result": "pass"
+    },
+    {
+      "id": "C-B02",
+      "actor": "maya",
+      "action": "Open a second test-account tab via UI; inspect sidebar, open announcement.",
+      "actual": "Announcement unread badge was 1; published text was present. No publish control for Maya. Opening/read cleared announcement unread badge and reduced Group aggregate.",
+      "result": "pass"
+    },
+    {
+      "id": "C-B03",
+      "actor": "maya",
+      "action": "Open the new announcement comments, type actual comment, press Enter.",
+      "actual": "Pending completed and composer cleared. Dedicated hidden discussion had no exposed target room name/link.",
+      "text": "Maya 實測留言：收到，四點北門見。",
+      "result": "pass"
+    },
+    {
+      "id": "C-B04",
+      "actor": "grace",
+      "action": "Inspect other account after Maya submission; open comment count.",
+      "actual": "Count became 1 and the actual Maya comment text appeared without any inbound injection.",
+      "result": "pass-with-visual-finding-C-F01-C-F03"
+    },
+    {
+      "id": "C-B05",
+      "actor": "grace",
+      "action": "Open forum, New Gesture, fill title/body/tags; Keep draft; reopen New Gesture.",
+      "actual": "All three actual draft field values were retained.",
+      "title": "R2.1224b 河濱光線討論",
+      "body": "這是透過 Grace 帳號實際發佈的 Gesture。大家偏好日落前還是日落後拍照？",
+      "tags": "攝影,實測",
+      "result": "pass"
+    },
+    {
+      "id": "C-B06",
+      "actor": "grace",
+      "action": "Submit the retained draft using Publish.",
+      "actual": "New Gesture card appeared with supplied title/body/tags.",
+      "item": "0b4bb2a9-19c4-4590-9a45-96cece294b5b",
+      "result": "pass"
+    },
+    {
+      "id": "C-B07",
+      "actor": "maya",
+      "action": "Open forum; click 實測 tag; type 河濱光線 into search; open matching Gesture.",
+      "actual": "Only the matching new post remained. New forum unread badge cleared on reading.",
+      "result": "pass"
+    },
+    {
+      "id": "C-B08",
+      "actor": "maya",
+      "action": "Enter actual SubGesture reply; click Send.",
+      "actual": "Grace's independent tab displayed one SubGesture and the exact reply text.",
+      "text": "Maya：我偏好日落前的暖色，先保留天空亮部。",
+      "result": "pass"
+    },
+    {
+      "id": "C-B09",
+      "actor": "grace",
+      "action": "Click the reply-specific 短回覆 · Boost; fill and send the short reply.",
+      "actual": "A 15/160 counter was visible before sending; Maya received the text nested under the selected SubGesture, separately from reactions.",
+      "text": "同意，這次我們也試試藍調時刻！",
+      "result": "pass"
+    },
+    {
+      "id": "C-B10",
+      "actor": "grace",
+      "action": "Close discussion.",
+      "actual": "Maya lost the reply editor and all reply controls were disabled; visible closed notice preserved readable discussion.",
+      "result": "pass"
+    },
+    {
+      "id": "C-B11",
+      "actor": "grace",
+      "action": "Reopen discussion; inspect Maya tab again.",
+      "actual": "Maya regained SubGesture/Boost controls, reply buttons and editable input.",
+      "result": "pass"
+    },
+    {
+      "id": "C-B12",
+      "actor": "grace",
+      "action": "Open Event calendar.",
+      "actual": "All four modes were represented. Grace had Edit/Start/Cancel on her own event and only RSVP for Alex's events; dates exposed C-F02.",
+      "result": "pass-with-visual-finding-C-F02"
+    },
+    {
+      "id": "C-B13",
+      "actor": "grace",
+      "action": "Schedule activity; fill title/description; select Start now and text mode; verify form; click Start now.",
+      "actual": "A live text event card appeared with supplied title, host Grace, one RSVP, Open event and End event.",
+      "title": "R2.1224b 週末行前交流",
+      "description": "這是 Grace 實際建立的文字活動，用來確認兩個帳號可以加入、留言和留存記錄。",
+      "result": "pass"
+    },
+    {
+      "id": "C-B14",
+      "actor": "grace",
+      "action": "Open live event then explicitly Join room.",
+      "actual": "The participant UI appeared only after join: host chip, member invitation, session log and message input.",
+      "result": "pass"
+    },
+    {
+      "id": "C-B15",
+      "actor": "maya",
+      "action": "Open calendar; RSVP to the new event.",
+      "actual": "RSVP count became 2 and button changed to Going/Cancel.",
+      "result": "pass"
+    },
+    {
+      "id": "C-B16",
+      "actor": "grace",
+      "action": "Type actual activity message and press plain Enter.",
+      "actual": "Message submitted, appeared in transcript and field cleared.",
+      "text": "Grace：歡迎來到行前交流，我們先確認集合時間。",
+      "result": "pass"
+    },
+    {
+      "id": "C-B17",
+      "actor": "maya",
+      "action": "Open the live event before joining.",
+      "actual": "Saw host and Join room but no session transcript. After clicking Join room, received Grace's already-sent real message and editable input.",
+      "result": "pass"
+    },
+    {
+      "id": "C-B18",
+      "actor": "maya",
+      "action": "Type first line; press Ctrl+Enter; type second line.",
+      "actual": "Ctrl+Enter inserted newline without sending; textarea held both lines.",
+      "text": "Maya：下午四點北門集合。\n我會帶相機和備用電池。",
+      "result": "pass"
+    },
+    {
+      "id": "C-B19",
+      "actor": "maya",
+      "action": "Click Expand editor then Close editor.",
+      "actual": "A full-screen message editor opened with both lines unchanged; collapsing preserved identical content.",
+      "result": "pass"
+    },
+    {
+      "id": "C-B20",
+      "actor": "maya",
+      "action": "Press plain Enter in the two-line editor.",
+      "actual": "Actual submission completed. Grace's tab received the exact two-line message.",
+      "result": "pass"
+    },
+    {
+      "id": "C-B21",
+      "actor": "grace",
+      "action": "Click End session.",
+      "actual": "Maya's live session UI disappeared automatically, replaced by calendar; own session history count became 1 with 2 messages.",
+      "result": "pass"
+    },
+    {
+      "id": "C-B22",
+      "actor": "maya",
+      "action": "Open completed session from My session history.",
+      "actual": "Both actual messages were retained, no editable composer, and signed-operation-record affordance was present (not opened in this phase).",
+      "result": "pass"
+    }
+  ],
+  "notClaimed": [
+    "This phase does not certify real network media or the isolated HTTP service. Those are covered by composer_selection/root dedicated service tests.",
+    "No natural timed-mute expiry was observed in this phase.",
+    "No screenshot is counted as completion for the detected visual issues; final rebuilt pages require recheck.",
+    "No permanent user data was deleted and no production users were contacted."
+  ],
+  "additionalSourceCorrections": [
+    {
+      "area": "Notice navigation",
+      "change": "Source-quote anchor opens its matching announcement discussion; publishing composer is hidden during comment view.",
+      "browserStatus": "final rebuilt preview recheck by root"
+    },
+    {
+      "area": "Session navigation",
+      "change": "Back to list now returns to lobby/calendar while retaining current membership; an ongoing-session return action appears. Schedule event is visible when clicked from an active session.",
+      "browserStatus": "final rebuilt preview recheck by root"
+    },
+    {
+      "area": "Text event authority",
+      "change": "Inviting members to text/watch events requires view rights without incorrectly requiring voice CONNECT.",
+      "verification": "existing event regression extended and passed"
+    },
+    {
+      "area": "Session editor",
+      "change": "Resize handling recalculates cap and height. Shared playback reapplies remote position after media metadata loads.",
+      "browserStatus": "final rebuilt preview recheck by root"
+    }
+  ],
+  "sourceVerification": {
+    "channelRegression": "npx vitest run tests/channel-types.test.ts --maxWorkers=2 --testTimeout=20000 --reporter=default — 11/11 passed after final session-navigation corrections",
+    "catalogRegression": "npx vitest run tests/channel-types.test.ts tests/catalog.test.ts --maxWorkers=2 --testTimeout=20000 — 113/113 passed before final session-navigation corrections",
+    "jsx": "rolldown/experimental transform channel-types.jsx lang jsx — no errors",
+    "fullSuite": "Use root final identity-bound full-suite evidence. Do not add subset counts to full-suite counts."
+  }
+}

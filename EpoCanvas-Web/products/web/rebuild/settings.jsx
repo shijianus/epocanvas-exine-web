@@ -1,4 +1,6 @@
 import { delivery } from './delivery';
+import { channelKind } from './channel-model';
+import './settings-refined.css';
 import tone from './art/tone.ogg?url';
 import { Connection } from './mail';
 import { Transfer } from './transfer';
@@ -50,9 +52,9 @@ const sections = {
   contacts: ['contact', '聯絡人與申請|Contacts'],
   privacy: ['eye', '隱私與例外|Privacy'],
   security: ['lock-keyhole', '安全與裝置|Security & devices'],
-  chat: ['message-square', '聊天與輸入|Chats & typing'],
+  chat: ['message-square', '輸入與對話整理|Typing & organization'],
   record: ['history', '訊息操作與記錄|Message actions'],
-  notice: ['bell', '通知|Notifications'],
+  notice: ['bell', '通知與預覽|Notifications & previews'],
   audio: ['mic', '音訊與視訊|Audio & video'],
   appearance: ['palette', '外觀|Appearance'],
   language: ['languages', '語言與無障礙|Language & access'],
@@ -69,6 +71,41 @@ const sections = {
   policy: ['server-cog', '安全與審核|Moderation'],
   apps: ['blocks', '應用與指令|Apps & commands'],
   exit: ['log-out', '退出|Leave'],
+};
+const settingKeywords = {
+  info: '名稱 頭像 簡介 狀態 私人 備註 name avatar photo bio status private note',
+  contacts: '聯絡人 申請 封鎖 好友 contact request blocked friends',
+  privacy: '已讀 上線 例外 電話 生日 音樂 封面 read receipts last seen exceptions calls birthday cover',
+  security: '裝置 登入 鎖定 安全 device session lock security',
+  chat: 'Enter 換行 快捷鍵 標籤 草稿 輸入 keyboard send line break tags typing drafts',
+  record: '撤回 刪除 操作記錄 recall delete event history',
+  notice: '靜音 預覽 通知 提及 時間 mute preview notifications mentions duration',
+  audio: '麥克風 攝影機 喇叭 測試 microphone camera speaker devices test',
+  appearance: '配色 主題 字體 大小 密度 動態 theme color density font size motion',
+  language: '中文 英文 無障礙 語言 閱讀 language accessibility reading',
+  storage: '附件 下載 草稿 清理 檔案 storage attachments download drafts cleanup',
+  connection: '佇列 離線 重試 連線 pending outbox offline retry connection',
+  about: '版本 授權 release version licenses about',
+  members: '成員 加入 身分 管理 member role manage',
+  spaces: '空間 頻道 排序 分類 引用 space channel order category references',
+  roles: '角色 權限 優先 等級 role permission hierarchy level',
+  rights: '權限 繼承 例外 允許 禁止 access permission inherit exceptions allow deny',
+  invite: '邀請 審核 連結 加入 invite review link joining',
+  audit: '操作 關鍵幀 記錄 事件 audit actions keyframes events log',
+  shared: '檔案 媒體 圖片 連結 files media pictures links',
+  policy: '安全 審核 發言 內容 慢速規則 moderation posting content slowmode',
+  apps: '應用 指令 Webhook 整合 apps commands integrations',
+  exit: '離開 退出 leave exit',
+};
+const settingDescriptions = {
+  privacy: '分開管理已讀、聯絡方式和個人資料；個別例外在原位置展開。|Manage read receipts, contact rules and profile visibility separately. Expand exceptions in place.',
+  chat: '設定送出方式和對話標籤。變更在儲存後生效，未儲存內容保留為本機草稿。|Choose send behavior and organize chats. Changes apply when saved; unfinished edits stay as a local draft.',
+  notice: '先選擇接收範圍，再決定預覽內容；暫時靜音到期後恢復原設定。|Choose delivery and preview independently. Temporary mute restores your original preference when it expires.',
+  audio: '選擇實際裝置，並在這裡測試輸入、輸出與攝影機。|Choose available devices and test the microphone, speakers and camera here.',
+  roles: '依角色整理授權及優先順序；調整角色不會自動授予頻道存取權。|Arrange role permissions and priority. A group role does not automatically grant channel access.',
+  rights: '先選擇授權對象，再於原頁調整各項權限與個別例外。|Choose a subject, then edit permissions and exceptions on this page.',
+  policy: '把發言規則、審核和內容限制分開管理。|Manage posting, moderation and content restrictions in separate sections.',
+  storage: '查看尚未送出的文字和附件，再選擇需要清理的內容。|Review unsent text and attachments before choosing what to clear.',
 };
 const types = {
   self: '個人設定|Personal settings',
@@ -167,26 +204,14 @@ function relation(a, embedded = false) {
               onChange={(e) => pref({ ['note:' + a.id]: e.target.value })}
             />
           </label>
-          <Personal k="notice" a={a} />
+          <p className="fieldHint">{L('備註只保存在你的帳號，不會分享給對方。|Your note is private to your account and is never shared with this person.')}</p>
         </fieldset>
       ) : (
         <Row
           l="私人備註|Private note"
           n="sticky-note"
           sub={p['note:' + a.id] && <>{p['note:' + a.id]}</>}
-          on={() =>
-            dialog(
-              '私人備註|Private note',
-              input(
-                '只有你看得見|Only visible to you',
-                'note',
-                p['note:' + a.id],
-                { required: false },
-              ),
-              '儲存|Save',
-              (d) => pref({ ['note:' + a.id]: d.note }),
-            )
-          }
+          on={() => settings(a.id, 'info')}
         />
       )}
       {embedded && <h4>{L('聯絡關係|Relationship')}</h4>}
@@ -631,8 +656,8 @@ function Personal({ k, a }) {
           '分享已讀狀態|Share read receipts',
           '預設關閉。雙方都開啟才互相顯示私聊已讀。關閉不影響自己的未讀標記。|Off by default. Both people must opt in for private chats. Your own unread counts work independently.',
         )}
-        <h4>{L('誰可以查看或聯絡我|Visibility and contact')}</h4>
-        {privacy.map((key, i) => {
+        {[0, 4, 5, 9, 10, 11, 12, 1, 2, 3, 6, 7, 8].map((i) => {
+          const key = privacy[i];
           const l = [
             '最後上線|Last seen',
             '群組邀請|Invitations',
@@ -649,7 +674,9 @@ function Personal({ k, a }) {
             '個人封面|Profile cover',
           ][i];
           return (
-            <section className="audience" key={key}>
+            <React.Fragment key={key}>
+              {({0:'個人資料與狀態|Profile & presence',1:'聯絡與邀請|Contact & invitations'})[i] && <h4>{L(({0:'個人資料與狀態|Profile & presence',1:'聯絡與邀請|Contact & invitations'})[i])}</h4>}
+            <section className="audience">
               <Select
                 l={l}
                 v={p[key] || 'contacts'}
@@ -660,7 +687,7 @@ function Personal({ k, a }) {
                 }}
                 on={(v) => pref({ [key]: v })}
               />
-              <details>
+              <details className="privacyExceptions">
                 <summary>
                   {L('例外名單|Exceptions')} ·{' '}
                   {
@@ -693,6 +720,7 @@ function Personal({ k, a }) {
                   ))}
               </details>
             </section>
+            </React.Fragment>
           );
         })}
       </>
@@ -878,6 +906,7 @@ function Personal({ k, a }) {
           on={(record) => pref({ record })}
           opts={{ plain: '精簡|Compact', icon: '圖示與文字|Icon & text' }}
         />
+        <div className="settingsPreview"><small>{L('顯示效果預覽|Display preview')}</small>
         <div className="bar">
           {p.record === 'icon' && <I n="undo-2" />}14:20 {me.name}{' '}
           {L('撤回了一條訊息|recalled a message')}
@@ -885,7 +914,7 @@ function Personal({ k, a }) {
         <div className="bar">
           {p.record === 'icon' && <I n="trash-2" />}14:24 {me.name}{' '}
           {L('刪除了一條訊息|deleted a message')}
-        </div>
+        </div></div>
         <h4>{L('移除本機副本|Remove local copies')}</h4>
         <p>
           {L(
@@ -896,37 +925,54 @@ function Personal({ k, a }) {
           'notifyRemoval',
           '刪除時預選同步記錄|Preselect sharing a deletion record',
         )}
-        <h4>{L('移除後的時間線|After local removal')}</h4>
-        <Row n="history" l="在這台裝置|On this device" end="保留操作記錄|Removal event"/>
-        <Row n="user-round" l="對方的對話|Other participants"
-          end={p.notifyRemoval ? '原訊息和移除記錄|Original and removal event' : '只保留原訊息|Original only'}/>
       </>
     );
-  if (k === 'chat')
+  if (k === 'chat') {
+    const self = a.id === s.me;
+    const scoped = p['newline:' + a.id];
+    const newline = self ? !!p.newline : !!(scoped ?? p.newline);
     return (
       <>
-        <TagRows />
-        <h4>{L('輸入與快捷鍵|Input & shortcuts')}</h4>
-        {toggle(
+        <fieldset className="sheetFields" disabled={!u.editor || u.editor.busy}>
+        {self ? toggle(
           'newline',
           'Enter 換行|Enter adds a line',
-          'Ctrl / ⌘ + Enter 送出|Ctrl / ⌘ + Enter to send',
-        )}
-        {toggle('hidePictures', '收合圖片|Collapse pictures')}
+          '預設為關閉：Enter 送出，Ctrl / ⌘ + Enter 換行。|Off by default: Enter sends; Ctrl / ⌘ + Enter inserts a line.',
+        ) : <Select
+          l="此處的 Enter 功能|Enter behavior in this conversation"
+          v={scoped == null ? 'inherit' : scoped ? 'line' : 'send'}
+          opts={{inherit:'沿用個人設定|Use personal preference',send:'Enter 送出|Enter sends',line:'Enter 換行|Enter adds a line'}}
+          on={value=>pref({['newline:'+a.id]:value==='inherit'?null:value==='line'})}
+        />}
         <div className="shortcutSample" aria-live="polite">
-          <span>{L('送出訊息|Send message')}</span><kbd>{p.newline?'Ctrl / ⌘ + Enter':'Enter'}</kbd>
-          <span>{L('插入換行|Insert line break')}</span><kbd>{p.newline?'Enter':'Shift + Enter'}</kbd>
+          <span>{L('送出訊息|Send message')}</span><kbd>{newline?'Ctrl / ⌘ + Enter':'Enter'}</kbd>
+          <span>{L('插入換行|Insert line break')}</span><kbd>{newline?'Enter':'Ctrl / ⌘ + Enter'}</kbd>
         </div>
-        <h4>{L('其他快捷鍵|More shortcuts')}</h4>
-        <Row l="搜尋|Search" end="Ctrl / ⌘ + K" />
-        <Row
-          l="選取多則訊息|Select messages"
-          end="長按或右鍵|Hold or right click"
-        />
-        <Row l="離開選取|Exit selection" end="Esc" />
-        <Row l="訊息選單|Message menu" end="Shift + F10" />
+        <p className="fieldHint">{L('Shift + Enter 也可換行。輸入法候選字確認不會送出訊息。|Shift + Enter also inserts a line. Confirming an input-method candidate never sends the message.')}</p>
+        {self && <>
+          <h4>{L('訊息顯示|Message display')}</h4>
+          {toggle('hidePictures', '收合圖片|Collapse pictures','以檔案名稱顯示圖片，點擊後預覽。|Show the file name and open the image on demand.')}
+          <h4>{L('管理標籤|Manage tags')}</h4>
+          <TagRows />
+        </>}
+        </fieldset>
+        {!self && <>
+          <h4>{L('這個對話的草稿|Draft for this conversation')}</h4>
+          <Row n="pencil" l={p['draft:'+a.id] ? '繼續撰寫草稿|Continue draft' : '開啟對話|Open conversation'}
+            sub={p['draft:'+a.id] ? String(p['draft:'+a.id]).slice(0,80) : '送出前會保留文字草稿。|Text is kept as a draft until you send it.'}
+            on={()=>go(a.id)} />
+        </>}
+        <details className="keyboardReference">
+          <summary>{L('鍵盤快捷鍵|Keyboard shortcuts')}</summary>
+          <div className="shortcutSample">
+            <span>{L('搜尋|Search')}</span><kbd>Ctrl / ⌘ + K</kbd>
+            <span>{L('訊息選單|Message menu')}</span><kbd>Shift + F10</kbd>
+            <span>{L('離開選取|Exit selection')}</span><kbd>Esc</kbd>
+          </div>
+        </details>
       </>
     );
+  }
   if (k === 'notice') {
     const self = a.id === s.me;
     const key = 'notice:' + a.id,
@@ -934,6 +980,10 @@ function Personal({ k, a }) {
     const stored = p[key] ?? (self ? 'all' : 'inherit');
     const {hidden:isHidden,mode} = delivery(p,s.me,a);
     const mute = p.muted?.includes(a.id);
+    const muteKey = 'muteUntil:' + a.id;
+    const until = Number(p[muteKey] || 0);
+    const timed = until > Date.now();
+    const deadline = timed ? new Date(until).toLocaleString(p.lang === 'en' ? 'en-US' : 'zh-TW', {month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}) : '';
     const labels = {
       all: '所有訊息|All messages',
       mentions: '只在提及我時|Mentions only',
@@ -947,6 +997,7 @@ function Personal({ k, a }) {
           on={(v) =>
             pref({
               [key]: v === 'inherit' ? null : v,
+              [muteKey]: 0,
               muted: (p.muted || []).filter((id) => id !== a.id),
             })
           }
@@ -956,6 +1007,13 @@ function Personal({ k, a }) {
               : { inherit: a.group ? '沿用組織設定|Use group' : '沿用個人設定|Use personal preference', ...labels }
           }
         />
+        <Select
+          l="暫時靜音|Temporary mute"
+          v={timed ? 'active' : 'off'}
+          opts={{off:'關閉|Off',...(timed ? {active:L('到 |Until ') + deadline} : {}),'15m':'15 分鐘|15 minutes','1h':'1 小時|1 hour','3h':'3 小時|3 hours','8h':'8 小時|8 hours','24h':'24 小時|24 hours'}}
+          on={value=>value!=='active' && pref({[muteKey]:value==='off'?0:Date.now()+({'15m':900000,'1h':3600000,'3h':10800000,'8h':28800000,'24h':86400000}[value]||0)})}
+        />
+        {timed && <p className="muteDeadline"><I n="clock" z={16}/>{L('暫時靜音至 |Muted until ')}{deadline}{(mute || stored==='none') && <span>{L('；永久靜音仍會保留。|; permanent mute remains enabled.')}</span>}</p>}
         <div className="previewOptions">
         <Toggle
           l="隱藏預覽|Hide previews"
@@ -980,8 +1038,8 @@ function Personal({ k, a }) {
         <h4>
           {L(
             self
-              ? '個別設定|Conversation overrides'
-              : '此處的偏好|Current preferences',
+              ? '依對話調整|Conversation overrides'
+              : '目前生效與來源|Effective preference & source',
           )}
         </h4>
         {self ? (
@@ -1010,7 +1068,7 @@ function Personal({ k, a }) {
                         {effective.mode === 'none' && <I n="bell-off" z={15}/>}
                         {concealed && <I n="eye-off" z={15}/>}
                       </span>
-                      {v.group && (
+                      {Number(p['muteUntil:'+v.id])>Date.now() ? <small className="cut">{L('暫時靜音至 |Muted until ')}{new Date(p['muteUntil:'+v.id]).toLocaleTimeString(p.lang==='en'?'en-US':'zh-TW',{hour:'2-digit',minute:'2-digit'})}</small> : v.group && (
                         <small className="cut">{get(v.group)?.name}</small>
                       )}
                     </span>
@@ -1025,6 +1083,7 @@ function Personal({ k, a }) {
                             e.target.value === 'inherit'
                               ? null
                               : e.target.value,
+                          ['muteUntil:' + v.id]: 0,
                           muted: (p.muted || []).filter((id) => id !== v.id),
                         })
                       }
@@ -1068,24 +1127,23 @@ function Personal({ k, a }) {
           </>
         ) : (
           <>
-            <Row
-              l="目前接收範圍|Current delivery preference"
-              end={labels[mode]}
-            />
-            <Row l="清單與提醒預覽|List and alert previews"
-              end={a.semi || isHidden ? '已隱藏預覽|Preview hidden' : '顯示預覽|Show preview'}/>
-            <Row l="通知來源|Delivery setting"
-              end={stored!=='inherit' || mute ? a.name :
-                a.group && (p['notice:'+a.group] || p.muted?.includes(a.group)) ?
-                get(a.group)?.name : '個人設定|Personal settings'}/>
+            <div className="effectiveNotice">
+              <I n={mode==='none'?'bell-off':'bell'} z={18}/>
+              <div><b>{L(labels[mode])}</b><small>{L(a.semi || isHidden ? '預覽隱藏|Preview hidden' : '預覽顯示|Preview shown')}
+              {' · '}{L('來源：|From: ')}{stored!=='inherit' || mute || timed ? a.name :
+                a.group && (p['notice:'+a.group] || p.muted?.includes(a.group) || Number(p['muteUntil:'+a.group])>Date.now()) ?
+                get(a.group)?.name : L('個人設定|Personal settings')}</small></div>
+              {timed && <span className="noticeTime">{deadline}</span>}
+            </div>
             <Row
               n="refresh-cw"
-              l="還原個人偏好|Restore personal defaults"
+              l="還原繼承設定|Restore inherited preferences"
               on={() =>
-                ask('還原個人偏好？|Restore personal defaults?', a.name, () =>
+                ask('還原繼承設定？|Restore inherited preferences?', a.name, () =>
                   pref({
                     [key]: null,
                     [hide]: null,
+                    [muteKey]: 0,
                     muted: (p.muted || []).filter((id) => id !== a.id),
                   }),
                 )
@@ -1228,16 +1286,7 @@ function Personal({ k, a }) {
         <I n="monitor" z={28}/><div><h3>EpoCanvas Web</h3>
         <small>{L(import.meta.env.MODE==='isolated'?'隔離測試版 · 合成資料|Isolated test build · Synthetic data':'整合測試版|Integration test build')}</small></div>
       </div>
-      <Row n="info" l="介面版本|Interface release" end="R2.1224a" />
-      <Row
-        n="globe"
-        l="顯示語言|Language"
-        end={p.lang === 'en' ? 'English' : '繁體中文'}
-      />
-      <h4>{L('目前顯示設定|Current display settings')}</h4>
-      <Row l="色彩主題|Theme" end={({Sound:'淺色|Light',Dusk:'深色|Dark',System:'跟隨系統|System',Contrast:'高對比|High contrast'})[p.theme||'Sound']} />
-      <Row l="文字大小|Text size" end={(p.size||100)+'%'} />
-      <Row l="減少動態效果|Reduce motion" end={p.reduce?'開啟|On':'關閉|Off'} />
+      <Row n="info" l="介面版本|Interface release" end="R2.1224b" />
       <h4>{L('使用範圍與授權|Scope and licensing')}</h4>
       <p className="policyNote">{L('測試環境 · 無正式發行資格|Test environment · Not qualified for release')}</p>
       <details className="attribution"><summary>{L('圖示授權|Icon licenses')} · Lucide</summary><p>{license}</p></details>
@@ -1490,6 +1539,8 @@ export function Settings() {
     sc = L(types[kind]);
   // The keyed sheet unmounts when switching from Members to Permissions.
   const permissionTarget = useRef(null);
+  const [settingsQuery, setSettingsQuery] = useState('');
+  useEffect(()=>setSettingsQuery(''),[u.scopeKey]);
   const nav = (section, member) => {
     const fn = () => {
       permissionTarget.current = section === 'rights' && member ? {id:a.id, member} : null;
@@ -1504,9 +1555,9 @@ export function Settings() {
   };
   if (!a) return <button onClick={exit}>{L('返回|Back')}</button>;
   const cats = self
-    ? Object.keys(sections).slice(0, 13)
+    ? ['info','contacts','privacy','security','chat','notice','audio','record','appearance','language','storage','connection','about']
     : kind === 'chat'
-      ? ['info', 'notice', 'shared']
+      ? ['info', 'chat', 'notice', 'shared']
       : [
           'info',
           'members',
@@ -1520,7 +1571,7 @@ export function Settings() {
                 'audit',
               ]
             : ['rights']),
-          ...(kind === 'group' ? [] : ['shared']),
+          ...(kind === 'group' ? [] : ['chat', 'shared']),
           'notice',
           'exit',
         ];
@@ -1533,7 +1584,7 @@ export function Settings() {
           : kind === 'chat'
             ? 'prefer'
             : null
-      : k === 'notice' ||
+      : k === 'notice' || k === 'chat' ||
           (self &&
             [
               'privacy',
@@ -1551,7 +1602,7 @@ export function Settings() {
             ? 'policy'
             : null;
   function details() {
-    if (k === 'notice' || self) return <Personal k={k} a={a} />;
+    if (k === 'notice' || k === 'chat' || self) return <Personal k={k} a={a} />;
     if (k === 'shared') return shared(a);
     if (k === 'exit')
       return (
@@ -1611,6 +1662,12 @@ export function Settings() {
               <p>{a.bio}</p>
             </div>
           </div>
+          {a.kind === 'channel' && <div className="channelPurpose">
+            <I n={({text:'message-square',voice:'headphones',forum:'messages-square',notice:'megaphone',event:'calendar-days'})[channelKind(a)]} z={20}/>
+            <div><b>{L(({text:'文字頻道|Text channel',voice:'音視頻道|Voice & video channel',forum:'論壇頻道|Forum channel',notice:'公告頻道|Announcement channel',event:'活動頻道|Event channel'})[channelKind(a)])}</b>
+              <p>{L(({text:'供文字、檔案與引用交流；通話功能放在音視頻道。|For messages, files and replies. Calls belong in voice and video channels.',voice:'先選擇空閒房間進入通話；歷史內容僅向曾參與的人開放。|Choose an available room to join a call. History is only available to participants.',forum:'以 Gesture 整理主題，使用 SubGesture 和 Boost 展開討論。|Organize topics as Gestures and discuss them with SubGestures and Boosts.',notice:'公告由具發佈權限的管理者建立；留言在連結的討論中保留。|Authorized publishers create announcements. Comments stay in the linked discussion.',event:'設定活動時間與互動方式，開始後便可進入活動房間。|Choose an event time and interaction mode, then join its room when it starts.'})[channelKind(a)])}</p>
+            </div>
+          </div>}
           {a.kind === 'chat' ? (
             relation(a, true)
           ) : (
@@ -1667,7 +1724,7 @@ export function Settings() {
   }
   return (
     <>
-      <aside className="settings">
+      <aside className="settings settingsRefinedNav">
         <header>
           <B n="arrow-left" l="返回|Back" on={exit} />
           <h3>{sc}</h3>
@@ -1679,19 +1736,29 @@ export function Settings() {
             <small>{a.group ? get(a.group)?.name : self ? 'Web' : sc}</small>
           </div>
         </div>
-        <div className="scroll flex">
-          {cats.map((v) => {
+        <label className="settingsSearch">
+          <I n="search" z={17}/>
+          <input type="search" aria-label={L('搜尋設定|Search settings')} placeholder={L('搜尋設定|Search settings')}
+            value={settingsQuery} onChange={e=>setSettingsQuery(e.target.value)} />
+          {settingsQuery && <B n="x" l="清除搜尋|Clear search" on={()=>setSettingsQuery('')} />}
+        </label>
+        <div className="scroll flex settingsNavList">
+          {cats.filter(v=>!settingsQuery.trim() || (sections[v][1]+' '+settingKeywords[v]).toLocaleLowerCase().includes(settingsQuery.trim().toLocaleLowerCase())).map((v) => {
             const groupTitle = (
               self
                 ? {
                     info: '個人與安全|Identity & security',
                     chat: '通訊|Communication',
-                    appearance: '介面與系統|Interface & system',
+                    appearance: '介面與輔助功能|Interface & accessibility',
+                    storage: '資料與系統|Data & system',
                   }
                 : {
                     info: '基本設定|Overview',
                     roles: '存取與管理|Access & management',
-                    shared: '內容與偏好|Content & preferences',
+                    chat: '對話偏好|Conversation preferences',
+                    shared: kind==='chat' ? '內容|Content' : undefined,
+                    notice: kind==='group' ? '我的通知|My notifications' : undefined,
+                    exit: '帳號操作|Account actions',
                   }
             )[v];
             return (
@@ -1708,17 +1775,19 @@ export function Settings() {
                   onClick={() => nav(v)}
                 >
                   <I n={sections[v][0]} z={18} />
-                  {v === 'info' && !self
+                  <span>{v === 'info' && !self
                     ? L('基本資料|Details')
-                    : L(sections[v][1])}
+                    : v==='chat' && !self ? L('輸入方式與草稿|Typing & drafts') : L(sections[v][1])}</span>
                 </button>
               </React.Fragment>
             );
           })}
+          {settingsQuery && !cats.some(v=>(sections[v][1]+' '+settingKeywords[v]).toLocaleLowerCase().includes(settingsQuery.trim().toLocaleLowerCase())) &&
+            <p className="settingsEmpty">{L('沒有相符的設定，試試「通知」、「權限」或「輸入」。|No matching settings. Try notifications, permissions or typing.')}</p>}
         </div>
         <Dock settings />
       </aside>
-      <main className="preferences">
+      <main className="preferences settingsRefined">
         <header>
           <B
             c="mobile"
@@ -1747,25 +1816,26 @@ export function Settings() {
           <B n="x" l="關閉設定|Close settings" on={exit} />
         </header>
         <section className="scroll flex" key={sheetKey()}>
-          <div className="page" data-section={k} data-scope={kind}>
+          <div className="page settingsPage" data-section={k} data-scope={kind}>
             <div className="sheetHeading" ref={measureHeading}>
               <h2>
                 {!self && k === 'info'
                   ? L('基本資料|Details')
-                  : L(sections[k][1])}
+                  : k==='chat' && !self ? L('輸入方式與草稿|Typing & drafts') : L(sections[k][1])}
               </h2>
               {k === 'rights' && <div id="accessTools" />}
               {form && <Toolbar type={form} a={a} />}
             </div>
+            {settingDescriptions[k] && <p className="settingsLead">{L(k==='chat' && !self ? '只調整這個對話的送出方式；其他對話仍沿用個人設定。|Change sending behavior for this conversation only. Other conversations keep your personal preference.' : settingDescriptions[k])}</p>}
             {k !== 'appearance' && (
               <h4 className="sectionName">
                 {L(
                   {
-                    info: self ? '帳號識別|Identity' : '名稱與身分|Identity',
+                    info: self ? '帳號識別|Identity' : kind==='chat' ? '個人資料與備註|Profile & private note' : '名稱與身分|Identity',
                     contacts: '聯絡關係|Your connections',
                     privacy: '可見範圍與個別規則|Audience & exceptions',
                     security: '目前工作階段|Current session',
-                    chat: '管理標籤|Manage tags',
+                    chat: '輸入與送出|Typing & sending',
                     record: '時間線顯示|Timeline',
                     notice: '接收與預覽|Delivery and previews',
                     audio: '輸入與輸出|Input & output',
@@ -1787,7 +1857,7 @@ export function Settings() {
                 )}
               </h4>
             )}
-            {form && !['info', 'storage'].includes(k) ? (
+            {form && !['info', 'storage', 'chat'].includes(k) ? (
               <fieldset
                 className="sheetFields"
                 disabled={!u.editor || u.editor.busy}

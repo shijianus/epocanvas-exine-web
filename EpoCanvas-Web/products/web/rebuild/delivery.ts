@@ -1,7 +1,7 @@
 import { canSee, type Resource, type Item, type Snapshot } from './port';
 
-export function delivery(p: Snapshot['prefs'], me:string, a:Pick<Resource,'id' | 'group'>) {
-  const mode=(id:string)=>p.muted?.includes(id)?'none':p['notice:'+id];
+export function delivery(p: Snapshot['prefs'], me:string, a:Pick<Resource,'id' | 'group'>, now=Date.now()) {
+  const mode=(id:string)=>p.muted?.includes(id) || Number(p['muteUntil:'+id] || 0)>now ? 'none' : p['notice:'+id];
   return {
     mode: mode(a.id) ?? (a.group && mode(a.group)) ?? mode(me) ?? 'all',
     hidden: p['hide:'+a.id] ?? (a.group && p['hide:'+a.group]) ?? p['hide:'+me] ?? false,

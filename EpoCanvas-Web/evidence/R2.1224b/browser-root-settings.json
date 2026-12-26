@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-24",
+  "method": "CUA native browser controls and read-only DOM measurements; no state injection",
+  "viewport": [
+    1363,
+    936
+  ],
+  "records": [
+    {
+      "id": "root-11",
+      "action": "Search Maya, hover circular close, click close",
+      "result": "34x34 circle stayed within parent focus border; search returned to list",
+      "evidence": "05-search-hover.jpg"
+    },
+    {
+      "id": "root-12",
+      "action": "Global settings input > Edit > collapse images; navigate Appearance and back",
+      "result": "Unsaved local draft badge retained; locked display still saved false; Continue editing restored draft true"
+    },
+    {
+      "id": "root-13",
+      "action": "Explicit Save and close settings",
+      "result": "Chat photo became filename button with no inline image; reopening retained saved value"
+    },
+    {
+      "id": "root-14",
+      "action": "Mute submenu ArrowRight > Restore notifications",
+      "result": "Header changed from muted to notifications; global notification page showed inherited All for Maya",
+      "evidence": "06-mute-submenu.jpg"
+    },
+    {
+      "id": "root-15",
+      "action": "Appearance Edit > Dark > Save",
+      "result": "Dark colors and text legible after saved; no horizontal overflow",
+      "evidence": "08-settings-dark-saved.jpg"
+    },
+    {
+      "id": "root-16",
+      "action": "Appearance Edit > High contrast, font slider End to200 > Save > open chat and emoji",
+      "result": "Actual font enlarged and high contrast applied; settings/root horizontal overflow0; emoji 8 flexible columns, overflow-x hidden, internal vertical scroll",
+      "evidence": "09-emoji-high-contrast.jpg"
+    },
+    {
+      "id": "root-17",
+      "action": "Choose Grinning Face",
+      "result": "One emoji inserted in same chat draft; selection closed; cleared test draft"
+    },
+    {
+      "id": "root-18",
+      "action": "Appearance Edit > Restore > inline confirmation",
+      "result": "Restore remained local unsaved draft; explicit save applied Light100%; no modal navigation"
+    },
+    {
+      "id": "root-19",
+      "action": "Input setting collapse images false > Save",
+      "result": "Preference restored through explicit save"
+    },
+    {
+      "id": "root-20",
+      "finding": "Pointer-enter opened submenu before click toggled it closed",
+      "resolution": "Click now idempotently opens; rechecked hover on the channel menu and keyboard opening on the conversation menu"
+    }
+  ],
+  "capture_note": "A screenshot taken in the same action call may show the prior composited frame; conflicting captures are excluded from release proof. Final state captured separately."
+}

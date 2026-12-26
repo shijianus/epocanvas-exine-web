@@ -1,0 +1,21 @@
+✔ authenticated native service fences media, history, revocation and reconnect by channel session (1241.052278ms)
+✔ atomic slot lease, server invitations and transcript projection (71.874082ms)
+✔ separate room IDs fence admission even within the same parent (12.515409ms)
+✔ last departure clears slot; new occupants cannot inherit old invitations or history (95.827087ms)
+✔ channel administration cannot read a session it never attended (17.814032ms)
+✔ expired lease and restart retire current membership without erasing participant history (48.604484ms)
+✔ scheduled event starts on server time and RSVP alone grants no session admission (27.099733ms)
+✔ write permission is independent of CONNECT; revocation retires and restore never silently rejoins (94.600666ms)
+✔ event playback is server shared and requires current participation plus STREAM (116.467733ms)
+✔ original operation is idempotent, with conflicting replay and stale versions rejected (12.671148ms)
+✔ administrator view self-revocation is rejected before any state or receipt is committed (32.863412ms)
+✔ default view denial is allowed with explicit administrator access and still revokes other members (19.595423ms)
+✔ durable action bodies require their retained signed receipt and fail closed on altered storage (8.439972ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1418.179239

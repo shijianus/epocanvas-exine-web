@@ -2,6 +2,7 @@ import clip from './art/sample.webm?url';
 import tone from './art/tone.ogg?url';
 import motion from './art/motion.gif?url';
 import type { Resource, Item, Kind, CoverRecord } from './port';
+import { ensureChannel } from './channel-model';
 import blue from './art/blue.png';
 import haze from './art/haze.png';
 import river from './art/river.png';
@@ -166,11 +167,12 @@ export function fresh(history = false) {
     ['harbor', '日常交流', 'announce', '公告', 'notice'],
     ['harbor', '專案', 'design', 'design', 'text'],
     ['harbor', '專案', 'develop', 'development', 'text'],
-    ['harbor', '創作分享', 'photos', '攝影與影片', 'media'],
-    ['harbor', '創作分享', 'show', '作品展示', 'show'],
-    ['harbor', '協作', 'meet', '每週會議', 'voice'],
+    ['harbor', '創作分享', 'photos', '攝影與影片', 'forum'],
+    ['harbor', '創作分享', 'show', '作品展示', 'forum'],
+    ['harbor', '協作', 'meet', '會客空間', 'voice'],
+    ['harbor', '協作', 'events', '活動日曆', 'event'],
     ['harbor', '協作', 'intro', 'introductions', 'text'],
-    ['studio', '創作', 'gallery', '作品集', 'show'],
+    ['studio', '創作', 'gallery', '作品集', 'forum'],
     ['weekend', '戶外', 'hike', '健行', 'text'],
   ]) {
     const c = add(id, name, 'channel', {
@@ -180,7 +182,7 @@ export function fresh(history = false) {
       semi: id === 'intro',
       // Local channel role, independent of the organization's administrators.
       ...(layout === 'notice' && {
-        policy: { level: 25, 'editor:send_messages': true },
+        policy: { level: 25, 'editor:send_messages': true, 'editor:PUBLISH_ANNOUNCEMENTS': true },
       }),
       unread: id === 'general' ? 2 : id === 'design' || id === 'hike' ? 1 : 0,
     });
@@ -195,7 +197,7 @@ export function fresh(history = false) {
       msg(c, 'noah', '這一張嗎？河濱的光線很適合。', 10, 40);
       msg(c, 'noah', '橋上的日落.png', 10, 40, pic);
       msg(c, 'alex', '對，就是這張！', 10, 41);
-    } else if (layout === 'media')
+    } else if (id === 'photos')
       for (const [i, url] of [river, blue, haze].entries())
         msg(
           c,
@@ -205,18 +207,43 @@ export function fresh(history = false) {
           9 + i,
           { ...pic, url },
         );
-    else if (layout === 'show') msg(c, 'maya', '冬日的河岸', 10, 12, pic);
+    else if (layout === 'forum') msg(c, 'maya', '冬日的河岸', 10, 12, pic);
     else {
       msg(c, 'grace', '這週六的走讀照常舉行。', 9, 42);
       msg(
         c,
-        'noah',
+        layout === 'notice' ? 'alex' : 'noah',
         id === 'meet' ? '我準備好分享畫面了。' : '集合時間提早了 10 分鐘。',
         10,
         2,
       );
     }
   }
+  // Channel-specific sample content is isolated from actual room-session history.
+  for (const c of all.filter(x => x.kind === 'channel')) ensureChannel(c);
+  const forum = all.find(x => x.id === 'photos')!.channel!;
+  forum.posts[0].tags = ['攝影', '路線'];
+  forum.posts[0].body = '分享河濱散步時拍到的橋與夕照。你習慣在日落前還是日落後拍照？';
+  forum.posts[0].replies = [
+    {id:'gesture-sample-reply',sender:'grace',time:Date.now()-86400000,text:'我喜歡日落後的藍調，河面的色層會比較細。',type:'text',kind:'subgesture'},
+    {id:'gesture-sample-boost',sender:'nina',time:Date.now()-86000000,text:'下次一起試！',type:'text',kind:'boost',parent:'gesture-sample-reply'},
+  ];
+  forum.posts[1].tags = ['攝影'];
+  forum.posts[2].tags = ['旅途', '分享'];
+  const events = all.find(x => x.id === 'events')!;
+  events.policy['editor:CREATE_EVENTS'] = true;
+  events.channel!.events = [
+    {id:'event-seed-walk',title:'河岸走讀 · 路線交流',description:'帶著你的路線與問題，一起安排週末行程。',author:'alex',startsAt:Date.now()+3600000,mode:'text',status:'scheduled',attendees:['alex','maya','nina'],duration:60},
+    {id:'event-seed-critique',title:'週五設計診療室',description:'用語音聊聊本週卡住的介面與細節。',author:'grace',startsAt:Date.now()+86400000,mode:'voice',status:'scheduled',attendees:['grace','alex','noah'],duration:45},
+    {id:'event-seed-film',title:'週末一起看 · 河濱片段',description:'一起看已提供的靜音河濱片段，聊聊構圖與節奏。',author:'alex',startsAt:Date.now()+2*86400000,mode:'watch',status:'scheduled',attendees:['alex','maya'],duration:30},
+    {id:'event-seed-review',title:'年末創作見面會',description:'用視訊介紹你最近的創作。',author:'alex',startsAt:Date.now()+5*86400000,mode:'video',status:'scheduled',attendees:['alex','nina','grace'],duration:60},
+  ];
+  const announce = all.find(x => x.id === 'announce')!;
+  const discussion = add('announce:discussion','公告 · 留言','room',{
+    discussionOf:'announce',group:'harbor',members:[...announce.members],messages:[],
+  });
+  announce.channel!.discussion = {target:discussion.id,hidden:true};
+  discussion.messages.push({id:'notice-comment-seed',sender:'maya',time:Date.now()-3600000,text:'收到，我會提早到集合地點。',type:'text',announcement:{source:'announce',post:announce.messages[0].id,title:announce.messages[0].text}});
   // Stable sample ids keep existing bookmarks and replies intact.
   const scenes: Record<string, string[][]> = {
     grace: [

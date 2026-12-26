@@ -1,4 +1,4 @@
-import { lab, ordered, supports } from './lab';
+import { lab, ordered, supports, sessionRoom } from './lab';
 import * as mesh from './mesh';
 import { inspect, waiting, retryPending } from './timeline';
 import React, { useEffect, useState, useRef } from 'react';
@@ -39,6 +39,7 @@ const actions = {
   network: '媒體連線|Media',
   timeout: '逾時|Timeout',
   'media-state': '媒體狀態|Media',
+  'channel-state': '頻道狀態留存|Retained channel state',
   'server-stop': '伺服器中斷|Server interrupted',
   pin: '置頂|Pin',
   role: '角色|Roles',
@@ -73,10 +74,10 @@ const actions = {
   vote: '投票|Vote',
   react: '回應|React',
 };
-export function Timeline({ a }) {
+export function Timeline({ a, session = u.call?.id === a.id ? u.call.session || '' : '' }) {
   const [open, toggle] = useState(false),
     [frames, show] = useState(null);
-  const room = channelKey(a);
+  const room = sessionRoom(channelKey(a), session);
   const [, redraw] = useState(0);
   useEffect(() => {
     if (!open) return;
@@ -188,7 +189,7 @@ export function Timeline({ a }) {
                           false: '關|Off',
                           ok: '完成|OK',
                           failed: '失敗|Failed',
-                        }[f.value] || f.value,
+                        }[f.value] || (f.event === 'channel-state' ? '已簽署|Signed' : f.value),
                       )}
                     </summary>
                     <small>
@@ -212,6 +213,7 @@ export function Timeline({ a }) {
                         {L('通話|Call')} {f.callId}
                       </code>
                     )}
+                    {f.event === 'channel-state' && <code>{L('操作內容摘要|Action digest')} {f.value}</code>}
                     <code>{f.hash}</code>
                     <code>← {f.previous || '—'}</code>
                   </details>
@@ -246,15 +248,15 @@ function arrange(c, patch, event, value) {
 }
 const sessionKey = () =>
   'epo:active-call:' + s.testCase + ':' + s.me + ':' + s.device;
-function saveSession(id) {
+function saveSession(id, session = '') {
   if (!s.coverEditing) return;
   try {
     if (id)
       sessionStorage.setItem(
         sessionKey(),
         lab.actor
-          ? JSON.stringify({ id, callId: lab.callId, issuer: lab.publicKey })
-          : id,
+          ? JSON.stringify({ id, session: lab.session, callId: lab.callId, issuer: lab.publicKey })
+          : JSON.stringify({ id, session, issuer: 'local' }),
       );
     else sessionStorage.removeItem(sessionKey());
   } catch {
@@ -268,7 +270,10 @@ export function recoverSession() {
     if (lab.actor && raw?.startsWith('{')) {
       const old = JSON.parse(raw);
       if (old.issuer === lab.publicKey && get(old.id))
-        record('interrupted', '', get(old.id), old.callId);
+        record('interrupted', '', get(old.id), old.callId, old.session || '');
+    } else if (!lab.actor && raw?.startsWith('{')) {
+      const old = JSON.parse(raw);
+      if (old.issuer === 'local' && get(old.id)) record('interrupted', '', get(old.id), undefined, old.session || '');
     } else if (!lab.actor && get(raw)) record('interrupted', '', get(raw));
     saveSession();
   } catch {
@@ -288,17 +293,18 @@ export function stop(reason) {
     stream?.getTracks().forEach((t) => t.stop());
   set({ call: null });
 }
-export async function call(a, video = false, invite = '') {
+export async function call(a, video = false, invite = '', session = '') {
+  const originalClient = client, actor = s.me;
   if (lab.actor && !supports(channelKey(a)))
     return toast('此對象未加入隔離測試|No connected lab account');
-  if (u.call?.id === a.id) return resume();
+  if (u.call?.id === a.id && (u.call.session || '') === session) return resume();
   if (u.call)
     return ask(
       '切換通話？|Switch calls?',
       get(u.call.id)?.name + ' → ' + a.name,
       () => {
         stop();
-        return call(a, video, invite);
+        return call(a, video, invite, session);
       },
       '掛斷並切換|End and switch',
       true,
@@ -306,12 +312,16 @@ export async function call(a, video = false, invite = '') {
   if (u.dial) return;
   set({ dial: true });
   try {
-    await submit('call', { action: 'join' }, a.id);
-    if (!get(a.id)) return;
+    await submit('call', { action: 'join', ...(session && { session }) }, a.id);
+    if (!get(a.id) || client !== originalClient || s.me !== actor) return;
     if (lab.actor) {
-      await mesh.join(channelKey(a), video, invite);
+      await mesh.join(channelKey(a), video, invite, session);
+      const current = get(a.id),
+        permitted = a.kind === 'channel'
+          ? current?.channelView?.canParticipate && current.channelView.rooms.some(room => room.id === session && !room.ended && room.current.includes(s.me))
+          : current?.canWrite && current.directAllowed !== false;
       if (
-        !get(a.id)?.canWrite || get(a.id)?.directAllowed===false ||
+        !permitted || client !== originalClient || s.me !== actor ||
         client.owner.getSnapshot().session.status !== 'unlocked'
       ) {
         mesh.leave();
@@ -319,12 +329,13 @@ export async function call(a, video = false, invite = '') {
       }
     }
     go(a.id);
-    record(video ? 'video' : 'audio', 'true', a);
-    saveSession(a.id);
+    record(video ? 'video' : 'audio', 'true', a, undefined, session);
+    saveSession(a.id, session);
     const prefs = layout(a);
     set({
       call: {
         id: a.id,
+        session,
         start: Date.now(),
         grid: !!prefs.grid,
         focus: prefs.focus,
@@ -565,15 +576,12 @@ export function Stage() {
   const c = u.call,
     group = c.group;
   const voice = useVoiceLevel(c.mic),
-    roster = s.roster?.[x.id] || [],
     names = lab.actor
       ? [...mesh.remotes().map((p) => p.id), s.me]
-      : group
-        ? [...new Set([...roster.map((a) => a.id), s.me])]
-        : [x.id, s.me];
+      : [s.me];
   const lead = names.includes(c.focus) ? c.focus : names[0];
   const ordered = c.grid ? names : [lead, ...names.filter((id) => id !== lead)];
-  const mini = c.screen || c.chat;
+  const mini = c.screen || (!c.session && c.chat);
   return (
     <div className="meeting flex">
       <div className="layoutBar">
@@ -584,6 +592,7 @@ export function Stage() {
               : ordered.length + L(' 人參與| joined')}
           </small>
         )}
+        {!lab.actor && <small role="status">{L('本機演練 · 沒有遠端連線|Local rehearsal · No remote connection')}</small>}
         <button
           className="action"
           aria-pressed={!c.grid}
@@ -622,7 +631,7 @@ export function Stage() {
       </div>
       {group && (
         <div className="bar">
-          <button
+          {!c.session && <button
             className="action"
             onClick={() => {
               c.chat = !c.chat;
@@ -632,7 +641,7 @@ export function Stage() {
           >
             <I n="message-square" z={18} />
             {L(c.chat ? '收起聊天|Hide chat' : '會議文字|Chat')}
-          </button>
+          </button>}
           <button
             className="action"
             onClick={() => {
@@ -683,7 +692,7 @@ export function Stage() {
             const a = who(k),
               self = k === s.me,
               live = mesh.remote(k),
-              peer = lab.actor ? null : roster.find((y) => y.id === k),
+              peer = null,
               network = self ? s.network : peer?.network,
               active = self
                 ? voice !== 'silent'
@@ -765,7 +774,7 @@ export function Stage() {
           })}
         </div>
       )}
-      {c.chat && (
+      {c.chat && !c.session && (
         <>
           <Flow />
           <Composer />

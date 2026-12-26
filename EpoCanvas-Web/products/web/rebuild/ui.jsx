@@ -1,4 +1,4 @@
-import { lab } from './lab';
+import { lab, sessionRoom } from './lab';
 import { append, waiting } from './timeline';
 import {
   computePosition,
@@ -67,7 +67,11 @@ export function sync() {
 }
 export const get = (k) => s.list.find((a) => a.id === k);
 export const who = (k) =>
-  k === s.me ? me : get(k) || { name: k, kind: 'chat' };
+  k === s.me
+    ? me
+    : get(k) ||
+      get(u.current)?.memberCards?.find((member) => member.id === k) ||
+      { name: k, kind: 'chat' };
 export const L = (v) =>
   typeof v === 'string'
     ? (v.split('|')[p?.lang === 'en' ? 1 : 0] ?? v.split('|')[0])
@@ -171,12 +175,15 @@ export function channelKey(a) {
     (a?.kind === 'chat' ? [s.me, a.id].sort().join('/') : a?.id)
   );
 }
-export function record(event, value = '', a = get(u.call?.id), callId) {
+export function record(event, value = '', a = get(u.call?.id), callId, session) {
   if (!s.coverEditing || !a) return;
   try {
-    append(channelKey(a), s.me, event, String(value), callId).catch(() =>
+    const parent = channelKey(a),
+      currentSession = session ?? (u.call?.id === a.id ? u.call.session : lab.parent === parent ? lab.session : ''),
+      room = sessionRoom(parent, currentSession || '');
+    append(room, s.me, event, String(value), callId).catch(() =>
       toast(
-        lab.actor && waiting(channelKey(a))
+        lab.actor && waiting(room)
           ? '記錄待補送，暫停匯出|Reports pending. Export paused'
           : '記錄未寫入，請檢查完整性與空間|History unavailable. Check integrity and storage',
       ),
@@ -196,10 +203,11 @@ export const submit = (
   const originClient = client;
   const a = get(resource),
     actor = s.me,
-    callId = a && lab.room === channelKey(a) ? lab.callId : '';
+    callId = a && (lab.room === channelKey(a) || lab.parent === channelKey(a)) ? lab.callId : '';
   const trace = (state) => {
     // The lab server emits the actual invitation or join only after admission.
     if (lab.actor && type === 'call' && state === 'ok') return;
+    if (lab.actor && type === 'channelAction' && ['meet', 'events'].includes(resource) && state === 'ok') return;
     if (
       actor === s.me &&
       a &&
@@ -210,6 +218,8 @@ export const submit = (
       record(
         type === 'call' && data.action === 'reject'
           ? 'reject'
+          : type === 'channelAction'
+            ? data.action
           : type === 'end'
             ? 'poll-closed'
             : {
@@ -350,7 +360,7 @@ export function B({ n, l, on, z, c = '', ...rest }) {
   return (
     <button
       type="button"
-      className={'icon ' + c}
+      className={'icon ' + (n === 'x' ? 'closeTarget ' : '') + c}
       title={L(l)}
       aria-label={L(l)}
       onClick={on}
@@ -581,6 +591,7 @@ export function error(e) {
       uncertain:
         '結果未確認，請核對操作記錄，勿重複執行|Unconfirmed. Check the log before taking any action',
       conflict: '資料已變更，請重新檢視|Data changed. Review again',
+      'admin-view-required': '未儲存：必須保留管理員的頻道檢視權限|Not saved: keep the administrator’s channel view permission',
       lost: '權限已變更|Access changed',
       blocked: '這項內容不符合發言規則|Blocked by policy',
       cooldown: '仍在慢速模式冷卻期間|Slow mode is active',
@@ -662,6 +673,11 @@ export function menu(e, items, rect) {
 }
 export function Pop({ m }) {
   const ref = useRef();
+  const [branch, showBranch] = useState(null);
+  const leaveTimer = useRef();
+  const keepBranch = () => clearTimeout(leaveTimer.current);
+  const closeBranch = () => { keepBranch(); leaveTimer.current = setTimeout(() => showBranch(null), 240); };
+  useEffect(() => { showBranch(null); return keepBranch; }, [m]);
   useLayoutEffect(() => {
     const el = ref.current,
       prev = m.returnTo || document.activeElement;
@@ -774,6 +790,8 @@ export function Pop({ m }) {
         role={m.panel ? 'dialog' : 'menu'}
         data-pointer={m.keyboard ? 'false' : 'true'}
         onPointerMove={(e) => (e.currentTarget.dataset.pointer = 'true')}
+        onPointerEnter={keepBranch}
+        onPointerLeave={closeBranch}
         onKeyDown={(e) => {
           if (e.key === 'Escape' || e.key === 'Tab') {
             e.preventDefault();
@@ -783,8 +801,9 @@ export function Pop({ m }) {
           }
           e.currentTarget.dataset.pointer = 'false';
           if (m.panel) return;
-          if (e.key.startsWith('Arrow')) {
+          if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
             e.preventDefault();
+            showBranch(null);
             const items = Array.from(
               e.currentTarget.querySelectorAll('button:not(:disabled)'),
             );
@@ -799,25 +818,79 @@ export function Pop({ m }) {
       >
         {m.head}
         {m.panel}
-        {m.items.map(([n, l, on, d], i) => (
+        {m.items.map(([n, l, on, d, children], i) => d === 'separator' ? <hr key={i} className="menuDivider" /> : (
           <button
             type="button"
             role="menuitem"
             className={d ? 'danger' : ''}
             key={i}
+            aria-haspopup={children ? 'menu' : undefined}
+            aria-expanded={children ? branch?.index === i : undefined}
+            onPointerEnter={(e) => {
+              keepBranch();
+              showBranch(children ? { trigger: e.currentTarget, items: children, index: i, label: L(l) } : null);
+            }}
+            onKeyDown={(e) => {
+              if (children && e.key === 'ArrowRight') {
+                e.preventDefault(); e.stopPropagation();
+                showBranch({ trigger:e.currentTarget,items:children,index:i,label:L(l),keyboard:true });
+              }
+            }}
             onClick={(e) => {
+              if (children) {
+                // Pointer entry may already have opened this branch before click.
+                // Keep it open so the first mouse/touch activation never cancels itself.
+                keepBranch();
+                showBranch({trigger:e.currentTarget,items:children,index:i,label:L(l),keyboard:e.detail===0});
+                return;
+              }
               const rect = e.currentTarget.getBoundingClientRect();
               set({ menu: null });
-              on(e, rect);
+              on?.(e, rect);
             }}
           >
             <I n={n} z={18} />
-            {L(l)}
+            <span className="menuLabel">{L(l)}</span>
+            {children && <I n="chevron-right" z={15} />}
           </button>
         ))}
       </div>
+      {branch && <MenuBranch branch={branch} onEnter={keepBranch} onLeave={closeBranch} close={() => {
+        const trigger=branch.trigger; showBranch(null); trigger?.focus({preventScroll:true});
+      }} />}
     </div>
   );
+}
+function MenuBranch({branch,onEnter,onLeave,close}) {
+  const ref=useRef();
+  useLayoutEffect(()=>{
+    const el=ref.current;
+    let mounted=true, focused=false;
+    const dispose=autoUpdate(branch.trigger,el,()=>computePosition(branch.trigger,el,{
+      strategy:'fixed',placement:'right-start',middleware:[offset(5),flip({padding:8}),shift({padding:8}),size({padding:8,apply({availableHeight,availableWidth}){
+        el.style.maxHeight=Math.max(100,availableHeight)+'px'; el.style.maxWidth=Math.min(252,availableWidth)+'px';
+      }})]
+    }).then(({x,y})=>{
+      if(!mounted) return;
+      Object.assign(el.style,{left:x+'px',top:y+'px',visibility:'visible'});
+      if(branch.keyboard && !focused) {
+        focused=true;
+        el.querySelector('button')?.focus({preventScroll:true});
+      }
+    }));
+    return ()=>{mounted=false;dispose();};
+  },[branch]);
+  return <div ref={ref} className="popup menuBranch" role="menu" aria-label={branch.label} style={{visibility:'hidden'}} onPointerEnter={onEnter} onPointerLeave={onLeave}
+    onKeyDown={e=>{
+      if(['Escape','ArrowLeft'].includes(e.key)){e.preventDefault();e.stopPropagation();close();}
+      else if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+        e.preventDefault();const items=[...e.currentTarget.querySelectorAll('button')];
+        const i=items.indexOf(document.activeElement),n=e.key==='Home'?0:e.key==='End'?items.length-1:(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;items[n]?.focus();
+      }else if(e.key==='Tab'){e.preventDefault();set({menu:null});}
+    }}>
+    <div className="menuCaption">{branch.label}</div>
+    {branch.items.filter(Boolean).map(([n,l,on,d],i)=>d==='separator'?<hr className="menuDivider" key={i}/>:<button type="button" role="menuitem" key={i} className={d?'danger':''} onClick={e=>{set({menu:null});on?.(e);}}><I n={n} z={18}/><span className="menuLabel">{L(l)}</span></button>)}
+  </div>;
 }
 export function Modal({ m, inline = false }) {
   const Panel = inline ? 'section' : 'dialog';

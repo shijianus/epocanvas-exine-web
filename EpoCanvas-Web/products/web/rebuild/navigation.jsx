@@ -1,4 +1,5 @@
 import { delivery } from './delivery';
+import { objectItems, channelIcons } from './shortcuts';
 import { useInbox } from './mail';
 import React, { useEffect, useState, useRef, useLayoutEffect } from 'react';
 import {
@@ -612,34 +613,8 @@ function Results() {
     </>
   );
 }
-export function listMenu(e, a) {
-  const actions = [
-    ['pins', 'pin', '置頂|Pin', '取消置頂|Unpin'],
-    ['muted', 'bell-off', '靜音|Mute', '開啟通知|Unmute'],
-    ['archived', 'archive', '封存|Archive', '移回清單|Unarchive'],
-  ];
-  menu(e, [
-    ...actions.map(([k, n, l, f]) => {
-      const ar = p[k] || [],
-        inList =
-          ar.includes(a.id) ||
-          (k === 'muted' &&
-            delivery(p,s.me,a).mode==='none');
-      return [
-        n,
-        inList ? f : l,
-        () =>
-          pref({
-            ...(k === 'muted'
-              ? { ['notice:' + a.id]: inList ? 'all' : 'none' }
-              : {}),
-            [k]: inList ? ar.filter((v) => v !== a.id) : [...ar, a.id],
-          }),
-      ];
-    }),
-    ['settings', '設定|Settings', () => settings(a.id)],
-  ]);
-}
+export function listMenu(e, a) { menu(e, objectItems(a)); }
+
 function Conversations({ group }) {
   const inbox = useInbox();
   const compact = !!group,
@@ -922,8 +897,11 @@ export function Channels({ group }) {
                       (ref) => ref.id === a.id && ref.space === name,
                     ),
                 )
+                .sort((a, b) => Number(!!p.pins?.includes(b.id)) - Number(!!p.pins?.includes(a.id)))
                 .map((a) => (
-                  <button
+                  <div
+                    role="button" tabIndex={0}
+                    onKeyDown={e => { if (e.target===e.currentTarget && ['Enter',' '].includes(e.key)) {e.preventDefault();go(a.id);set({refPath:{id:a.id,space:name}});} }}
                     className={
                       'channel ' +
                       (x.id === a.id &&
@@ -937,20 +915,7 @@ export function Channels({ group }) {
                       go(a.id);
                       set({ refPath: { id: a.id, space: name } });
                     }}
-                    onContextMenu={(e) =>
-                      menu(e, [
-                        [
-                          'settings',
-                          '頻道設定|Channel settings',
-                          () => settings(a.id),
-                        ],
-                        [
-                          'users-round',
-                          '成員|Members',
-                          () => settings(a.id, 'members'),
-                        ],
-                      ])
-                    }
+                    onContextMenu={e => menu(e,objectItems(a,{archive:false}))}
                   >
                     {x.id === a.id &&
                       (u.refPath?.id === a.id ? u.refPath.space : a.space) ===
@@ -963,12 +928,7 @@ export function Channels({ group }) {
                       <I
                         n={
                           a.icon ||
-                          {
-                            media: 'images',
-                            show: 'gallery-horizontal',
-                            voice: 'headset',
-                            notice: 'megaphone',
-                          }[a.layout] ||
+                          channelIcons[a.layout] ||
                           'channel'
                         }
                         z={18}
@@ -978,6 +938,7 @@ export function Channels({ group }) {
                       <small className="cut channelSummary">{hidden(a) ? L('已隱藏預覽|Preview hidden') :
                         a.messages.findLast(m=>canSee(m,s.me))?.text}</small>
                     </span>
+                    {p.pins?.includes(a.id) && <I n="pin" z={14}/>}
                     {delivery(p,s.me,a).mode==='none' && <I n="bell-off" z={14}/>}
                     {a.space !== name ? (
                       <I n="link" z={14} />
@@ -989,7 +950,11 @@ export function Channels({ group }) {
                     {a.space === name && a.unread > 0 && (
                       <strong className={delivery(p,s.me,a).mode === 'none' ? 'muted' : ''}>{a.unread}</strong>
                     )}
-                  </button>
+                    <span className="channelQuick" onClick={e=>e.stopPropagation()}>
+                      <B n="bell" l="通知設定|Notification settings" on={e=>menu(e,objectItems(a,{archive:false}).filter(item=>['bell','bell-off'].includes(item[0])))} />
+                      <B n="ellipsis" l="頻道選單|Channel menu" on={e=>menu(e,objectItems(a,{archive:false}))} />
+                    </span>
+                  </div>
                 ))}
           </section>
         );

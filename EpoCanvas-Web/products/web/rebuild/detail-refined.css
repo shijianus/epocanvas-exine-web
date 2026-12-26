@@ -1,0 +1,118 @@
+/* R2.1224b: bounded surfaces, readable controls and local focus geometry. */
+.app button.closeTarget,
+dialog button.closeTarget {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  min-width: 34px;
+  padding: 7px;
+  border-radius: 50%;
+  outline-offset: -3px;
+  position: relative;
+  isolation: isolate;
+}
+.app button.closeTarget:hover,
+dialog button.closeTarget:hover {background:var(--sel);box-shadow:none;}
+.app button.closeTarget:focus-visible,
+dialog button.closeTarget:focus-visible {outline:2px solid var(--accent);outline-offset:-3px;}
+.find > div {padding-inline-end:5px;isolation:isolate;}
+.find > div:focus-within {outline:2px solid var(--accent);outline-offset:-2px;}
+.find button.closeTarget {margin-inline:2px;}
+.app .body,.app main,.app section,.app .flex {min-width:0;}
+.app .conversationHeader {gap:10px;padding-inline:18px;}
+.conversationHeader .headerIdentity {
+  flex:0 1 33.333%;max-width:33.333%;min-width:0;
+  gap:11px;justify-content:flex-start;text-align:left;padding:5px 8px;
+}
+.conversationHeader .headerIdentity .cut {min-width:0;}
+.conversationHeader .headerIdentity b,.conversationHeader .headerIdentity small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.conversationHeader .headerIdentity .avatar,.conversationHeader .headerIdentity > i {flex:none;}
+.headerContext {display:flex;min-width:0;flex:1;justify-content:center;gap:5px;}
+.headerContext button {min-width:0;min-height:34px;max-width:240px;gap:7px;padding:5px 10px;font-size:.85em;border:1px solid var(--line);border-radius:7px;color:var(--sub);}
+.headerContext button:hover {border-color:var(--accent);color:var(--accent);}
+.headerContext .contextPin {background:var(--field);}
+.headerContext .contextNotice {flex:none;}
+.headerContext button > :is(i,small) {flex:none;}
+.headerContext button > small {font-variant-numeric:tabular-nums;color:var(--accent);font-weight:650;}
+@media (min-width:761px) {
+  .app .body .compactPinnedMessage {display:none;}
+  .app .conversationHeader .headerIdentity {flex:0 1 auto;max-width:33.333%;}
+  .app .conversationHeader {position:relative;}
+  .app .headerContext {position:absolute;inset-inline:34%;align-items:center;}
+  .app .headerContext button {overflow:hidden;white-space:nowrap;}
+}
+@media (min-width:761px) and (max-width:960px) {
+  .app .headerContext {inset-inline:42% 36%;}
+}
+.headerTools {display:flex;align-items:center;flex:none;gap:2px;margin-inline-start:auto;}
+.headerTools .icon {width:36px;min-width:36px;height:36px;min-height:36px;padding:7px;}
+.popup:not(.palettePanel) {width:min(264px,calc(100vw - 16px));overflow-x:hidden;overscroll-behavior:contain;}
+.popup:not(.palettePanel) button {min-height:36px;gap:10px;padding:8px 10px;font-size:.93em;}
+.popup .menuLabel {min-width:0;flex:1;text-align:start;overflow-wrap:anywhere;}
+.popup [aria-haspopup] > i:last-child {margin-inline-start:auto;}
+.popup [aria-expanded=true] {color:var(--accent);background:var(--sel);}
+.menuDivider {margin:5px 7px;border:0;border-top:1px solid var(--line);}
+.menuCaption {font-size:.77em;color:var(--sub);padding:5px 11px 7px;}
+.popup.menuBranch {z-index:12;border-radius:10px;}
+.channel {position:relative;cursor:pointer;}
+.channel:focus-visible {outline:2px solid var(--accent);outline-offset:-2px;}
+.channelQuick {display:flex;align-items:center;gap:1px;flex:none;width:0;visibility:hidden;overflow:hidden;}
+.channel:hover .channelQuick,.channel:focus-within .channelQuick {width:auto;visibility:visible;overflow:visible;}
+.channelQuick .icon {width:27px;min-width:27px;height:27px;min-height:27px;padding:5px;border-radius:6px;}
+.channelQuick .icon i {width:16px!important;height:16px!important;}
+.channelQuick .icon:hover {background:var(--paper);color:var(--accent);}
+.popup.palettePanel {overflow-x:hidden;max-width:calc(100vw - 16px);}
+.app .popup .palette .emGrid {grid-template-columns:repeat(8,minmax(0,1fr));overflow-x:hidden;min-width:0;gap:0;padding-inline:2px;scrollbar-gutter:stable;}
+.app .popup .palette .emTabs {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:visible;gap:0;}
+.app .popup .palette .emTabs button {width:100%;min-width:0;}
+.app .popup .palette :is(.emTabs,.emGrid) button {font-size:clamp(16px,5.5vw,21px);justify-content:center;}
+.app .popup .palette :is(.emTabs,.emGrid) .glyph {max-width:100%;max-height:100%;}
+.app .popup .palette .emGrid > small {grid-column:1/-1;text-align:center;padding:1em 0;}
+.app .popup .palette input {min-width:0;max-width:100%;}
+.emGrid button {min-width:0!important;width:100%!important;max-width:100%;padding:2px!important;}
+.emGrid button > * {max-width:100%;}
+.folioProfile .folioScroll {overflow:hidden;min-height:0;display:flex;}
+.folioProfile .folioSheet {height:100%;display:flex;flex-direction:column;min-height:0;padding:20px clamp(18px,3cqw,38px);max-width:1240px;}
+.folioProfile .folioIdentity {flex:none;min-height:162px;padding-block:20px;padding-inline-start:24px;gap:10px 20px;}
+.folioProfile .folioIdentity > .avatar {width:76px!important;height:76px!important;}
+.folioProfile .folioName h2 {font-size:1.55em;}
+.folioProfile .folioName p {font-size:.92em;}
+.folioProfile .folioColumns {flex:1;min-height:0;gap:28px;overflow:hidden;padding-top:10px;}
+.folioProfile .folioColumns > div {min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 10px 12px 0;scrollbar-gutter:stable;}
+.folioProfile .folioColumns section {margin-top:15px;}
+.folioProfile .folioItem {min-height:48px;border-radius:7px;}
+.folioProfile .folioFile {flex:none;}
+.folioProfile .folioItem > small {white-space:nowrap;font-size:.78em;}
+.folioProfile .folioHeading {margin-bottom:5px;}
+.folioProfile .folioTabs {gap:3px;margin-bottom:9px;}
+.folioProfile .folioTabs button {min-height:33px;}
+@container (max-width:720px) {
+  .folioProfile .folioSheet {padding:12px 15px;}
+  .folioProfile .folioIdentity {padding:16px;}
+  .folioProfile .folioPrint {display:none;}
+  .folioProfile .folioIdentity > .avatar {width:60px!important;height:60px!important;}
+  .folioProfile .folioName h2 {font-size:1.3em;}
+}
+@container (max-width:620px) {
+  .folioProfile .folioColumns {display:block;overflow-y:auto;overflow-x:hidden;}
+  .folioProfile .folioColumns > div {overflow:visible;padding-inline:0;}
+  .folioProfile .folioSkip {display:none;}
+}
+@media (max-width:1100px) {
+  .headerContext .contextNotice {display:none;}
+  .headerContext button {max-width:175px;}
+  .headerTools .headerSettings {display:none;}
+  .app .conversationHeader {gap:6px;padding-inline:10px;}
+}
+@media (max-width:760px) {
+  .headerContext {display:none;}
+  .conversationHeader .headerIdentity {flex:1;max-width:none;}
+  .headerTools {gap:0;}
+  .headerTools .icon {min-width:30px;width:30px;padding:5px;}
+}
+@media (max-height:570px) {
+  .folioProfile .folioIdentity {padding-block:10px;min-height:110px;}
+  .folioProfile .folioIdentity > .avatar {width:52px!important;height:52px!important;}
+  .folioProfile .folioActions button {min-height:32px;padding-block:4px;}
+}

@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { mailbox } from './lab-mail.mjs';
 import { ledger } from './lab-ledger.mjs';
+import { channelSessions, channelParent, splitChannelScope } from './lab-channel-sessions.mjs';
 if (process.env.ECCP_PRODUCT_PROFILE === 'production') throw Error('NC-003');
 process.umask(0o077);
 const root = process.env.EPO_LAB_DIR || join(homedir(), '.epo-lab-g');
@@ -21,6 +22,7 @@ const rooms = new Map([
   ['standard:alex/grace', [ids[0], ids[2]]],
   ['standard:walk', ids],
   ['standard:meet', ids],
+  ['standard:events', ids],
 ]);
 const mail = mailbox(
   root,
@@ -39,7 +41,7 @@ for (const [room, rows] of journal.verify()) {
     if (['invite', 'accept', 'join'].includes(f.event))
       pending.set(f.actor, f.callId);
     if (
-      ['leave', 'peer-left', 'declined', 'timeout', 'server-stop'].includes(
+      ['leave', 'peer-left', 'declined', 'timeout', 'server-stop', 'blocked'].includes(
         f.event,
       )
     )
@@ -48,6 +50,8 @@ for (const [room, rows] of journal.verify()) {
   for (const [actor, id] of pending)
     journal.append(room, actor, 'server-stop', '', id);
 }
+const channels = channelSessions(root, journal);
+const privateRoom = room => rooms.has(room) && room.includes('/');
 const changes = new Set(
   'call policy send recall edit delete vote react pin role rename member icon publishCover poll-closed interrupted move resource-join resource-leave create consent'.split(
     ' ',
@@ -64,8 +68,18 @@ function end(a, event = 'leave') {
   journal.append(r.room, a, event, '', r.callId);
   active.delete(a);
   for (const b of active.values()) b.q = b.q.filter((p) => p.nonce !== r.nonce);
-  if (r.room.includes('/'))
+  if (privateRoom(r.room))
     for (const [id, b] of active) if (b.room === r.room) end(id, 'peer-left');
+}
+function retireDenied() {
+  for (const [actor, call] of active) {
+    if (!channelParent(call.parent)) continue;
+    try {
+      channels.admitted(actor, call.parent, call.session, true);
+      if ((call.media.audio && !channels.mediaAllowed(actor, call.parent, 'SPEAK')) ||
+          ((call.media.video || call.media.screen) && !channels.mediaAllowed(actor, call.parent, 'STREAM'))) throw 403;
+    } catch { end(actor, 'blocked'); }
+  }
 }
 function handle(b, req) {
   if (b.op === 'enter') {
@@ -78,17 +92,24 @@ function handle(b, req) {
   }
   const actor = sessions.get(req.headers.authorization);
   if (!actor) throw 403;
-  const { room, op } = b,
-    me = active.get(actor);
+  const { op } = b;
+  let room = b.room, me = active.get(actor);
   if (op === 'mail') return mail(actor, b);
+  if (op === 'channel') {
+    try { return channels.handle(actor, b); }
+    finally { retireDenied(); }
+  }
   if (op === 'poll') {
+    channels.touch(actor);
+    retireDenied();
+    me = active.get(actor);
     if (me) me.at = Date.now();
     const invites = [...active]
       .filter(
         ([id, x]) =>
           !me &&
           id !== actor &&
-          x.room.includes('/') &&
+          privateRoom(x.room) &&
           rooms.get(x.room).includes(actor) &&
           !x.paired,
       )
@@ -96,9 +117,27 @@ function handle(b, req) {
     const peers = [...active]
       .filter(([id, x]) => me && x.room === me.room && actor !== id)
       .map(([id, x]) => ({ id, nonce: x.nonce, media: x.media }));
-    return { invites, peers, nonce: me?.nonce, packets: me?.q.splice(0) || [] };
+    return { invites, peers, nonce: me?.nonce, room: me?.room, parent: me?.parent, session: me?.session, packets: me?.q.splice(0) || [] };
   }
-  if (!rooms.get(room)?.includes(actor)) throw 403;
+  channels.sweep();
+  retireDenied();
+  me = active.get(actor);
+  const parsed = splitChannelScope(room), parent = parsed?.parent || room;
+  let session = parsed?.session || b.session || '';
+  if (channelParent(parent)) {
+    if (op === 'join') {
+      if (parsed || typeof session !== 'string' || !session) throw 403;
+      room = channels.admitted(actor, parent, session, true).scope;
+    } else if (parsed) {
+      if (op === 'history') return channels.history(actor, room);
+      channels.history(actor, room);
+    } else if (op === 'history' || op === 'event') {
+      channels.handle(actor, { room: parent, action: 'snapshot' });
+    } else throw 403;
+  } else {
+    if (!rooms.get(room)?.includes(actor) || session) throw 403;
+    session = '';
+  }
   if (op === 'history') return journal.verify().get(room) || [];
   const other = [...active.values()].find((x) => x.room === room);
   if (op === 'join' || op === 'decline') {
@@ -112,7 +151,7 @@ function handle(b, req) {
       );
       throw 409;
     }
-    if (room.includes('/')) {
+    if (privateRoom(room)) {
       if (
         (other?.nonce || '') !== (b.invite || '') ||
         (op === 'decline' && !other)
@@ -135,6 +174,8 @@ function handle(b, req) {
     const entry = {
       actor,
       room,
+      parent,
+      session,
       nonce: token(),
       callId: other?.callId || randomBytes(12).toString('hex'),
       paired: !!other,
@@ -147,13 +188,13 @@ function handle(b, req) {
     journal.append(
       room,
       actor,
-      room.includes('/') ? (other ? 'accept' : 'invite') : 'join',
+      privateRoom(room) ? (other ? 'accept' : 'invite') : 'join',
       b.video ? 'video' : 'audio',
       entry.callId,
     );
     if (other) other.paired = true;
     active.set(actor, entry);
-    return { nonce: entry.nonce, callId: entry.callId };
+    return { nonce: entry.nonce, callId: entry.callId, room, parent, session };
   }
   if (op === 'event') {
     if (
@@ -256,6 +297,8 @@ function handle(b, req) {
   if (op === 'media') {
     if (![b.audio, b.video, b.screen].every((v) => typeof v === 'boolean'))
       throw 400;
+    if (channelParent(parent) && ((b.audio && !channels.mediaAllowed(actor, parent, 'SPEAK')) ||
+      ((b.video || b.screen) && !channels.mediaAllowed(actor, parent, 'STREAM')))) throw 403;
     journal.append(
       room,
       actor,
@@ -319,10 +362,12 @@ function handle(b, req) {
   throw 400;
 }
 setInterval(() => {
+  try { channels.sweep(); retireDenied(); }
+  catch { for (const actor of active.keys()) { try { end(actor, 'blocked'); } catch { active.delete(actor); } } }
   for (const [id, x] of active)
     if (
       Date.now() - x.at > 18000 ||
-      (!x.paired && x.room.includes('/') && Date.now() - x.atStart > 60000)
+      (!x.paired && privateRoom(x.room) && Date.now() - x.atStart > 60000)
     ) {
       try {
         end(id, 'timeout');
@@ -374,6 +419,10 @@ createServer(async (req, res) => {
     res.setHeader('Content-Type', 'application/json');
     res.end(JSON.stringify(handle(JSON.parse(body), req)));
   } catch (e) {
+    if (e?.status === 409 && e?.code === 'admin-view-required') {
+      res.statusCode = 409;
+      return res.end(JSON.stringify({ code: 'admin-view-required' }));
+    }
     res.statusCode = typeof e === 'number' ? e : 503;
     res.end('{}');
   }

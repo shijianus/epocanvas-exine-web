@@ -38,6 +38,27 @@ import {
 } from './ui';
 import { id } from './port';
 import catalog from './permissions.json';
+import { channelKind } from './channel-model';
+const channelTypeDetails = {
+  text: ['文字頻道|Text channel', '以訊息、檔案和引用交流，不提供音視通話。|Exchange messages, files and replies without voice or video calls.'],
+  voice: ['音視頻道|Voice & video channel', '建立可獨立使用的通話房間；參與記錄僅向曾加入的人開放。|Use independent call rooms. Session history is only available to its participants.'],
+  forum: ['論壇頻道|Forum channel', '以 Gesture 貼文為主題，搭配 SubGesture 回覆和 Boost 短回覆。|Organize topics as Gestures with SubGesture replies and short Boosts.'],
+  notice: ['公告頻道|Announcement channel', '由具發佈權限的管理者發佈公告，留言連結至討論房間。|Authorized publishers post announcements; comments connect to a discussion room.'],
+  event: ['活動頻道|Event channel', '安排立即或定時活動，開始後進入文字、通話、視訊或共看房間。|Schedule or start an event with a text, audio, video or watch room.'],
+};
+function NewChannelFields() {
+  const [kind, choose] = useState('text');
+  return <>
+    {input('空間|Space', 'space')}
+    {input('頻道名稱|Channel name', 'name')}
+    <label className="field">{L('頻道類型|Channel type')}
+      <select name="layout" aria-label={L('頻道類型|Channel type')} value={kind} onChange={e=>choose(e.target.value)}>
+        {Object.entries(channelTypeDetails).map(([value,[label]])=><option key={value} value={value}>{L(label)}</option>)}
+      </select>
+    </label>
+    <p className="fieldHint channelKindHint" aria-live="polite">{L(channelTypeDetails[kind][1])}</p>
+  </>;
+}
 function wording(value) {
   if (value == null || value === 'null') return L('預設|Default');
   if (value === true || value === 'true') return L('允許|Allow');
@@ -133,10 +154,11 @@ export function Permissions({ a, initial }) {
     [busy, spin] = useState(false);
   const group = a.kind === 'group',
     scoped = group
-      ? catalog.filter((i) => i.scope !== 'chat')
+      ? catalog.filter((i) => i.scope !== 'chat' && i.scope !== 'channel')
       : catalog.filter(
           (i) =>
             i.scope === 'chat' ||
+            (i.scope === 'channel' && a.kind === 'channel' && channelKind(a) === 'notice') ||
             (i.scope === 'all' &&
               ![
                 'SEND_MESSAGES',
@@ -1111,25 +1133,7 @@ export function Governance({ a, k, nav, initial }) {
           on={() =>
             dialog(
               '新增頻道|New channel',
-              <>
-                {input('空間|Space', 'space')}
-                {input('頻道名稱|Channel name', 'name')}
-                <select name="layout">
-                  {[
-                    '文字|Text',
-                    '媒體|Media',
-                    '展示|Gallery',
-                    '語音|Voice',
-                  ].map((v, i) => (
-                    <option
-                      key={i}
-                      value={['text', 'media', 'show', 'voice'][i]}
-                    >
-                      {L(v)}
-                    </option>
-                  ))}
-                </select>
-              </>,
+              <NewChannelFields />,
               '建立|Create',
               async (d) =>
                 go(await submit('create', { ...d, kind: 'channel' }, a.id)),

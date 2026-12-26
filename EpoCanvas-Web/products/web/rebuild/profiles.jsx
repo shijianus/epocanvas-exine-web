@@ -40,9 +40,11 @@ const labels = {
 const layouts = {
   text: '文字頻道|Text channel',
   notice: '公告頻道|Announcements',
+  forum: '論壇頻道|Forum',
+  event: '活動頻道|Events',
   media: '媒體頻道|Media channel',
   show: '展示頻道|Showcase',
-  voice: '語音頻道|Voice channel',
+  voice: '音視頻道|Voice & video channel',
 };
 const audiences = {
   contacts: '聯絡人|Contacts',
@@ -389,9 +391,6 @@ function Library({ a, items, tab, choose }) {
     filter('');
     extend(12);
   };
-  const photos = shown.filter(
-    ({ m, kind }) => kind === 1 && ['photo', 'gif'].includes(m.type),
-  );
   return (
     <section>
       <Heading
@@ -423,23 +422,7 @@ function Library({ a, items, tab, choose }) {
           on={filter}
         />
       )}
-      {photos.length > 0 && (
-        <div className={'folioPhotos' + (!tab ? ' summary' : '')}>
-          {photos.map(({ m }) => (
-            <button
-              key={m.id}
-              className="folioPhoto"
-              onClick={() => media(m, a.id, group(1))}
-            >
-              <img loading="lazy" alt="" src={m.url} />
-              <span className="cut">{m.text}</span>
-              <small>{time(m.time)}</small>
-            </button>
-          ))}
-        </div>
-      )}
       {shown
-        .filter((entry) => !photos.includes(entry))
         .map(({ kind, m, href }) => (
           <button
             key={m.id + (href || '')}
@@ -457,15 +440,16 @@ function Library({ a, items, tab, choose }) {
                       ? 'file-archive'
                       : m.type === 'movie'
                         ? 'video'
-                        : 'list-music'
+                        : ['photo','gif'].includes(m.type) ? 'image' : 'list-music'
                 }
               />
             </span>
             <span className="cut">
-              <span>{href ? new URL(href).hostname : m.text}</span>
+              <span>{href ? new URL(href).hostname : m.text || L('共享檔案|Shared file')}</span>
               <small className="cut">
                 {[
                   person(m.sender)?.name,
+                  !href && ({photo:L('圖片|Image'),gif:'GIF',movie:L('影片|Video'),audio:L('語音|Audio')}[m.type]),
                   href || (m.bytes ? Math.ceil(m.bytes / 1024) + ' KB' : null),
                 ]
                   .filter(Boolean)

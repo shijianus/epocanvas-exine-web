@@ -1,3 +1,4 @@
+import { channelKind } from './channel-model';
 import React, { useState, useEffect } from 'react';
 import {
   s,
@@ -26,7 +27,7 @@ export function toggleMessage(id) {
   else ids.add(id);
   set({ selected: ids.size ? [...ids] : null, menu: null });
 }
-export function Selection({ send }) {
+export function Selection({ send, loaded }) {
   const r = x.id,
     list = x.messages.filter(
       (m) => u.selected.includes(m.id) && canSee(m, s.me),
@@ -36,6 +37,20 @@ export function Selection({ send }) {
       (m) => list.some((i) => i.id === m.id) && canSee(m, s.me),
     ) || [];
   const cancel = () => set({ selected: null });
+  const eligible = loaded.filter(m => canSee(m, s.me)).map(m => m.id);
+  const complete = eligible.length > 0 && eligible.every(id => u.selected.includes(id));
+  const selectLoaded = () => set({ selected: eligible.length ? eligible : null });
+  useEffect(() => {
+    const shortcut = e => {
+      if (e.defaultPrevented || e.isComposing || u.modal || u.menu || u.composerExpanded ||
+          !(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== 'a' ||
+          e.target.closest?.('textarea,input,select,[contenteditable=true]')) return;
+      e.preventDefault();
+      selectLoaded();
+    };
+    document.addEventListener('keydown', shortcut);
+    return () => document.removeEventListener('keydown', shortcut);
+  });
   function review() {
     dialog(
       '檢視選取項目|Review selection',
@@ -55,7 +70,7 @@ export function Selection({ send }) {
       '轉寄到|Forward to',
       s.list
         .filter(
-          (a) => a.canWrite && !a.semi && a.kind !== 'group' && a.id !== r,
+          (a) => a.canWrite && (a.kind !== 'channel' || channelKind(a) === 'text') && !a.semi && a.kind !== 'group' && a.id !== r,
         )
         .map((a) => (
           <Row
@@ -96,9 +111,11 @@ export function Selection({ send }) {
   return (
     <div className="bar selectbar">
       <B n="x" l="取消選取|Cancel selection" on={cancel} />
-      <b className="flex">
+      <b className="flex" aria-live="polite">
         {L('已選取|Selected')} {list.length}
       </b>
+      <B n="check-square" l="全選已載入的訊息|Select all loaded messages"
+        on={selectLoaded} disabled={complete || !eligible.length} aria-keyshortcuts="Control+A Meta+A" />
       <B
         n="eye"
         l="檢視選取項目|Review selection"

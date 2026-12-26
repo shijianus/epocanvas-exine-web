@@ -1,5 +1,5 @@
 import { encode, receive } from './codecs';
-import { lab, ordered, request } from './lab';
+import { lab, ordered, request, sessionRoom } from './lab';
 import { u, s, set, record, toast } from './ui';
 
 const peers = new Map();
@@ -32,15 +32,21 @@ export function leave(remote = false) {
   lab.nonce = '';
   lab.callId = '';
   lab.room = '';
+  lab.parent = '';
+  lab.session = '';
   muted = false;
   u.audioBlocked = false;
   u.speakerMuted = false;
 }
-export function join(room, video, invite) {
-  return ordered({ op: 'join', room, video, invite }).then(
-    ({ nonce, callId }) => {
+export function join(room, video, invite, session = '') {
+  const expected = sessionRoom(room, session);
+  return ordered({ op: 'join', room, video, invite, ...(session && { session }) }).then(
+    ({ nonce, callId, room: admitted, parent, session: admittedSession }) => {
+      if (admitted !== expected || parent !== room || admittedSession !== session || typeof nonce !== 'string' || typeof callId !== 'string') throw Error('lab scope');
       lab.callId = callId;
-      lab.room = room;
+      lab.room = admitted;
+      lab.parent = room;
+      lab.session = session;
       lab.nonce = nonce;
       u.ringing = null;
     },
@@ -142,7 +148,7 @@ export function watch(stop) {
         return;
       }
       if (!u.call) return;
-      if (session !== data.nonce) {
+      if (session !== data.nonce || data.room !== lab.room || data.parent !== lab.parent || data.session !== lab.session) {
         stop('remote');
         toast('對方已離開或通話已結束|Call ended');
         return;

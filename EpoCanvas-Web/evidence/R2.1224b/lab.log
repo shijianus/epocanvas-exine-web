@@ -1,0 +1,11 @@
+Rejected: edit
+Rejected: delete
+Rejected: truncate
+Rejected: reorder
+Rejected: checkpoint
+Rejected: missing
+Rejected: partial
+Rejected: key-loss
+Rejected: db-loss
+Rejected: SQLite writer locked, no extra event
+PASS membership, one-time entry, stale invite, event scope, actor binding, restart, loss of witness

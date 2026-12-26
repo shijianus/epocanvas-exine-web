@@ -1,3 +1,4 @@
+import { channelKind } from './channel-model';
 import { Letter, useLetters, activeMail, sendMail, MailBar } from './mail';
 import React, { useRef, useState, useLayoutEffect, useEffect } from 'react';
 import {
@@ -30,7 +31,9 @@ import {
   B,
   Avatar,
   Row,
+  Pop,
 } from './ui';
+import './composer-refined.css';
 import { assertDraft } from '../../../shared/ecipc-client/codec';
 import { id, canSee } from './port';
 import {
@@ -39,6 +42,16 @@ import {
 } from '../../../shared/presentation/local-time';
 import { emoji, Reactions, MotionEmoji, hasGlyph } from './controls';
 import { Selection, PendingFiles, toggleMessage } from './selection';
+// Shared by compact/fullscreen editors. Attachment state must not change a
+// user's configured shortcut, and IME confirmation belongs to the browser.
+export function composerKeyAction(event, enterNewline = false, settling = false) {
+  if (event.key !== 'Enter' || event.isComposing || event.nativeEvent?.isComposing || event.keyCode === 229) return 'native';
+  if (event.repeat || settling) return 'ignore';
+  const modifier = event.ctrlKey || event.metaKey;
+  return !event.shiftKey && !event.altKey && (enterNewline ? modifier : !modifier)
+    ? 'send'
+    : 'newline';
+}
 function send(data, r = x.id) {
   const job = { data, r, op: id(), state: 'pending' };
   u.out.push(job);
@@ -304,7 +317,7 @@ function Message({ m, prev }) {
               dialog(
                 '轉寄到|Forward to',
                 s.list
-                  .filter((a) => a.canWrite && a.kind !== 'group' && !a.semi)
+                  .filter((a) => a.canWrite && (a.kind !== 'channel' || channelKind(a) === 'text') && a.kind !== 'group' && !a.semi)
                   .map((a) => (
                     <Row
                       l={a.name}
@@ -433,6 +446,9 @@ function Message({ m, prev }) {
           className={'msg ' + mine + (chain ? ' chain' : '')}
           tabIndex={0}
           data-picked={!!u.selected?.includes(m.id)}
+          role={u.selected ? 'checkbox' : undefined}
+          aria-checked={u.selected ? u.selected.includes(m.id) : undefined}
+          aria-label={u.selected ? author.name + ' · ' + (m.text || m.caption || L('訊息|Message')) : undefined}
           onClickCapture={(e) => {
             if (u.skipTap > Date.now()) {
               e.stopPropagation();
@@ -452,8 +468,9 @@ function Message({ m, prev }) {
             more(e);
           }}
           onKeyDown={(e) => {
-            if (u.selected && e.key === ' ') {
+            if (u.selected && (e.key === ' ' || e.key === 'Enter')) {
               e.preventDefault();
+              e.stopPropagation();
               toggleMessage(m.id);
             } else if (e.key === 'F10' && e.shiftKey) more(e);
           }}
@@ -483,11 +500,11 @@ function Message({ m, prev }) {
           onPointerCancel={end}
         >
           {u.selected && (
-            <I
-              n={u.selected.includes(m.id) ? 'check-square' : 'square'}
-              z={18}
-            />
+            <span className="selectionMark" aria-hidden="true">
+              <I n={u.selected.includes(m.id) ? 'check' : 'circle'} z={17} />
+            </span>
           )}
+          <div className="messageContent" inert={u.selected ? true : undefined}>
           {p.avatars !== 'none' &&
             (chain || p.avatars === 'reserve' ? (
               <span className="spacer" />
@@ -508,6 +525,20 @@ function Message({ m, prev }) {
             {m.attribution && <small className="accent">{L('轉寄自 |Forwarded from ')}{m.attribution}</small>}
             {multi && !own && !chain && (
               <small className="accent">{author.name}</small>
+            )}
+            {m.announcement && (
+              <button
+                className="reply announcementQuote"
+                onClick={() => {
+                  const source = get(m.announcement.source),
+                    post = source?.messages.find(item => item.id === m.announcement.post && canSee(item, s.me));
+                  if (source && post) go(source.id, post.id);
+                  else toast('無法檢視原公告|Original announcement unavailable');
+                }}
+              >
+                <I n="megaphone" z={16} />
+                <span><small>{L('回覆公告|Replying to announcement')}</small><b>{m.announcement.title}</b></span>
+              </button>
             )}
             {m.reply && (
               <button
@@ -586,6 +617,7 @@ function Message({ m, prev }) {
               <B n="ellipsis" l="更多操作|More actions" on={more} z={17} />
             </div>
           )}
+          </div>
         </div>
       )}
       {!gone && notice && record(notice[1], notice[0], false)}
@@ -607,6 +639,7 @@ export function useViewed(ref, list) {
           document.hidden ||
           !document.hasFocus() ||
           u.modal ||
+          u.composerExpanded ||
           u.profile ||
           u.stage !== 'home' ||
           x?.id !== room ||
@@ -642,7 +675,7 @@ export function useViewed(ref, list) {
       clearTimeout(timer);
       events.forEach(([n, k]) => n.removeEventListener(k, check));
     };
-  }, [pendingViews, x.id, u.modal, u.mobile]);
+  }, [pendingViews, x.id, u.modal, u.composerExpanded, u.mobile]);
   return unreadIds;
 }
 export function Flow() {
@@ -654,7 +687,7 @@ export function Flow() {
     [limit, expand] = useState(u.anchor ? Infinity : u['limit' + x.id] || 24),
     [down, show] = useState(false);
   const list = x.messages.slice(-limit),
-    pin = x.messages.find((m) => m.pin);
+    pin = x.messages.findLast((m) => m.pin && canSee(m, s.me));
   useLayoutEffect(() => {
     const el = ref.current;
     const align = () => {
@@ -688,11 +721,11 @@ export function Flow() {
   return (
     <>
       {u.selected ? (
-        <Selection send={send} />
+        <Selection send={send} loaded={list} />
       ) : (
         pin && (
           <button
-            className="bar"
+            className="bar compactPinnedMessage"
             onClick={() => {
               expand(Infinity);
               requestAnimationFrame(() => jump(pin.id));
@@ -707,6 +740,7 @@ export function Flow() {
         <div
           ref={ref}
           className="flow scroll flex"
+          data-selecting={u.selected ? 'true' : undefined}
           onScroll={(e) => {
             const a = e.currentTarget;
             if (!a.clientHeight) return;
@@ -930,18 +964,80 @@ export function Composer() {
                 : '';
 
   const r = x.id,
+    actor = s.me,
+    sourceClient = client,
+    scope = actor + ':' + r,
     key = 'draft:' + r,
     text = u.edit ? u.edited : (u.overDraft.get(r) ?? p[key] ?? ''),
+    enterNewline = p['newline:' + r] ?? p.newline ?? false,
     ref = useRef(),
     file = useRef(),
     rec = useRef(),
+    shell = useRef(),
+    selection = useRef(null),
+    composing = useRef(false),
+    compositionEnded = useRef(0),
+    previousScope = useRef(scope),
+    mounted = useRef(true),
+    [expanded, expandEditor] = useState(false),
     [audio, record] = useState(null);
   useEffect(
-    () => () => {
-      rec.current?.stream.getTracks().forEach((t) => t.stop());
+    () => {
+      mounted.current = true;
+      return () => {
+        mounted.current = false;
+        rec.current?.stream.getTracks().forEach((t) => t.stop());
+        u.composerExpanded = false;
+      };
     },
     [],
   );
+  useLayoutEffect(() => {
+    if (previousScope.current === scope) return;
+    previousScope.current = scope;
+    composing.current = false;
+    compositionEnded.current = 0;
+    selection.current = null;
+    const recorder = rec.current;
+    if (recorder) {
+      recorder.onstop = null;
+      recorder.stream.getTracks().forEach((track) => track.stop());
+      rec.current = null;
+    }
+    record(null);
+    if (ref.current) {
+      ref.current.style.height = '';
+      ref.current.scrollTop = 0;
+    }
+    if (expanded) {
+      set({ menu: null, composerExpanded: false });
+      expandEditor(false);
+    }
+  }, [scope]);
+  function resizeEditor(open) {
+    const editor = ref.current;
+    selection.current = editor
+      ? [editor.selectionStart, editor.selectionEnd, editor.selectionDirection]
+      : null;
+    set({ menu: null, composerExpanded: open });
+    expandEditor(open);
+  }
+  useLayoutEffect(() => {
+    const panel = shell.current;
+    if (expanded && panel?.tagName === 'DIALOG' && !panel.open) panel.showModal();
+    const caret = selection.current;
+    if (ref.current && caret) {
+      ref.current.focus({ preventScroll: true });
+      ref.current.setSelectionRange(...caret);
+      selection.current = null;
+    }
+    return () => {
+      if (panel?.tagName === 'DIALOG' && panel.open) panel.close();
+    };
+  }, [expanded]);
+  useLayoutEffect(() => {
+    if (expanded && !x.canWrite) resizeEditor(false);
+  }, [x.canWrite, expanded]);
   async function start() {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -964,23 +1060,53 @@ export function Composer() {
     }
   }
   useLayoutEffect(() => {
-    const input = ref.current;
-    if (!input) return;
-    // A mounted mobile conversation can start under display:none.
-    // Measure after reveal and on line-wrap changes, never at zero width.
-    let width = 0;
+    const input = ref.current,
+      panel = shell.current;
+    if (!input || !panel) return;
+    const context = panel.querySelector('.composerContext');
+    let measured = '';
     function fit() {
-      if (input.clientWidth === width) return;
-      width = input.clientWidth;
-      if (!width) return;
-      input.style.height = 'auto';
-      input.style.height = input.scrollHeight + 'px';
+      const viewport = window.visualViewport?.height || window.innerHeight;
+      panel.style.setProperty('--composer-limit', viewport / 3 + 'px');
+      panel.style.setProperty('--editor-height', viewport + 'px');
+      panel.style.setProperty('--editor-top', (window.visualViewport?.offsetTop || 0) + 'px');
+      // Hidden mobile panes have no measurable width. Observe their reveal;
+      // a new value always gets a fresh measurement, including deleted lines.
+      if (!input.clientWidth) return;
+      const signature = [input.clientWidth, context?.clientHeight || 0, viewport].join(':');
+      if (signature === measured) return;
+      measured = signature;
+      if (expanded) {
+        input.style.height = '100%';
+        input.style.overflowY = 'auto';
+        return;
+      }
+      const previousScroll = input.scrollTop;
+      // Reset before reading scrollHeight: using the old height prevents
+      // shrinking when newlines are removed or a sent draft becomes empty.
+      input.style.height = '0px';
+      const chrome = 16,
+        available = Math.max(40, viewport / 3 - (context?.offsetHeight || 0) - chrome),
+        natural = Math.max(40, input.scrollHeight),
+        height = Math.min(natural, available);
+      input.style.height = height + 'px';
+      input.style.overflowY = natural > height + 1 ? 'auto' : 'hidden';
+      input.scrollTop = Math.min(previousScroll, Math.max(0, input.scrollHeight - input.clientHeight));
     }
     fit();
     const observer = new ResizeObserver(fit);
     observer.observe(input);
-    return () => observer.disconnect();
-  }, [r, text, audio, x.canWrite, u.stage]);
+    if (context) observer.observe(context);
+    window.addEventListener('resize', fit);
+    window.visualViewport?.addEventListener('resize', fit);
+    window.visualViewport?.addEventListener('scroll', fit);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', fit);
+      window.visualViewport?.removeEventListener('resize', fit);
+      window.visualViewport?.removeEventListener('scroll', fit);
+    };
+  }, [r, text, audio, expanded, x.canWrite, u.stage]);
   function change(v) {
     if (u.edit) set({ edited: v });
     else {
@@ -994,6 +1120,14 @@ export function Composer() {
       u.overDraft.delete(r);
       pref({ [key]: v }).catch(error);
     }
+  }
+  function afterSend() {
+    if (!mounted.current || client !== sourceClient || s.me !== actor || x?.id !== r) return;
+    if (ref.current) {
+      ref.current.style.height = '';
+      ref.current.scrollTop = 0;
+    }
+    if (expanded) resizeEditor(false);
   }
   async function deliver() {
     if (reason) return toast(L(reason));
@@ -1009,13 +1143,16 @@ export function Composer() {
       upload(files, r, text.trim(), u.reply);
       set({ drop: null, reply: null });
       change('');
+      afterSend();
       return;
     }
     if (!text.trim()) return;
     if (u.edit) {
       try {
         await submit('edit', { text, id: u.edit });
+        if (!mounted.current || client !== sourceClient || s.me !== actor || x?.id !== r) return;
         set({ edit: null });
+        afterSend();
       } catch (e) {
         error(e);
       }
@@ -1029,8 +1166,10 @@ export function Composer() {
         x?.id === r &&
         p[key] === text &&
         !u.edit
-      )
+      ) {
         change('');
+        afterSend();
+      }
       return;
     }
     send({
@@ -1040,6 +1179,7 @@ export function Composer() {
     });
     set({ reply: null });
     change('');
+    afterSend();
   }
   if (!x.canWrite)
     return (
@@ -1061,8 +1201,37 @@ export function Composer() {
     file.current.accept = accept;
     file.current.click();
   };
+  const Panel = expanded ? 'dialog' : 'div';
   return (
-    <div className="composer">
+    <Panel
+      ref={shell}
+      className={'composer composerBounded' + (expanded ? ' composerExpanded' : '')}
+      aria-labelledby={expanded ? 'composer-fullscreen-title' : undefined}
+      onCancel={expanded ? (e) => { e.preventDefault(); resizeEditor(false); } : undefined}
+      onKeyDownCapture={expanded ? (e) => {
+        if (e.key !== 'Escape') return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (u.menu) set({ menu: null });
+        else resizeEditor(false);
+      } : undefined}
+    >
+      {expanded && (
+        <div className="composerEditorHeader">
+          <div className="flex">
+            <b id="composer-fullscreen-title">{L('全螢幕編輯|Fullscreen editor')}</b>
+            <small className="cut">{x.name}</small>
+          </div>
+          <B n="arrow-left" l="返回聊天 · 保留草稿|Return to chat · Keep draft" on={() => resizeEditor(false)} />
+        </div>
+      )}
+      <div className="composerContext">
+      {x.semi ? (
+        <div className="notice composerDisclosure">
+          下列已揭露伺服器可讀取訊息 / Your messages can be read by the
+          disclosed servers · {location.hostname}
+        </div>
+      ) : null}
       <MailBar />
       {reason && (
         <div className="riskNote" role="status">
@@ -1079,7 +1248,7 @@ export function Composer() {
           )}
         </div>
       )}
-      <div className="scroll" style={{ maxHeight: '18dvh' }}>
+      <div className="composerOutbox">
         {u.out
           .filter((o) => o.r === r)
           .map((o) => (
@@ -1140,12 +1309,6 @@ export function Composer() {
             </div>
           ))}
       </div>
-      {x.semi ? (
-        <div className="notice">
-          下列已揭露伺服器可讀取訊息 / Your messages can be read by the
-          disclosed servers · {location.hostname}
-        </div>
-      ) : null}
       {u.drop?.r === r && !u.edit && <PendingFiles />}
       {(u.reply || u.edit) && (
         <div className="bar">
@@ -1160,6 +1323,7 @@ export function Composer() {
           />
         </div>
       )}
+      </div>
       <input
         hidden
         ref={file}
@@ -1225,6 +1389,7 @@ export function Composer() {
               ])
             }
           />
+          <div className="composerText">
           <textarea
             onPaste={(e) => {
               if (e.clipboardData.files.length) {
@@ -1235,29 +1400,27 @@ export function Composer() {
             rows="1"
             ref={ref}
             placeholder={L('輸入訊息|Message')}
+            aria-label={L('訊息草稿|Message draft')}
+            wrap="soft"
             value={text}
             onChange={(e) => change(e.target.value)}
+            onCompositionStart={() => { composing.current = true; }}
+            onCompositionEnd={() => { composing.current = false; compositionEnded.current = Date.now(); }}
             onKeyDown={(e) => {
-              if (
-                e.key === 'Enter' &&
-                !e.nativeEvent.isComposing &&
-                e.keyCode !== 229 &&
-                !e.shiftKey &&
-                (e.ctrlKey || e.metaKey || !p.newline)
-              ) {
-                e.preventDefault();
-                if (u.drop?.r === r && !u.edit) {
-                  ref.current.setRangeText(
-                    '\n',
-                    ref.current.selectionStart,
-                    ref.current.selectionEnd,
-                    'end',
-                  );
-                  change(ref.current.value);
-                } else deliver();
+              if (composing.current) return;
+              const action = composerKeyAction(e, enterNewline, Date.now() - compositionEnded.current < 180);
+              if (action === 'native') return;
+              e.preventDefault();
+              if (action === 'send') deliver();
+              else if (action === 'newline') {
+                const editor = e.currentTarget;
+                editor.setRangeText('\n', editor.selectionStart, editor.selectionEnd, 'end');
+                change(editor.value);
               }
             }}
           />
+          {!expanded && <B n="expand" c="composerExpand" l="放大編輯|Expand editor" z={16} on={() => resizeEditor(true)} />}
+          </div>
           <B
             n="smile"
             l="表情|Emoji"
@@ -1289,6 +1452,14 @@ export function Composer() {
           )}
         </div>
       )}
-    </div>
+      {expanded && (
+        <footer className="composerEditorFooter">
+          <span>{L(enterNewline ? 'Ctrl / ⌘ + Enter 傳送 · Enter 換行|Ctrl / ⌘ + Enter sends · Enter adds a line' : 'Enter 傳送 · Ctrl / ⌘ + Enter 換行|Enter sends · Ctrl / ⌘ + Enter adds a line')}</span>
+          <small>TEST ONLY · {L('測試環境|Test environment')}</small>
+        </footer>
+      )}
+      {expanded && u.toast && <div className="composerEditorStatus" role="status">{u.toast}</div>}
+      {expanded && u.menu && !u.modal && <Pop m={u.menu} />}
+    </Panel>
   );
 }

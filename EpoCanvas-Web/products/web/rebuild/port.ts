@@ -1,3 +1,4 @@
+import type { ChannelAction, ChannelData, ChannelView } from './channel-model';
 import type { UiOwnerPort } from '../../../shared/core-ports/ui-owner';
 export type Kind = 'chat' | 'room' | 'group' | 'channel';
 export type Media =
@@ -13,6 +14,7 @@ export type Media =
   | 'relay'
   | 'link';
 export interface Item {
+  announcement?: { source: string; post: string; title: string };
   forwardFrom?: {resource:string; id:string};
   attribution?: string;
   readByPeer?: boolean;
@@ -45,6 +47,12 @@ export interface CoverRecord {
   scope: CoverAudience;
 }
 export interface Resource {
+  channel?: ChannelData;
+  channelView?: ChannelView;
+  discussionOf?: string;
+  // Only the minimal identity already disclosed by this resource's membership.
+  // These cards do not grant profile, presence, contact, or message access.
+  memberCards?: { id: string; kind: 'chat'; name: string; photo?: number; icon?: string }[];
   publicDetails?: {phone?:string; birthday?:string; music?:string};
   discoverable?: boolean;
   directAllowed?: boolean;
@@ -102,6 +110,7 @@ export interface Snapshot {
   incoming?: string;
 }
 type Writes = {
+  channelAction: ChannelAction;
   move: { channel: string; space: string };
   send: Partial<Item>;
   edit: { id: string; text: string };
@@ -120,7 +129,7 @@ type Writes = {
   join: { code: string };
   leave: {};
   accept: {};
-  call: { action: string };
+  call: { action: string; session?: string };
   report: { reason: string };
   profile: { icon?: string; name: string; bio: string; emoji: string };
   publishCover: { art: CoverArt | null; scope: CoverAudience };

@@ -1,7 +1,9 @@
+import { lab, labSessionAction, labSessionSnapshot, type LabChannelSnapshot } from './lab';
 import type { OrganizationChange } from '../../../shared/core-ports/organization-management';
 import portraits from './art/people.webp';
 import { SyntheticOwnerAdapter } from '../../../adapters/testing/synthetic-owner';
 import { fresh, resource } from './fixtures';
+import { ensureChannel, channelKind, canPublish, projectChannel, applyChannelAction, activateDueEvents } from './channel-model';
 import {
   id,
   find,
@@ -34,6 +36,7 @@ export const defaults: Record<string, boolean> = Object.fromEntries(
     'send_polls',
     'pin_messages',
     'STREAM',
+    'COMMENT_ANNOUNCEMENTS',
   ].map((k) => [k, true]),
 );
 // Non-dialable fixtures stay inside the isolated adapter, including exact-match lookup.
@@ -46,8 +49,8 @@ const wait = (n: number) => new Promise((r) => setTimeout(r, n));
 const fail = (s: string): never => {
   throw Error(s);
 };
-// Announcements use the same channel permission editor and send gate as text.
-// Clearing an override must always fall back to a silent audience.
+// Publishing is an explicit channel capability. Ordinary send grants never confer it.
+// Clearing an editor grant falls back to a silent announcement audience.
 const noticeDefaults = { ...defaults, send_messages: false };
 const rulesFor = (x: Resource): Record<string, boolean> =>
   x.kind === 'channel' && x.layout === 'notice' ? noticeDefaults : defaults;
@@ -75,6 +78,22 @@ export function allowed(x: Resource, me: string, k: string, now = Date.now()) {
     rulesFor(x)[k] ??
     false
   );
+}
+function retireSessionAccess(all: Resource[]) {
+  for (const channel of all) if (channel.kind === 'channel' && channel.channel) {
+    const parent = channel.group && all.find(x => x.id === channel.group);
+    for (const room of channel.channel.rooms) if (!room.ended) {
+      const permitted = (person:string) => channel.members.includes(person) &&
+        (!parent || (parent.members.includes(person) && !parent.policy['ban:' + person])) &&
+        allowed(channel,person,'VIEW_CHANNEL') &&
+        (!['voice','video'].includes(room.mode) || allowed(channel,person,'CONNECT'));
+      const prior=room.current.length;
+      room.current=room.current.filter(permitted);
+      room.invited=room.invited.filter(permitted);
+      if(!room.current.includes(room.owner)&&room.current.length) room.owner=room.current[0];
+      if(prior&&!room.current.length&&!room.event) {room.ended=Date.now();room.invited=[];}
+    }
+  }
 }
 export function audience(p: Record<string, any>, key: string, viewer: string) {
   if (p['block:' + viewer]) return false;
@@ -156,6 +175,32 @@ export function isolated(me: string, scenario: string): ExineClient {
       legacy.version++;
     }
     saved.covers ??= {};
+    // Preserve ids/content while migrating the old media/show presentation to forums.
+    // Only the pre-existing local editor role gains the equivalent explicit publisher grant.
+    for (const channel of saved.all as Resource[]) if (channel.kind === 'channel') {
+      if (channel.layout === 'media' || channel.layout === 'show') channel.layout = 'forum';
+      const migrate = !channel.channel;
+      ensureChannel(channel);
+      if (migrate && channel.layout === 'notice') {
+        if (channel.policy['editor:send_messages'] === true)
+          channel.policy['editor:PUBLISH_ANNOUNCEMENTS'] ??= true;
+        const discussionId = channel.id + ':discussion';
+        if (!saved.all.some((room:Resource) => room.id === discussionId))
+          saved.all.push({...resource(discussionId,channel.name+' · 留言','room',channel.admin),
+            discussionOf:channel.id,group:channel.group,members:[...channel.members]});
+        channel.channel!.discussion = {target:discussionId,hidden:true};
+      }
+      activateDueEvents(channel, Date.now());
+    }
+    if (!saved.all.some((x:Resource) => x.id === 'events')) {
+      const events = fresh().all.find(x => x.id === 'events');
+      if (events) saved.all.push(events);
+    }
+    for (const room of saved.all as Resource[]) if (room.discussionOf) {
+      const source = saved.all.find((x:Resource) => x.id === room.discussionOf);
+      room.members = source ? [...source.members] : [];
+      room.group = source?.group;
+    }
     // Upgrade existing test stores once, retaining user edits, ids and per-device state.
     if (!saved.views) {
       const samples = fresh().all;
@@ -189,6 +234,7 @@ export function isolated(me: string, scenario: string): ExineClient {
     const latest = examples.reduce((max,m) => Math.max(max,m.time),0);
     const days = Math.ceil((latest - Date.now()) / 86400000);
     if (days > 0) for (const m of examples) m.time -= days * 86400000;
+    retireSessionAccess(saved.all);
     return saved;
   }
   let db = load(),
@@ -199,7 +245,44 @@ export function isolated(me: string, scenario: string): ExineClient {
     epoch = 1;
   const listeners = new Set<() => void>(),
     notify = () => listeners.forEach((f) => f());
+  const remote = new Map<string,LabChannelSnapshot>();
+  const remoteDenied = new Set<string>();
+  let disposed=false, refreshing=false;
+  const remoteBound = (id:string) => lab.actor === me && !!lab.actor && scenario === 'normal' && ['meet','events'].includes(id);
+  function acceptRemote(id:string, value:LabChannelSnapshot) {
+    if(disposed || lab.actor !== me || value.actor !== me || value.room !== 'standard:'+id) fail('expired');
+    if(value.serverVersion >= (remote.get(id)?.serverVersion ?? -1)) remote.set(id,value);
+    remoteDenied.delete(id);
+    notify();
+  }
+  function rejectRemote(id:string, e:unknown, reading=false) {
+    const message=(e as Error)?.message || '';
+    if(reading || !['lab 400','lab 403','lab 409','admin-view-required'].includes(message)) remote.delete(id);
+    if(reading && message === 'lab 403') remoteDenied.add(id);
+    notify();
+  }
+  async function refreshRemote() {
+    if(refreshing || disposed || owner.getSnapshot().session.status !== 'unlocked') return;
+    const ids=['meet','events'].filter(remoteBound);
+    if(!ids.length) return;
+    refreshing=true;
+    const fence=epoch;
+    await Promise.all(ids.map(async id=>{
+      try {
+        const value=await labSessionSnapshot('standard:'+id);
+        if(!disposed&&fence===epoch) acceptRemote(id,value);
+      } catch(e) {if(!disposed&&fence===epoch) rejectRemote(id,e,true);}
+    }));
+    refreshing=false;
+  }
+  function remoteError(e:unknown):never {
+    const message=(e as Error)?.message || '';
+    if(message==='expired' || (e as Error)?.name==='AbortError') throw e;
+    if(message==='admin-view-required') throw Error(message);
+    throw Error(message==='lab 403'?'denied':message==='lab 409'?'conflict':message==='lab 400'?'unsupported':message==='lab 503'?'blocked':'offline');
+  }
   const save = () => {
+    retireSessionAccess(db.all);
     try {
       localStorage.setItem(key, JSON.stringify(db));
     } catch {
@@ -208,21 +291,23 @@ export function isolated(me: string, scenario: string): ExineClient {
     }
     notify();
   };
-  const visible = (x: Resource) =>
-    (x.kind !== 'channel' || allowed(x, me, 'VIEW_CHANNEL')) &&
+  const visible = (x: Resource): boolean =>
+    (!remoteBound(x.id) || !remoteDenied.has(x.id)) &&
+    (!x.discussionOf || db.all.some(source => source.id === x.discussionOf && !source.discussionOf && visible(source))) &&
+    (remoteBound(x.id) || x.kind !== 'channel' || allowed(x, me, 'VIEW_CHANNEL')) &&
     x.id !== revoked &&
     (!x.group ||
       (x.group !== revoked &&
         db.all.some((a) => a.id === x.group && a.members.includes(me)))) &&
-    (x.kind === 'chat' && x.id === 'alex'
+    (remoteBound(x.id) || (x.kind === 'chat' && x.id === 'alex'
       ? db.all.some(
           (peer) =>
             peer.id === me &&
             peer.kind === 'chat' &&
             peer.members.includes('alex'),
         )
-      : x.members.includes(me)) &&
-    !x.policy['ban:' + me] &&
+      : x.members.includes(me))) &&
+    (remoteBound(x.id) || !x.policy['ban:' + me]) &&
     (x.kind !== 'chat' ||
       (x.id !== me && (me === 'alex' || x.id === 'alex'))) &&
     !(me === 'grace' && x.id === 'design');
@@ -291,9 +376,10 @@ export function isolated(me: string, scenario: string): ExineClient {
         ...coverFields(db.all.find((y) => y.id === me)!),
       },
     } as Record<string, any>;
-    const list = db.all.filter(visible).map((x) => {
+    const list = db.all.filter(x => visible(x) && !x.discussionOf).map((x) => {
       const source = x.id === 'alex' ? db.all.find((a) => a.id === me)! : x;
-      const permitted = admin(x);
+      const bound=remoteBound(x.id), authoritative=bound?remote.get(x.id):undefined;
+      const permitted = bound ? !!authoritative?.view.canManage && x.id !== lost : admin(x);
       const policy: Record<string, any> = permitted
         ? { ...x.policy }
         : { level: x.policy.level, protect: x.policy.protect };
@@ -305,7 +391,13 @@ export function isolated(me: string, scenario: string): ExineClient {
         if (!key || (key!==me && (!audience(db.prefs[key] || {},'Forwards',me) || prefs['block:'+key]))) return;
         return db.all.find(a=>a.kind==='chat' && a.id===key)?.name;
       };
-      const messages = source.messages.map(
+      const readableMessages = source.messages.filter(m => {
+        if (source.kind === 'channel' && ['voice','event'].includes(channelKind(source))) return false;
+        if (!m.announcement) return true;
+        const origin = db.all.find(a => a.id === m.announcement!.source && visible(a));
+        return !!origin?.messages.some(post => post.id === m.announcement!.post && canSee(post, me));
+      });
+      const messages = readableMessages.map(
         ({ readByPeer: _read, unreadHere: _unread, attribution: author, forwardFrom: _src, ...m }) =>
           canSee(m, me)
             ? {
@@ -359,7 +451,21 @@ export function isolated(me: string, scenario: string): ExineClient {
             Object.assign(m, { readByPeer: true });
       return {
         ...x,
+        channel: undefined,
+        ...(x.kind !== 'chat' && { memberCards: (bound ? authoritative?.members || [] : x.members).flatMap(person => {
+          if(!bound && (!allowed(x,person,'VIEW_CHANNEL') || (x.group && !db.all.some(parent=>parent.id===x.group && parent.members.includes(person) && !parent.policy['ban:'+person])))) return [];
+          const profile=db.all.find(candidate=>candidate.kind==='chat' && candidate.id===person);
+          if(!profile) return [];
+          const showPhoto=person===me || (!prefs['block:'+person] && audience(db.prefs[person] || {},'ProfilePhoto',me));
+          return [{id:person,kind:'chat' as const,name:profile.name,...(showPhoto && {photo:profile.photo,icon:profile.icon})}];
+        }) }),
+        ...(x.kind === 'channel' && { channelView: bound ? authoritative?.view : projectChannel(x, {
+          actor: me, now: Date.now(), id: '', all: db.all, visible,
+          allowed: (r, actor, key) => r.id !== lost && allowed(r, actor, key),
+          owner: (r, actor) => r.id !== lost && r.admin === actor,
+        }) }),
         unread,
+        ...(bound && {version:authoritative?.version ?? 0,members:authoritative?.members || []}),
         ...coverFields(x),
         ...(x.kind === 'chat' ? {
           members:[me,x.id],directAllowed:direct(x.id),
@@ -388,15 +494,17 @@ export function isolated(me: string, scenario: string): ExineClient {
         }),
         power: x.policy['power:' + me] ?? x.policy.level,
         defaults: rulesFor(x),
-        policy,
-        roles: permitted ? x.roles : [],
-        audit: permitted ? x.audit : [],
+        policy:bound ? {...(authoritative?.policy || {}),level:25} : policy,
+        roles:bound ? authoritative?.roles || [] : permitted ? x.roles : [],
+        audit:bound ? [] : permitted ? x.audit : [],
         messages,
         admin: permitted ? me : '',
         canIcon:
-          permitted && me === x.admin && ['room', 'channel'].includes(x.kind),
+          !bound && permitted && me === x.admin && ['room', 'channel'].includes(x.kind),
         canWrite:
-          allowed(source, me, 'send_messages') &&
+          (bound ? !!authoritative?.canWrite : source.kind === 'channel' && channelKind(source) === 'notice'
+            ? x.id !== lost && canPublish(source, me, allowed) && (source.admin === me || allowed(source, me, 'send_messages')) && !source.readOnly && !(source.policy['mute:' + me] > Date.now())
+            : allowed(source, me, 'send_messages')) &&
           ack(x) &&
           !prefs['block:' + x.id] &&
           !db.prefs[x.id]?.['block:' + me],
@@ -519,7 +627,14 @@ export function isolated(me: string, scenario: string): ExineClient {
   };
   window.addEventListener('epo-scenario', events);
   window.addEventListener('storage', onStorage);
-  const tick = setInterval(() => owner.tick(), 500);
+  const tick = setInterval(() => {
+    owner.tick();
+    const due = db.all.some(x => x.kind === 'channel' && x.channel?.events.some(ev =>
+      (ev.status === 'scheduled' && ev.startsAt <= Date.now()) ||
+      (ev.status === 'live' && ev.startsAt + ev.duration * 60000 <= Date.now())));
+    if (due) { db = load(); save(); }
+  }, 500);
+  const remoteTick=setInterval(()=>void refreshRemote(),1500);
   const sub = owner.subscribe(notify);
   const client: ExineClient = {
     owner,
@@ -660,7 +775,7 @@ export function isolated(me: string, scenario: string): ExineClient {
         return r;
       }
       if (offline) fail('offline');
-      if (db.done[me + a.op]) return db.done[me + a.op];
+      if (!remoteBound(r) && db.done[me + a.op]) return db.done[me + a.op];
       if (once === 'reject' || once === 'failure') {
         const e = once;
         once = '';
@@ -672,6 +787,7 @@ export function isolated(me: string, scenario: string): ExineClient {
         fail('lost');
       }
       let x = db.all.find((y) => y.id === r);
+      if (remoteBound(r) && a.type === 'publishCover') fail('unsupported');
       if (a.type === 'publishCover') {
         if (!x || !publishable(x) || lost === r || revoked === r)
           throw Error('denied');
@@ -761,7 +877,9 @@ export function isolated(me: string, scenario: string): ExineClient {
         n.members = [me];
         if (n.kind === 'channel') {
           n.group = r;
-          n.layout = a.data.layout;
+          if (!['text','voice','forum','notice','event'].includes(a.data.layout || 'text')) fail('invalid');
+          n.layout = a.data.layout || 'text';
+          ensureChannel(n);
           n.space = a.data.space;
         }
         db.all.push(n);
@@ -789,7 +907,50 @@ export function isolated(me: string, scenario: string): ExineClient {
         if (!ack(x)) fail('denied');
         return r;
       }
+      if (remoteBound(r) && ['channelAction','policy','member'].includes(a.type)) {
+        if (!ack(x) || lost === r) fail('denied');
+        let data: Record<string,unknown>;
+        if (a.type === 'channelAction') data=a.data;
+        else if (a.type === 'policy') data={action:'policy.update',diff:a.data.diff};
+        else if (a.type === 'member') {
+          const {id:member,action}=a.data;
+          if (action==='kick') data={action:'member.remove',member};
+          else if (action==='approve') data={action:'member.add',member};
+          else if (['ban','unban'].includes(action)) data={action:'policy.update',diff:{['ban:'+member]:action==='ban'}};
+          else if (['mute','unmute'].includes(action)) data={action:'policy.update',diff:{['mute:'+member]:action==='mute'?now+3600000:0}};
+          else fail('unsupported');
+        } else return fail('unsupported');
+        try {
+          const result=await labSessionAction('standard:'+r,data!,a.op,a.version);
+          signal?.throwIfAborted();
+          if(fence!==epoch||owner.getSnapshot().session.status!=='unlocked') fail('expired');
+          acceptRemote(r,result);
+          return r;
+        } catch(e) { rejectRemote(r,e); void refreshRemote(); return remoteError(e); }
+      }
+      if(remoteBound(r) && ['rename','role','icon','move','leave','publishCover'].includes(a.type)) fail('unsupported');
+      if (a.type === 'channelAction') {
+        if (!ack(x)) fail('denied');
+        if (a.version !== undefined && a.version !== x.version) fail('conflict');
+        applyChannelAction(x, a.data, { actor: me, now, id: a.op, all: db.all, visible,
+          allowed: (r, actor, key) => r.id !== lost && allowed(r, actor, key),
+          owner: (r, actor) => r.id !== lost && r.admin === actor });
+        db.done[me + a.op] = r;
+        save();
+        return r;
+      }
       if (a.type === 'call') {
+        if(remoteBound(r)) {
+          try {acceptRemote(r,await labSessionSnapshot('standard:'+r));}
+          catch(e) {rejectRemote(r,e,true); return remoteError(e);}
+          if(fence!==epoch||owner.getSnapshot().session.status!=='unlocked') fail('expired');
+        }
+        if (x.kind === 'channel') {
+          if (!['voice','event'].includes(channelKind(x))) fail('denied');
+          const rooms=remoteBound(r)?remote.get(r)?.view.rooms:x.channel?.rooms;
+          const session = rooms?.find(room => room.id === a.data.session && !room.ended && room.current.includes(me));
+          if (!session || !['voice','video'].includes(session.mode)) fail('denied');
+        }
         if (
           x.kind === 'chat' &&
           a.data.action !== 'reject' &&
@@ -797,11 +958,12 @@ export function isolated(me: string, scenario: string): ExineClient {
         )
           fail('denied');
         if (a.data.action === 'reject') once = '';
-        else if (
+        else if (x.kind === 'channel') {
+          if (!snapshot().list.find(y => y.id === r)?.channelView?.canParticipate) fail('denied');
+        } else if (
           !snapshot().list.find((y) => y.id === r)?.canWrite ||
           !allowed(x.id === 'alex' ? db.all.find(y=>y.id===me)! : x, me, 'CONNECT')
-        )
-          fail('denied');
+        ) fail('denied');
         once = '';
         return r;
       }
@@ -1011,7 +1173,9 @@ export function isolated(me: string, scenario: string): ExineClient {
         )
           fail('denied');
         if (a.type === 'send') {
-          if (x.kind === 'group') fail('denied');
+          if (x.kind === 'group' || x.discussionOf ||
+            (x.kind === 'channel' && ['voice','forum','event'].includes(channelKind(x)))) fail('denied');
+          if (x.kind === 'channel' && channelKind(x) === 'notice' && !canPublish(x, me, allowed)) fail('denied');
           const {forwardFrom,attribution:_untrusted,...m} = a.data;
           let author:string|undefined;
           if(forwardFrom){
@@ -1145,13 +1309,16 @@ export function isolated(me: string, scenario: string): ExineClient {
       return r;
     },
     dispose() {
+      disposed=true;remote.clear();remoteDenied.clear();
       sub();
       clearInterval(tick);
+      clearInterval(remoteTick);
       window.removeEventListener('storage', onStorage);
       window.removeEventListener('epo-scenario', events);
       owner.dispose();
     },
   };
+  void refreshRemote();
   return client;
 }
 // Blank synthetic exercise. Never hydrate the application database or an existing session.

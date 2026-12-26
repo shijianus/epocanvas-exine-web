@@ -84,6 +84,18 @@
   "cat": "成員與處置|Moderation"
  },
  {
+  "key": "PUBLISH_ANNOUNCEMENTS",
+  "label": "發佈公告（管理員）|Publish announcements (administrators)",
+  "scope": "channel",
+  "cat": "訊息與討論|Discussion"
+ },
+ {
+  "key": "COMMENT_ANNOUNCEMENTS",
+  "label": "在公告下留言|Comment on announcements",
+  "scope": "channel",
+  "cat": "訊息與討論|Discussion"
+ },
+ {
   "key": "SEND_MESSAGES",
   "label": "傳送訊息|Send Messages",
   "scope": "all",
