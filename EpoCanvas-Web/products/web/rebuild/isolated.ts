@@ -609,7 +609,9 @@ export function isolated(me: string, scenario: string): ExineClient {
     once = s;
     notify();
   }
-  fault(scenario === 'revoke' ? 'normal' : scenario);
+  // A launch-time loss has no target yet. Explicit fault events still retire
+  // the named resource immediately. Reading a room must not consume this test.
+  if (scenario !== 'lose') fault(scenario === 'revoke' ? 'normal' : scenario);
   owner.setTestConsentContext('intro', {
     effectivePrivacyEpoch: '1',
     postureEventId: 'event-1',
@@ -781,7 +783,8 @@ export function isolated(me: string, scenario: string): ExineClient {
         once = '';
         fail(e === 'reject' ? 'denied' : 'failed');
       }
-      if (once === 'lose' && !lost) {
+      if (once === 'lose' && !lost && r &&
+          ['policy','rename','move','icon','role','member','publishCover'].includes(a.type)) {
         fault('lose', r);
         once = '';
         fail('lost');

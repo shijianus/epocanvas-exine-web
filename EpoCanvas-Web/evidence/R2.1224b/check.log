@@ -22,130 +22,136 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 
  RUN  v5.1.2 /workspace/scratch/0e4fd166369e/work24b
 
- ✓ tests/source-identity.test.ts (8 tests) 8695ms
-   ✓ source identity anchors only exact committed authored bytes (8)
-     ✓ retains the source ancestor across a delivery-only commit and exposes real HEAD 718ms
-     ✓ rejects dirty source and does not inherit a stale anchor after an authored commit 762ms
-     ✓ checks authored ancestor differences even when a forged record copies the current fingerprint 748ms
-     ✓ rejects invalid, stale, malformed or option-like revision records 3062ms
-     ✓ rejects a valid full commit SHA that is not an ancestor 550ms
-     ✓ does not accept ignored untracked source or assume-unchanged modified bytes as clean 1140ms
-     ✓ labels no-Git export provenance separately and hashes changed or stale exported bytes 1084ms
-     ✓ does not load a symbolic-link revision record 627ms
- ✓ tests/catalog.test.ts (102 tests) 15495ms
-   ✓ local rules / no external policy inheritance (95)
-     ✓ DC P09 S10 organisation manager cannot search design or modify it 361ms
-     ✓ DC P10 C06 C07 no preview after independent view revocation 357ms
-     ✓ TG 1 2 3 P11 media exceptions and sending gate 1720ms
-     ✓ P14 H01 H07 H09 moderation, authority floor, expired mute 1017ms
-     ✓ DC S04 TG 8 10 S02 invitation review, pause and ban 3047ms
-     ✓ TG 9 slow mode and content filter 1701ms
-     ✓ rebase with member and threshold checks 714ms
-     ✓ unknown response replay is stable 893ms
-     ✓ fail closed on identity change, disclosure rotation, revocation and lock 689ms
-   ✓ Isolated cover audience projection (4)
-     ✓ removes the payload for strangers, allows specific exceptions, block wins 373ms
-     ✓ privacy updates invalidate stale drafts and deny overrides public 1033ms
-     ✓ uses independent room, channel, group and owner scopes 2025ms
-     ✓ does not publish old preferences or allow unauthorized write channels 1094ms
- ✓ tests/organization-authority.test.ts (28 tests) 10321ms
+ ✓ tests/organization-authority.test.ts (28 tests) 13197ms
    ✓ r29 independent Group / Space / Channel authority (17)
-     ✓ admits rich history through a test authority and derives unread from actual fixture event watermarks 315ms
-     ✓ switches independent accounts only through external controls and resets all old identity disclosures 392ms
-     ✓ allows a Channel moderator without inferring Group management 426ms
-     ✓ retains admitted private history and saved drafts for the original account without exposing them to another account 682ms
-     ✓ restores an uncertain original operation after account return and reconciles it once without a new send 304ms
+     ✓ admits rich history through a test authority and derives unread from actual fixture event watermarks 383ms
+     ✓ opens a Group Master DAG as an overview with no timeline/composer or send 325ms
+     ✓ keeps Spaces display-local and rejects a Space from another Group without changing selection 692ms
+     ✓ does not disclose hidden Groups, Channel names, refs, member lists or IDs anywhere in the projection or trace 454ms
+     ✓ projects a discoverable non-member directory card without content, unread, members, Core handle or send rights 619ms
+     ✓ does not turn Group administration into Channel send, policy, member-list or management authority 606ms
+     ✓ enforces the same independent permission at the framed Core test adapter against bypassed UI checks 461ms
+     ✓ scopes every capability independently and omits member lists unless that exact scope permits it 599ms
+     ✓ switches independent accounts only through external controls and resets all old identity disclosures 1048ms
+     ✓ allows a Channel moderator without inferring Group management 832ms
+     ✓ retains admitted private history and saved drafts for the original account without exposing them to another account 769ms
+     ✓ publishes actual admitted Channel events to another separately authorized account, without sharing author operation handles 462ms
    ✓ authority retirement, disclosure and original operation invariants (7)
-     ✓ binds semi-public consent to each actual Channel and current account/device 330ms
-     ✓ removes revoked content, member metadata, selection, drafts, composers, traces and Core access atomically 891ms
-     ✓ fences a held draft acknowledgement after Channel revocation without sending or leaking late trace data 624ms
-     ✓ fences a held send result and does not replay or re-encrypt the original operation after revocation 441ms
-     ✓ keeps an unrelated Channel functional after a revocation and keeps frozen methods unchanged 614ms
+     ✓ rejects cross-conversation quote fabrication while preserving the original readonly authorized message 337ms
    ✓ isolated application service and external Site controls (4)
-     ✓ executes community selection/send through actual HTTP business paths and retains independent session isolation 1115ms
-     ✓ rejects an old account request body after a concurrent external authority change even without optional headers 790ms
-     ✓ runs the same remote ProductServices and keeps its control object outside the product port 756ms
- ✓ tests/consent-intent.test.ts (31 tests) 6686ms
+     ✓ executes community selection/send through actual HTTP business paths and retains independent session isolation 1205ms
+     ✓ rejects an old account request body after a concurrent external authority change even without optional headers 1081ms
+     ✓ runs the same remote ProductServices and keeps its control object outside the product port 1059ms
+ ✓ tests/catalog.test.ts (103 tests) 18170ms
+   ✓ launch-time edit revocation targets the resource being saved and preserves persisted policy 863ms
+   ✓ local rules / no external policy inheritance (95)
+     ✓ DC P09 S10 organisation manager cannot search design or modify it 607ms
+     ✓ DC P10 C06 C07 no preview after independent view revocation 442ms
+     ✓ TG 1 2 3 P11 media exceptions and sending gate 1934ms
+     ✓ P14 H01 H07 H09 moderation, authority floor, expired mute 1133ms
+     ✓ DC S04 TG 8 10 S02 invitation review, pause and ban 3290ms
+     ✓ TG 9 slow mode and content filter 1805ms
+     ✓ rebase with member and threshold checks 864ms
+     ✓ unknown response replay is stable 923ms
+     ✓ fail closed on identity change, disclosure rotation, revocation and lock 772ms
+   ✓ Isolated cover audience projection (4)
+     ✓ removes the payload for strangers, allows specific exceptions, block wins 357ms
+     ✓ privacy updates invalidate stale drafts and deny overrides public 1273ms
+     ✓ uses independent room, channel, group and owner scopes 2117ms
+     ✓ does not publish old preferences or allow unauthorized write channels 1033ms
+ ✓ tests/consent-intent.test.ts (31 tests) 5671ms
    ✓ Fresh consent review after a context-producing request (5)
-     ✓ accepts the newly returned disclosure without accepting the risk on behalf of the user 769ms
-     ✓ does not reopen the old intent after account 507ms
+     ✓ accepts the newly returned disclosure without accepting the risk on behalf of the user 357ms
+     ✓ does not reopen the old intent after account 736ms
+     ✓ does not reopen the old intent after revocation 459ms
+     ✓ does not reopen the old intent after lock 303ms
+     ✓ does not reopen the old intent after navigation 319ms
    ✓ Accepted disclosure review is read-only (11)
-     ✓ accepts, reviews the same disclosure repeatedly, closes details and still sends through the Owner 352ms
-     ✓ does not reuse an accepted review after account 525ms
-     ✓ does not reuse an accepted review after revocation 390ms
-     ✓ does not reuse an accepted review after lock 1010ms
-     ✓ does not reuse an accepted review after navigation 337ms
-     ✓ requires new consent when the accepted device changes 522ms
- ✓ tests/channel-types.test.ts (11 tests) 24569ms
+     ✓ accepts, reviews the same disclosure repeatedly, closes details and still sends through the Owner 444ms
+     ✓ cannot obtain sending authority by opening, dismissing or declining an unaccepted disclosure 468ms
+     ✓ does not reuse an accepted review after account 387ms
+     ✓ does not reuse an accepted review after navigation 533ms
+ ✓ tests/source-identity.test.ts (8 tests) 10836ms
+   ✓ source identity anchors only exact committed authored bytes (8)
+     ✓ retains the source ancestor across a delivery-only commit and exposes real HEAD 483ms
+     ✓ rejects dirty source and does not inherit a stale anchor after an authored commit 1036ms
+     ✓ checks authored ancestor differences even when a forged record copies the current fingerprint 580ms
+     ✓ rejects invalid, stale, malformed or option-like revision records 3249ms
+     ✓ rejects a valid full commit SHA that is not an ancestor 1277ms
+     ✓ does not accept ignored untracked source or assume-unchanged modified bytes as clean 2058ms
+     ✓ labels no-Git export provenance separately and hashes changed or stale exported bytes 1507ms
+     ✓ does not load a symbolic-link revision record 644ms
+ ✓ tests/channel-types.test.ts (11 tests) 24816ms
    ✓ five channel semantic surfaces (11)
-     ✓ discloses minimal shared-member identities while respecting photo privacy and revoked access 390ms
-     ✓ stores a Gesture, SubGesture and short text Boost distinctly across reloads 2807ms
-     ✓ rechecks forum authorization at write time and does not infer a Group manager grant 1444ms
-     ✓ exclusive room claims reject a competing claimant and uninvited guests 691ms
-     ✓ resets a reused room and retains prior text only for actual session participants 2789ms
-     ✓ rejects channel text calls and session calls from nonparticipants or retired members 3556ms
-     ✓ requires explicit announcement publishing authority even after a broad send grant 2041ms
-     ✓ hidden linked comments work without disclosing unrelated private room history 2989ms
-     ✓ event RSVP, cancellation and immediate mode create a genuinely usable text session 3972ms
-     ✓ shares watch playback only between admitted participants and rechecks playback rights 3815ms
- ✓ tests/product-runtime-races.test.ts (9 tests) 2941ms
+     ✓ discloses minimal shared-member identities while respecting photo privacy and revoked access 434ms
+     ✓ stores a Gesture, SubGesture and short text Boost distinctly across reloads 3003ms
+     ✓ rechecks forum authorization at write time and does not infer a Group manager grant 1491ms
+     ✓ exclusive room claims reject a competing claimant and uninvited guests 798ms
+     ✓ resets a reused room and retains prior text only for actual session participants 2867ms
+     ✓ rejects channel text calls and session calls from nonparticipants or retired members 3584ms
+     ✓ requires explicit announcement publishing authority even after a broad send grant 2190ms
+     ✓ hidden linked comments work without disclosing unrelated private room history 2787ms
+     ✓ event RSVP, cancellation and immediate mode create a genuinely usable text session 3939ms
+     ✓ shares watch playback only between admitted participants and rechecks playback rights 3640ms
+ ✓ tests/product-runtime-races.test.ts (9 tests) 2793ms
    ✓ Asynchronous TEST service authority and conversation fences (9)
-     ✓ rejects queued draft work from a retired disclosure generation and does not resurrect it after unlock 403ms
-     ✓ wipes cached disclosure and refuses replay after the service retires its token 842ms
-     ✓ does not publish an in-flight poll after disposal, even if the fetch implementation returns it late 831ms
- ✓ tests/product-r30.test.ts (11 tests) 1829ms
-   ✓ 2.2 product behavior and authority preservation (11)
-     ✓ opens the initially shown private room through Owner selection and does not fabricate message delivery states 422ms
-     ✓ provides a real management form without treating Group administrator status as Channel authority 453ms
- ✓ tests/organization-ui.test.ts (15 tests) 6074ms
-   ✓ Organization product UI: real authority projections (15)
-     ✓ renders multiple independent Groups and a genuine overview without a message composer 850ms
-     ✓ keeps a local Space selection scoped to its Group instead of making it a conversation 409ms
-     ✓ does not turn a Group administrator into a Channel sender or member-list viewer 498ms
-     ✓ renders a Channel moderator independently of a non-administrator Group role 629ms
-     ✓ keeps private chats distinct from channels and Groups in the rendered index 316ms
-     ✓ withdraws Channel names, drafts, message detail and member UI after an actual revocation 313ms
-     ✓ rebuilds rendered navigation from the new account instead of retaining prior private names 434ms
-     ✓ restores the original account’s admitted private history without exposing it to another account or resending 549ms
-     ✓ retains server-readable disclosure and the actual per-Channel consent gate 452ms
-     ✓ localizes ordinary permission and role copy in zh-Hant without altering independent decisions 455ms
- ✓ tests/product-runtime.test.ts (10 tests) 1747ms
- ✓ tests/location-memory.test.ts (7 tests) 2359ms
+     ✓ wipes cached disclosure and refuses replay after the service retires its token 875ms
+     ✓ does not publish an in-flight poll after disposal, even if the fetch implementation returns it late 861ms
+ ✓ tests/location-memory.test.ts (7 tests) 2855ms
    ✓ Continue a Channel through current Owner disclosure (5)
-     ✓ preserves a legitimate second Space reference without creating a second Channel identity 479ms
-     ✓ rejects previously valid references after revocation, account switch and lock 674ms
-     ✓ opens an explicit permission destination with selected semantics, independent of members 331ms
+     ✓ preserves a legitimate second Space reference without creating a second Channel identity 351ms
+     ✓ rejects previously valid references after revocation, account switch and lock 399ms
+     ✓ keeps Group Master as governance and supplies a distinct currently authorized continuation 664ms
+     ✓ opens an explicit permission destination with selected semantics, independent of members 350ms
    ✓ Account navigation retirement (2)
-     ✓ leaves the previous Group shell when the next account opens a private conversation 309ms
- ✓ tests/protocol.test.ts (37 tests) 1022ms
- ✓ tests/site-product-boundary.test.ts (6 tests) 2097ms
+     ✓ leaves the previous Group shell when the next account opens a private conversation 421ms
+     ✓ does not recreate a retired Group or selected conversation from an identifier alone 369ms
+ ✓ tests/organization-ui.test.ts (15 tests) 5596ms
+   ✓ Organization product UI: real authority projections (15)
+     ✓ renders multiple independent Groups and a genuine overview without a message composer 400ms
+     ✓ keeps a local Space selection scoped to its Group instead of making it a conversation 401ms
+     ✓ shows discoverable nonmembership without manufacturing a preview, count or member list 558ms
+     ✓ does not turn a Group administrator into a Channel sender or member-list viewer 302ms
+     ✓ renders a Channel moderator independently of a non-administrator Group role 621ms
+     ✓ keeps an independently authorized Channel accessible while omitting its undisclosed Group and Space 413ms
+     ✓ rebuilds rendered navigation from the new account instead of retaining prior private names 578ms
+     ✓ restores the original account’s admitted private history without exposing it to another account or resending 434ms
+     ✓ localizes ordinary permission and role copy in zh-Hant without altering independent decisions 432ms
+ ✓ tests/folio.test.ts (6 tests) 1715ms
+   ✓ local management binds review to one authorized change, preserves mode and detects stale requests 468ms
+   ✓ cancels one review, refuses another after logout, and isolates Channel removal from Group and private chat 310ms
+ ✓ tests/site-product-boundary.test.ts (6 tests) 1414ms
    ✓ Site diagnostic boundary and product disclosure (6)
-     ✓ keeps the actual ordinary App dependency graph free of testing adapters and Site diagnostic views 969ms
-     ✓ contains no ordinary product call site for account switching, test faults or controlled send clocks 332ms
-     ✓ withdraws actual inspected plaintext on explicit session lock even if a diagnostic renderer remains mounted 353ms
- ✓ tests/folio.test.ts (6 tests) 1851ms
-   ✓ backlog keeps drafts and rejects new sends at the adapter 610ms
-   ✓ edits group references without revealing confidential entries or granting chat rights 315ms
-   ✓ cancels one review, refuses another after logout, and isolates Channel removal from Group and private chat 366ms
- ✓ tests/chat-ui.test.ts (37 tests) 112ms
- ✓ tests/local-time.test.ts (15 tests) 386ms
- ✓ tests/workbench.test.ts (23 tests) 971ms
- ✓ tests/owner-ui.test.ts (23 tests) 253ms
- ✓ tests/preview-product.test.ts (4 tests) 81ms
- ✓ tests/navigation-v2.test.ts (10 tests) 251ms
- ✓ tests/composer-shortcuts-r2.test.ts (8 tests) 249ms
- ✓ tests/primitives-v2.test.ts (20 tests) 122ms
- ✓ tests/notification-shortcuts-r2.test.ts (23 tests) 215ms
- ✓ tests/owner-flows.test.ts (37 tests) 66ms
- ✓ tests/lab-owner.test.ts (12 tests) 46ms
- ✓ tests/theme-preference.test.ts (4 tests) 9ms
+     ✓ keeps the actual ordinary App dependency graph free of testing adapters and Site diagnostic views 458ms
+     ✓ contains no ordinary product call site for account switching, test faults or controlled send clocks 459ms
+ ✓ tests/protocol.test.ts (37 tests) 601ms
+ ✓ tests/product-runtime.test.ts (10 tests) 1388ms
+   ✓ Product application TEST service, not production ECIPC (9)
+     ✓ runs actual draft/send frames and shares resulting state with a second authorized view 302ms
+ ✓ tests/product-r30.test.ts (11 tests) 1432ms
+   ✓ 2.2 product behavior and authority preservation (11)
+     ✓ opens the initially shown private room through Owner selection and does not fabricate message delivery states 400ms
+ ✓ tests/owner-ui.test.ts (23 tests) 182ms
+ ✓ tests/local-time.test.ts (15 tests) 447ms
+   ✓ Local GUI time from canonical timestamps (15)
+     ✓ retains the same local date, message time and list time after isolated Owner send and reselection 353ms
+ ✓ tests/workbench.test.ts (23 tests) 600ms
+ ✓ tests/composer-shortcuts-r2.test.ts (8 tests) 82ms
+ ✓ tests/notification-shortcuts-r2.test.ts (23 tests) 286ms
+ ✓ tests/navigation-v2.test.ts (10 tests) 421ms
+ ✓ tests/primitives-v2.test.ts (20 tests) 96ms
+ ✓ tests/preview-product.test.ts (4 tests) 92ms
+ ✓ tests/chat-ui.test.ts (37 tests) 218ms
+ ✓ tests/owner-flows.test.ts (37 tests) 33ms
+ ✓ tests/lab-owner.test.ts (12 tests) 10ms
+ ✓ tests/theme-preference.test.ts (4 tests) 6ms
 
  Test Files  25 passed (25)
-      Tests  497 passed (497)
-   Start at  10:22:35
-   Duration  38.01s (tests 90%, import 6%, transform 3%)
+      Tests  498 passed (498)
+   Start at  10:40:16
+   Duration  37.63s (tests 93%, import 4%, transform 3%)
 
-    Isolate  25 workers spawned · ~563ms startup each (spawn + environment, per file)
-             at least ~4.13s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  25 workers spawned · ~448ms startup each (spawn + environment, per file)
+             at least ~3.29s faster with isolate: false — reuses workers across files instead of one per file
 
 JSON report written to /workspace/scratch/0e4fd166369e/work24b/evidence/vitest-results.json

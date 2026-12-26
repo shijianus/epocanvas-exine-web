@@ -54,6 +54,20 @@ afterEach(() => {
   c.dispose();
   vi.unstubAllGlobals();
 });
+it('launch-time edit revocation targets the resource being saved and preserves persisted policy', async () => {
+  as('alex', 'lose');
+  const oldLevel = get().policy.level, version = get().version;
+  expect(get().admin).toBeTruthy();
+  expect(get('design').admin).toBeTruthy();
+  await submit('prefer', { diff: { newline: true } });
+  await expect(submit('policy', { diff: { level: 24 } })).rejects.toThrow('lost');
+  expect(get().admin).toBeFalsy();
+  expect(get('design').admin).toBeTruthy();
+  await expect(submit('policy', { diff: { level: 24 } })).rejects.toThrow('denied');
+  as();
+  expect(get().policy.level).toBe(oldLevel);
+  expect(get().version).toBe(version);
+});
 it('unbound integration remains closed', async () => {
   await expect(connect()).rejects.toThrow('unbound');
 });

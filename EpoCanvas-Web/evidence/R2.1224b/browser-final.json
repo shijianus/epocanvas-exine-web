@@ -2,7 +2,6 @@
   "release": "R2.1224b",
   "date": "2026-12-26",
   "zone": "Asia/Taipei",
-  "sourceFingerprint": "1c6111a83cf230928e177309b3590939634ed830179fb873842c668912a2d3f6",
   "scope": "Chrome, local managed preview, isolated test accounts. Observations from UI interactions. No device certification.",
   "initial_build": [
     "Alex occupied slot 01, invited Maya and could not claim another. Maya joined and sent one message received by Alex. Ending the session freed all four slots. Maya could open one history, Grace saw none and reclaimed 01 with a clean transcript. Local rehearsal did not establish remote media or physical capture."
@@ -13,11 +12,18 @@
     "Notification edit at 1280 to 360 stacked inputs and left cancel available. Viewed announcement and one linked reply, upcoming and current events. Channel hover exposed timer choices.",
     "Measured chat clientWidth/scrollWidth for frame widths 360,390,768,820,1024,1280. Both values matched at 360,390,450,502,706,947 respectively."
   ],
-  "final_build": [
+  "evidence": "01–16 are interaction samples across intermediate builds. 18–20 are the visual-build forum and selection checks. See corresponding JSON for dates. No assertion of a new full historical settings sweep.",
+  "visualBuild": "1c6111a83cf230928e177309b3590939634ed830179fb873842c668912a2d3f6",
+  "sourceFingerprint": "4445a21b52eb0f0f371a08f23d7b028f0c0334d550d4fa0d9322be760e449131",
+  "visual_build": [
     "Alex opened Harbor. Context menu > pin: notice moved before general within 日常交流. Unpin restored the order.",
     "360x760: forum opened at the title and body, no textarea focus. Clicked nested Boost, confirmed focus and 0/160. Expanded and collapsed, then returned to topics.",
     "Enabled global Enter newline via explicit Save, switched to general, Enter left 集合地點確認 plus LF in the 64px composer, Ctrl+Enter cleared it. Observed the new message in timeline and list after reopening settings. Switch persisted, then explicitly restored to off.",
     "Dark mode selected one incoming row. High contrast selected incoming Maya and outgoing Alex on different dates. Count 2, solid stripe and check on both. Cancelled and restored light theme."
   ],
-  "evidence": "01–16 are interaction samples across intermediate builds. 18–20 are the final forum and selection checks. See corresponding JSON for dates. No assertion of a new full historical settings sweep."
+  "final_build": [
+    "On Site 16 Alex started a room permission update 25 → 24 with a version conflict. The comparison showed 25/40/24. Discard read back 40.",
+    "Entry scenario lose previously applied at launch to design instead of the edited object. Reproduced a write on walk. Changed the isolated adapter to target the pending administrative edit. Added a regression covering unrelated preferences, the actual resource, a retry, and re-entry.",
+    "On the patched managed preview chose lose from the start screen. Alex opened walk, edited 25 to 24 and confirmed. The app closed the operation, reported changed authority and showed member rights. Re-entry in normal mode read 25, Save disabled, no pending changes."
+  ]
 }

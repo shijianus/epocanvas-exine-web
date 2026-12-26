@@ -2,7 +2,7 @@
   "document": "Product UI V2 — design token contrast",
   "schema_version": 1,
   "version": "2.2.0",
-  "generated_at": "2026-12-26T02:23:13.976Z",
+  "generated_at": "2026-12-26T02:40:54.940Z",
   "user_facing_date": "2026-12-26",
   "profile": "DEMO / TEST ONLY",
   "source": "products/web/src/styles/tokens.css",

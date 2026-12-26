@@ -1,7 +1,7 @@
 {
   "profile": "DEMO / TEST ONLY",
   "scope": "Current Web/shared boundaries, frozen sources/assets; historical Tauri config checks are not current Desktop qualification",
-  "created_at": "2026-12-26T02:22:33.658Z",
+  "created_at": "2026-12-26T02:40:15.193Z",
   "checks": [
     {
       "id": "RENDERER_SCAN_NOT_EMPTY",
