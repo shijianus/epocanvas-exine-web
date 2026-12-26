@@ -1,0 +1,55 @@
+{
+  "mode": "execute",
+  "version": "R2.1224b",
+  "output": "/workspace/scratch/0e4fd166369e/release24b",
+  "archives": [
+    {
+      "file": "Full.zip",
+      "files": 1221,
+      "bytes": 39434665,
+      "sha256": "558c6f867268e71e38415c6ddab286067edf2d072d36db552d7fca71c9c7560f",
+      "member_bytes_verified": true,
+      "internal_sha256_verified": true
+    },
+    {
+      "file": "Source.zip",
+      "files": 824,
+      "bytes": 17065501,
+      "sha256": "b7c908a22f045f9e57a5e3cd6af42a379dff41dbab7b00ad3c4d323b10723754",
+      "member_bytes_verified": true,
+      "internal_sha256_verified": true
+    },
+    {
+      "file": "Isolated.zip",
+      "files": 16,
+      "bytes": 697948,
+      "sha256": "299a4c1229bccb4af6c1200ee776c15d2da6f3d08f62012afd43743cc1a259df",
+      "member_bytes_verified": true,
+      "internal_sha256_verified": true
+    },
+    {
+      "file": "Integration.zip",
+      "files": 10,
+      "bytes": 593128,
+      "sha256": "53436245f503ca09973909994e189153b3600c8008406a92479762fdf7061d7c",
+      "member_bytes_verified": true,
+      "internal_sha256_verified": true
+    },
+    {
+      "file": "Evidence.zip",
+      "files": 266,
+      "bytes": 19240889,
+      "sha256": "d0dbae0c9c2b33f15b093214a6b356323d81af9cb66cfec34407a9f909a8bcf3",
+      "member_bytes_verified": true,
+      "internal_sha256_verified": true
+    }
+  ],
+  "historical_native_source_files": 32,
+  "historical_evidence": "R2.1221c native PTY records; hashes verified against prior archived inventory; not retested",
+  "excluded_paths_count": 2,
+  "remote_writes": false,
+  "prepared_at": "2026-12-26T10:28:01.060732+08:00",
+  "all_input_file_lists_unchanged": true,
+  "all_source_bytes_unchanged": true,
+  "runtime_acceptance": "Not evaluated by this packaging script"
+}

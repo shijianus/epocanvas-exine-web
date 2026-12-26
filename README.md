@@ -1,26 +1,29 @@
-# EpoCanvas Web
+# EpoCanvas
 
-瀏覽器版通訊工作區，支援私聊、Room、Group 與獨立授權的 Channel。**R2.1224a** 為隔離測試版，僅使用合成帳號與公開測試檔。
+繁體中文與英文通訊工作區，整合私聊、Room、Group 與五類 Channel。此儲存庫保存 Web 工程、其他既有產品程式碼、版本下載與驗證記錄。
 
-[線上試用](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/) · [下載](releases/R2.1224a/) · [驗收清單](EpoCanvas-Web/checklist.md) · [原生終端](X03/) · [版本說明](EpoCanvas-Web/R2-1224a.md)
+**R2.1224b · 隔離測試版 · 2026 年 12 月 26 日**
 
-[連續操作錄影](releases/R2.1224a/Walkthrough.mp4) · [本輪視覺複核](releases/R2.1224a/EpoCanvas-Review.pdf) · [主頁草圖](releases/R2.1224a/Home-Sketch.svg) · [131 項核對表](verification/R2.1224a/R2.1224a-Audit.csv) · [生效與撤銷結果](verification/R2.1224a/verified.json)
+[開啟 Web](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/) · [版本與下載](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/downloads/) · [開發說明](EpoCanvas-Web/README.md) · [本輪清單](EpoCanvas-Web/checklist-progress-R2.1224b.md)
 
-![Web 入口](releases/R2.1224a/Entry.png)
+## 下載
 
-## 首次使用
+| 檔案 | 內容 |
+| --- | --- |
+| [Full.zip](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/downloads/) | 完整工程、Web 建置、文件、證據與手工布局 SVG；保留既有產品及歷史原生材料 |
+| [Source.zip](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/downloads/) | 產品原始碼、測試、文件與依賴鎖定檔，適合繼續開發 |
+| [Isolated.zip](releases/R2.1224b/Isolated.zip) | 可由 HTTP 服務載入的瀏覽器隔離版 |
+| [Integration.zip](releases/R2.1224b/Integration.zip) | 需要合格 Exine 宿主配接器的整合建置 |
+| [Evidence.zip](https://epocanvas-exine-web-r2.heisp01-3243.chatgpt.site/downloads/) | 本輪清單、證據及設計依據；歷史記錄另行標註 |
+| [SHA256.txt](releases/R2.1224b/SHA256.txt) | 下載檔案的 SHA-256 校驗值 |
 
-一般情境預設為 Alex Lin。選取帳號後按「進入工作區」，同一瀏覽器可另開分頁切換到其他測試帳號。網路中斷時，連線恢復後可按「重新載入」。重設資料會清除各個測試帳號的本機演練資料，請勿用來處理連線問題。
+大型 ZIP 在下載頁會自動合併。離線備份可執行 `node releases/R2.1224b/restore.mjs` 還原並核對三個壓縮檔。
 
-## 試發公告
+每個 ZIP 內另含 `ARCHIVE-SHA256.txt`，可核對成員檔案。舊版下載繼續保留在 [releases](releases/)；舊驗收資料保留在 [verification](verification/)。
 
-在同一瀏覽器開三個同源分頁，分別以 Grace、Alex、Maya 進入一般情境。Grace 在 Harbor Collective 的「公告」發布。Alex 在「個人設定 → 通知」分別修改公告的接收方式與預覽，每次儲存後回到其他對話。讓 Maya 留在其他對話作對照。靜音仍累積未讀，隱藏預覽仍可開啟原文。
+## 本機啟動
 
-新工作區的頻道「編輯」角色可發言。舊資料升級預設保留唯讀。可由 Alex 在「公告 → 更多 → 設定 → 權限與例外」編輯，啟用完整權限模式，選取「編輯」角色，切換「發送訊息」並確認儲存。
-
-## 本機執行
-
-使用 Node.js 24 與 npm。在儲存庫根目錄執行以下指令。
+需要 Node.js 24 與 npm。從完整工程或 Source.zip 解壓後執行：
 
 ```sh
 cd EpoCanvas-Web
@@ -29,20 +32,26 @@ npm run build
 npm start
 ```
 
-開啟 [本機工作區](http://127.0.0.1:4186/)，選 Alex Lin。一般情境可交換通話主畫面、展開組織目錄和編輯設定。選「多日期搜尋」可用「河岸」檢查日期索引與 11 類內容。
+依終端顯示的網址開啟瀏覽器，使用合成帳號及測試檔案。靜態 Isolated.zip 可另以本機 HTTP 服務提供，請勿直接以 `file://` 開啟。
 
-私聊分享已讀預設關閉。請在兩個同源分頁分別選用 Alex 和 Maya，於「個人設定 → 隱私與例外」開啟並儲存「分享已讀狀態」。再互傳並查看新訊息。查看會消除本機未讀提示，分享則需要雙方同意。
+| 使用方式 | 執行範圍 |
+| --- | --- |
+| 線上 Web、`npm start`、Isolated.zip | 同源隔離資料與合成帳號；未連接遠端服務時只提供本機媒體預覽 |
+| `npm run lab` | 回環位址上的多帳號服務；以分開的瀏覽器設定檔使用各自的一次性入口 |
+| Integration.zip | 由合格 Exine 宿主提供正式接線；缺少配接器時拒絕載入 |
 
-## 開發與驗證
+本機服務入口憑據不屬於下載包。正式網際網路部署、正式身分及 ECCP 生產接線仍遵循 [工程說明](EpoCanvas-Web/README.md) 的 NC-003 邊界。
 
-- [Web 原始碼](EpoCanvas-Web/products/web/rebuild/) 包含畫面、樣本和隔離配接器。根目錄的 HTML 與 assets 由隔離建置產生。
-- 在 EpoCanvas-Web 執行 `npm run check` 和 `npm run check:design`。另見 [瀏覽器回歸](verification/) 與 [變更記錄](EpoCanvas-Web/CHANGELOG.md)。
-- [下載校驗碼](releases/R2.1224a/SHA256SUMS.txt) 與各版本分開保存。回退可在獨立工作樹簽出 `504edb7`。delivery 與 restore.mjs 僅供歷史版本使用。
+## 工作區與設定
 
-## 隔離服務
+文字、音視、論壇、公告與活動頻道各有明確用途。公告發布與評論分開授權；音視房間按場次分配，歷史存取依參與身分決定。點選 Group 先切換目錄，選擇其中的 Channel 或 Space 才改變主要內容。
 
-完成建置後可執行 `npm run lab`，以不同 Chromium 設定檔開啟各自的一次性入口。可測試通話、私聊送達、主動已讀與中斷重連。詳見[隔離測試邊界](EpoCanvas-Web/R2-1221b.md)。請勿公開一次性網址。
+聊天提供整行多選、有界輸入區與全螢幕編輯。預設 Enter 送出、Ctrl/⌘+Enter 換行，可在個人或指定對話中調整。設定以任務分類、同頁編輯與明確儲存呈現，未儲存內容保留為本機草稿。
 
-## 資料範圍
+## 驗證與設計
 
-靜態入口的同源測試帳號共用本機資料。靜態版通話只提供本機預覽。活動摘要可核對雜湊鏈，沒有伺服器簽署或不可覆寫保證。整合建置需要既有 Exine 宿主。[接線說明](delivery/Exine.md) · [交付憲法](EpoCanvas-Web/CONSTITUTION.md)
+[本輪 checklist](EpoCanvas-Web/checklist-progress-R2.1224b.md) 記錄逐項狀態；[本輪證據](EpoCanvas-Web/evidence/R2.1224b/) 保存實際結果。瀏覽器操作、服務協定測試、原生終端與實體相機／麥克風驗收分別判定。封裝校驗通過只表示下載包完整，不代表這些驗收全部通過。保留的 X03 和原生 PTY 記錄為歷史材料。
+
+[設計依據](EpoCanvas-Web/docs/R2.1224b-design.md) · [手工布局草圖](EpoCanvas-Web/docs/R2.1224b-Home.svg) · [交付憲法](EpoCanvas-Web/CONSTITUTION.md) · [第三方聲明](EpoCanvas-Web/THIRD-PARTY-R2.txt)
+
+詳細架構、啟動方式與驗證指令見 [EpoCanvas-Web/README.md](EpoCanvas-Web/README.md)。
